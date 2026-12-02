@@ -417,7 +417,9 @@ No new citations (sources cited in earlier chapters).
 - RFC Editor. *RFC errata*. https://www.rfc-editor.org/errata.php.
 - National Institute of Standards and Technology. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (NIST SP 800-61 Rev. 3). https://csrc.nist.gov/pubs/sp/800/61/r3/final. National Institute of Standards and Technology. (2006). *Minimum security requirements for federal information and information systems* (FIPS 200). Definitions via the NIST CSRC glossary (https://csrc.nist.gov/glossary/term/incident; https://csrc.nist.gov/glossary/term/event).
 - PCI Security Standards Council. *Request for Comments* process. https://www.pcisecuritystandards.org/get_involved/request_for_comments/.
-- **European Union.** Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law. https://eur-lex.europa.eu/eli/dir/2019/1937/oj.
+- **European Union.** Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law, arts. 2 (material scope), 6 (conditions for protection), and 15 (public disclosures). https://eur-lex.europa.eu/eli/dir/2019/1937/oj.
+- **Canada.** *Public Servants Disclosure Protection Act*, S.C. 2005, c. 46, ss. 8 (wrongdoings), 12 (disclosure to supervisor or senior officer), 13 (disclosure to the Commissioner), 19.1 (reprisal complaints, 60 days).
+- **Canada (Ontario).** PHIPA, s. 70 (non-retaliation for good-faith disclosures to the Commissioner). https://laws-lois.justice.gc.ca/eng/acts/P-31.9/.
 
 ## 41 to 46: Cases
 

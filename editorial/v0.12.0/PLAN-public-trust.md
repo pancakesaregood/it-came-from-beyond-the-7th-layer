@@ -47,3 +47,7 @@ Total about +670, before offsets. Offsets: tighten Ch 30's "Why societies regula
 - Name: "held in trust" or "beneficiary"? (The plan uses "held in trust" in prose and keeps the header field name Purpose.)
 - Should a public-sector voice appear in a scenario (Kestrel Ridge's side of a decision), or stay in exposition only?
 - Is the optional sixth hypothesis (change 7) worth its words?
+
+## Outcome (2026-12-02)
+
+Drafted as planned, with "held in trust" for decisions and "who it protects" in the Purpose definition (the review found "who it's held for" ambiguous). A public-sector voice stays in exposition; the sixth hypothesis is in. Legal sources read directly: Directive (EU) 2019/1937 arts. 2, 6 (EUR-Lex); PSDPA ss. 8, 12, 13, 19.1 (Justice Laws); PHIPA s. 70 (e-Laws). An AI-assisted review pass (`review-pass.md`, 24 findings: 5 S2, 12 S3, 7 S4) was addressed in full, including overclaims about the directive's reach, the PSDPA's federal-only scope, the 60-day reprisal deadline, and trims that had lost meaning. Net +916 words against v0.11.0; Chapter 40 is 26% over its target. Lint, EPUBCheck (0/0/0), and the web output check (0 problems) pass. Not merged, pushed, or released.

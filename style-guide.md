@@ -123,7 +123,7 @@ Never "Layer 8.0," "9.0," or "10.0" for the cross-cutting tools.
 
 - **PDUs:** Rule (Layer 10), Directive (Layer 9), Message (Layer 8). Capitalized only when they mean the PDU. An EU directive (the legal instrument) is always "EU directive," lowercase.
 - **Sublayer data types**, capitalized as names when used as data types:
-  - Layer 10: Purpose (10.7), Prevailing reading (10.6), Criterion (10.5), Instrument (10.4), Claim (10.3), Obligation (10.2), Applicability (10.1).
+  - Layer 10: Purpose (10.7: the harm to prevent, and who it protects), Prevailing reading (10.6), Criterion (10.5), Instrument (10.4), Claim (10.3), Obligation (10.2), Applicability (10.1).
   - Layer 9: Objective (9.7), House reading (9.6), Decision (9.5), Notice (9.4), Mandate (9.3, a routing attribute), Assignment (9.2), Allocation (9.1).
   - Layer 8: Interest (8.7), Reading (8.6), Conversation (8.5), Utterance (8.4), Bid (8.3), Affect (8.2), Signal (8.1).
 - **Never call human data by an OSI PDU name.** No "frames," "packets," or "segments" for people's data. Inside a capture, **frame** means a numbered event, as in Wireshark; say so once in Chapter 38.

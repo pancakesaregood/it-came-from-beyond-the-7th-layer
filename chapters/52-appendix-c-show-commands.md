@@ -596,7 +596,7 @@ layer10# show culture-profile
 layer10# show intent <rule>
 ! What does this rule say it's for? Purpose clause, recitals, guidance, objective?
 ! Which harm is it trying to prevent?
-! Who is it protecting?
+! Who does it protect, and could they see or check what we do with it?
 ```
 
 ```

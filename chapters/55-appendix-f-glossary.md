@@ -128,6 +128,8 @@ Terms from the whole book, with the chapter where each one is covered. Psycholog
 
 **Exception.** Formal acceptance that a requirement isn't met, with an owner, the authority to accept the risk, and an expiry (Ch. 39).
 
+**Held in trust.** A decision made for people who can't see, check, or walk away from it. Its test: would they accept it if they could see it (Ch. 30)?
+
 **Three Lines Model.** The people who own and operate controls, the people who advise and oversee, and independent assurance (Ch. 40).
 
 **Two clocks.** When a rule takes effect, and when your org actually changes (Ch. 27).

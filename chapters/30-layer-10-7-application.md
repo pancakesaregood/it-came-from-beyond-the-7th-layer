@@ -57,10 +57,10 @@ Intent isn't a mystery. Many rules state it outright, if you know where to look.
 
 ### Why societies regulate
 
-It's worth understanding, in general terms, why rules exist, because it helps you read any specific one. Textbooks on regulation describe a set of common reasons governments step in (Baldwin et al., 2012). A few of them matter constantly in IT:
+Knowing why rules exist in general helps you read any specific one. Textbooks on regulation describe common reasons governments step in (Baldwin et al., 2012), and a few matter constantly in IT:
 
 - **Information gaps.** People often can't see how their data is handled, or judge whether a vendor's security is any good. Rules requiring disclosure, notification, and minimum safeguards address that.
-- **Costs that fall on others.** When an organization's security fails, much of the harm can land on people who had no say in its decisions: customers, patients, the public. Rules can push some of that cost back onto the organization.
+- **Costs that fall on others.** When an organization's security fails, much of the harm can land on people who had no say: customers, patients, the public. Rules can push some of that cost back.
 - **Shared systems that depend on trust.** Payment networks, health systems, and critical infrastructure only work if everyone can trust that participants meet a baseline.
 - **Balancing competing needs.** Many rules exist less to forbid things than to set the terms on which something useful can happen, like using health information to deliver care while protecting patients' privacy.
 
@@ -72,11 +72,19 @@ Professionals have obligations that sit beside the law. The ACM's Code of Ethics
 
 Those codes rarely tell you what to configure. But they're a useful check at 10.7, because they ask the same question the rules ask, from the inside: who could this hurt, and have we done what we reasonably can to prevent it?
 
+### Decisions held in trust
+
+Some decisions are made for people who can't see them: who reads patient records, how tax money is spent, what Halvorsen does with data a hospital entrusted to it, what an admin does with keys to systems a region depends on. The people those decisions serve usually can't check them, challenge them, or take their business elsewhere. That's what it means to hold something **in trust**, and it's where the public interest stops being the reason behind someone else's rule and becomes part of your own decision.
+
+Two things follow. First, Purpose has a second half. A rule prevents a harm, and it protects someone: patients, citizens, customers, the people downstream of a shared system. Name them when you run `show intent`, because a design that suits everyone in the meeting can still fail the people who weren't in it. Second, a trust decision widens the transparency test in Chapter 40. That one asks whether you'd be comfortable if everyone involved knew what you did. The trust test asks it of the people who weren't in the room: would the people the decision is held for accept it if they could see it, and would the record let them? Public bodies build that second half into how they work (Chapter 15).
+
+> **Evidence check (E3, E4):** Duties owed to people who depend on your judgment are old and well established in law and professional practice, as fiduciary duties, custodians' duties (PHIPA, s. 17, is one), and public office. Treating "who it's held for" as part of a rule's Purpose, and the trust test itself, are this book's synthesis.
+
 > **Not legal advice:** Knowing a rule's intent helps you design better solutions and have better conversations with compliance. It doesn't change what the rule requires. Whether a design meets a legal requirement is a decision for your privacy, compliance, and legal teams.
 
 ## In the packet
 
-At 10.7, a Rule's innermost payload is its **Purpose**: the harm it exists to prevent, the interest it protects. It's the most abstract data in the whole stack, and so it sits deepest. Every header added at every layer below wraps around it, and the Message that finally reaches a person is often six headers away from it.
+At 10.7, a Rule's innermost payload is its **Purpose**: the harm it exists to prevent, and the people it protects. It's the most abstract data in the whole stack, and so it sits deepest. Every header added at every layer below wraps around it, and the Message that finally reaches a person is often six headers away from it.
 
 That's why the most common cross-layer failure involving 10.7 isn't a fault at 10.7 at all. It's a receiver who stops unwrapping too early. People react to the Message's outer header, argue about the Directive's scope, and never reach the Purpose, which is usually the one thing both sides agree on. Chapter 36 turns this into a method: decapsulating all the way down, and bringing the purpose back up to the conversation where it was lost.
 
@@ -97,7 +105,7 @@ That's why the most common cross-layer failure involving 10.7 isn't a fault at 1
 layer10# show intent <rule>
 ! What does this rule say it's for? Purpose clause, recitals, guidance, objective?
 ! Which harm is it trying to prevent?
-! Who is it protecting?
+! Who does it protect, and could they see or check what we do with it?
 ```
 
 ```
@@ -143,7 +151,7 @@ Back to Dana, Nadia, and the specimen data.
 
 Then Priya asks Nadia the mirror question. "What's the rule protecting here?"
 
-**`show intent <rule>`:** Nadia walks through it. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1) and (2)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it.
+**`show intent <rule>`:** Nadia walks through it. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1) and (2)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it. And it protects patients, who will never see the analytics feed and have no practical way to object to it, so the design has to be one they'd accept if they could.
 
 Put that way, Dana's goal and the rule's purpose aren't in conflict at all. The analytics team doesn't need patient information. They need operational patterns.
 
@@ -163,4 +171,5 @@ The rule didn't block a good outcome. It shaped it into one that put nobody at r
 - Intent is usually written down: purpose clauses, recitals, regulator guidance, and objective statements in standards.
 - The rule's text is the position, and its intent is the interest. Your request is a position too. Lead with the need.
 - Knowing the intent helps you design better solutions. It never gives you permission to skip the literal requirement.
+- Some decisions are held in trust for people who can't see them. Name who a rule protects, and ask whether they'd accept your decision if they could see it.
 - People reasonably disagree about how much regulation is right. You don't need to settle that to protect what a rule protects.

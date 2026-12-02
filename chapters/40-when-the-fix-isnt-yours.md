@@ -49,13 +49,13 @@ Priya matched implementation times from system logs for each sampled change, and
 
 ## Escalating a rule that's actually broken
 
-Sometimes, after the rule-source check (Chapter 23) and the trace (Chapter 37), the rule really is the problem. Kestrel Ridge's contract required Halvorsen to notify the hospital of "any security event affecting systems that process Hospital data within one hour of detection." Halvorsen's monitoring detects thousands of security events a day: blocked scans, failed logins, malware caught by the endpoint agent. Nobody could comply, so in practice Halvorsen was in breach every day, both sides knew it, and nobody said anything.
+Sometimes, after the rule-source check (Chapter 23) and the trace (Chapter 37), the rule really is the problem. Kestrel Ridge's contract required Halvorsen to notify the hospital of "any security event affecting systems that process Hospital data within one hour of detection." Halvorsen's monitoring detects thousands of security events a day: blocked scans, failed logins, malware caught by the endpoint agent. Nobody could comply, so Halvorsen was in breach every day, both sides knew it, and nobody said anything.
 
 Rules break in recognizable ways: **impossible as written**, **outdated**, **contradictory** with another rule, or **counterproductive**, defeating their own purpose. Inconvenient or expensive rules aren't on the list. Those are rules you don't like, and the honest move is to say that rather than call them broken.
 
 When a published RFC has an error, the RFC Editor's **errata** process lets anyone report it, and most errors are fixed with a clarification rather than a new standard. Most broken rules are errata too: a missing definition, a scope too broad, a number that made sense once. Size the escalation to the problem, and send it to the owner the rule-source table names: the procedure owner, the policy owner, the contract owner through legal, a standards body's comment process, or, for laws, the public consultation process, usually through your org's legal team or an industry association (Chapter 32).
 
-Kenji's write-up was one page: the clause, quoted; the problem, impossible as written; a week's count of events and the few that would meet a sensible incident definition; the clause's intent, which was fast notice of anything that could actually affect patient data; and a proposed fix that kept the one-hour clock for real incidents and moved everything else to a monthly summary. Nadia and legal took it to Kestrel Ridge. Owen's reaction was relief, because his team had been dreading thousands of notifications if Halvorsen ever complied literally. The amendment was signed the next quarter.
+Kenji's write-up was one page: the clause, quoted; the problem, impossible as written; a week's count of events and the few that would meet a sensible incident definition; the clause's intent, which was fast notice of anything that could actually affect patient data; and a proposed fix that kept the one-hour clock for real incidents and moved everything else to a monthly summary. Nadia and legal took it to Kestrel Ridge. Owen was relieved: his team had dreaded thousands of notifications if Halvorsen ever complied literally. The amendment was signed the next quarter.
 
 ## Opening a TAC case
 
@@ -89,6 +89,16 @@ Albert Hirschman described two basic responses when an organization you belong t
 
 > **Where the analogy breaks:** A TAC engineer has no stake in your network beyond fixing it. The people you escalate to do. Your manager has their own pressures, HR has obligations to the organization, and a counterparty has its own interests in a contract. That doesn't make escalation a bad idea. It means you should be clear about what you're asking for, and expect that the outcome may involve tradeoffs you don't control.
 
+## When the public interest and your org's part ways
+
+Sometimes the fault isn't a broken rule or an unfunded fix. It's that what's good for your organization and what's owed to the people it serves have come apart: a breach the business would rather not report, a known safety risk on a dispatch system, a security claim a customer is relying on that you know is false.
+
+The method still runs in order. Check your own hop first: are you sure of the facts, and is this really the public's interest, or your own preference wearing its badge? Then raise it with the owner, in writing, with the evidence and the harm, and use the formal channels: compliance, legal, your ethics line. In my experience it often ends there, because most organizations would rather hear it from you than from a regulator. Not all of them.
+
+When it doesn't end there, exit isn't the only option left. Think of it as out-of-band management: a separate path for when the normal one fails, with its own access rules, and easy to lock yourself out of if you use it carelessly. In the EU, the whistleblower directive requires member states to protect people who report breaches of the EU laws listed in its annex, in areas that include public health, transport safety, privacy and personal data, and network security, if they had reasonable grounds to believe the report was true and in scope. Protection comes through each country's own law, some of it late, and it covers internal and external reports; going public is protected only in narrower cases (Directive (EU) 2019/1937, arts. 2, 6, and 15). In Canada, the federal *Public Servants Disclosure Protection Act* lets federal public servants report wrongdoing, including misuse of public funds and substantial and specific dangers to life, health, or safety, to a supervisor, a designated senior officer, or the Public Sector Integrity Commissioner (ss. 8, 12, 13). It doesn't reach the private sector or provincial bodies. Those have narrower protections tied to particular laws: in Ontario, for example, PHIPA bars retaliation against anyone who, in good faith, reports a contravention of the act to the Information and Privacy Commissioner (PHIPA, s. 70). Many workplaces have nothing beyond their own policy.
+
+> **Not legal advice:** Whistleblower protection depends on where you are, who you work for, what you're reporting, and which channel you use, in what order. Before you take a concern outside your organization, get independent legal advice. Keep your own notes, dated, and never take data you aren't entitled to. Deadlines can be short: a federal reprisal complaint must be filed within 60 days (PSDPA, s. 19.1).
+
 ## Show commands
 
 ```
@@ -112,3 +122,4 @@ stack# show tech-support
 - To an auditor, a dashboard is a claim and a record is evidence. Answer the request that was asked, with records, and never alter evidence.
 - Broken rules are impossible, outdated, contradictory, or counterproductive, not just inconvenient. Size the escalation, and take it to the owner the rule-source table names.
 - When the fault still won't get fixed, the options are voice, absorb (deliberately, with a date and a boundary), or exit. Neglect is the one to avoid.
+- When your org's interest and the public's part ways, raise it in order and in writing, and get legal advice before you take it outside.

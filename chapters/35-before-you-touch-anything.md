@@ -137,6 +137,7 @@ Replace it with a **layer hypothesis**. Instead of "Dana doesn't respect me," tr
 - "Something changed at Layer 9 two months ago that I never heard about." (A Directive that skipped a hop.)
 - "Dana and I want different things about how the helpdesk is run." (8.7.)
 - "Someone benefits from this staying the way it is." (A 9.7 incentive, maybe deliberate. Test it last, on behavior, never on motive.)
+- "This is right for us and wrong for the people we serve." (9.7 against 10.7. Test it on the record: would the people the rules protect accept what was decided if they saw it? Chapter 30.)
 
 Each is testable, and each points to a different fix. That's the whole point of the model. Rank them, say how sure you are, and name the result that would prove each one wrong.
 

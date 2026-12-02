@@ -93,3 +93,14 @@ Ontario e-Laws read directly in a browser (consolidation current to 27 November 
 | PHIPA s. 12(1), (2), (3) | Reasonable steps; notice to individual; notice to Commissioner | e-Laws | Confirmed |
 | NIS2 infringements | Formal notices to 23 member states (November 2024), reasoned opinions to 19 (7 May 2025) | European Commission digital-strategy news pages (search results) | Confirmed |
 | Bill C-36 | First reading 15 June 2026; still before the House at year end | LEGISinfo listing; sources disagree on whether second reading debate has begun | Book states only "still before the House of Commons" |
+
+## v0.12.0 public-trust addition (2026-12-02)
+
+| Pinpoint | Claim | Source text | Result |
+|---|---|---|---|
+| Directive (EU) 2019/1937, art. 2(1)(a) | Covers reports of breaches of EU law in listed areas, including public procurement, transport safety, public health, privacy and personal data, and security of network and information systems | EUR-Lex HTML, read in a browser | Confirmed |
+| Directive (EU) 2019/1937, art. 6(1) | Protection if reasonable grounds to believe the information was true, and reported internally (art. 7), externally (art. 10), or by public disclosure (art. 15) | EUR-Lex HTML | Confirmed |
+| PSDPA, S.C. 2005, c. 46, s. 8 | Wrongdoings in or relating to the public sector, including misuse of public funds, gross mismanagement, substantial and specific danger to life, health, safety, or the environment | Justice Laws, current to 2026-11-12 | Confirmed |
+| PSDPA ss. 12, 13 | Disclosure to supervisor or designated senior officer; disclosure to the Commissioner | Justice Laws | Confirmed |
+| PSDPA s. 19.1(2), (3) | Reprisal complaint within 60 days of knowing (Commissioner may extend) | Justice Laws | Confirmed |
+| PHIPA s. 70 | No dismissal, discipline, or other disadvantage for good-faith disclosure to the Commissioner, or refusing to contravene the act | Ontario e-Laws, read in a browser | Confirmed |

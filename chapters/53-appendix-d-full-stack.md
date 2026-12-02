@@ -8,7 +8,7 @@ The whole model on one page: the seven OSI layers you already know, and the 21 s
 
 | Row | Layer 8: the person | Layer 9: the organization | Layer 10: the environment |
 |---|---|---|---|
-| .7 Application | Needs, interests, values. Data type: **Interest** | Strategy, metrics, incentives. **Objective** | Intent and public interest. **Purpose** |
+| .7 Application | Needs, interests, values. Data type: **Interest** | Strategy, metrics, incentives. **Objective** | Intent and public interest. **Purpose** (the harm, and who it protects) |
 | .6 Presentation | Encoding, decoding, bias. **Reading** | Culture and interpretation. **House reading** | Interpretation and culture. **Prevailing reading** |
 | .5 Session | Hard conversations. **Conversation** | Governance and decision rights. **Decision** | The assurance lifecycle. **Criterion** (a header field) |
 | .4 Transport | Reliable delivery of meaning. **Utterance** | Channels and escalation paths. **Notice** | How rules are made and delivered. **Instrument** |

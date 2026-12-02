@@ -80,7 +80,7 @@ At each step, the PDU has a different shape, and each shape has a name. None of 
 
 | Sublayer | Layer 10: the Rule | Layer 9: the Directive | Layer 8: the Message |
 |---|---|---|---|
-| .7 | **Purpose:** the harm to prevent | **Objective:** the org's goal and its metric | **Interest:** what the sender actually needs |
+| .7 | **Purpose:** the harm to prevent, and who it protects | **Objective:** the org's goal and its metric | **Interest:** what the sender actually needs |
 | .6 | **Prevailing reading:** how this jurisdiction or profession reads it | **House reading:** how the org's culture reads it | **Reading:** how one person encodes or decodes it |
 | .5 | **Criterion:** how compliance will be checked | **Decision:** who approved it, under what authority | **Conversation:** the session it lives in |
 | .4 | **Instrument:** the actual text, with dates | **Notice:** the channel, and whether delivery is confirmed | **Utterance:** what's actually said or written |

@@ -85,7 +85,7 @@ layer9# show version org
 ! Structure: which of Mintzberg's configurations does this look like?
 ```
 
-**Sector.** Public organizations answer to more stakeholders, have goals that are harder to measure, and work under more external constraints on how managers can act (Rainey, 2014). Healthcare adds patient safety and clinical hours. Banks add regulators. Unionized workplaces add collective agreements. None of these is a dysfunction. They're Layer 10 constraints baked into the profile.
+**Sector.** Public organizations answer to more stakeholders, have goals that are harder to measure, and work under more external constraints on how managers can act (Rainey, 2014). Healthcare adds patient safety and clinical hours. Banks add regulators. Unionized workplaces add collective agreements. None of these is a dysfunction. They're Layer 10 constraints baked into the profile. Public bodies also decide in the public trust (Chapter 30): access-to-information laws, auditors general, open procurement, and public comment let the people they serve look at their decisions. Some of their slowness is that accountability at work, not a defect.
 
 **Size.** At 50 people, decisions happen in a hallway. At 2,000, they can't. More teams means more seams, more seams means more handoffs, and more handoffs means more process.
 
