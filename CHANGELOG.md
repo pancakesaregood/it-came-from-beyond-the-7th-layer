@@ -2,6 +2,21 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
+## 0.11.0 (author review candidate, not released)
+
+A hardening pass: accuracy, credibility, and field usability, with no new layers, chapters, or cast. AI-assisted audits, checked by the editor against the text; no human expert has reviewed this version yet. Full records in `editorial/v0.11.0/`.
+
+- **Networking accuracy.** 25 corrections, including traceroute (each time is a round trip from you, not a per-hop delay that adds up), UDP, control plane policing, administrative distance versus longest-prefix match, GRE, LLDP and CDP, err-disable, OSPF MTU, BGP propagation, IPv6 path MTU, and two CLI examples with wrong syntax.
+- **Research claims at their real strength.** 70 corrections across the people and organization chapters (stress and habit, free trait theory, MBTI, burnout, media richness, trust repair, listening, working memory, Gottman, attribution, Raven's informational power, Project Aristotle, DORA, Perlow, Conway, Brooks, and more). Author rules of thumb no longer read as measured results. Seven missing references added.
+- **Evidence classes.** Chapter 2's tiers become classes E1 to E5, and every Evidence check callout carries its class.
+- **Regulatory accuracy.** An agent's duty to notify a custodian under PHIPA is statutory (s. 17(4)(b)), not only contractual. PCI DSS MFA wording, Quebec's cross-border assessment, substantially similar provincial laws, Bill C-36's status, NIS2 infringement timing, and orphan citations cleaned up. A maintenance register and a list for legal review are in the editorial folder.
+- **Diagnosing under uncertainty.** New `stack# show diagnosis detail`: hypotheses still standing, a working hypothesis with a confidence word, contributing factors, where you'll intervene, and what would prove you wrong. The case template is now "Diagnosis and fix." Four kinds of dysfunction (accident, structure, incentive, on purpose), tested in that order and on behavior.
+- **Cases that don't all end neatly.** Chapter 41's first fix fails its verification; Chapter 44's escalation works on the second try, with the vendor's incentives and lock-in on the table; Chapter 46 ends with interim controls because the fix isn't Marcus's to fund; Chapter 48's insurer escalation is still open. Continuity errors across cases fixed.
+- **Field tools.** Appendix C lists every command (six had been dropped by a generator bug) and has an index. The triage chart has a "partly" branch. The worksheet gains alternatives, confidence, Seq, Trace ID, and Chapter 38's three-column note.
+- **Publishing.** EPUB callout labels now pass contrast on light and dark reader themes. Long tables break across PDF pages. A new check inspects the web edition's links, anchors, alt text, and headings, and CI runs lint, the phrasing scan, and a Codex consistency check.
+- **Length.** 123,851 to 125,321 words (+1.2%), mostly appendix tools and case revisions, after about 700 words of cuts.
+- Audiobook not yet re-rendered for this version.
+
 ## 0.10.0 (2026-12-02)
 
 Changes from the first reader review: too much theory up front, no plan for when a fix fails, and a chapter that lost its networking voice.
