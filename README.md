@@ -22,7 +22,9 @@ The book is a living document. See [CHANGELOG.md](CHANGELOG.md) for what changed
 
 ## Found a mistake?
 
-[Open an issue](https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new): a typo, a broken analogy, a law that changed, a citation that's wrong, or a word the audiobook mispronounces. Pull requests against `chapters/` are welcome too. Read `style-guide.md` first; the house rules (no em-dashes, real sources only, nobody is the villain) are strict.
+Please say so. [Pick a form](https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new/choose): **typo or wording**, **fact, citation, or law**, **audiobook** (with a timestamp), or **idea**. Reading online? Every chapter has a *Suggest a correction* link at the bottom that fills in the chapter and version for you, and an *Edit this chapter* link if you'd rather propose the fix yourself.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the house rules (no em-dashes, real sources only, nobody is the villain) and what happens after you report something. Accepted fixes ship in the next release, with credit in the changelog if you want it.
 
 ## License
 

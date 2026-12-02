@@ -1,0 +1,47 @@
+name: Audiobook
+description: A mispronounced word, a table or command that reads badly, or an audio glitch.
+title: "[Audiobook] "
+labels: ["audiobook", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The audiobook is narrated by a synthetic voice, so pronunciation fixes go into a word list and the chapter gets re-rendered.
+        A timestamp makes it easy to find.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter or track
+      placeholder: "Track 10, or Chapter 10 in the M4B"
+    validations:
+      required: true
+  - type: input
+    id: timestamp
+    attributes:
+      label: Timestamp
+      placeholder: "12:40"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - A word or acronym was mispronounced
+        - A table, command, or capture was hard to follow
+        - Audio glitch (cut off, repeated, noise, volume jump)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Details
+      description: 'For pronunciation, the word and how it should sound, like "PHIPA, said FIP-uh".'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the file's release, like 0.10.0. Leave blank if you're not sure.

@@ -1,0 +1,30 @@
+name: Idea or improvement
+description: Something that would make a chapter clearer or more useful, like a missing scenario, a better analogy, or a gap in a fix.
+title: "[Idea] "
+labels: ["idea", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bigger suggestions are welcome. The best ones say what a reader would do differently afterward.
+        Please keep real workplace stories anonymous: no names of coworkers, employers, or customers.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter (if it's about one)
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      placeholder: "When the fix in 8.5 fails, I still didn't know what to send afterward."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Like 0.10.0. Leave blank if you're not sure.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How corrections work
+    url: https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/main/CONTRIBUTING.md
+    about: What happens after you report something, the house rules, and how to propose an edit directly.
+  - name: Download the latest version
+    url: https://pancakesaregood.github.io/it-came-from-beyond-the-7th-layer/
+    about: Check whether it's already fixed in the newest release.

@@ -289,11 +289,61 @@ def build_pdf(pandoc, files, cover=None):
     return True
 
 
+REPO = "https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer"
+
+
+def force_rmtree(path):
+    """rmtree that also removes read-only files (git marks its objects read-only on Windows)."""
+    import stat
+
+    def onexc(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if os.path.exists(path):
+        try:
+            shutil.rmtree(path, onexc=onexc)
+        except TypeError:  # Python < 3.12
+            shutil.rmtree(path, onerror=lambda f, p, e: onexc(f, p, e))
+
+
+def add_suggest_links(read):
+    """Add a 'suggest a correction' footer to every page of the web edition.
+    Chapter pages get issue forms pre-filled with the chapter and version, plus an edit link."""
+    from urllib.parse import quote
+    chapters = {}
+    for path in glob.glob(os.path.join(ROOT, "chapters", "[0-9][0-9]-*.md")):
+        name = os.path.basename(path)
+        num = int(name[:2])
+        anchor = f"ch-{num:02d}" if num < 50 else f"appendix-{'abcdef'[num - 50]}"
+        title = open(path, encoding="utf-8").readline().lstrip("# ").strip()
+        chapters[anchor] = (name, title if num >= 50 else f"{num}. {title}")
+    v = version()
+    for page in glob.glob(os.path.join(read, "*.html")):
+        html = open(page, encoding="utf-8").read()
+        if "class=\"suggest\"" in html:
+            continue
+        m = re.search(r'id="(ch-\d\d|appendix-[a-f])"', html)
+        if m and m.group(1) in chapters:
+            fname, title = chapters[m.group(1)]
+            q = f"chapter={quote(title)}&version={quote(v)}"
+            links = (f'Spot a mistake in this chapter? '
+                     f'<a href="{REPO}/issues/new?template=1-correction.yml&amp;{q.replace("&", "&amp;")}">Suggest a correction</a> &middot; '
+                     f'<a href="{REPO}/issues/new?template=2-fact-check.yml&amp;{q.replace("&", "&amp;")}">Report a fact or citation</a> &middot; '
+                     f'<a href="{REPO}/edit/main/chapters/{fname}">Edit this chapter</a>')
+        else:
+            links = (f'Spot a mistake? <a href="{REPO}/issues/new/choose">Suggest a correction</a> &middot; '
+                     f'<a href="{REPO}/blob/main/CONTRIBUTING.md">How corrections work</a>')
+        block = f'<aside class="suggest"><p>{links}</p><p class="suggest-small">Version {v}. Free under CC BY-NC-SA 4.0.</p></aside>\n'
+        html = html.replace("</body>", block + "</body>", 1)
+        with open(page, "w", encoding="utf-8") as fh:
+            fh.write(html)
+
+
 def build_site(pandoc, files, cover=None):
     """The web page (site/ templates) plus the whole book as read-online HTML, into build/site."""
     out = os.path.join(BUILD, "site")
-    shutil.rmtree(out, ignore_errors=True)
-    os.makedirs(out)
+    force_rmtree(out)
+    os.makedirs(out, exist_ok=True)
     read = os.path.join(out, "read")
     cmd = pandoc_base(pandoc) + front_files("site") + files + [
         "-t", "chunkedhtml", "--split-level=1", "--toc-depth=1",
@@ -302,6 +352,7 @@ def build_site(pandoc, files, cover=None):
         "--include-before-body", os.path.join(ROOT, "site", "read-header.html"),
         "-M", f"version={version()}", "-o", read]
     run(cmd, cwd=SRC)
+    add_suggest_links(read)
     shutil.copy(os.path.join(ROOT, "styles", "epub.css"), os.path.join(read, "epub.css"))
     with open(os.path.join(read, "read.css"), "w", encoding="utf-8") as fh:
         fh.write(open(os.path.join(ROOT, "site", "read.css"), encoding="utf-8").read())

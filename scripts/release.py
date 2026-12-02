@@ -2,6 +2,7 @@
 
   1. Bump VERSION and add a "## X.Y.Z (date)" section to CHANGELOG.md. Commit.
   2. python scripts/release.py            (or --dry-run to build and stop before publishing)
+     python scripts/release.py --site-only   republishes just the page (no new version)
 
 What it does:
   * checks: clean git tree, tag vX.Y.Z unused, CHANGELOG has the version
@@ -22,6 +23,9 @@ import shutil
 import subprocess
 import sys
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import force_rmtree  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -48,12 +52,33 @@ def changelog_section(version):
     return m.group(0).strip()
 
 
+def publish_site(message):
+    """Push build/site to the gh-pages branch (GitHub Pages)."""
+    site = os.path.join(ROOT, "build", "site")
+    origin = out(["git", "remote", "get-url", "origin"])
+    force_rmtree(os.path.join(site, ".git"))
+    sh(["git", "init", "-q", "-b", "gh-pages"], cwd=site)
+    sh(["git", "add", "-A"], cwd=site)
+    sh(["git", "-c", "user.name=pancakesaregood", "-c", "user.email=598912+pancakesaregood@users.noreply.github.com",
+        "commit", "-q", "-m", message], cwd=site)
+    sh(["git", "push", "-f", origin, "gh-pages"], cwd=site)
+    force_rmtree(os.path.join(site, ".git"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="build and stage assets, publish nothing")
     ap.add_argument("--reuse-audio", action="store_true", help="ship the audiobook already in dist/ without rendering")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--site-only", action="store_true",
+                    help="rebuild and republish the page for the current version, without a new release")
     args = ap.parse_args()
+
+    if args.site_only:
+        sh([sys.executable, "scripts/build.py", "--site"])
+        publish_site("Site update (no new release)")
+        print("Site republished.")
+        return
 
     version = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
     tag = f"v{version}"
@@ -113,16 +138,7 @@ def main():
     sh(["gh", "release", "create", tag, "--title", f"{tag}" + (" (public preview)" if version.startswith("0.") else ""),
         "--notes-file", notes_file, "--latest"] + assets)
 
-    # Site to gh-pages
-    site = os.path.join(ROOT, "build", "site")
-    origin = out(["git", "remote", "get-url", "origin"])
-    shutil.rmtree(os.path.join(site, ".git"), ignore_errors=True)
-    sh(["git", "init", "-q", "-b", "gh-pages"], cwd=site)
-    sh(["git", "add", "-A"], cwd=site)
-    sh(["git", "-c", "user.name=pancakesaregood", "-c", "user.email=598912+pancakesaregood@users.noreply.github.com",
-        "commit", "-q", "-m", f"Site for {tag}"], cwd=site)
-    sh(["git", "push", "-f", origin, "gh-pages"], cwd=site)
-    shutil.rmtree(os.path.join(site, ".git"), ignore_errors=True)
+    publish_site(f"Site for {tag}")
     print(f"Released {tag}.")
 
 

@@ -1,0 +1,53 @@
+name: Typo or wording
+description: A typo, a confusing sentence, a broken link, or an analogy that doesn't land.
+title: "[Correction] "
+labels: ["correction", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reading closely. Small fixes like this go into the next patch release.
+        Please don't include real names or details about your own coworkers or employer.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      description: Number and title, or the page URL if you're reading online.
+      placeholder: "10. 8.3 Network: Revenge of the Routing Table"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: The text as it is now
+      description: Paste the sentence, or enough of it to find it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      placeholder: "Typo in 'recieve'. Or: this sentence reads as if Dana approved the change, but she didn't."
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix (optional)
+      description: Your rewording, if you have one. The house rules are in CONTRIBUTING.md (no em-dashes, plain voice).
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Where you saw it
+      options:
+        - Read online
+        - PDF
+        - EPUB
+        - Audiobook
+        - The source on GitHub
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: On the copyright page and the download page, like 0.10.0. Leave blank if you're not sure.

@@ -1,0 +1,53 @@
+name: Fact, citation, or law
+description: A claim, statistic, study, citation, or legal or regulatory detail that's wrong or out of date.
+title: "[Fact check] "
+labels: ["fact-check", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The book's rule is real sources only, so a fact check needs a source too.
+        If a law or regulation has changed, choose "out of date" below and link the current text.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      placeholder: "27. 10.4 Transport: The Law That Took Years to Land"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim as the book states it
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - Wrong (it was never right)
+        - Out of date (a law, standard, or number has changed)
+        - Citation problem (wrong author, year, edition, page, or link)
+        - Overstated (the evidence is weaker than the book says)
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What's correct
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link or full citation. Primary sources (the statute, the standard, the paper itself) are best.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Like 0.10.0. Leave blank if you're not sure.
