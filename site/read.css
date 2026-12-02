@@ -1,0 +1,46 @@
+/* Read-online edition: the ebook stylesheet plus page chrome for pandoc's chunked HTML. */
+@import url("epub.css");
+
+body {
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  background: #fbfaf7;
+  color: #1d242a;
+  font-size: 1.07rem;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #121a20; color: #d9e4ea; }
+  a { border-bottom-color: rgba(200, 200, 200, 0.5); }
+  img { background: #fff; padding: 6px; }
+}
+
+/* pandoc's chunked navigation bars */
+nav.navigation, .nav, nav[role="doc-pagelist"] {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  margin-bottom: 1.5em;
+}
+footer nav, body > nav:last-of-type { border-bottom: none; border-top: 1px solid rgba(128, 128, 128, 0.35); margin-top: 3em; }
+
+/* back to the download page */
+p.back-link {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+  opacity: 0.75;
+}
+p.back-link a { border-bottom: none; }
+
+/* the table of contents page */
+#TOC ul, nav#TOC ul { list-style: none; padding-left: 0.8em; }
+#TOC li { margin: 0.35em 0; }
+
+h1 { page-break-before: auto; break-before: auto; }

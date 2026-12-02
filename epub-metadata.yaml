@@ -1,0 +1,19 @@
+---
+# EPUB-only metadata, merged with metadata.yaml by scripts/build.py.
+date: "2026-12-01"
+publisher: "Jarnold B. Poppins"
+subject:
+  - "Computers / Networking / General"
+  - "Business & Economics / Workplace Culture"
+  - "Business & Economics / Conflict Resolution & Mediation"
+# EPUB accessibility metadata (schema.org), which stores use for discovery.
+accessModes: ["textual", "visual"]
+accessModeSufficient: ["textual"]
+accessibilityFeatures:
+  - "alternativeText"
+  - "structuralNavigation"
+  - "tableOfContents"
+  - "readingOrder"
+accessibilityHazards: ["none"]
+accessibilitySummary: "Reflowable text with a navigable table of contents and heading structure. Every diagram has a text description, and the flowcharts are also described in the surrounding text."
+...

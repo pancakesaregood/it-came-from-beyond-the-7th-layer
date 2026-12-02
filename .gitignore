@@ -1,0 +1,12 @@
+# Generated output (published as GitHub releases and the GitHub Pages site)
+build/
+dist/
+
+# Local tools: pandoc helpers, mermaid-cli, EPUBCheck, the TTS venv and model cache
+.tools/
+
+__pycache__/
+*.pyc
+*.wav
+.DS_Store
+Thumbs.db

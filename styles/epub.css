@@ -1,0 +1,213 @@
+/* It Came From Beyond the 7th Layer: ebook stylesheet.
+   Works on light, sepia, and dark reader themes: no forced page background or
+   body text color, tints use rgba, and the reader's own font choice still wins. */
+
+body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  line-height: 1.5;
+  margin: 0 4%;
+  widows: 2;
+  orphans: 2;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -epub-hyphens: auto;
+  adobe-hyphenate: auto;
+}
+
+p { margin: 0 0 0.75em 0; text-align: left; }
+
+/* Headings: a sans "title card" face for the B-movie titles */
+h1, h2, h3, h4 {
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.2;
+  page-break-after: avoid;
+  break-after: avoid;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+h1 {
+  font-size: 1.75em;
+  font-weight: bold;
+  letter-spacing: 0.01em;
+  margin: 2.5em 0 0.25em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid #8fbf6f;
+}
+h2 { font-size: 1.3em; margin: 1.8em 0 0.5em 0; }
+h3 { font-size: 1.1em; margin: 1.4em 0 0.4em 0; }
+h4 { font-size: 1em; margin: 1.2em 0 0.3em 0; font-style: italic; }
+
+/* The plain descriptive title under each B-movie title */
+div.subtitle p {
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-style: italic;
+  font-size: 1.05em;
+  opacity: 0.75;
+  margin: 0 0 2em 0;
+}
+
+/* Case-file line: year, method, direction */
+div.case-meta p {
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+  border-top: 1px solid rgba(128, 128, 128, 0.5);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.5);
+  padding: 0.5em 0;
+  margin: -1em 0 1.8em 0;
+}
+
+/* Part dividers: their own page, centered */
+h1.part {
+  text-align: center;
+  border-bottom: none;
+  margin-top: 30%;
+  font-size: 2em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+div.part-blurb p {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 1em 10%;
+}
+
+/* Front matter */
+h1.front-copyright, h1.front-epigraph {
+  font-size: 0.1em;
+  border-bottom: none;
+  margin: 0;
+  visibility: hidden;
+}
+div.copyright p { font-size: 0.8em; }
+div.epigraph {
+  margin: 35% 8% 0 8%;
+  text-align: center;
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.3em;
+  font-style: italic;
+  line-height: 1.6;
+}
+div.epigraph p { text-align: center; }
+
+/* Callout boxes */
+div.callout {
+  margin: 1.4em 0;
+  padding: 0.7em 1em 0.2em 1em;
+  border-left: 5px solid #7f8c99;
+  background: rgba(127, 140, 153, 0.10);
+  border-radius: 0 4px 4px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+div.callout p { margin-bottom: 0.6em; }
+div.callout-label p {
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.78em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.35em 0;
+}
+div.callout-analogy   { border-left-color: #d9a33f; background: rgba(217, 163, 63, 0.10); }
+div.callout-analogy   div.callout-label p { color: #b07d1e; }
+div.callout-evidence  { border-left-color: #4a86c5; background: rgba(74, 134, 197, 0.10); }
+div.callout-evidence  div.callout-label p { color: #3a74b0; }
+div.callout-paygrade  { border-left-color: #d0574f; background: rgba(208, 87, 79, 0.10); }
+div.callout-paygrade  div.callout-label p { color: #c0443c; }
+div.callout-legal     { border-left-color: #8a63b8; background: rgba(138, 99, 184, 0.10); }
+div.callout-legal     div.callout-label p { color: #7a53a8; }
+div.callout-check     { border-left-color: #5f9a5a; background: rgba(95, 154, 90, 0.11); }
+div.callout-check     div.callout-label p { color: #4d8648; }
+div.callout-snapshot  { border-left-color: #6b7f8f; background: rgba(107, 127, 143, 0.12); }
+div.callout-snapshot  div.callout-label p { color: #5b6f7f; }
+div.callout-fieldnote { border-left-color: #c9a24a; background: rgba(201, 162, 74, 0.10); font-style: italic; }
+div.callout-fieldnote div.callout-label p { color: #a8842e; font-style: normal; }
+
+/* Plain blockquotes (quotations) */
+blockquote {
+  margin: 1.2em 1.5em;
+  padding: 0 0 0 0.9em;
+  border-left: 3px solid rgba(128, 128, 128, 0.5);
+  font-style: italic;
+}
+
+/* Terminal blocks: always dark, so they read the same on every theme */
+pre {
+  font-family: "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
+  font-size: 0.78em;
+  line-height: 1.4;
+  background: #111b22;
+  color: #d5e2ea;
+  border-left: 4px solid #8fbf6f;
+  padding: 0.8em 0.9em;
+  margin: 1.2em 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  border-radius: 3px;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: 1em; }
+code {
+  font-family: "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
+  font-size: 0.88em;
+  background: rgba(127, 140, 153, 0.15);
+  padding: 0.05em 0.25em;
+  border-radius: 2px;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.82em;
+  width: 100%;
+}
+th, td {
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  padding: 0.35em 0.5em;
+  vertical-align: top;
+  text-align: left;
+}
+th { background: rgba(127, 140, 153, 0.16); font-weight: bold; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+
+/* Lists */
+ul, ol { margin: 0 0 0.9em 0; padding-left: 1.4em; }
+li { margin-bottom: 0.3em; }
+li > p { margin-bottom: 0.3em; }
+
+/* Links: cross-references shouldn't shout */
+a { color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(128, 128, 128, 0.7); }
+
+/* Diagrams */
+img {
+  max-width: 100%;
+  height: auto !important;
+  max-height: 92vh;
+  display: block;
+  margin: 1.2em auto;
+  border-radius: 3px;
+}
+
+/* References: hanging indent */
+div.references p {
+  font-size: 0.85em;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+/* Title page (pandoc's title.xhtml) */
+section.titlepage, #title-block-header { text-align: center; margin-top: 25%; }
+h1.title { border-bottom: none; font-size: 2.1em; text-transform: uppercase; }
+p.subtitle { font-style: italic; font-size: 1.1em; }
+p.author { margin-top: 2em; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Navigation document */
+nav#toc ol, nav#landmarks ol { list-style-type: none; padding-left: 1em; }
+nav#toc li { margin-bottom: 0.35em; }
