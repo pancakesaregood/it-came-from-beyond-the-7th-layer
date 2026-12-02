@@ -25,7 +25,7 @@
 | Appendices (50 to 55) | 5,013 | 5,622 | +609 (+12.1%) |
 | **Total** | **123,851** | **125,321** | **+1,470 (+1.2%)** |
 
-Word counts from `scripts/lint.py` rules (prose only, code blocks excluded). About 700 words were cut in a line-edit pass. The directive's no-net-growth rule is **not met**: the growth comes from the restored and indexed Codex, the worksheet fields, the four case revisions, the uncertainty vocabulary, and the regulatory caveats. Further cuts would have started removing teaching content. Author decision: accept, or ask for a deeper cut (the scenario sections, 12,600 words, are the best source).
+Word counts from `scripts/lint.py` rules (prose only, code blocks excluded). About 700 words were cut in a line-edit pass. The directive's no-net-growth rule is **not met**: the growth comes from the restored and indexed Codex, the worksheet fields, the four case revisions, the uncertainty vocabulary, and the regulatory caveats. Further cuts would have started removing teaching content. **Author decision (2026-12-02): accepted.**
 
 ## Status by category
 
@@ -49,7 +49,6 @@ Word counts from `scripts/lint.py` rules (prose only, code blocks excluded). Abo
 
 ### Partially completed
 
-- Length: +1.2% net (see above).
 - Command consistency: Chapter 35 now carries the complete `show layer` block; repeated commands with different questions in other chapters are left as they are (MC-065, MC-066).
 - Glossary: two method terms added; others deferred (MC-073).
 - Appendix A rule 2 ("Fix at the layer of the fault") left as written because the style guide locks it; Chapter 4 now explains that the fix must reach that layer. Needs the author's call (MC-002).
@@ -93,4 +92,4 @@ Word counts from `scripts/lint.py` rules (prose only, code blocks excluded). Abo
 | No material scope creep | Met: no new layers, chapters, cast, or products |
 | External review requirements identified | Met (`REVIEWER_PACKAGE/`, `FIELD_VALIDATION_PROTOCOL.md`) |
 
-Not met: the no-net-growth rule (+1.2%).
+No-net-growth rule: +1.2%, accepted by the author on 2026-12-02.
