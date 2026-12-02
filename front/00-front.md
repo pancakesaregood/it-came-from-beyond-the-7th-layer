@@ -2,7 +2,7 @@
 
 ::: copyright
 **It Came From Beyond the 7th Layer**\
-A Network Engineer's Guide to People, Politics, and Policy
+A Field Guide to People, Politics, and Policy for Network and IT Pros
 
 Copyright © 2026 Jarnold B. Poppins.
 

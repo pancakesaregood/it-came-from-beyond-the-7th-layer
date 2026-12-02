@@ -1,13 +1,13 @@
 ---
 title: "It Came From Beyond the 7th Layer"
-subtitle: "A Network Engineer's Guide to People, Politics, and Policy"
+subtitle: "A Field Guide to People, Politics, and Policy for Network and IT Pros"
 author: "Jarnold B. Poppins"
 lang: en-US
 rights: "Copyright 2026 Jarnold B. Poppins. Licensed under CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/"
 description: >
   The packets were fine. The people were not.
   An extended OSI model for conflict at work, from people to organizations to regulation, written for
-  network engineers, sysadmins, helpdesk, and IT managers.
+  network pros, sysadmins, helpdesk, and IT managers.
 # PDF (typst engine) page setup
 papersize: us-letter
 margin:

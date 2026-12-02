@@ -1,10 +1,10 @@
 # It Came From Beyond the 7th Layer
 
-**A Network Engineer's Guide to People, Politics, and Policy**, by Jarnold B. Poppins
+**A Field Guide to People, Politics, and Policy for Network and IT Pros**, by Jarnold B. Poppins
 
 *The packets were fine. The people were not.*
 
-A free book for network engineers, sysadmins, helpdesk, and IT managers. It extends the OSI model upward: Layer 8 is the person, Layer 9 is the organization, Layer 10 is the laws, regulators, and contracts above it, each with seven sublayers that work like the ones you already troubleshoot. Then it gives you one method for the conflicts that cross them.
+A free book for network pros, sysadmins, helpdesk, and IT managers. It extends the OSI model upward: Layer 8 is the person, Layer 9 is the organization, Layer 10 is the laws, regulators, and contracts above it, each with seven sublayers that work like the ones you already troubleshoot. Then it gives you one method for the conflicts that cross them.
 
 ## Get the book
 

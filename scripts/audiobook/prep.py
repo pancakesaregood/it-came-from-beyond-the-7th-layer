@@ -311,14 +311,14 @@ def credits():
     author = re.search(r'^author:\s*"?(.*?)"?\s*$', meta, re.M).group(1)
     opening = [
         ("title", "It Came From Beyond the Seventh Layer."),
-        ("subtitle", "A Network Engineer's Guide to People, Politics, and Policy."),
+        ("subtitle", "A Field Guide to People, Politics, and Policy for Network and IT Pros."),
         ("para", f"Written by {author}."),
         ("para", "Narrated by a synthetic voice."),
         ("para", "The packets were fine. The people were not."),
     ]
     closing = [
         ("title", "The End?"),
-        ("para", "You've been listening to It Came From Beyond the Seventh Layer: A Network Engineer's Guide to People, Politics, and Policy."),
+        ("para", "You've been listening to It Came From Beyond the Seventh Layer: A Field Guide to People, Politics, and Policy for Network and IT Pros."),
         ("para", f"Written by {author}. Narrated by a synthetic voice."),
         ("para", "The cheat sheet, flowcharts, show commands, full stack table, capture worksheet, glossary, and references "
                  "are in the ebook and print editions."),

@@ -28,7 +28,7 @@ The full guide is [`style-guide.md`](style-guide.md). The ones that matter most 
 - **No em-dashes or en-dashes.** Use commas, colons, periods, or parentheses. Page ranges use plain hyphens.
 - **Real sources only.** Don't add a study, statistic, or quote without a citation that exists. If you're not sure, say so.
 - **Nobody is the villain.** People in the book are sometimes right and sometimes wrong. No diagnosing anyone.
-- **Plain, direct voice,** with contractions. A network engineer talking to network engineers.
+- **Plain, direct voice,** with contractions. A network pro talking to network pros.
 - **Analogies have to teach.** Each one says what it maps to and what it predicts.
 - **Keep it fictional.** The people and companies in the book are made up. Please don't add details about your own coworkers, employer, or customers, in a suggestion or in the text.
 

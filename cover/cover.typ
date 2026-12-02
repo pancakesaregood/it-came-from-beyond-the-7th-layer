@@ -42,7 +42,7 @@
 )))
 
 // Subtitle and author
-#center-at(8.0in, text(size: 13.5pt, style: "italic", fill: rgb("#e8eef2"))[A Network Engineer's Guide to People, Politics, and Policy])
+#center-at(8.0in, text(size: 12pt, style: "italic", fill: rgb("#e8eef2"))[A Field Guide to People, Politics, and Policy for Network and IT Pros])
 #center-at(8.45in, text(size: 12pt, fill: cream, tracking: 1.5pt)[#upper(author)])
 
 // Bottom tagline
