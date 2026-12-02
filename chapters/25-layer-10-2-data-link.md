@@ -20,7 +20,7 @@ That line is what 10.2 is about.
 - **Contracts.** Agreements with customers, vendors, and partners: service agreements, SLAs, data sharing agreements, processor agreements, business associate agreements, and security schedules. They allocate responsibility, and they often add obligations on top of the law.
 - **Shared responsibility.** In cloud and managed services, responsibility for security is split between the provider and the customer, and the split moves depending on the service.
 
-Funding conditions live here too. When an organization accepts public funding or a research grant, the agreement often comes with conditions about data handling, reporting, and record keeping. Those are contractual obligations that arrived with the money.
+Funding conditions live here too. When an organization accepts public funding or a research grant, the agreement often comes with conditions about data handling, reporting, and record keeping. Those are conditions that arrived with the money: some written into the agreement, some set by the funder's policy or, for US federal awards, by regulation.
 
 ## The networking analogy
 
@@ -145,7 +145,7 @@ layer10# show flow-down
 
 Back to the payment form and the three companies pointing at each other.
 
-**The wrong first guess:** The meeting starts as a fight about fault. Kenji thinks Corvid acted outside its change scope. Ray Dufresne from Corvid points out that Halvorsen's ticket said "fix the portal certificate and resolve related browser errors," and the payment form warning was a browser error. The processor's representative reads a line from their terms about merchant responsibility and drops off the call. Everyone's arguing at 10.2, but without a map of where the demarcs are.
+**The wrong first guess:** The meeting starts as a fight about fault. Kenji thinks Corvid acted outside its change scope. Ray Dufresne from Corvid points out that Halvorsen's ticket said "fix the portal certificate and resolve related browser errors," and the payment form warning was a browser error. The processor's representative reads a line about merchant responsibility and drops off the call. Everyone's arguing at 10.2, but without a map of where the demarcs are.
 
 **`show demarc`:** Priya Nair stops the blame conversation with a simple question: "Before we decide whose fault it is, can we write down whose responsibility each piece is supposed to be?" She pulls up the three documents that actually define the boundaries:
 
@@ -153,7 +153,7 @@ Back to the payment form and the three companies pointing at each other.
 - **Halvorsen's PCI DSS responsibility matrix:** it lists Corvid as responsible for "hosting infrastructure and load balancers" and Halvorsen as responsible for "application configuration." It doesn't mention the payment path at all.
 - **Corvid's managed services agreement:** it says Corvid performs changes "as requested by the customer," and that changes affecting security scope require customer approval.
 
-**`show flow-down`:** Put next to each other, the gap is obvious. Halvorsen's scoping depended on the payment path never touching its systems. That assumption lived in Kenji's head and in an architecture diagram. It never made it into the responsibility matrix, and it never made it into Corvid's change process. Corvid's engineer had no way to know the payment path was a boundary, because nobody had told Corvid it was one.
+**`show flow-down`:** Put next to each other, the gap is obvious. Halvorsen's scoping depended on the payment path never touching its systems. That assumption lived in Kenji's head and an architecture diagram, never in the responsibility matrix or Corvid's change process. Corvid's engineer had no way to know the payment path was a boundary, because nobody had told Corvid it was one.
 
 **The fix:**
 
@@ -161,7 +161,7 @@ Back to the payment form and the three companies pointing at each other.
 - **What gets escalated:** Nadia Rahman treats the four days of proxied traffic as a potential security incident. She works with the processor and Halvorsen's QSA to assess whether card data was stored or logged anywhere along the way. The load balancer's logs show headers only, not request bodies, and that finding is documented.
 - **Who they bring in:** The QSA confirms what evidence they'll need to see for the next assessment. Linda Park and Corvid's account lead agree to a contract amendment: changes to any path listed as a scope boundary need written approval from Halvorsen security.
 
-**Verification:** The responsibility matrix gets a new row, "payment form path: must remain direct from browser to processor; no proxying, inspection, or caching by Halvorsen or Corvid," with Kenji as the owner. Corvid adds the payment path to its change checklist for the Halvorsen account. Three weeks later, a Corvid engineer working on an unrelated ticket stops and asks before touching anything on that path. The demarc is on the wall now, where everyone can see it.
+**Verification:** The responsibility matrix gets a new row, "payment form path: must remain direct from browser to processor; no proxying, inspection, or caching by Halvorsen or Corvid," with Kenji as the owner. Corvid adds the payment path to its change checklist for the Halvorsen account. Three weeks later, a Corvid engineer on an unrelated ticket stops and asks before touching that path. The demarc is on the wall now.
 
 ## Key takeaways
 

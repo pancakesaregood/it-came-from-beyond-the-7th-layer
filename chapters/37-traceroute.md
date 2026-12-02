@@ -2,7 +2,7 @@
 
 *Traceroute: People, Decisions, and Rules*
 
-When a packet doesn't arrive, you don't stare at the source and guess. You run traceroute. It shows you every hop between you and a destination, how long each one took, and where the path went somewhere you didn't expect.
+When a packet doesn't arrive, you don't stare at the source and guess. You run traceroute. It shows you every hop between you and a destination, the round trip from you to each one, and where the path went somewhere you didn't expect.
 
 Step 4 of the method is the same move, pointed at things that travel between people: a message, a decision, a requirement. Each one took a path. It reached some people and not others, waited somewhere, got rewritten somewhere, and sometimes stopped. This chapter covers how to trace all three, and how to map the topology they travel over.
 
@@ -11,7 +11,7 @@ Step 4 of the method is the same move, pointed at things that travel between peo
 Before porting it, remember what experienced engineers know about reading traceroute output, because every lesson carries over.
 
 - **Asterisks don't always mean the path is broken.** A hop showing `* * *` may just be rate-limiting or filtering its replies, and traffic passes through it fine. A silent hop isn't necessarily a blocking hop.
-- **Latency accumulates.** The total delay is the sum of every hop, and one slow hop can make the whole path look broken.
+- **One slow hop isn't proof.** Each time is a round trip from you, not that hop's share of the delay. Routers are often slow to answer probes and fast to forward traffic. Worry when the delay carries through to every hop after it.
 - **The return path may be different.** Traceroute shows the forward path. The reply can come back another way (Chapter 33).
 - **The path can change between runs.** Trace again tomorrow and you might see different hops.
 
@@ -31,7 +31,7 @@ He didn't. Here's the path, once they traced it together:
 4. **Tomás was on vacation that week,** and nobody followed up. That's the dropped hop.
 5. **Dana,** under pressure and assuming Tomás knew, started routing urgent tickets to whoever was free, to help the helpdesk hit a target it knew about.
 
-Nobody was being disrespectful. The fault was a Directive with one dropped hop, and Tomás's layer hypothesis from Chapter 36 was right.
+The trace found no sign of disrespect. The main fault was a Directive with one dropped hop, and Tomás's layer hypothesis from Chapter 36 held up.
 
 ```
 stack# traceroute <message>
@@ -64,7 +64,7 @@ The "became" column matters more than it looks. A two-page proposal becomes a pa
 
 **Find the real decision point:** the first hop with the authority to decide. That's where the decision actually sits, whatever the org chart says, which Paul Rogers and Marcia Blenko call finding out who has the "D" (Rogers & Blenko, 2006).
 
-In year two, Northway's depots start their shifts at 5 a.m., and Halvorsen's helpdesk opens at 7. For three months, depot staff have had no IT support for two hours. Joe asked Dana, Dana asked Linda, Linda sent it to HR, and HR went silent. Tomás and Dana changed the probe: instead of asking HR for an update, Dana asked the HR partner directly, "What would you need from us to make a decision?" The answer came back the same day. HR had replied nine weeks earlier, asking for a formal proposal, to a general IT inbox that nobody watched. There was also a deadline: shift changes for the next fiscal year had to be approved within three weeks. Tomás wrote the proposal, one early tech on a rotating 5 a.m. shift with the premium costed, and Dana sent it straight to HR. It was approved in time.
+In year two, Northway's depots start their shifts at 5 a.m., and Halvorsen's helpdesk opens at 7. For three months, depot staff have had no IT support for two hours. Joe asked Dana, Dana asked Linda, Linda sent it to HR, and HR went silent. So Dana changed the probe and asked the HR partner directly, "What would you need from us to make a decision?" The answer came back the same day. HR had replied nine weeks earlier, asking for a formal proposal, to a general IT inbox that nobody watched. There was also a deadline: shift changes for the next fiscal year had to be approved within three weeks. Tomás wrote the proposal, one early tech on a rotating 5 a.m. shift with the premium costed, and Dana sent it straight to HR. It was approved in time.
 
 ```
 layer9# traceroute <decision>
@@ -77,13 +77,13 @@ layer9# traceroute <decision>
 
 You can't trace a decision through an org you can't see, and the org chart is a network diagram about as current as most network diagrams. So run discovery.
 
-LLDP and CDP work because every device advertises its neighbors, and the map builds itself one hop at a time. People advertise their neighbors constantly, if you ask the right questions. David Krackhardt and Jeffrey Hanson showed that an org's informal structure is several networks, not one: who people go to for **advice**, who they **trust**, and who they **talk to** about work, and the three can look very different (Krackhardt & Hanson, 1993). For IT, the advice network matters most: "Who do you go to when this breaks?" "Who would you ask before changing this?"
+LLDP and CDP work because every device announces itself to whatever's plugged into it and keeps a table of who it heard. Walk those tables and the map builds itself one hop at a time. People will read you their neighbor tables, if you ask the right questions. David Krackhardt and Jeffrey Hanson showed that an org's informal structure is several networks, not one: who people go to for **advice**, who they **trust**, and who they **talk to** about work, and the three can look very different (Krackhardt & Hanson, 1993). For IT, the advice network matters most: "Who do you go to when this breaks?" "Who would you ask before changing this?"
 
-The single most revealing question is one people answer without thinking: **"Who else should I talk to about this?"** Every answer is a neighbor advertisement, and when the same name comes up from three directions, you've found a central connector (9.3, Chapter 18).
+One of the most revealing questions is one people answer without thinking: **"Who else should I talk to about this?"** Every answer is a neighbor advertisement, and when the same name comes up from three directions, you've found a central connector (9.3, Chapter 18).
 
 Then draw two diagrams, the documented one and the one you discovered, and diff them. The diff is where the findings are: people who matter but aren't on the chart, links that depend on one person, and stub networks nobody has a route to.
 
-When Priya planned the network cutover for Northway's two depots, she spent her first visit asking one question: "If something IT-related breaks here at 6 a.m., who fixes it?" At one depot, almost everyone named Lucie, a senior dispatcher who wasn't in IT and wasn't on any list. The cutover plan didn't mention her. Priya added her, with Joe's agreement, and Lucie walked her through four undocumented dependencies in an afternoon. Two would have broken dispatch on Monday morning.
+When Priya planned the network cutover for Northway's first two depots, she spent her first visit asking one question: "If something IT-related breaks here at 6 a.m., who fixes it?" At one depot, almost everyone named Lucie, a senior dispatcher who wasn't in IT and wasn't on any list. The cutover plan didn't mention her. Priya added her, with Joe's agreement, and Lucie walked her through four undocumented dependencies in an afternoon. Two would have broken dispatch on Monday morning.
 
 **Map the work, not the people.** Who people go to for advice about firewall changes is fair to understand. Who they're friends with outside work isn't your business. Use the map to understand and to include people, never to bypass owners. If you'd be uncomfortable with someone seeing what you wrote about them, rewrite it.
 
@@ -96,7 +96,7 @@ layer9# diff org-chart actual-paths
 
 ## Tracing a requirement
 
-Requirements take the longest paths of all. Grace's storage budget is on fire in year three: log volume has tripled since the clinical division launched, and Halvorsen's logging standard says to keep all system and security logs for seven years. Kenji inherited the standard and isn't sure where the seven years came from. HIPAA, maybe, or the Bramblewood contract, or something financial.
+Requirements take the longest paths of all. Early in year three, before the PCI finding in Chapter 31, Grace's storage budget is on fire: log volume has tripled since the clinical division launched, and an old line in Halvorsen's logging standard, older than the 12-month policy Hélène approved the year before, says to keep all system and security logs for seven years. Kenji inherited the standard and isn't sure where the seven years came from. HIPAA, maybe, or the Bramblewood contract, or something financial.
 
 Tracing a requirement is traceroute run from the inside out:
 
@@ -106,7 +106,7 @@ Tracing a requirement is traceroute run from the inside out:
 4. **Check external hops against a looking glass.** When you need to know how the internet sees a prefix, you use another network's public looking glass, not your own router's view. For rules, the looking glasses are the official sources: legislation databases, the regulator's own site, the standard's published text. Not an internal summary, a vendor blog, or a training slide.
 5. **Mark where it changed shape,** and **handle silent hops** by working inward from the candidate sources. A hop with no owner is a Layer 9 problem worth escalating on its own.
 
-Priya traced the seven years. The internal standard cited "regulatory requirements" and nothing else: a silent hop. So she worked from candidate sources. HIPAA's Security Rule requires certain documentation, like policies and records of required actions, to be retained for six years (45 C.F.R. § 164.316(b)(2)), which is about documentation, not all system logs. PCI DSS requires 12 months of audit log history for in-scope systems (Chapter 31). The Bramblewood agreement pointed back to HIPAA. And some financial records really do have multi-year retention periods. Someone, years ago, had taken the longest period anyone mentioned, applied it to every log, and rounded up. Kenji revised the standard with Nadia's help so that retention is set by class, and storage growth flattened.
+Priya traced the seven years. The standard cited "regulatory requirements" and nothing else, a silent hop, so she worked from candidate sources. HIPAA's Security Rule requires certain documentation, like policies and records of required actions, to be retained for six years (45 C.F.R. § 164.316(b)(2)), which is about documentation, not all system logs. PCI DSS requires 12 months of audit log history for in-scope systems (Chapter 31). The Bramblewood agreement pointed back to HIPAA. And some financial records really do have multi-year retention periods. Someone, years ago, had taken the longest period anyone mentioned, applied it to every log, and rounded up. Kenji revised the standard with Nadia's help so that retention is set by class, and storage growth flattened.
 
 > **Not legal advice:** Retention periods depend on your jurisdictions, data, contracts, and legal obligations, including litigation holds. The figures above illustrate a trace, not a retention schedule. Those decisions belong with legal and compliance.
 

@@ -20,7 +20,7 @@ That's 9.5. It's where work gets authorized, where decisions get made, and where
 
 - **Process owners** own specific processes, like change management or project intake.
 - **The CAB chair** or equivalent owns how change approval actually runs.
-- **Leadership** owns decision rights: who gets to decide what. When decision rights are unclear, it's almost always because nobody above the people in conflict has said.
+- **Leadership** owns decision rights: who gets to decide what. When decision rights are unclear, it's usually because nobody above the people in conflict has said.
 
 A lot of 9.5 problems sit in the gap between process owners, who own *how* things get approved, and leadership, who own *who* approves them.
 
@@ -40,7 +40,7 @@ Orgs get SYN-flooded by their own undecided requests. Every proposal, change req
 
 ### Control plane and data plane
 
-A router's control plane runs the routing protocols and makes decisions. The data plane forwards packets. If too much traffic gets punted to the control plane, the CPU saturates, routing protocols start to flap, and forwarding suffers even for traffic that never needed the CPU. That's why routers use **control plane policing**: only the traffic that actually needs the control plane gets there, and the rest is switched in hardware.
+A router's control plane runs the routing protocols and makes decisions. The data plane forwards packets. If too much traffic gets punted to the control plane, the CPU saturates, routing protocols start to flap, and forwarding suffers even for traffic that never needed the CPU. That's why routers use **control plane policing**: it rate-limits what can reach the CPU, class by class, so routing protocols always get room and the excess is dropped. Transit traffic stays in hardware and never notices.
 
 Governance is the org's control plane. It's essential, and it's also expensive and slow. If every change, however routine, gets punted to CAB, the CAB saturates, meetings run long, approvals take weeks, and the work that actually needs careful review gets the same rushed five minutes as a routine patch.
 
@@ -78,7 +78,7 @@ Jeff Bezos, in a letter to Amazon shareholders, described two kinds of decision.
 
 It's a corporate letter, not research, but it's a useful sorting question for governance. A core switch replacement is a one-way door. A new VLAN on an access switch usually isn't.
 
-> **Evidence check:** DORA's findings come from large-scale survey research. It's strong and widely replicated, but it's correlational and self-reported, so treat it as good evidence of a pattern, not proof of cause. RAPID and RACI are practitioner tools. ITIL is a practitioner framework. The one-way and two-way door idea is a heuristic from one executive.
+> **Evidence check (E2, E3):** DORA's findings come from large-scale survey research. The pattern has held across years of the same survey program, but it's correlational, self-reported, and from self-selected samples, so treat it as good evidence of a pattern, not proof of cause. RAPID and RACI are practitioner tools. ITIL is a practitioner framework. The one-way and two-way door idea is a heuristic from one executive.
 
 ## In the packet
 
@@ -129,7 +129,7 @@ layer9# show change-approvals pending
 
 ### What you can do
 
-**Ask "who decides?" first.** At the start of any meeting where something needs deciding, ask who's making the call. It feels awkward the first time. It saves enormous pain later. If nobody knows, that's your finding: you've just found a missing decision right before it caused a fight.
+**Ask "who decides?" first.** At the start of any meeting where something needs deciding, ask who's making the call. It feels awkward the first time and saves enormous pain later. If nobody knows, you've found a missing decision before it caused a fight.
 
 **Close sessions explicitly.** End decision meetings by stating the decision, who made it, and what happens next, and send it in writing. For your own requests, set a decision date: "I'd like a decision by the 20th. If I don't hear objections by then, I'll go ahead."
 
@@ -160,7 +160,7 @@ Since the audit, any change to firewall rules also needs a security review from 
 
 The change sits for three weeks.
 
-Marcus's view: Kenji's stalling. Every time Marcus asks, Kenji says it's "in the queue." Marcus has started saying, in meetings, that security is where changes go to die.
+Marcus's view: Kenji's stalling. It's always "in the queue," and Marcus has started saying in meetings that security is where changes go to die.
 
 Kenji's view: he can't start the review, because Hélène's process says security reviews **scheduled** changes, and it isn't scheduled. Meanwhile, the CAB won't schedule it, because CAB's rule since the audit is that firewall changes need security sign-off before they get a slot. Kenji's caught between two bosses' processes, and he's tired of being the face of the delay.
 
@@ -173,7 +173,7 @@ Kenji's view: he can't start the review, because Hélène's process says securit
 - CAB: firewall changes need security sign-off before CAB will schedule them.
 - Security: reviews start once a change is scheduled.
 
-Each process is waiting on the other. It's a deadlock, and it's been resolving itself, slowly, only because someone eventually gets frustrated enough to call someone senior, who quietly breaks the loop for that one change. Nobody ever fixed the loop itself.
+Each process is waiting on the other. It's a deadlock, broken each time only when someone frustrated enough calls someone senior, who quietly clears that one change. Nobody ever fixed the loop.
 
 **What they can do:** Marcus apologizes to Kenji for the "where changes go to die" comment, which is a Layer 8 repair (8.3, Chapter 10, covers trust repair after an unfair accusation). Then the two of them write up the deadlock on one page, with the last five changes, how long each one waited, and a proposed fix.
 
@@ -185,7 +185,7 @@ Each process is waiting on the other. It's a deadlock, and it's been resolving i
 
 Who's ultimately accountable for firewall rules in general, Marcus's team, Kenji, or Hélène, is a bigger question, and it stays unsettled for now.
 
-**Verification:** The next three firewall changes clear security and CAB in under a week. Two of the following month's rule requests go through as standard changes without touching CAB at all. Marcus stops making jokes about security in meetings, and Kenji notices.
+**Verification:** The next three firewall changes clear security and CAB in under a week. Two of the following month's rule requests go through as standard changes without touching CAB at all. Marcus stops the security jokes, and Kenji notices.
 
 > **Above your pay grade:** Some governance exists because a law, a regulator, an auditor, or a contract requires it. Those controls are Layer 10 constraints, and the fix is never to route around them, however slow they are. If you're being pressured to skip a required control, or you see others doing it, raise it with your manager or with compliance. You can push to make a required process faster. You can't make it optional.
 

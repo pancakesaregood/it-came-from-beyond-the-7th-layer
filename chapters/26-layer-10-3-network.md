@@ -19,7 +19,7 @@ To figure out what the insurer actually wants, Kenji needs to understand how req
 Here's a partial list of who's out there:
 
 - **Legislators**, who pass the laws.
-- **Regulators**, who make rules, publish guidance, investigate, and enforce. In this book's three jurisdictions, that includes bodies like the Office of the Privacy Commissioner of Canada, Ontario's Information and Privacy Commissioner, the US Department of Health and Human Services' Office for Civil Rights (which enforces HIPAA's privacy and security rules), the Dutch data protection authority (Autoriteit Persoonsgegevens), and the European Data Protection Board.
+- **Regulators**, who make rules, publish guidance, investigate, and enforce. In this book's three jurisdictions, that includes bodies like the Office of the Privacy Commissioner of Canada, Ontario's Information and Privacy Commissioner, the US Department of Health and Human Services' Office for Civil Rights (which enforces HIPAA's privacy and security rules), the Dutch data protection authority (Autoriteit Persoonsgegevens), and, coordinating the national authorities and issuing EU-wide guidance, the European Data Protection Board.
 - **Standards bodies**, like ISO and IEC, NIST, and the PCI Security Standards Council.
 - **Auditors and certifiers**, who assess you against requirements.
 - **Card brands and payment processors**, who enforce payment security through contracts.
@@ -60,7 +60,7 @@ Requirements carry tags too: "this is required," "this is recommended," "this is
 
 **What this predicts:** when a requirement arrives without its tags, ask for them. "Is this required, or recommended? Is that product an example, or the only option?" Those questions recover the communities that got stripped.
 
-> **Where the analogy breaks:** BGP routes carry their AS path automatically, in the protocol. Requirements don't. Nobody stamps "originated by the regulator, modified by the broker" on an email. You have to reconstruct the path by asking. Also, BGP routes are all the same kind of thing. Requirements from different institutions carry very different authority, which is why you need the rule-source table (chapter 4) alongside the routing map.
+> **Where the analogy breaks:** BGP routes carry their AS path automatically, in the protocol. Requirements don't. Nobody stamps "originated by the regulator, modified by the broker" on an email. You have to reconstruct the path by asking. Also, BGP routes are all the same kind of thing. Requirements from different institutions carry very different authority, which is why you need the rule-source table (Chapter 23) alongside the routing map.
 
 ## The framework behind it
 
@@ -88,7 +88,7 @@ If you've worked in more than one hospital, bank, or university, you've noticed 
 
 All three are rational. But they're very different sources, and only the first one is actually a requirement. When a control exists because "every other hospital has it," that's mimetic, and it can be revisited in a way a coercive requirement can't. Being able to tell them apart is the 10.3 version of `show rule-source`.
 
-> **Evidence check:** Stakeholder theory and institutional theory are both well established and widely cited in management research. They're lenses for understanding behavior, not measuring tools. Use them to ask better questions, not to score your stakeholders.
+> **Evidence check (E2):** Stakeholder theory and institutional theory are both well established and widely cited in management research. They're lenses for understanding behavior, not measuring tools. Use them to ask better questions, not to score your stakeholders.
 
 ### Employee representatives
 
@@ -166,9 +166,9 @@ layer10# show stakeholder salience
 
 Back to the EDR requirement.
 
-**The wrong first guess:** Kenji's first instinct is that the insurer is being unreasonable. Linda's first instinct is that it's two months to renewal and they'd better comply. Both of them are treating the broker's email as the insurer's requirement, and neither has seen the insurer's actual words.
+**The wrong first guess:** Kenji's first instinct is that the insurer is being unreasonable. Linda's is that renewal is two months out and they'd better comply. Both of them are treating the broker's email as the insurer's requirement, and neither has seen the insurer's actual words.
 
-**`show route-origin <requirement>`:** Kenji asks Linda for the insurer's actual renewal application. It takes the broker a week to send it. The AS path turns out to be:
+**`show route-origin <requirement>`:** Kenji asks for the insurer's actual renewal application, which takes the broker a week to send. The AS path turns out to be:
 
 1. **The insurer** asks, in the renewal questionnaire: "Is endpoint detection and response (EDR) deployed on all endpoints and servers? If not, describe the coverage gaps and your remediation plan."
 2. **The broker** summarizes this for Halvorsen and, trying to be helpful, adds a recommendation for an EDR product the broker has seen other clients use. In the summary, the recommendation and the requirement end up in the same bullet point.
@@ -176,17 +176,17 @@ Back to the EDR requirement.
 
 The insurer's requirement is a capability, not a product. The product name was added at the broker hop, and the "recommendation" community got stripped when the two ideas were merged into one bullet.
 
-**`show stakeholder salience`:** The capability requirement is real, though, and it has power and urgency behind it. So Kenji checks coverage instead of arguing. Halvorsen's existing EDR covers every endpoint in Canada and the US. It doesn't cover Halvorsen Europe's servers in Rotterdam, which were inherited in the acquisition and still run the old company's antivirus. That's a real gap, and the questionnaire asks about it directly.
+**`show stakeholder salience`:** The capability requirement is real, though, with power and urgency behind it, so Kenji checks coverage instead of arguing. Halvorsen's existing EDR covers every endpoint in Canada and the US. It doesn't cover Halvorsen Europe's servers in Rotterdam, which were inherited in the acquisition and still run the old company's antivirus. That's a real gap, and the questionnaire asks about it directly.
 
 **The fix:**
 
-- **What Kenji controls:** He drafts the questionnaire answer accurately: EDR on all endpoints and servers in Canada and the US, Rotterdam servers on a dated remediation plan. He includes the deployment numbers.
+- **What Kenji controls:** He drafts an accurate answer, with deployment numbers: EDR on all endpoints and servers in Canada and the US, Rotterdam on a dated remediation plan.
 - **What gets escalated:** The Rotterdam rollout turns out to need more than a deployment ticket. Joost de Vries points out that the EDR product logs user activity on the servers, and in the Netherlands, systems that can monitor employees may need works council approval under the Works Councils Act. Kenji escalates that to Nadia Rahman and Halvorsen Europe's management rather than pushing ahead.
 - **Who they bring in:** Nadia brings in Dutch employment counsel, who confirms the consultation process. Halvorsen Europe's management presents the rollout to the works council with a clear description of what the tool logs, who can see it, and what it's used for. Linda asks the broker to separate requirements from recommendations in future summaries.
 
 **Verification:** The renewal application goes in with an accurate answer and a remediation date. The insurer accepts the plan. The works council approves the rollout with an agreed limit on how the logs can be used, and the Rotterdam servers are covered six weeks later. Kenji adds the insurer, the broker, and the works council to Halvorsen's routing map, with a contact for each.
 
-Nobody was wrong, exactly. The broker was trying to help. The route just arrived with the wrong communities.
+Nobody was wrong, exactly. The broker was trying to help, and the route arrived with the wrong communities.
 
 ## Key takeaways
 

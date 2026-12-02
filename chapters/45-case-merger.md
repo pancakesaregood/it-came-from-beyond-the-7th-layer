@@ -6,7 +6,7 @@
 
 Six months after the acquisition, the Northway integration is officially on track. The depots are on Halvorsen's network, Northway's on-call is in Halvorsen's rotation (Chapter 39), and Northway's changes go through Halvorsen's change calendar.
 
-Inside IT, it isn't on track. Joe Tremblay's team of five, now called "Northway IT," is miserable. A printer VLAN change at a depot, something Joe's team used to do in ten minutes, now takes a week, because it waits for CAB. Two of Joe's engineers have started making small changes outside the calendar to keep the depots running, and Grace's team has caught them. Halvorsen people have started saying "cowboys." Northway people have started saying "paperwork department."
+Inside IT, it isn't on track. Joe Tremblay and his team of five, now called "Northway IT," is miserable. A printer VLAN change at a depot, something Joe's team used to do in ten minutes, now takes a week, because it waits for CAB. Two of Joe's engineers have started making small changes outside the calendar to keep the depots running, and Grace's team has caught them. Halvorsen people have started saying "cowboys." Northway people have started saying "paperwork department."
 
 Joe himself has changed. At Northway, he approved everything and knew where everything was. Now he reports to Dana, has no budget, can't approve a change, and spends most of his day in meetings he didn't ask for.
 
@@ -18,7 +18,7 @@ Halvorsen's read: Joe is resisting the integration, his team doesn't respect pro
 
 ## The swap test
 
-Tomás, who's been at Halvorsen longest, remembers the last acquisition, a small carrier eight years earlier. Its three IT staff had all left within a year, and the reasons given at the time sound a lot like Joe's team's complaints now. And he remembers a split, years ago, between a "LAN team" and a "WAN team" that produced exactly the Marcus and Priya friction and was reversed after a year. Different people, same fights. Layer 9.
+Tomás, who's been at Halvorsen longest, remembers the last acquisition, a small carrier eight years earlier. Its three IT staff had all left within a year, and the reasons given at the time sound a lot like Joe's team's complaints now. And he remembers a split, years ago, between a "LAN team" and a "WAN team" that produced exactly the Marcus and Priya friction and was reversed after a year. Different people, same fights. Probably Layer 9, though two stories make a hypothesis, not a proof.
 
 ## Capture summary
 
@@ -34,7 +34,7 @@ Tomás, who's been at Halvorsen longest, remembers the last acquisition, a small
 ```
 Frame 2: Directive, Linda -> network team
     Type: Reorg [no MOP, no pilot, no definition of success]
-    Allocation: [site services: 2 people, 8 sites to cut over;
+    Allocation: [site services: 2 people, 6 sites to cut over;
                  platform: the stable core]
     Payload: "Two teams, effective Monday. Thanks for your flexibility."
 ```
@@ -58,7 +58,7 @@ Frame 4: Change, depot -> CAB
 | Warning | 1 | Joe went from full legitimate power to almost none overnight, while keeping huge expert and referent power that Halvorsen wasn't using (9.3) |
 | Note | 2 | The change happened on a date. The transition was still in its neutral zone six months later, and nobody had said out loud what had ended (Chapter 39) |
 
-## Root cause and fix
+## Diagnosis and fix
 
 Dana, who'd learned a lot over the past year, didn't start with anyone's attitude. She started with the stack, and wrote the method of procedure for the reorg after the fact.
 
@@ -76,13 +76,13 @@ Dana, who'd learned a lot over the past year, didn't start with anyone's attitud
 
 ## Joe's decision
 
-Joe now faced absorb, escalate, or exit (Chapter 40). His role was real, but smaller than the one he'd had, and Halvorsen would never run like Northway. He'd used voice, well, and it had partly worked. So he chose to absorb, deliberately, with a boundary and a review date: he'd stay a year in the new role and decide again after the next budget cycle. He told Dana, which surprised her, and he told his team honestly that things would be better than the last six months, that it still wasn't Northway, and that he'd understand if that wasn't enough for some of them.
+Joe now faced absorb, escalate, or exit (Chapter 40). His role was real, but smaller than the one he'd had, and Halvorsen would never run like Northway. He'd used voice, well, and it had partly worked. So he chose to absorb, deliberately, with a boundary and a review date: he'd stay a year in the new role and decide again after the next budget cycle. He told Dana, which surprised her, and told his team honestly that things would be better than the last six months, it still wasn't Northway, and he'd understand if that wasn't enough for some of them.
 
 For one of them, it wasn't. An engineer who'd been with Joe for ten years left, cleanly: he handed over, documented the depot systems he'd built, and in his exit interview described, structurally, what had gone wrong. Dana used it in the plan for Halvorsen's next acquisition. That was a legitimate result too.
 
 ## Verification
 
-Changes outside the calendar stopped within a month, because there was no longer a reason to make them. Joe's team had the best depot satisfaction numbers in IT by the end of the quarter, which surprised nobody at the depots. The weekly design sessions produced the first three depot designs in four weeks with no "unbuildable" rejections. "Cowboys" and "paperwork department" faded, slowly. Joe's review date is still ahead.
+Changes outside the calendar stopped within a month, because there was no longer a reason to make them. Northway changes were still slower than anyone else's, for a reason nobody had traced yet (Chapter 48). Joe's team had the best depot satisfaction numbers in IT by the end of the quarter, which surprised nobody at the depots. The weekly design sessions produced the first three depot designs in four weeks with no "unbuildable" rejections. "Cowboys" and "paperwork department" faded, slowly. Joe's review date is still ahead.
 
 ## Stack trace
 

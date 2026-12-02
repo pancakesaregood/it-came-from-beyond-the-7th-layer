@@ -8,8 +8,14 @@ A worksheet for running the method from Chapter 35 on a real situation, in the c
 
 - **What happened, in one sentence:**
 - **Which direction is the PDU traveling?** Down (Rule to Directive to Message), in (you're decapsulating), up (a signal climbing), or more than one?
-- **Swap test:** would this carry on with different people?
+- **Swap, recurrence, spread:** would it carry on with different people? Has it happened before? Does it happen elsewhere?
 - **What outcome do you need?**
+
+| What I observed | What I think it means | What else it could mean |
+|--------------------------|--------------------------|--------------------------|
+| | | |
+| | | |
+| | | |
 
 ## 2. Capture summary
 
@@ -37,7 +43,9 @@ Frame __: [Message / Directive / Rule], [layer] ([who] -> [who])
     DSCP:          (stated)  /          (resourced)
     Hop limit:
     Flags:
+    Seq:
     Cache TTL:
+    Trace ID:
     Checksum:      [matches original?  yes / no / unknown]
     Payload:
 ```
@@ -65,14 +73,20 @@ Frame __: [Message / Directive / Rule], [layer] ([who] -> [who])
 
 Write the whole exchange as a short paragraph, end to end, as the people involved experienced it. Keep it fair to every hop.
 
-## 6. Root cause and fix
+## 6. Diagnosis and fix
 
-- **Layer and field where it broke:**
+- **Hypotheses still standing, with what fits and what doesn't:**
+- **Working hypothesis, and how sure (low, medium, high):**
+- **Contributing factors:**
 - **Payload or header?**
+- **Where you'll intervene, and whether it's yours:**
 - **Fix, at each layer that broke:**
   - Layer 8:
   - Layer 9:
   - Layer 10:
+- **Tried so far, and what happened:**
+- **Wrong if:** (the result that would send you back to step 5)
+- **Escalate if, and to whom:**
 - **Who to talk to, and in what order:**
 
 ## 7. End-to-end verification
@@ -88,4 +102,4 @@ Write the whole exchange as a short paragraph, end to end, as the people involve
 | | | | | |
 | | | | | |
 
-> **Above your pay grade:** If filling this in turns up harassment, threats, a safety concern, a possible breach, a legal demand, or suspected wrongdoing, stop and escalate in writing to HR, your EAP, legal, compliance, or your ethics channel. This worksheet is for understanding a problem, never for building a case against a person.
+> **Above your pay grade:** If filling this in turns up harassment, threats, a safety concern, a possible breach, a legal demand, or suspected wrongdoing, stop and escalate in writing to HR, your EAP, legal, compliance, or your ethics channel. This worksheet is for understanding a problem. If you need to document misconduct, follow HR's or legal's guidance on how.

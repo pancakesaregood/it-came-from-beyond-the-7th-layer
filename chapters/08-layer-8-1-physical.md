@@ -34,13 +34,13 @@ Run a CPU hot for long enough and it protects itself by throttling: it drops its
 
 That's **burnout**. It comes from months of running hot, not one bad night, and the result is a person who's still showing up and still answering tickets, but running at a fraction of their capacity, with less patience and less margin for anything else.
 
-**What this predicts:** you can't fix thermal throttling by commanding the CPU to go faster. You fix the cooling. If someone's burned out, pushing harder or "having a conversation about their attitude" is a command to go faster. The fix is reducing the load.
+**What this predicts:** you can't fix thermal throttling by commanding the CPU to go faster. You fix the cooling. If someone's burned out, pushing harder or "having a conversation about their attitude" is a command to go faster. The fix is in the job: usually the load, but also control and fairness.
 
 ### Text is a lossy, low-bandwidth link
 
 Face to face, you're getting a lot of channels at once: words, tone of voice, facial expression, posture, timing, and the ability to interrupt and correct in real time. Text strips almost all of that out and sends just the words.
 
-Here's the catch. The receiver doesn't experience the missing information as missing. Their brain fills in the gaps with its own error correction, and under stress, that error correction tends to fill in the worst reading. "Ok." becomes annoyed. "Per my last email" becomes hostile. No emoji becomes cold.
+Here's the catch. The receiver doesn't experience the missing information as missing. Their brain fills in the gaps with its own error correction, and under stress, it often fills in a worse reading than the sender meant. "Ok." becomes annoyed. "Per my last email" becomes hostile. No emoji becomes cold.
 
 **What this predicts:** the more emotionally loaded the message, the more the medium matters. When a text thread's error rate starts climbing, upgrade the link.
 
@@ -52,7 +52,7 @@ Here's the catch. The receiver doesn't experience the missing information as mis
 
 The research here is about as clear as psychology gets. Sleep loss degrades attention, working memory, and judgment (Killgore, 2010). It also hits emotional control specifically. In one brain imaging study, people kept awake for about 35 hours showed much stronger amygdala responses to negative images and weaker connections between the amygdala and the prefrontal regions that normally help regulate it (Yoo et al., 2007). In plain terms: tired brains react harder and have less ability to put the brakes on.
 
-At work, that shows up in behavior. Studies of employees have linked short sleep with lower self-control and more unethical behavior on the job (Barnes et al., 2011).
+At work, that shows up in behavior. Lab and field studies have linked short sleep with more unethical behavior, including conduct rated by supervisors at work (Barnes et al., 2011).
 
 The finding that matters most for troubleshooting is the one about self-assessment. In a sleep restriction study, people limited to six hours a night for two weeks kept getting worse on performance tests, but their own sense of how sleepy they were leveled off after a few days (Van Dongen et al., 2003). They felt about the same while their performance kept sliding. That's the failing sensor. **You cannot trust your own read on how tired you are.** Count the hours instead.
 
@@ -60,7 +60,7 @@ The finding that matters most for troubleshooting is the one about self-assessme
 
 "Hangry" is a real thing, but it's subtler than the memes. In lab studies, hunger seems to make people more likely to interpret ambiguous situations negatively, especially when they're not paying attention to their own body state (MacCormack & Lindquist, 2019). That's 8.1 bleeding into 8.6: the hunger doesn't create anger out of nothing, it tilts the decoder.
 
-> **Evidence check:** You've probably heard about the "hungry judges" study, which found that parole judges granted far fewer favorable rulings right before meal breaks (Danziger et al., 2011). It's a great story and it gets cited constantly. It's also been seriously challenged. Critics pointed out that the order of cases wasn't random, and that harder cases may have been scheduled later in each session (Weinshall-Margel & Shapard, 2011). Use it as a conversation starter, not as evidence. The lab research on hunger and interpretation is more modest and more trustworthy.
+> **Evidence check (E2, E5):** You've probably heard about the "hungry judges" study, which found that parole judges granted far fewer favorable rulings right before meal breaks (Danziger et al., 2011). It's a great story and it gets cited constantly. It's also been seriously challenged. Critics pointed out that the order of cases wasn't random, and that harder cases may have been scheduled later in each session (Weinshall-Margel & Shapard, 2011). Use it as a conversation starter, not as evidence. The lab research on hunger and interpretation is more modest and more trustworthy.
 
 ### HALT
 
@@ -74,7 +74,7 @@ The cynicism dimension is the one that matters most for conflict. A burned-out p
 
 ### Media richness
 
-Back in the 1980s, Richard Daft and Robert Lengel proposed **media richness theory**: communication channels vary in how much information they can carry (feedback speed, multiple cues, tone, personal focus), and the best channel depends on the message (Daft & Lengel, 1986). Simple, clear messages do fine over lean media. Ambiguous, emotional, or high-stakes messages need rich media.
+Back in the 1980s, Richard Daft and Robert Lengel proposed **media richness theory**: communication channels vary in how much information they can carry (feedback speed, multiple cues, tone, personal focus), and the best channel depends on the message (Daft & Lengel, 1986). Tests of the theory have been mixed, but as a rule of thumb, simple, clear messages do fine over lean media, and ambiguous, emotional, or high-stakes ones need rich media.
 
 Later research showed just how lossy text is for tone. In a set of experiments on email, senders consistently overestimated how well their tone (like sarcasm or seriousness) would come across, and receivers were much less accurate than senders expected (Kruger et al., 2005). The senders could hear their own tone in their heads. The receivers couldn't.
 
@@ -127,14 +127,14 @@ layer8# show media-type
 
 ### Fix power first
 
-- **Count the hours, don't trust the feeling.** If you've been up 18 hours, you're impaired whether you feel it or not.
+- **Count the hours, don't trust the feeling.** After 17 or 18 hours awake, performance drops to about what a couple of drinks would do, whether you feel it or not (Dawson & Reid, 1997).
 - **Don't make relationship decisions on a brown-out.** No hard conversations, no "let's talk about how you handled that," no strongly worded emails when you or the other person is running on fumes. Note the issue and pick it up when everyone has slept.
 - **Eat.** It sounds stupid in a technical book. It isn't. Incident bridges are full of people who haven't eaten since breakfast and are decoding every message at their worst.
 - **Rotate people off long incidents.** A fresh engineer will make better calls than an exhausted one, even if the exhausted one knows more. (Building that into on-call practice is a Layer 9 fix.)
 
 ### Fix the cooling, not the clock speed
 
-If burnout's the issue, the answer is reducing load, not demanding more. For yourself, that might mean saying no, taking real time off, or talking to your manager about workload. For someone on your team, it means taking something off their plate before having any conversation about performance or attitude.
+If burnout's the issue, the answer is usually reducing load, not demanding more. For yourself, that might mean saying no, taking real time off, or talking to your manager about workload. For someone on your team, it means taking something off their plate before having any conversation about performance or attitude.
 
 ### Upgrade the link
 
@@ -173,17 +173,17 @@ Marcus replies in about four seconds:
 
 > "It was tested. Like I said at 2 a.m."
 
-Grace reads it twice. To her, rested and on her first coffee, it looks like a public put-down in front of her team and his. She replies formally, "Understood. Please attach the test results to the change record," and from that moment on, everything between them is formal. For the next week, every one of Marcus's change requests gets detailed written questions from Grace. Marcus decides she's obstructing him on purpose.
+Grace reads it twice. Rested and on her first coffee, she sees a public put-down in front of both teams. She replies formally, "Understood. Please attach the test results to the change record," and from that moment on, everything between them is formal. For the next week, every change request Marcus sends gets detailed written questions. Marcus decides she's obstructing him on purpose.
 
-**The wrong first guess:** Both of them think this is about the other person. Marcus thinks Grace is a process obsessive who doesn't trust him (8.3, 8.7). Grace thinks Marcus is arrogant and dismissive (8.6). If their manager tried to fix it as a values clash about change control, they'd have a long, painful meeting about process that would solve nothing.
+**The wrong first guess:** Both of them think this is about the other person. Marcus thinks Grace is a process obsessive who doesn't trust him (8.3, 8.7). Grace thinks Marcus is arrogant and dismissive (8.6). If their manager fixed it as a values clash about change control, they'd get a long, painful meeting that solves nothing.
 
 **The actual fault:** Start at the bottom.
 
 - **Marcus's environment:** 19 hours awake, two vending machine snacks, and in cut-through mode. His message came from a tired brain forwarding before the check ran.
-- **Grace's environment:** rested, and that matters too. She read the message in the full clarity of a fresh morning without the context of the night that produced it.
+- **Grace's environment:** rested, and that matters too. She read it in fresh-morning clarity, without the night that produced it.
 - **The medium:** a public text channel. No tone. A big audience, which made the sting worse. And the "like I said at 2 a.m." referred to a message Grace had never seen.
 
-Grace's question was a good one. Asking whether a rollback was tested before a fail-back is exactly what a systems lead should do. Marcus's answer was true. Neither message's content was the fault. The fault was at 8.1.
+Grace's question was exactly what a systems lead should ask. Marcus's answer was true. Neither message's content was the fault. The fault was at 8.1.
 
 **The fix:** Priya Nair notices the chill a few days later and asks Marcus, privately, what happened. When he explains, she asks one question: "How long had you been up?" He does the math and winces.
 
@@ -191,7 +191,7 @@ Marcus calls Grace. Not a message, a call. It takes three minutes:
 
 "Hey. That message I sent during the fail-back, the 'like I said at 2 a.m.' one. I'd been up for 19 hours and it came out a lot sharper than I meant. Your question was the right question to ask. Sorry it landed like that."
 
-Grace is quiet for a second, then says she'd assumed he was annoyed with her specifically. They talk for a couple more minutes about the outage, and she mentions she'd never seen the 2 a.m. message at all.
+Grace is quiet for a second, then says she'd assumed he was annoyed with her specifically, and that she'd never seen the 2 a.m. message at all.
 
 **Verification:** Marcus's next change request gets the normal review, one question long. The following month, Grace suggests adding a "people on the bridge more than 12 hours rotate off" line to the incident process. That's a Layer 9 fix, and it came out of an 8.1 fault.
 

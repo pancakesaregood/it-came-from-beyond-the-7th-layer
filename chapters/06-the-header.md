@@ -2,7 +2,7 @@
 
 *The Header*
 
-The most useful thing Wireshark ever taught me is that the payload is usually the least interesting part of a packet. When something's broken, it's almost always in the headers: the wrong source, a priority nobody honored, a checksum that doesn't match. You learn to read headers first, because that's where the network writes down what it thinks is going on.
+The most useful thing Wireshark ever taught me is that the payload is usually the least interesting part of a packet. When something's broken, it's usually in the headers: the wrong source, a priority nobody honored, a checksum that doesn't match. You learn to read headers first, because that's where the network writes down what it thinks is going on.
 
 People and organizations write headers too. They're just invisible. Nobody stamps "originally from the customer, forwarded twice, marked urgent but unfunded" on an email. But those fields are there, implicitly, on every Rule, Directive, and Message, and they're where most cross-layer faults live.
 
@@ -65,7 +65,7 @@ Every PDU carries a stated priority, and every boundary decides whether to honor
 
 At 8.4 (Chapter 11), a checksum is paraphrasing back what you heard to confirm it arrived intact. Across several hops, there's a catch.
 
-The IPv4 header checksum is recalculated at every router, because the hop count changes at every hop. So a valid header checksum proves only that each hop got a clean copy from the previous one. It proves nothing about whether what arrived matches what the original sender sent. Jerome Saltzer, David Reed, and David Clark made the general argument in a famous 1984 paper: some functions, like checking that data arrived correctly, can only be done completely by the endpoints (Saltzer et al., 1984).
+The IPv4 header checksum is recalculated at every router, because every router decrements the TTL. So a valid header checksum proves only that each hop got a clean copy of the header from the previous one. It proves nothing about whether what arrived matches what the original sender sent. Jerome Saltzer, David Reed, and David Clark made the general argument in a famous 1984 paper: some functions, like checking that data arrived correctly, can only be done completely by the endpoints (Saltzer et al., 1984).
 
 **What this predicts:** a chain of managers each saying "got it" is a series of hop-by-hop checksums. Every one can be valid, and the engineer at the bottom can still be building the wrong thing. The only check that works is end to end: go back to the original source and confirm.
 

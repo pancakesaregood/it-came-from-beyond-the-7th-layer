@@ -8,7 +8,7 @@
 
 You've heard both sides of this argument, probably in the same week. And the frustrating part is that both people are usually telling the truth. The message was sent. It was in the email, or the channel, or the meeting. It just never arrived, or it arrived in pieces, or it arrived and got read as something else.
 
-Network engineers have a word for "I sent it" that doesn't care whether it arrived. We call it UDP. And we know exactly when it's appropriate, which is never for anything that matters.
+Network engineers have a word for "I sent it" that doesn't care whether it arrived. We call it UDP. It's the right tool when speed beats confirmation, like voice or DNS, and the wrong one for anything you need to know arrived.
 
 Most "communication problems" are transport problems. The message left the sender. Nobody confirmed it arrived intact. That's 8.4.
 
@@ -66,7 +66,7 @@ That's the right way to deliver hard news, and the right way to start a new work
 
 ### Duplex mismatch
 
-When one end of a link runs full duplex and the other runs half duplex, the link comes up. Lights are green. But performance falls apart. The half-duplex side sees collisions and backs off, and the full-duplex side keeps talking and records errors. Everything's technically "working," and almost nothing's getting through.
+When one end of a link runs full duplex and the other runs half duplex, the link comes up. Lights are green. But performance falls apart. The half-duplex side sees collisions and backs off, and the full-duplex side keeps talking and records errors. Everything's technically "working," and the moment traffic picks up, almost nothing gets through.
 
 You've been in this meeting. Two people talking at the same time, both convinced they're being interrupted, neither receiving anything. The meeting is "up." Nothing's crossing it.
 
@@ -86,13 +86,13 @@ UDP is fire and forget. No ACKs, no retransmits, no guarantee. It's perfect for 
 
 The term **active listening** comes from Carl Rogers and Richard Farson, who described it in the 1950s as a way of listening that tries to grasp the speaker's full meaning, including the feelings behind the words, and to reflect it back (Rogers & Farson, 1957). It's been taught and rebranded many times since, but the core is unchanged: listen to understand, not to reply, and show what you understood.
 
-It has measurable effects on the speaker, not just the listener. In experiments where people talked with either a good listener or a distracted one, people with good listeners felt less anxious and defensive, and they expressed more nuanced, less one-sided views of the topic they were discussing (Itzchakov et al., 2017). Being listened to properly makes people less entrenched. That makes listening one of the most effective conflict tools there is, and it costs nothing.
+It has measurable effects on the speaker, not just the listener. In experiments where people talked with either a good listener or a distracted one, people with good listeners felt less anxious and defensive, and they expressed more nuanced, less one-sided views of the topic they were discussing (Itzchakov et al., 2017). Being listened to properly makes people less entrenched. That makes listening a cheap, well-evidenced conflict tool.
 
 ### Working memory and cognitive load
 
-Older pop-science says working memory holds "seven plus or minus two" items. Later research suggests the real number is closer to about four meaningful chunks (Cowan, 2001). Cognitive load research shows that when you overload that capacity, learning and understanding fall apart (Sweller, 1988).
+The old figure was that working memory holds "seven plus or minus two" items. Later research suggests the real number is closer to about four meaningful chunks (Cowan, 2001). Cognitive load research shows that when you overload that capacity, learning and understanding fall apart (Sweller, 1988).
 
-In practice: if your message has more than three or four key points, the receiver will lose some of them, and you won't get to choose which ones.
+In practice: give someone more than three or four new points at once and they'll lose some, and you won't get to choose which ones.
 
 ### Why experts are the worst senders
 
@@ -106,7 +106,7 @@ There's a famous demonstration of this from Elizabeth Newton's doctoral research
 
 For IT people, this is a big deal. We carry a lot of context. When we explain something to a non-specialist, or to a specialist from a different area, we skip steps that feel obvious and are anything but.
 
-> **Evidence check:** Active listening's effects are well supported. Working memory limits and cognitive load are strong findings. The illusion of transparency and curse of knowledge are well established. The tapping study is real, but it's an unpublished dissertation, and retellings disagree on the exact counts, so I've left the numbers out. The gap between "about half" and "a handful" is the point.
+> **Evidence check (E1, E2):** Good listening has solid lab support; paraphrasing as a technique has more mixed results. Working memory limits and cognitive load are strong findings. The illusion of transparency and curse of knowledge are well established. The tapping study is real, but it's an unpublished dissertation, so I've left the numbers out. The gap between "about half" and "a handful" is the point.
 
 ## In the packet
 
@@ -121,7 +121,7 @@ The most common cross-layer failure that starts here is path MTU. A Rule-sized c
 | "I told you" vs "you never told me" | No confirmation of receipt | UDP where TCP was needed |
 | Two people act on different versions of the same meeting | No paraphrase check | Corrupted segment, no checksum |
 | Repeating yourself louder and louder | Message not landing | Congestion collapse |
-| Reply only addresses your first point | Receiver overloaded | Zero window, rest of the data dropped |
+| Reply only addresses your first point | Receiver overloaded | Zero window, rest of the data still queued |
 | Both people talking, neither listening | No turn-taking | Duplex mismatch |
 | "Got it" followed by the wrong action | Empty acknowledgment | ACK without delivery |
 | Expert's explanation leaves everyone more confused | Curse of knowledge | Sender assumes receiver has state it doesn't |
@@ -184,7 +184,7 @@ You paraphrased, they said "yes, exactly," and they still built something else. 
 
 ## Scenario
 
-Dana Kowalski has spent two weeks redesigning Halvorsen's on-call rotation. The old one burned people out, and the new one adds a secondary on-call engineer to share the load. She's proud of it.
+Dana Kowalski has spent two weeks redesigning Halvorsen's on-call rotation. The new one adds a secondary engineer to share the load, and she's proud of it.
 
 At 4:30 on a Friday, she posts the details in the team channel: a single message with 14 bullet points covering primary and secondary duties, response times, swap rules, escalation paths, and compensation. It starts Monday. She gets six thumbs-up reactions and heads home.
 
@@ -205,7 +205,7 @@ Monday morning, Dana is furious. Marcus is defensive. "I was the secondary. Nobo
 
 Nobody was careless. The protocol was wrong.
 
-**The fix:** Dana takes a breath and starts with her own end. At Monday's standup she says: "The weekend miss was on my message, not on anyone's commitment. It was too long and nobody had a chance to ask questions. Let's fix that."
+**The fix:** Dana starts with her own end. At Monday's standup she says: "The weekend miss was on my message, not on anyone's commitment. It was too long and nobody had a chance to ask questions. Let's fix that."
 
 She runs a 15-minute walkthrough on a call. She cuts the 14 bullets down to the three that matter most:
 
@@ -215,7 +215,7 @@ She runs a 15-minute walkthrough on a call. She cuts the 14 bullets down to the 
 
 Then she runs a checksum, framed as testing the rules rather than the people: "Let's try it. Marcus, it's 2 a.m., you're secondary, and the page escalates to you. What do you do?" Marcus answers. Two other engineers answer different scenarios. One answer reveals a second ambiguity (what if the primary acknowledges but then goes silent?), and they fix that rule too.
 
-Dana turns the result into a one-page runbook and asks everyone to confirm, individually, that they've read it.
+The result becomes a one-page runbook, and everyone confirms individually that they've read it.
 
 **Verification:** Two weekends later, a page escalates to the secondary at 3 a.m. She acknowledges in four minutes. Marcus and Dana never have to talk about bullet nine again.
 

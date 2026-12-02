@@ -39,7 +39,7 @@ You could fairly ask whether three different things really break into the same s
 
 That's not proof the model is right. It's a decent sign it isn't arbitrary, and it pays off in a practical way: once you know what a row is for, you know roughly what to check at every layer. A delivery problem at 8.4 and a delivery problem at 10.4 call for the same instinct, which is to find out what was sent and compare it with what arrived.
 
-> **Evidence check:** The order of the sublayers is a teaching device, not a research finding. There's good research behind what lives at each sublayer, and the chapters that follow cite it. Nobody has shown that culture "sits above" decision rights, or that people process conflict in exactly this sequence. The order is useful because it puts the things that are cheapest to check and most likely to break everything else at the bottom, which is where a good troubleshooter starts anyway.
+> **Evidence check (E4):** The order of the sublayers is a teaching device, not a research finding. There's good research behind what lives at each sublayer, and the chapters that follow cite it. Nobody has shown that culture "sits above" decision rights, or that people process conflict in exactly this sequence. The order is useful because it puts the things that are cheapest to check and most likely to break everything else at the bottom, which is where a good troubleshooter starts anyway.
 
 ## The ground rules
 
@@ -51,19 +51,19 @@ OSI describes two hosts talking. So does this model. Between two people, there's
 
 ### 2. Peer layers talk to peer layers
 
-A fault at one layer needs a fix at that layer. If two people want different things (8.7), better listening (8.4) will help them have the conversation, but it won't make their goals line up. If two teams are measured on opposite metrics (9.7), no amount of coaching the people on those teams will fix it. If a rule really does apply to your data (10.1), arguing about the auditor's tone won't change that.
+A fault at one layer needs a fix that reaches that layer. Start wherever you have access, as long as the fix gets there. If two people want different things (8.7), better listening (8.4) will help them have the conversation, but it won't make their goals line up. If two teams are measured on opposite metrics (9.7), no amount of coaching the people on those teams will fix it. If a rule really does apply to your data (10.1), arguing about the auditor's tone won't change that.
 
 The most common mistake in this whole book is applying a real fix at the wrong layer. It's like replacing a cable to fix a routing loop: a perfectly good action, aimed at the wrong place.
 
 ### 3. Lower layers gate upper layers
 
-Within each layer, find the lowest broken sublayer first. Someone who's slept three hours and is mid-panic (8.1, 8.2) can't evaluate your well-reasoned proposal (8.7). A team at 100% utilization (9.1) can't follow the best-designed process (9.5). An argument about a rule's intent (10.7) is premature if nobody has checked that it applies to this data in this jurisdiction (10.1).
+Within each layer, find the lowest broken sublayer first. Someone who's slept three hours and is mid-panic (8.1, 8.2) is in poor shape to evaluate your well-reasoned proposal (8.7). A team at 100% utilization (9.1) can't follow the best-designed process (9.5). An argument about a rule's intent (10.7) is premature if nobody has checked that it applies to this data in this jurisdiction (10.1).
 
 Lower sublayers are also cheaper to check, and faults there cause symptoms everywhere above. That's why so many long arguments end the moment someone asks a lower-layer question: "Wait, how long has he been up?" or "Hang on, is this data even in scope?"
 
 ### 4. Everything surfaces at Layer 8
 
-This is the rule that makes the whole stack necessary. Organizational and environmental faults almost never show up as organizational or environmental. They show up as people who "can't get along," a manager who "doesn't listen," a security engineer who "says no to everything." People are what you can see, and we're wired to explain behavior with character rather than circumstance (that's the fundamental attribution error, which we'll meet properly at 8.6).
+This is the rule that makes the whole stack necessary. Organizational and environmental faults almost never show up as organizational or environmental. They show up as people who "can't get along," a manager who "doesn't listen," a security engineer who "says no to everything." People are what you can see, and we tend to explain behavior with character rather than circumstance (that's the fundamental attribution error, which we'll meet properly at 8.6).
 
 So Layer 9 and Layer 10 problems wear Layer 8 costumes. The diagnostic that sees through the costume is the **swap test**: if you swapped the people and the conflict would carry on, it isn't a Layer 8 problem. It's the hardware swap you already know. Replace the device, and if the fault persists, it wasn't the device. Chapter 15 adds two more tests, but the swap test is the one you'll use most.
 

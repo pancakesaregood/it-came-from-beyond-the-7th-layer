@@ -60,7 +60,7 @@ Here's a quiet way to make a network look great. Your SLA probes measure latency
 
 Nobody has to be dishonest for this to happen. Someone might mark the probes as priority for a perfectly good reason, like making sure monitoring survives congestion. But once those probes become the number people are judged on, there's every incentive to leave it that way.
 
-**What this predicts:** any metric that becomes a target will eventually start measuring how well people hit the target, rather than what it was meant to measure. Expect it, design for it, and check your metrics against reality now and then.
+**What this predicts:** any metric that becomes a target tends to start measuring how well people hit the target, rather than what it was meant to measure. Expect it, design for it, and check your metrics against reality now and then.
 
 > **Where the analogy breaks:** Routers execute policy exactly. Orgs don't. People can see the policy, argue with it, work around it, and sometimes deliberately serve the stated strategy at their own cost. Metrics also shape behavior in ways a QoS policy never could: people change what they pay attention to, what they report, and eventually what they think their job is. And unlike a policy-map, an org's real priorities are rarely written down anywhere, so you have to infer them from behavior.
 
@@ -84,7 +84,7 @@ Robert Austin's work on measurement in organizations adds the most practical dis
 
 The DORA research program offers a useful pattern for IT. It measures software delivery with four metrics that are meant to be read together: two about speed (deployment frequency and lead time for changes) and two about stability (change failure rate and time to restore service) (Forsgren et al., 2018). Pushing one up at the expense of the others shows up immediately. Pairing a speed metric with a stability metric is one of the simplest defenses against gaming.
 
-> **Evidence check:** Goodhart's Law and Campbell's Law are well-known observations backed by many real examples, not controlled studies. Kerr's paper is an argument built from cases. Austin's distinction between informational and motivational measurement is well reasoned and widely accepted. The DORA metrics come from large-scale survey research.
+> **Evidence check (E2, E3):** Goodhart's Law and Campbell's Law are well-known observations backed by many real examples, not controlled studies. Kerr's paper is an argument built from cases. Austin's distinction between informational and motivational measurement is well reasoned and consistent with the cases above. The DORA metrics come from large-scale survey research.
 
 ## In the packet
 
@@ -130,13 +130,13 @@ layer9# debug incentives <team>
 
 ### What you can do
 
-**Read the other team's scorecard.** Before your next fight with another team, find out what they're measured on. It's often the fastest way to understand a position that makes no sense from your side. Their interests are written in their KPIs (8.7, Chapter 14, covers interests and positions).
+**Read the other team's scorecard.** Before your next fight with another team, find out what they're measured on. It's often the fastest way to understand a position that makes no sense from yours. Their interests are written in their KPIs (8.7, Chapter 14, covers interests and positions).
 
-**Ask the gaming question before adopting a metric.** For any new metric on your team, ask: "What's the easiest way to hit this number without doing the real work?" If there's an easy answer, someone will find it, probably without meaning to.
+**Ask the gaming question before adopting a metric.** For any new metric on your team, ask: "What's the easiest way to hit this number without doing the real work?" If there's an easy answer, someone will find it, probably without meaning to, and occasionally on purpose. Design the metric so it doesn't matter which.
 
 **Pair your metrics.** Never measure speed alone or stability alone. Pair time to close with reopen rate, or deployment frequency with change failure rate, so improving one at the expense of the other shows up.
 
-**Use metrics for learning inside your team.** Even if the org uses numbers to judge, your team can use them to ask questions. Review the numbers together, ask what they're telling you, and say out loud when a number looks good for the wrong reason.
+**Use metrics for learning inside your team.** Even if the org uses numbers to judge, your team can use them to ask questions. Review them together, and say out loud when a number looks good for the wrong reason.
 
 **Add an end-to-end view.** If you depend on other teams to deliver a service, propose one shared measure of the whole service. Even an informal one, like a weekly check of whether dispatch had any IT-caused delays, gives the gaps an owner.
 
@@ -155,15 +155,15 @@ layer9# debug incentives <team>
 
 ## Scenario
 
-A year ago, after Beverly Shaw's invoice approval add-in failed four times in one month, Tomás Herrera added a **reopen rate** metric to the helpdesk's scorecard, so a problem that kept coming back would show up as a problem instead of as four quick wins. (Chapter 41 tells that story.) It worked. In the first two months, the reopen rate flagged two other recurring problems.
+A year ago, after Beverly Shaw's invoice approval add-in failed five times in under a month, Tomás Herrera added a **reopen rate** metric to the helpdesk's scorecard, so a problem that kept coming back would show up as a problem instead of as five quick wins. (Chapter 41 tells that story.) It worked. In the first two months, the reopen rate flagged two other recurring problems.
 
-Then Dana's quarterly team recognition started including it. The techs with the lowest reopen rates got called out at the IT all-hands, and it became part of how helpdesk performance was discussed in reviews.
+Then Dana's quarterly team recognition started including it. The techs with the lowest reopen rates got called out at the all-hands, and it crept into performance reviews.
 
 A year later, the helpdesk's reopen rate is excellent. It's almost zero.
 
 Sam Ortiz notices something odd while working a ticket. A user in the warehouse has a scanner that drops off Wi-Fi. Sam finds three earlier tickets from the same user, about the same scanner, each one opened fresh, each one closed with "reconnected device, working." None of them is a reopen. They're new tickets.
 
-**The wrong first guess:** Sam's first read is Layer 8, and integrity at that: some of his colleagues are gaming the metric on purpose. He's uncomfortable, and he isn't sure whether to tell Tomás or keep quiet.
+**The wrong first guess:** Sam's first read is Layer 8, and integrity at that: some of his colleagues are gaming the metric on purpose. He isn't sure whether to tell Tomás or keep quiet.
 
 **Swap test:** Sam tells Tomás, carefully. Tomás pulls a report: same user, same symptom, within 30 days. The pattern isn't one or two people. Almost every tech on the team does it, including Sam, twice, without noticing. When a user calls back about something, opening a new ticket is faster than finding the old one, nothing in the process says not to, and a new ticket doesn't hurt your reopen rate. Some of the techs genuinely believe a new occurrence is a new ticket. Nobody decided to cheat. The metric became a target, and the work drifted to fit it.
 
@@ -171,9 +171,9 @@ That's Goodhart, and it's also Greiner (Chapter 15): the fix for last year's pro
 
 **What Tomás can do:** He sets up the duplicate report as an **information** metric, reviewed by the team every two weeks, not tied to anyone's recognition. In the first review, it surfaces three recurring problems that had been hiding as fresh tickets, including the warehouse scanners, which turn out to be on an old firmware version with a known roaming bug. He also changes the helpdesk guidance: if a user is calling about something they've called about before, link it to the earlier ticket, even if that counts as a reopen. He says, at the team meeting, that a reopen caught honestly is a good thing.
 
-**What gets escalated:** The recognition and review criteria belong to Dana. Tomás brings her the duplicate report, the three hidden problems, and a proposal: keep the reopen rate as information, pair time to close with a small monthly sample of users confirming the fix actually worked, and stop ranking individuals on either one. Dana's first reaction is that the reopen rate was a good idea. Tomás agrees: it was, until it was a target. She takes the proposal to Linda, who approves it for the next quarter.
+**What gets escalated:** The recognition and review criteria belong to Dana. Tomás brings her the duplicate report, the three hidden problems, and a proposal: keep the reopen rate as information, pair time to close with a small monthly sample of users confirming the fix actually worked, and stop ranking individuals on either one. Dana's first reaction is that the reopen rate was a good idea. Tomás agrees: it was, until it became a target. She takes the proposal to Linda, who approves it for the next quarter.
 
-**Verification:** Over the next two months, the reopen rate goes up, which Tomás had warned Dana it would. The number of recurring problems found and fixed goes up too. The warehouse scanner tickets stop after the firmware update. And Sam, who was worried he'd be seen as the person who reported his colleagues, gets thanked at the team meeting for spotting a pattern, which is how the helpdesk's local culture (9.6) learns that noticing a bad number is a good thing.
+**Verification:** Over the next two months, the reopen rate goes up, which Tomás had warned Dana it would. The number of recurring problems found and fixed goes up too. The warehouse scanner tickets stop after the firmware update. And Sam, worried he'd be seen as the person who reported his colleagues, gets thanked at the team meeting for spotting a pattern. That's how the helpdesk's culture (9.6) learns that noticing a bad number is good.
 
 > **Above your pay grade:** Metrics pressure is normal. Pressure to falsify isn't. If you're being asked to change records, misreport incidents, backdate tickets, hide outages from customers or auditors, or skip safety or compliance steps to make a number look right, that's not a metric design problem. Don't do it, write down what you were asked and by whom, and take it to HR, compliance, or your ethics hotline. See Chapter 2.
 

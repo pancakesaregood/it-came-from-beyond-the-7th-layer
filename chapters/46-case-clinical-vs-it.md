@@ -61,20 +61,26 @@ Then Marcus takes a capture. He spends an hour in the accessioning area with a s
 
 At the next meeting, Marcus asks Owen and Dr. Marsh to read each other's memos out loud. It's a slightly awkward request, and it works anyway. Owen hears about the stat specimen for the first time. Dr. Marsh hears about the 14 lookups for the first time. The tone of the meeting changes within ten minutes, and the question changes from "whose rule wins?" to "what protects patients from both harms?"
 
-## Root cause and fix
+## Diagnosis and fix
 
-Neither Rule could be met as written without breaking the other. A compensating control (Chapter 39) that met both intents could. The first move was separating two problems that had been fused: individual accountability (who did what) and session security (an unattended screen) need different controls. With both Owen and Dr. Marsh in the room, they designed:
+Kestrel Ridge's policy, as written, couldn't coexist with the lab's workflow, and neither external Rule required that exact policy. A compensating control (Chapter 39) that met both intents could. The first move was separating two problems that had been fused: individual accountability (who did what) and session security (an unattended screen) need different controls. With both Owen and Dr. Marsh in the room, they designed:
 
 - **Badge-tap login.** Kestrel Ridge already uses proximity badges for doors. Tap-to-login on the accessioning stations lets staff switch users in about two seconds, with a PIN once per shift, and every lookup is tied to an individual.
 - **Lock on walk-away, not on a timer.** The session ends when the next person taps in, or after a longer inactivity period inside the physically secured area, instead of five minutes.
-- **The shared account is retired** for patient record access.
-- **Privacy monitoring** on the access logs, which now show individuals.
+- **Retiring the shared account** for patient record access.
+- **Privacy monitoring** on the access logs, once they show individuals.
 
-The longer inactivity period needed a policy exception. It was documented with the compensating controls, an owner, and a review date. Owen's director approved it, and Dr. Marsh co-signed the clinical justification. Funding for badge readers went through the CIO's office with the chief medical officer's support. Kestrel Ridge's privacy office confirmed the design met its accountability needs, and lab techs tested the badge workflow before rollout. Their feedback changed the reader placement on two stations.
+The design was the easy part, and none of it was Marcus's to approve or pay for. The policy, the budget, and the decision all belonged to Kestrel Ridge. Owen's director and Dr. Marsh backed it, the privacy office confirmed it met its accountability needs, and lab techs tested a demo unit, which moved the reader on two stations. Then the funding request for badge readers missed the capital cycle by three weeks. The full design went into next year's plan, with the chief medical officer as sponsor, and Kestrel Ridge put interim controls in place:
+
+- The shared account was restricted to accessioning lookups, so it can't open a full chart.
+- The privacy office reviews the shared account's access log daily.
+- Inside the badge-controlled room, the lock moved to 15 minutes, under a documented exception with an owner and an expiry date tied to the badge rollout.
+
+Marcus's job was to hand over a clean write-up, not to win. It went to Owen and Dr. Marsh together, with the stopwatch numbers attached. In Chapter 40's terms, Kestrel Ridge chose to absorb, with a date and a boundary.
 
 ## Verification
 
-The badge login went live on a quiet Sunday, with Marcus and Owen's team standing at the stations for the first two shifts. Average user switch time was under three seconds. The shared account was disabled at the end of the second day. At the next joint meeting, Dr. Marsh said she'd assumed IT would never accept anything other than the five-minute rule. Owen said he'd assumed the lab would never accept anything at all. They'd both been decoding the other with the wrong character set.
+Verification measures the interim, not the end state. After a month, the daily review had flagged two lookups worth asking about, both explained, and no stat specimen had waited on a locked screen. That isn't the result anyone wanted. It's a smaller risk, owned, with a date on the rest. At the last joint meeting before the budget cycle, Dr. Marsh said she'd assumed IT would never accept anything other than the five-minute rule. Owen said he'd assumed the lab would never accept anything at all. They'd both been decoding the other with the wrong character set.
 
 > **Not legal advice:** Whether a particular control satisfies a privacy statute or an accreditation standard is for the organization's privacy, compliance, and clinical quality teams to decide. This case shows how two obligations can be met together, not what either one requires.
 
@@ -86,4 +92,4 @@ The badge login went live on a quiet Sunday, with Marcus and Owen's team standin
 | 6, 7 | 8.4 | Utterance | Memos sent up the chain, never across it | Each side read the other's memo aloud |
 | 6, 7 | 10.6 | Prevailing reading | "Urgent" and "secure" decoded with different professional character sets | Each side defined its words |
 | 1, 2 | 10.7 | Purpose | Shared purpose never stated | "Protect patients from both harms" |
-| 3, 5 | 9.1, 10.5 | Allocation, Criterion | A control that couldn't work at the workstation | Badge-tap login, walk-away lock, documented exception |
+| 3, 5 | 9.1, 10.5 | Allocation, Criterion | A control that couldn't work at the workstation | Badge-tap design agreed; interim controls and a dated exception until it's funded |

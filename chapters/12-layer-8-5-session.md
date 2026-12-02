@@ -8,7 +8,7 @@ It hasn't happened, and the longer it doesn't, the bigger it gets in your head.
 
 Or think of the opposite: the conversation that happened too fast. Someone stopped you in the hallway with "Hey, we need to talk about your change from last night," and before you'd even put your coffee down, you were in a fight. Nobody agreed to have that conversation. It just started.
 
-Both of those are session failures. One never opened. The other opened without a handshake. And most hard conversations that go badly fail at this layer: not because of what's said, but because of how the conversation was opened, held, and closed.
+Both of those are session failures. One never opened. The other opened without a handshake. And a lot of hard conversations that go badly fail at this layer: not because of what's said, but because of how the conversation was opened, held, and closed.
 
 ## What lives at this layer
 
@@ -76,7 +76,7 @@ Follow-up conversations work the same way, if you kept the state. A short writte
 
 ### The five conflict modes
 
-Kenneth Thomas and Ralph Kilmann built the most widely used model of conflict styles. It describes behavior in conflict along two dimensions: **assertiveness** (how much you're trying to satisfy your own concerns) and **cooperativeness** (how much you're trying to satisfy the other person's). Those two dimensions give five modes (Thomas, 1976; Thomas & Kilmann, 1974):
+Building on Blake and Mouton's managerial grid (Blake & Mouton, 1964), Kenneth Thomas and Ralph Kilmann built the most widely used model of conflict styles. It describes behavior in conflict along two dimensions: **assertiveness** (how much you're trying to satisfy your own concerns) and **cooperativeness** (how much you're trying to satisfy the other person's). Those two dimensions give five modes (Thomas, 1976; Thomas & Kilmann, 1974):
 
 | Mode | Assertive | Cooperative | What it sounds like |
 |---|---|---|---|
@@ -96,7 +96,7 @@ The key idea in this model, and the one people most often miss: **every mode is 
 
 People do tend to have default modes, and those defaults connect back to the device profile. But defaults aren't destiny. The goal is to choose the mode on purpose.
 
-> **Evidence check:** The Thomas-Kilmann model is widely used and the two-dimension framework is reasonable and useful. The Thomas-Kilmann Instrument itself is a self-report questionnaire that forces choices between paired statements (Kilmann & Thomas, 1977), so it tells you how people see their own preferences, which isn't always how they behave. Use the five modes as a vocabulary for choosing behavior, not as a personality test.
+> **Evidence check (E2, E3):** The Thomas-Kilmann model is widely used and the two-dimension framework is reasonable and useful. The Thomas-Kilmann Instrument itself is a self-report questionnaire that forces choices between paired statements (Kilmann & Thomas, 1977), so it tells you how people see their own preferences, which isn't always how they behave. Use the five modes as a vocabulary for choosing behavior, not as a personality test.
 
 ### Task conflict and relationship conflict
 
@@ -110,9 +110,9 @@ Think of task traffic and relationship traffic as two VLANs. They should stay se
 
 ### How it starts predicts how it ends
 
-John Gottman's research found that the way a conflict discussion starts strongly predicts how it goes. He called a hostile, critical opening a **harsh startup**. In one study of newlyweds, how the first three minutes of a conflict discussion went predicted the couple's outcomes years later (Carrère & Gottman, 1999). The same work highlights **repair attempts**: small moves during conflict, like a bit of humor or "okay, let me try that again," that keep things from escalating (Gottman & Silver, 1999).
+John Gottman's research found that the way a conflict discussion starts predicts how it goes. He called a hostile, critical opening a **harsh startup**. In one study of 124 newlywed couples, the first three minutes of a conflict discussion predicted which ones divorced within six years (Carrère & Gottman, 1999), though the model wasn't tested on a fresh sample. The same work highlights **repair attempts**: small moves during conflict, like a bit of humor or "okay, let me try that again," that keep things from escalating (Gottman & Silver, 1999).
 
-Couples aren't coworkers, but the principle transfers cleanly: openings set the session parameters, and repair attempts are keepalives.
+Couples aren't coworkers, and this hasn't been tested at work, but it's a fair bet: openings set the session parameters, and repair attempts are keepalives.
 
 ### Practitioner frameworks
 
@@ -177,7 +177,7 @@ layer8# debug session negotiation
 
 - **Send keepalives.** Short, honest signals that you're still on the same side. "I know this is frustrating. I want us to sort it out."
 - **Keep the VLANs separate.** If it starts getting personal, name it and pull it back. "I think we're drifting from the design into how we feel about each other's teams. Can we stay on the design for now?"
-- **Use repair attempts.** "That came out wrong, let me try again" is one of the most powerful sentences in any conflict.
+- **Use repair attempts.** "That came out wrong, let me try again" is one of the most useful sentences in any conflict.
 - **Take the break if you need it.** That's a legitimate avoid, with a recovery timer (see 8.2).
 
 ### Close with a FIN
@@ -189,10 +189,10 @@ layer8# debug session negotiation
 
 ### If it doesn't work
 
-You planned the FIN and got a RST. "Whatever, do what you want," and they're gone. Now the session is half open, and you're not sure what was agreed.
+You planned the FIN and got a RST. "Whatever, do what you want," and they're gone. Now the session is torn down, and you're not sure what was agreed.
 
 - **Don't retransmit down the hallway.** Chasing someone mid-reset turns one RST into two.
-- **Write your own session ticket within a day.** "Since we ended quickly, here's where I think we landed: X. I'll do Y on Tuesday unless you tell me otherwise by Monday. If I've got it wrong, tell me what I missed." It records the state, sets a default, and leaves the door open, all without assigning blame.
+- **Write your own session ticket within a day.** "Since we ended quickly, here's where I think we landed: X. I'll do Y on Tuesday unless you tell me otherwise by Monday. If I've got it wrong, tell me what I missed." It records the state, sets a default, and leaves the door open, without blame.
 - **Reopen with a handshake, not a retry.** Propose a time and one line of agenda instead of walking back in with the same opening.
 - **If it ends in a RST every time,** add a session broker: a third person in the room whose only job is to summarize at the end. If the RSTs happen because nobody can actually say yes, the problem is decision rights (9.5, Chapter 20), and no closing technique will fix that.
 
@@ -202,7 +202,7 @@ You planned the FIN and got a RST. "Whatever, do what you want," and they're gon
 
 Kenji Sato, Halvorsen's security engineer, needs every network device moved to the new MFA-backed TACACS servers by the end of the quarter. It's an audit commitment. Priya Nair owns most of the devices.
 
-They've had three conversations about it. They all went the same way. Kenji brings it up at the end of an unrelated meeting, lists what's behind schedule, and asks when it'll be done. Priya, caught off guard, says "Soon, I'm working on it." Kenji says "Fine, just get it done," and leaves. Priya goes back to her desk feeling steamrolled, and the work slips behind her other projects because, honestly, every time she thinks about it, she thinks about those conversations.
+They've had three conversations about it, all the same. Kenji brings it up at the end of an unrelated meeting, lists what's behind schedule, and asks when it'll be done. Priya, caught off guard, says "Soon, I'm working on it." Kenji says "Fine, just get it done," and leaves. Priya goes back to her desk feeling steamrolled, and the work slips, because every time she thinks about it, she thinks about those conversations.
 
 **The wrong first guess:** Kenji thinks Priya doesn't take security seriously (8.7). Priya thinks Kenji doesn't respect her workload or her (8.3). Their manager's guess is that it's a priority problem and the fix is to escalate it.
 
@@ -217,9 +217,9 @@ They've had three conversations about it. They all went the same way. Kenji brin
 
 On Thursday, she names the mode: "I want to collaborate on this, not just get a deadline. I've got two other projects with hard dates, and I want to figure out a plan that actually works."
 
-That changes Kenji's posture. He explains the audit, which he'd never fully explained before. It turns out only the devices in scope for the payment systems audit actually have a quarter-end deadline. That's about a third of them. The rest can follow next quarter.
+That changes Kenji's posture. He explains the audit properly for the first time, and it turns out only the devices in scope for the payment systems audit, about a third, have a quarter-end deadline. The rest can follow next quarter.
 
-Halfway through, Priya says, "Honestly, the last few times we talked about this, I felt pretty steamrolled." Kenji is surprised and says he'd been feeling stonewalled. They both laugh a little. That's a repair attempt, and it works: the VLANs separate again.
+Halfway through, Priya says, "Honestly, the last few times we talked about this, I felt pretty steamrolled." Kenji says he'd been feeling stonewalled, and they both laugh a little. That's a repair attempt, and it works: the VLANs separate again.
 
 They close with a FIN. Priya summarizes: in-scope devices done in six weeks, Kenji's team handles the TACACS server-side testing, and they meet for 15 minutes every other Friday. She sends it as a short message afterward.
 
@@ -229,7 +229,7 @@ They close with a FIN. Priya summarizes: in-scope devices done in six weeks, Ken
 
 ## Key takeaways
 
-- Hard conversations fail at 8.5 more often than anywhere else: no handshake, mismatched modes, no clean close.
+- Many hard conversations fail at 8.5: no handshake, mismatched modes, no clean close.
 - Ask for the conversation. Name the topic. Start soft.
 - All five Thomas-Kilmann modes are useful. The problem is defaulting to one regardless of the situation. Choose on purpose.
 - Keep task conflict and relationship conflict on separate VLANs. Disagreeing about the work is fine. Letting it leak into the relationship isn't.

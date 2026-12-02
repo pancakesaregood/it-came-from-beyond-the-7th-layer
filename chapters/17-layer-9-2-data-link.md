@@ -42,7 +42,7 @@ Teams work the same way. Inside a team, information spreads almost for free: the
 
 Here's a fault every OSPF engineer has met at least once. Two routers see each other's hellos. They reach 2-WAY. They start exchanging database descriptions to build a full adjacency, and then they get stuck. `show ip ospf neighbor` shows the neighbor sitting in EXSTART or EXCHANGE, retrying, never reaching FULL. No routes ever get exchanged.
 
-The usual cause is an MTU mismatch. One side sends database description packets sized for its MTU, the other side won't accept packets that big, and the exchange can never finish. Everything else is configured correctly. The routers are perfectly willing. They just have different ideas about how big a frame is allowed to be.
+The usual cause is an MTU mismatch. Each side's database description packets announce its interface MTU, a router refuses a neighbor claiming a bigger MTU than its own, and the exchange can never finish. Everything else is configured correctly. The routers are perfectly willing. They just have different ideas about how big a frame is allowed to be.
 
 That's the ticket at the top of this chapter. Systems and network can see each other. They're in the same meetings, they're friendly enough, they even report to the same manager now. But every handoff gets stuck partway, because each team has a different definition of a complete request. The exchange retries, and retries, and never reaches FULL.
 
@@ -66,11 +66,11 @@ Dual reporting lines work like that. Someone with a solid line to one manager an
 
 ### Conway's Law
 
-In 1968, Melvin Conway argued that any organization that designs a system will produce a design whose structure copies the organization's communication structure (Conway, 1968). If three teams build a compiler, you get a three-pass compiler.
+In 1968, Melvin Conway argued that any organization that designs a system will produce a design whose structure copies the organization's communication structure (Conway, 1968). His own example: five people built a COBOL compiler with five phases, and three built an ALGOL compiler with three.
 
 Researchers have tested this as the **mirroring hypothesis**. A study comparing pairs of similar software products found that products built by loosely coupled organizations, like distributed open-source communities, tended to be more modular than products built by tightly coupled commercial teams (MacCormack et al., 2012). A later review found support for mirroring in most of the studies it looked at, with some interesting exceptions (Colfer & Baldwin, 2016).
 
-For 9.2, the conflict version is the useful one: **teams fight along the seams of the org chart.** The friction concentrates exactly where one team's work meets another's. If you want to know where the next fight will be, look at where the handoffs are.
+For 9.2, here's my extension, not Conway's: **teams tend to fight along the seams of the org chart.** The friction concentrates exactly where one team's work meets another's. If you want to know where the next fight will be, look at where the handoffs are.
 
 ### Types of interdependence
 
@@ -98,9 +98,9 @@ They also talk about a team's **API**: what the team offers, how to request it, 
 
 ### Handoffs lose information
 
-Mary and Tom Poppendieck, writing about lean software development, listed handoffs as a major source of waste, because every handoff loses some of the knowledge that the sending team had and never wrote down (Poppendieck & Poppendieck, 2003). The receiving team gets the request, not the context.
+Mary and Tom Poppendieck, writing about lean software development, described handoffs as a source of waste, because every handoff loses some of the knowledge that the sending team had and never wrote down (Poppendieck & Poppendieck, 2003). The receiving team gets the request, not the context.
 
-> **Evidence check:** Conway's Law and the mirroring hypothesis have decent empirical support, with known exceptions. Thompson's interdependence types are a classic, widely used framework. Team Topologies is a practitioner framework: built from experience rather than controlled studies, widely adopted, and consistent with the research above.
+> **Evidence check (E2, E3, E4):** Conway's Law and the mirroring hypothesis have decent empirical support, with known exceptions, notably open-source projects. Reading it as a map of where conflict collects is my extension. Thompson's interdependence types are a classic, widely used framework. Team Topologies is a practitioner framework: built from experience rather than controlled studies, widely adopted, and consistent with the research above.
 
 ## In the packet
 
@@ -147,7 +147,7 @@ layer9# diff handoff-spec <team-a> <team-b>
 
 ### What you can do
 
-**Write your team's API.** One page: what your team provides, how to ask for it, what information you need in a request, and how long it usually takes. You don't need permission. Once it exists, point people to it. It's the single most effective fix at this layer.
+**Write your team's API.** One page: what your team provides, how to ask for it, what information you need in a request, and how long it usually takes. You don't need permission, and once it exists, point people to it. In my experience, it's the most effective fix at this layer.
 
 **Agree on "ready" with each neighbor.** For your busiest handoffs, sit down with the other team and agree on what a complete handoff contains. Then turn it into a ticket template with required fields. You're matching the MTU.
 
@@ -173,7 +173,7 @@ layer9# diff handoff-spec <team-a> <team-b>
 
 When Linda consolidated network, systems, and helpdesk under Dana, part of the pitch was ending the server build fights. One manager, one team, no more "network vs systems." Dana believed it.
 
-Six months later, server builds for the Northway integration are bouncing worse than ever. A typical ticket goes back and forth four times before anyone touches a switch. The systems engineers think the network team is hiding behind process. Marcus thinks the systems team sends half-finished requests and expects the network team to guess the rest. Grace defends her engineers. Marcus defends his.
+Six months later, server builds for the Northway integration are bouncing worse than ever. A typical ticket goes back and forth four times before anyone touches a switch. The systems engineers think the network team is hiding behind process. Marcus thinks the systems team sends half-finished requests and expects the network team to guess the rest.
 
 **The wrong first guess:** Dana reads it as residual friction between Marcus and Grace, the old rivalry from before the consolidation. She's planning a team-building session. More hellos.
 
@@ -185,7 +185,7 @@ The systems list: server name, location, VLAN, "needs network." That's what they
 
 The network list: server name, rack and U position, number of NICs, speed, bonded or not, LACP mode, VLANs per NIC, IP addressing, whether it needs anything at the firewall, and the target date.
 
-Neither list is unreasonable. They just don't match. It's an MTU mismatch, and it's been there for years. For most of that time, it was hidden by Derek, the network engineer who left in year one (his legacy turns up at 8.3, Chapter 10). He used to walk over to the server room and work out the missing details himself. He was running `mtu-ignore`, and when he left, the mismatch surfaced.
+Neither list is unreasonable. They just don't match: an MTU mismatch that's been there for years. For most of that time, it was hidden by Derek, the network engineer who left in year one (his legacy turns up at 8.3, Chapter 10). He used to walk over to the server room and work out the missing details himself. He was running `mtu-ignore`, and when he left, the mismatch surfaced.
 
 **The fix:** Priya and Ana turn the network list into a ticket template with required fields, and add a short "why we need this" note under each one, so the systems team understands what the fields are for. They agree a turnaround: network responds within two business days of a complete request.
 
@@ -193,7 +193,7 @@ For the bigger builds, the ones where the design isn't settled yet, they agree s
 
 **What gets escalated:** Dana makes the template mandatory, and gets the ticketing admin to enforce the required fields. Priya and Ana couldn't do that themselves.
 
-**Verification:** Over the next two months, Priya tracks the bounce rate. It drops from an average of four reassignments per server build to under one. Dana cancels the team-building session. Marcus and Grace never did have the conversation she'd planned for them, and they didn't need it.
+**Verification:** Over the next two months, Priya tracks the bounce rate. It drops from an average of four reassignments per server build to under one. Dana cancels the team-building session. Marcus and Grace never had the conversation she'd planned for them, and didn't need it.
 
 ## Key takeaways
 

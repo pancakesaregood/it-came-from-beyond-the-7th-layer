@@ -36,7 +36,7 @@ Three related terms get mixed up constantly, so let's separate them:
 
 Every Wi-Fi radio has to know where it is.
 
-The same 802.11 hardware is allowed to use different channels and transmit at different power levels depending on the country. In the 2.4 GHz band, North American deployments typically use channels 1 through 11, while much of the rest of the world also allows channels 12 and 13. In the 5 GHz band, some channels require dynamic frequency selection (DFS), so the radio has to listen for radar and move off the channel if it detects any, and the specific rules vary by region. That's why every enterprise access point has a country code, and why 802.11d exists: so an access point can advertise its regulatory domain and clients can adjust to match.
+The same 802.11 hardware may use different channels and power levels depending on the country. In the 2.4 GHz band, North American deployments typically use channels 1 through 11, while much of the rest of the world also allows channels 12 and 13. In the 5 GHz band, some channels require dynamic frequency selection (DFS): the radio listens for radar and moves off the channel if it hears any, under rules that vary by region. That's why every enterprise access point has a country code, and why 802.11d exists: so an access point can advertise its regulatory domain and clients can adjust to match.
 
 An access point with the wrong country code might work perfectly. Clients associate, traffic flows, and nobody complains. It's still out of compliance, because the rules it's following belong to somewhere else.
 
@@ -63,7 +63,7 @@ Laws have rules about their own reach. The GDPR is the most-discussed example. U
 
 The European Data Protection Board has published detailed guidance on how it reads these tests (EDPB, Guidelines 3/2018). The practical point for IT people: being outside the EU doesn't settle whether the GDPR applies. Halvorsen Europe B.V., established in the Netherlands, is clearly in. Whether Halvorsen's Canadian operations are in depends on what they do and for whom, which is exactly the kind of question that goes to legal.
 
-Canadian and US laws have their own scope rules, and they work differently. Canada's federal private-sector privacy law, PIPEDA, applies to organizations' commercial activities, while provinces have their own laws for their public sectors, and some provinces have their own private-sector or health laws. Ontario's PHIPA, for example, covers personal health information held by health information custodians and the agents acting for them. In the US, HIPAA's rules apply to covered entities (most health plans, health care clearinghouses, and providers that conduct certain transactions electronically) and to their business associates.
+Canadian and US laws have their own scope rules, and they work differently. Canada's federal private-sector privacy law, PIPEDA, applies to organizations' commercial activities, while provinces have their own laws for their public sectors, and where a province has a substantially similar private-sector or health law (Quebec, BC, and Alberta, or health laws such as Ontario's PHIPA, among others), that law generally applies instead within the province, though PIPEDA still applies when information crosses a provincial or national border. Ontario's PHIPA, for example, covers personal health information held by health information custodians and the agents acting for them. In the US, HIPAA's rules apply to covered entities (most health plans, health care clearinghouses, and providers that conduct certain transactions electronically) and to their business associates.
 
 None of those scope rules is about geography alone. They're about who you are, what you do, and for whom. That's why 10.1 and 10.2 sit next to each other.
 
@@ -78,27 +78,27 @@ Two things make this a 10.1 issue:
 
 > **Regulatory snapshot (as of 2026):**
 > - The European Commission adopted an adequacy decision for the **EU-US Data Privacy Framework** in July 2023. It applies to US organizations that self-certify under the framework. In September 2025, the EU General Court dismissed a challenge to it (Case T-553/23, *Latombe v Commission*). An appeal to the Court of Justice (Case C-703/25 P) was pending as of late 2026, and the decision remains in force while it's heard.
-> - The Commission's adequacy decision for **Canada** covers organizations subject to PIPEDA (Decision 2002/2/EC). The Commission's first review, published in January 2024, concluded that Canada continues to provide adequate protection for those organizations.
+> - The Commission's adequacy decision for **Canada** covers organizations subject to PIPEDA (Decision 2002/2/EC). The Commission's first review, published in January 2024, concluded that Canada continues to provide adequate protection for those organizations. A bill to replace PIPEDA's privacy rules (Bill C-36) was introduced in June 2026 and, as of December 2026, was still at second reading in the House of Commons.
 >
 > Transfer rules are an area where the status really does change. Check with your privacy team before relying on any of this.
 
-Canada's approach is different. PIPEDA doesn't generally prohibit sending personal information outside Canada. Instead, it makes the organization accountable for information it transfers to a third party for processing, and expects it to use contracts or other means to ensure a comparable level of protection (PIPEDA, Sch. 1, principle 4.1.3). The Office of the Privacy Commissioner of Canada has published guidance on cross-border processing that says organizations should be transparent about it (OPC, 2009).
+Canada's approach is different. PIPEDA doesn't generally prohibit sending personal information outside Canada. Instead, it makes the organization accountable for information it transfers to a third party for processing, and expects it to use contracts or other means to ensure a comparable level of protection (PIPEDA, Sch. 1, principle 4.1.3). The Office of the Privacy Commissioner of Canada has published guidance on cross-border processing that says organizations should be transparent about it (OPC, 2009). Quebec is stricter: since September 2023, its private-sector law requires a privacy impact assessment before personal information leaves Quebec, even for another province.
 
 ### Localization rules
 
 True localization requirements, where data legally must stay in a particular place, are narrower than most people think, and they're often specific to certain sectors or to the public sector. In Canada, some provinces have had residency rules for public bodies' personal information, and they haven't all stayed the same: British Columbia, for example, removed most of its public-sector residency requirement in November 2021 and moved the rules for disclosures outside Canada into regulations.
 
-Just as often, a localization requirement comes from a **contract**, not a statute. A hospital, a government department, or a customer requires residency as a condition of doing business. That's still a real requirement, but it's a different row in the rule-source table, with a different exception owner. (Case study 18 is built around exactly this.)
+Just as often, a localization requirement comes from a **contract**, not a statute. A hospital, a government department, or a customer requires residency as a condition of doing business. That's still a real requirement, but it's a different row in the rule-source table, with a different exception owner.
 
 ### Control and reach
 
-The third trigger, control, is where things get contested. The US CLOUD Act (2018) clarified that US providers can be required to disclose data in their possession, custody, or control regardless of where it's stored, and it created a framework for agreements between the US and other countries on cross-border data requests.
+The third trigger, control, is where things get contested. The US CLOUD Act (2018) clarified that providers subject to US jurisdiction can be required to disclose data in their possession, custody, or control regardless of where it's stored, and it created a framework for agreements between the US and other countries on cross-border data requests.
 
 Views on this differ. Some privacy advocates and some regulators outside the US have raised concerns that this kind of reach can conflict with local privacy laws and with residency commitments. Supporters point to the law's mechanisms for challenging requests that conflict with foreign law, and argue that law enforcement needs a workable way to obtain evidence held by global providers. You don't need to settle that debate to do your job. You just need to know that "where is it stored?" and "who can be compelled to produce it?" are different questions, and that the second one depends on who controls the data and their legal obligations.
 
 > **Not legal advice:** Whether any of these laws applies to your organization, whether a particular transfer is permitted, and whether a provider's legal obligations create a risk for your data are questions for your privacy and legal teams.
 
-> **Evidence check:** This section relies on primary legal texts and official guidance, which describe the rules but not how every regulator or court will apply them in every case. Where those sources have been challenged or revised, the snapshot says so.
+> **Evidence check (E1, E3):** This section relies on primary legal texts and official guidance, which describe the rules but not how every regulator or court will apply them in every case. Where those sources have been challenged or revised, the snapshot says so.
 
 ## In the packet
 
@@ -166,9 +166,9 @@ layer10# traceroute <dataset>
 
 Back to Marcus and the support logs.
 
-**The wrong first guess:** Marcus's first instinct is to block the traffic. Data is leaving the country, the vendor promised it wouldn't, so cut it off. His second instinct is to email the vendor's account manager and Ray Dufresne at Corvid, who brought the vendor in, and tell them they've broken the contract.
+**The wrong first guess:** Marcus's first instinct is to block the traffic. Data is leaving the country, the vendor promised it wouldn't, so cut it off. His second is to email the vendor and Ray Dufresne at Corvid, who brought the vendor in, and accuse them of breaking the contract.
 
-Both instincts skip steps. Blocking the traffic would break the platform's support integration, which the vendor uses to respond to outages, and it would destroy evidence privacy might need. And Marcus doesn't actually know what the contract says. He knows what slide six said.
+Both instincts skip steps. Blocking the traffic would break the platform's support integration, which the vendor uses to respond to outages, and it would destroy evidence privacy might need. And Marcus doesn't know what the contract says, only what slide six said.
 
 **`show data-location` and `traceroute <dataset>`:** Instead, Marcus spends an afternoon mapping the underlay. Using flow logs and the platform's own configuration, he finds:
 
@@ -179,17 +179,17 @@ Both instincts skip steps. Blocking the traffic would break the platform's suppo
 
 He writes it up as a one-page data-flow map, with the evidence attached.
 
-**`show regulatory-domain`:** Marcus takes the map to Nadia Rahman. Nadia's first question is about the contracts. The law comes second. She pulls three documents: Halvorsen's agreement with the platform vendor, Kestrel Ridge's agreement with Halvorsen, and the vendor's list of sub-processors.
+**`show regulatory-domain`:** Marcus takes the map to Nadia Rahman. Her first question is about the contracts, not the law. She pulls three documents: Halvorsen's agreement with the platform vendor, Kestrel Ridge's agreement with Halvorsen, and the vendor's list of sub-processors.
 
 The vendor's agreement does say data is stored in Canada. It also says support may be provided from the listed locations, and the sub-processor list includes the ticketing system. Kestrel Ridge's agreement with Halvorsen is stricter. It requires that patient information be stored **and accessed** only in Canada unless Kestrel Ridge approves otherwise. Halvorsen signed something stricter with its customer than it got from its vendor.
 
 **The fix:**
 
-- **What Marcus controls:** He works with the vendor's technical team to turn on log redaction for patient identifiers and barcodes before logs are attached to tickets. The vendor already supports it. Nobody had turned it on.
+- **What Marcus controls:** He has the vendor turn on log redaction for patient identifiers and barcodes before logs reach tickets. The feature already existed. Nobody had turned it on.
 - **What gets escalated:** Nadia treats the discovery as a potential privacy incident and runs it through Halvorsen's incident process, including the question of whether Kestrel Ridge needs to be notified under the contract. That decision is hers and legal's, not Marcus's. She also escalates the contract gap to Linda Park: the vendor agreement allows something the customer agreement doesn't.
 - **Who they bring in:** Halvorsen's legal counsel reviews the contracts. Procurement opens a conversation with the vendor about Canada-only support for this customer, which the vendor offers as a paid tier. Owen Tremblay at Kestrel Ridge is informed through the channel the contract specifies.
 
-**Verification:** Marcus reruns the traffic capture after redaction is enabled and confirms that the ticket attachments no longer contain identifiers. Remote support sessions are routed through a Canada-only support pool once the new tier is in place. The data-flow map goes into the platform's documentation, with an owner and a review date, so the next change gets compared against it.
+**Verification:** Marcus reruns the capture and confirms ticket attachments no longer contain identifiers. Remote support sessions are routed through a Canada-only support pool once the new tier is in place. The data-flow map goes into the platform's documentation, with an owner and a review date, so the next change gets compared against it.
 
 Slide six wasn't wrong. It just described the overlay.
 

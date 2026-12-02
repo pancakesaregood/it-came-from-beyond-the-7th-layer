@@ -12,7 +12,7 @@ None of them is always right. The skill is choosing the one that fits the sympto
 
 **Above Layer 7:** start at the .1 sublayer of whichever layer you suspect. At Layer 8, that's body state and medium: is anyone exhausted, hungry, or arguing over chat? At Layer 9, it's capacity: does the team actually have the people and time? At Layer 10, it's applicability: does this rule even apply to this data in this jurisdiction?
 
-**When to use it:** symptoms are vague or scattered ("everything's tense lately"), several things seem wrong at once, it's during or right after an incident, or you don't have much information yet. Bottom-up checks the cheap, common causes first, and a huge fraction of friction lives at the .1 and .2 sublayers. Its weakness is speed: if the problem really is a values conflict at 8.7, you'll spend a while confirming everyone slept.
+**When to use it:** symptoms are vague or scattered ("everything's tense lately"), several things seem wrong at once, it's during or right after an incident, or you don't have much information yet. Bottom-up checks the cheap, common causes first, and in my experience a lot of friction lives at the .1 and .2 sublayers. Its weakness is speed: if the problem really is a values conflict at 8.7, you'll spend a while confirming everyone slept.
 
 ## Top-down
 
@@ -69,14 +69,14 @@ For each, Grace keeps going to the purpose. Disk encryption protects patient dat
 
 ### Payload or header?
 
-Decapsulation leads to the question that ends most cross-layer arguments: **is this conflict about the payload, or about a header?** If people agree about the payload once they see it, and the fight was over tone, source, priority, or scope added at one hop, then fixing the header ends it. If they really do disagree about the payload, it's a real disagreement, and it gets solved at the layer where the payload lives. And if solving the stated payload wouldn't end it, look for a tunnel (Chapter 34).
+Decapsulation leads to the question that settles many cross-layer arguments: **is this conflict about the payload, or about a header?** If people agree about the payload once they see it, and the fight was over tone, source, priority, or scope added at one hop, then fixing the header ends it. If they really do disagree about the payload, it's a real disagreement, and it gets solved at the layer where the payload lives. And if solving the stated payload wouldn't end it, look for a tunnel (Chapter 34).
 
 ## Choosing
 
 | If you see... | Start with | Because |
 |---|---|---|
 | Vague tension, lots of small problems | Bottom-up | Scattered symptoms usually mean a low-layer cause |
-| It's during or after a long incident | Bottom-up | 8.1 and 8.2 are almost certainly involved |
+| It's during or after a long incident | Bottom-up | 8.1 and 8.2 are likely involved |
 | A clear disagreement about a decision, in a healthy relationship | Top-down | The substance is the likely fault |
 | You honestly don't know | Divide and conquer | One test halves the search |
 | A sharp Message, a Directive "from above," or "compliance says" | Decapsulation | The fault may be a header, not the payload |
@@ -127,5 +127,5 @@ stack# decap <pdu>
 
 - Bottom-up fits vague or scattered symptoms and anything during or after an incident. Top-down fits clear disagreements in healthy relationships. Divide and conquer fits when you're not sure.
 - When a problem crosses layers, decapsulate: strip the outer header first, then find out whether there's a Rule inside, then find its purpose.
-- Ask whether the conflict is about the payload or a header. Most cross-layer fights are about headers.
+- Ask whether the conflict is about the payload or a header. In my experience, most cross-layer fights turn out to be about headers.
 - The most common mistake is a real fix at the wrong layer.

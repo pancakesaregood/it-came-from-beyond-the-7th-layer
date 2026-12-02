@@ -16,6 +16,8 @@ Terms from the whole book, with the chapter where each one is covered. Psycholog
 
 **Rule-source table.** A classification of any rule by its source (statute, regulation, guidance, contract, standard, internal policy, procedure, habit), which decides who can change it (Ch. 23).
 
+**Layer hypothesis.** A testable guess about which layer a fault lives at, replacing a judgment about someone's character. Keep two or three alive, with a confidence and a result that would prove each wrong (Ch. 35).
+
 **Swap test.** If you swapped the people and the conflict would carry on, it isn't a Layer 8 problem (Ch. 15).
 
 **PDU.** The unit a layer handles. Above OSI: the Rule, the Directive, and the Message (Ch. 5).
@@ -42,7 +44,9 @@ Terms from the whole book, with the chapter where each one is covered. Psycholog
 
 **DSCP.** A PDU's stated priority, always distinguished from its resourced priority (Ch. 6, 34).
 
-**Hop limit.** How many times a PDU has been retold (Ch. 33).
+**Hop limit.** How many times a PDU has been retold. A real hop limit counts down to zero; this one counts up (Ch. 33).
+
+**Seq and Trace ID.** The order a Directive's parts arrived in, and the identifier that ties a ticket back to the Rule behind it (Ch. 19, 33).
 
 **Cache TTL.** How long receivers keep acting on a PDU (Ch. 20, 34).
 

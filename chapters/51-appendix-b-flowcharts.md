@@ -2,7 +2,7 @@
 
 *Flowcharts*
 
-Four charts. The first is triage: whether this is something to troubleshoot at all, whether it's yours, and roughly which layer it lives at. The second is the method itself. The third walks Layer 9 from the bottom up, and the fourth is for "we can't do that because compliance." If you're in the middle of something heated, the first chart is the one that matters.
+Three charts and a table. The first is triage: whether this is something to troubleshoot at all, whether it's yours, and roughly which layer it lives at. The second is the method itself. The third, a table, walks Layer 9 from the bottom up, and the fourth is for "we can't do that because compliance." If you're in the middle of something heated, the first chart is the one that matters.
 
 ## Chart 1: Triage
 
@@ -20,6 +20,8 @@ flowchart TD
     Need -- Yes --> Swap{{Survives new people?}}
     Swap -- No --> L8[Start at Layer 8]
     Swap -- Yes --> PDU{{Rule inside?}}
+    Swap -- Partly --> Both[Split it: work each part at its layer]
+    Both --> Next
     PDU -- No --> L9[Start at Layer 9]
     PDU -- Yes --> L10[Start at the rule source]
     L8 --> Next([Chart 2])
@@ -43,8 +45,8 @@ flowchart TD
     G --> J[7. Fix at each layer that broke]
     H --> J
     I --> J
-    J --> V{{Held?}}
-    V -- Yes --> K([8. Verify end to end, then copy run start])
+    J --> K[8. Verify end to end] --> V{{Held?}}
+    V -- Yes --> Save([copy run start])
     V -- No --> R{{Tried enough?}}
     R -- No --> E
     R -- Yes --> T[Absorb, escalate, or exit]

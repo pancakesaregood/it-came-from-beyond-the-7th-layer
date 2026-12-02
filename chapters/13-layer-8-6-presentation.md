@@ -35,7 +35,7 @@ This is the single most useful idea at this layer. **A message can arrive perfec
 
 ### Four header fields
 
-Friedemann Schulz von Thun, a German communication psychologist, described every message as carrying four things at once. His book has never been translated into English, but the model, sometimes called the "four ears," is widely taught in German-speaking workplaces (Schulz von Thun, 1981):
+Friedemann Schulz von Thun, a German communication psychologist, described every message as carrying four things at once. His book isn't readily available in English, but the model, sometimes called the "four ears," is widely taught in German-speaking workplaces (Schulz von Thun, 1981):
 
 | Field | What it carries | Example: "The build server's down again." |
 |---|---|---|
@@ -46,7 +46,7 @@ Friedemann Schulz von Thun, a German communication psychologist, described every
 
 Think of these as four header fields on every message. The sender may only mean to fill in one or two. The receiver decodes all four anyway, and different people listen hardest to different fields.
 
-Under stress, most people decode the **relationship** field loudest. "The build server's down again" was meant as a fact, and it gets received as "you're incompetent."
+Under stress, it's easy to decode the **relationship** field loudest. "The build server's down again" was meant as a fact, and it gets received as "you're incompetent."
 
 **What this predicts:** when a message lands badly, ask which field you decoded. Often the sender filled in the factual field and you read a relationship field they left blank.
 
@@ -76,11 +76,11 @@ People's threat detection works the same way. If you've been burned before, by a
 
 The most important bias at this layer has a grand name. The **fundamental attribution error** is our tendency to explain other people's behavior by their character while underweighting the situation they're in (Ross, 1977).
 
-When someone else misses a deadline, we tend to think "they're unreliable." When we miss one, we think "it was a crazy week." Same event, different explanation, depending on whose it is.
+When someone else misses a deadline, it's easy to think "they're unreliable" and forget whatever week they're having.
 
 In conflict, this does enormous damage. It turns every fault into a character flaw. "He didn't reply" becomes "he doesn't respect me," when the situation (he's in back-to-back meetings, his kid is sick, he didn't see it) would explain it just as well.
 
-> **Evidence check:** The fundamental attribution error is one of the best-known findings in social psychology. A related idea, that people explain *their own* behavior situationally and *others'* dispositionally (the "actor-observer asymmetry"), turned out to be much weaker than once believed when it was tested across many studies (Malle, 2006). The safest version of the claim is the core one: when you explain someone else's behavior, you probably underweight their situation.
+> **Evidence check (E1, E5):** The fundamental attribution error is one of the best-known findings in social psychology. A related idea, that people explain *their own* behavior situationally and *others'* dispositionally (the "actor-observer asymmetry"), turned out to be much weaker than once believed when it was tested across many studies (Malle, 2006). The safest version of the claim is the core one: when you explain someone else's behavior, you probably underweight their situation.
 
 ### Naive realism: my decoder is the reference implementation
 
@@ -100,7 +100,7 @@ A few more biases show up constantly in IT conflict:
 
 ### Noise
 
-Shannon and Weaver's model of communication included a **noise** source between sender and receiver (Shannon & Weaver, 1949). In their model, noise is physical interference. At 8.6, the noise is mostly inside the receiver: assumptions, history, mood. And unlike line noise, it doesn't look like noise from the inside. It looks like what the message obviously meant.
+Shannon and Weaver's model of communication included a **noise** source between sender and receiver (Shannon & Weaver, 1949). In Shannon's math, noise is physical interference, though Weaver already suggested a second kind, semantic noise. At 8.6, the noise is mostly inside the receiver: assumptions, history, mood. And unlike line noise, it doesn't look like noise from the inside. It looks like what the message obviously meant.
 
 ## In the packet
 
@@ -140,7 +140,7 @@ layer8# debug decode <message>
 layer8# show alerts false-positive
 ! Does this match a signature from a past bad experience?
 ! What situation might the sender be in that would explain this?
-! Am I explaining their behavior with their character and mine with my situation?
+! Am I explaining their behavior with their character and skipping their situation?
 ```
 
 ## Fixes
@@ -194,7 +194,7 @@ Grace Okafor reviews it the next morning. Her entire comment is:
 
 > "This won't work."
 
-Sam reads it four times. He decodes it as: *You're a helpdesk tech, you shouldn't be writing scripts, and this was a waste of my time.* He closes the ticket himself, deletes the script from the shared drive, and tells Tomás it "wasn't really needed anyway."
+Sam reads it four times and decodes it as: *You're a helpdesk tech, you shouldn't be writing scripts, and this was a waste of my time.* He closes the ticket himself, deletes the script from the shared drive, and tells Tomás it "wasn't really needed anyway."
 
 **The wrong first guess:** If Sam tells the story to the rest of the helpdesk, they'll hear that Grace is dismissive and cold to junior people (a character judgment). If someone tells Grace that Sam got upset, she might conclude he's too sensitive for IT (another one). Both are fundamental attribution errors, and both would get written into the 8.3 routing tables on each side.
 
@@ -203,7 +203,7 @@ Sam reads it four times. He decodes it as: *You're a helpdesk tech, you shouldn'
 - **`show ip nat translations`:** The words were "This won't work." That's it. Sam had translated them into a statement about his competence, his role, and his worth. None of that was in the message.
 - **`debug decode`:** Which field did Sam react to? Relationship, entirely. Which field did Grace probably fill in? Factual. Tomás asks for three alternative readings. Sam manages two: "Maybe something specific is broken" and "Maybe she was in a hurry."
 - **`show alerts false-positive`:** Sam admits he's been nervous since starting that the "real" IT people think the helpdesk is beneath them. That's a sensitive signature, and Grace's message matched it.
-- **The other end:** Grace reviews about 30 change requests a day. Her encoding is literal and short, and her team is used to it. She's not trying to be warm or cold. She's describing the code.
+- **The other end:** Grace reviews about 30 change requests a day. Her encoding is literal and short, and her team is used to it. She isn't being warm or cold. She's describing the code.
 
 **The fix:** Tomás suggests Sam ask about the encoding. Sam reopens the ticket and writes:
 
@@ -215,14 +215,14 @@ Grace replies within the hour:
 
 Sam rewrites it to use the API. It runs in production two weeks later.
 
-There's a second fix, on Grace's end. When Tomás mentions (with Sam's permission) how close the script came to being deleted, Grace is surprised. She hadn't thought about how her comments read to someone outside her team. She starts adding one line of context to reviews for people from other teams: what's wrong, and whether it's fixable. It's a Content-Type header, and it costs her ten seconds a review.
+There's a second fix, on Grace's end. When Tomás mentions (with Sam's permission) how close the script came to being deleted, Grace is surprised, and starts adding one line of context to reviews for people from other teams: what's wrong, and whether it's fixable. It's a Content-Type header, and it costs her ten seconds a review.
 
 **Verification:** Sam submits two more scripts that year. Neither one gets deleted.
 
 ## Key takeaways
 
 - A message can arrive intact and still be decoded wrong. Check the decoder before you blame the encoder.
-- Every message carries four fields: fact, self-revelation, relationship, and appeal. Under stress, people decode the relationship field loudest, even when the sender left it blank.
+- Every message carries four fields: fact, self-revelation, relationship, and appeal. Under stress, the relationship field tends to get decoded loudest, even when the sender left it blank.
 - We explain other people's behavior with their character and underweight their situation. Flip the attribution: what situation would make you do the same thing?
 - Everyone thinks their own decoder is the reference implementation. It isn't, and neither is theirs.
 - When it matters, declare your encoding, and when you're unsure, ask about theirs.

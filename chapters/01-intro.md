@@ -80,7 +80,7 @@ Think about what a good troubleshooter already does on a bad day:
 
 Every one of those transfers. What's been missing isn't the skill. It's the map.
 
-We do have a few habits that work against us. We like to fix things fast, and sometimes a person needs to be heard before they can hear a fix. We treat emotion as noise, when how someone feels is often the most important signal on the wire. We treat power as slightly dirty, so we don't look at it, and then we're surprised when a decision gets made somewhere we didn't expect. And we believe the best technical argument wins, when it often loses to an argument that was better routed. Every one of those is a troubleshooting error, not a personality flaw, and troubleshooting errors are fixable.
+We do have a few habits that work against us. We like to fix things fast, and sometimes a person needs to be heard before they can hear a fix. We treat emotion as noise, when how someone feels is often the most important signal on the wire. We treat power as slightly dirty, so we don't look at it, and then we're surprised when a decision gets made somewhere we didn't expect. And we believe the best technical argument wins, when it often loses to an argument that was better routed. Each is a troubleshooting error, not a personality flaw, and troubleshooting errors are fixable.
 
 > **Field note:** My worst bridge call wasn't one where I was wrong. It was one where I was right. We'd had intermittent drops for two days, and the systems team was sure it was the network. I was sure it wasn't. On day three, I got a packet capture that proved it: their server was resetting the sessions. I posted it in the team channel with the message "As I said yesterday." The capture was correct. The systems lead dropped off the call, stopped answering my messages for a week, and found three reasons to reject my next change request. I won the argument and lost a month. The technical fault was on their end. The Layer 8 fault was entirely on mine.
 
@@ -94,7 +94,7 @@ We do have a few habits that work against us. We like to fix things fast, and so
 
 **It's a set of worked examples.** Each sublayer has a scenario, and eight cases near the end follow a single conflict through every layer it touches, including the wrong first guess.
 
-**It's built on real research,** from personality and emotion science to organizational behavior to how rules are made and audited. I'll tell you how strong the evidence is for each idea, because some of the frameworks you've been handed are well supported and some are mostly slideware.
+**It's built on real research,** from personality and emotion science to organizational behavior to how rules are made and audited. I'll tell you how strong the evidence is for the main ideas, because some of the frameworks you've been handed are well supported and some are mostly slideware.
 
 And here's what it isn't:
 
@@ -119,7 +119,7 @@ stack# show layer
 ! Is there a Directive inside this Message? A Rule inside the Directive?
 ```
 
-**Fix and verify.** You'll fix at the layer of the fault, which is the most common thing people get wrong, and you'll check that the fix held instead of assuming that because the shouting stopped, the problem is solved.
+**Fix and verify.** You'll fix at the layers where the fault lives, which is the most common thing people get wrong, and you'll check that the fix held instead of assuming that because the shouting stopped, the problem is solved.
 
 None of this will make conflict go away, and it shouldn't. Teams that never disagree are usually teams where people stopped saying what they think. The goal is conflict that gets resolved at the right layer, in a reasonable amount of time, without leaving damage in the routing tables.
 

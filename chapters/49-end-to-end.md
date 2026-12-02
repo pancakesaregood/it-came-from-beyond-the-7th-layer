@@ -26,9 +26,9 @@ If there's one idea to keep from this book, it's the one the networking world se
 
 In 1984, Jerome Saltzer, David Reed, and David Clark argued that some functions can only be done correctly at the endpoints of a system. You can add checks in the middle, and they help, but they can't guarantee that what arrived is what was sent (Saltzer et al., 1984). That paper shaped how the internet was built: a simple network in the middle, and the intelligence at the edges.
 
-It's also the most useful thing to know about people, organizations, and rules. In almost every case in this book, every hop in the middle did its best with what it received. The CISO wrote a careful policy. The manager forwarded it. The engineer relayed it accurately. The privacy lead summarized it correctly. Every hop-by-hop check passed, and still the engineer at the bottom ended up arguing about a requirement nobody had actually asked for, because nobody had gone back to the endpoint.
+It's also the most useful thing to know about people, organizations, and rules. In this book's cases, the hops in the middle mostly did their best with what they received. That's common. It isn't guaranteed. The CISO wrote a careful policy. The manager forwarded it. The engineer relayed it accurately. The privacy lead summarized it correctly. Every hop-by-hop check passed, and still the engineer at the bottom ended up arguing about a requirement nobody had actually asked for, because nobody had gone back to the endpoint.
 
-So the last step of the method is the one that matters most. When something has crossed layers and gone wrong, go back to the person who wrote the original. Ask them what they meant. Read it back to them. It's almost always quicker than it sounds, and it's almost always the end of the argument.
+So the last step of the method is the one that matters most. When something has crossed layers and gone wrong, go back to the person who wrote the original. Ask them what they meant. Read it back to them. It's usually quicker than it sounds, and it often ends the argument. When it doesn't, you've learned the disagreement is real.
 
 ## You're a hop
 
@@ -40,7 +40,7 @@ You can't control every hop on the path. You can control yours. Keep the Via fie
 
 ## What the cases had in common
 
-Look back at the cases together, and the same few things went wrong every time. The source got stripped, so nobody downstream knew where a requirement came from. A house reading widened a Rule without saying which part was the Rule. A metric got re-marked into a target. A null got read as an answer. A grudge got cached and never expired. And at the bottom of almost every one, two people who'd never have argued about the payload argued about a header instead.
+Look back at the cases together, and the same few things kept going wrong. I chose cases that show them, so test that against your own. The source got stripped, so nobody downstream knew where a requirement came from. A house reading widened a Rule without saying which part was the Rule. A metric got re-marked into a target. A null got read as an answer. A grudge got cached and never expired. And at the bottom of almost every one, two people who'd never have argued about the payload argued about a header instead.
 
 And the same few things fixed them. Someone captured first. Someone asked who it really came from. Someone decapsulated all the way down to the purpose. Someone fixed it at the layer that broke, not the layer where it surfaced. And someone went back to the original source and asked, "Is this what you meant?"
 

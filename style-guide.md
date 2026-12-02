@@ -212,15 +212,20 @@ Spell out one through nine in prose, numerals for 10 and up, always numerals for
 
 ## 8. Guardrails
 
-### Evidence tiers
+### Evidence classes (since v0.11.0)
 
-| Tier | Examples | How we write about it |
-|---|---|---|
-| Strong | Big Five, emotion regulation, sleep research, trust research, interest-based negotiation, psychological safety, primary legal texts | "Research consistently shows..." or "The act says...," cited |
-| Moderate | Attachment at work, Thomas-Kilmann, Gottman's flooding outside couples, French and Raven, Westrum | "There's decent evidence that...," limits named |
-| Contested | Hofstede's dimensions, some org-change models | The framework and its critique together |
-| Conversation tool | MBTI, DISC, Enneagram, HALT, SCARF, ADKAR | Shared vocabulary, not measurement |
-| Avoid | Vendor whitepapers, uncited blog posts, "studies show" with no study | Don't cite |
+Every **Evidence check** callout carries its class or classes in the label: `> **Evidence check (E2, E5):**`. Chapter 2 explains the classes to readers. Classes are categories, not a ranking.
+
+| Class | Meaning | Examples | How we write about it |
+|---|---|---|---|
+| E1 | Strong empirical support or consensus | Big Five, emotion regulation, sleep research, primary legal texts | "Research consistently shows..." or "The act says...," cited |
+| E2 | Published research with meaningful limits | Psychological safety, trust repair, attachment at work, French and Raven, Westrum, DORA, Gottman outside couples | "There's decent evidence that...," limits named |
+| E3 | Established professional practice or guidance | Interest-based negotiation, ITIL, SRE roles, blameless postmortems, HALT, SCARF, one-way and two-way doors, Thomas-Kilmann as vocabulary | "Widely used in practice," not "research shows" |
+| E4 | The author's heuristic, analogy, or synthesis | The sublayer map, the PDU model, trait-to-sublayer placements | "In my experience" or "a lens," never as a finding |
+| E5 | Speculative, contested, or weakly supported | Hofstede's dimensions, Maslow's strict hierarchy, MBTI, DISC, Enneagram, ADKAR as measurement | The idea and its critique together |
+| Avoid | Vendor whitepapers, uncited blog posts, "studies show" with no study | | Don't cite |
+
+Author heuristics never use measurement words ("every time," "a huge fraction," "the single most effective") unless a source is cited.
 
 ### Not clinical advice
 

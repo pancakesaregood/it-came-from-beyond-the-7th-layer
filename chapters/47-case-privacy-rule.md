@@ -45,7 +45,7 @@ She collected every artifact in the chain (the contract, Nadia Rahman's summary,
 
 ```
 Frame 2: Rule, 10.2 -> Halvorsen (unicast)
-    Src: Kestrel Ridge Health (Owen Tremblay, contract owner)
+    Src: Kestrel Ridge Health (Owen Tremblay, the hospital's contact for this schedule)
     Dst: Halvorsen Clinical Logistics, as agent
     Via: none (original)
     Type: Contract obligation
@@ -88,7 +88,7 @@ This is the frame where the PDU broke, and it broke in four places at once.
 
 - **Via stripped.** "Per regulatory requirements" replaced the actual source, so nobody downstream thinks to ask the customer anything.
 - **Type wrong.** A contract obligation got relabeled as a regulation. The two have different exception owners and change processes (the rule-source table, Chapter 23, which classifies every rule by its source).
-- **Payload changed at 9.6, the House reading.** Since a painful audit last year, Halvorsen's culture reads "logging" as "capture everything." That turned "log each access to PHI" into "capture every packet," and 12 months into 13 to match an internal standard.
+- **Payload changed at 9.6, the House reading.** Since a painful audit last year, Halvorsen's culture reads "logging" as "capture everything." That turned "log each access to PHI" into "capture every packet," and 12 months into 13, a month of margin nobody asked for.
 - **No Allocation.** Marked EF, resourced best effort: no storage budget. A Directive with no Allocation is a frame with no carrier. Every header above it looks healthy, and nothing happens (Chapter 31).
 
 ### Frame 7 and frame 8: the Messages
@@ -117,7 +117,7 @@ Frame 8: Message, 8.2 (Marcus -> Kenji)
 
 Frame 7 is a correct relay of a corrupted Directive. Kenji's checksum matches frame 4, which proves he passed on what he received and nothing about frame 2: a hop-by-hop check doing its job and still failing end to end. He also set DF: don't break this into pieces, don't discuss it.
 
-Frame 8 is where Layer 8 takes over. Marcus's comment in frame 6 was a fact: storing patient payloads for 13 months creates a bigger privacy risk. Kenji's frame 7 decoded it as obstruction, which is implicit type coercion: a neutral objection cast to "blocking" on receipt. Marcus, hearing his fact dismissed, answered with Affect. And frame 8 has a tunnel in it: the inner payload is a firewall argument the two of them had last spring and never closed. At 8.5 (Chapter 12), that's a conversation that ended in a RST instead of a FIN, so it keeps coming back. The CAB could only see the outer header, so it moderated the wrong conversation.
+Frame 8 is where Layer 8 takes over. Marcus's frame 6 was a fact: storing patient payloads for 13 months creates a bigger privacy risk. Kenji's frame 7 cast that neutral objection to "blocking" on receipt, which is implicit type coercion. Marcus, hearing his fact dismissed, answered with Affect. And frame 8 has a tunnel in it: the inner payload is a firewall argument the two of them had last spring and never closed. At 8.5 (Chapter 12), that's a conversation that ended in a RST instead of a FIN, so it keeps coming back. The CAB saw only the outer header and moderated the wrong conversation.
 
 ## Expert info
 
@@ -136,9 +136,9 @@ Frame 8 is where Layer 8 takes over. Marcus's comment in frame 6 was a fact: sto
 
 ## Follow stream
 
-A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The engineer who'd have to build it saw that it would create the privacy risk it was meant to prevent, and said so. The security engineer, holding what he believed was a regulation, read that as resistance. The network engineer, dismissed by someone he'd clashed with before, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
+A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The engineer who'd build it said it would create the privacy risk it was meant to prevent. The security engineer, holding what he believed was a regulation, heard resistance, and the network engineer, dismissed again, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
 
-## Root cause and fix
+## Diagnosis and fix
 
 **Where it broke:** Layer 9, frame 4. The Via field was stripped at 9.5 and the payload was widened at 9.6, so every Layer 8 exchange after that was arguing about a Directive that didn't match its own Rule.
 
@@ -148,7 +148,7 @@ A hospital asked its vendor, in a contract, for access logs so it could tell pat
 2. **Restored Via.** She asked Nadia for the original requirement (frame 10). Nadia sent the contract clause and her own summary, both of which said "access logs," not "packet capture."
 3. **Decapsulated to the purpose.** Nadia asked Owen Tremblay at Kestrel Ridge, through the contract's channel, what the clause was for. His answer (frame 11): the hospital needs to be able to tell a patient who viewed their record. Packet captures can't answer it well, and they store far more patient data than the hospital wants anyone to keep.
 4. **Checksummed end to end.** Nadia read the proposed design back to Owen before anyone built it: the tracking platform's own access audit log, exported to the SIEM, retained 12 months, with network flow metadata (no payloads) for security monitoring. Owen confirmed it matched the clause.
-5. **Fixed at the layer that broke.** Hélène issued a revised Directive (frame 12) with the Via field filled in, the Type corrected to "contract obligation," the payload matching the contract, and storage for 12 months of logs funded.
+5. **Fixed at the layer that broke.** Hélène issued a revised Directive (frame 12) with the Via field filled in, the Type corrected to "contract obligation," the payload matching the contract, and asked Linda for the storage, which came out of the next quarter's budget.
 6. **Repaired Layer 8 separately.** Priya showed Marcus and Kenji the capture together. Kenji saw he'd faithfully relayed a corrupted Directive, and Marcus saw that frame 6 had been right and frame 8 hadn't helped. Last spring's firewall dispute got its own meeting.
 
 **Verified:** Two months later, Kestrel Ridge requested access logs for a patient complaint. Halvorsen produced them the same day.

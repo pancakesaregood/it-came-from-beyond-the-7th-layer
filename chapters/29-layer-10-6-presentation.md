@@ -71,7 +71,7 @@ The model has well-known critics. Brendan McSweeney, among others, argued that i
 
 **Erin Meyer's *The Culture Map*** is a practitioner model built from work with international business teams (Meyer, 2014). It describes cultures along scales like how explicitly people communicate, how directly they give negative feedback, and how they make decisions. It draws on Edward Hall's older distinction between **low-context** communication, where meaning is in the words, and **high-context** communication, where meaning depends heavily on shared context (Hall, 1976). Meyer's model is widely used in business and is practical for teams, but it's a practitioner framework, not a research instrument.
 
-> **Evidence check:** Gelfand's tight-loose research is published, peer-reviewed, and replicated across many countries. Hofstede's dimensions are influential and heavily criticized, so present them with the critique. Meyer's model is practitioner guidance: useful for conversations, not for measurement. None of them should be used to predict how a specific person will behave.
+> **Evidence check (E2, E3, E5):** Gelfand's tight-loose research is published, peer-reviewed, and replicated across many countries. Hofstede's dimensions are influential and heavily criticized, so present them with the critique. Meyer's model is practitioner guidance: useful for conversations, not for measurement. None of them should be used to predict how a specific person will behave.
 
 ### Professional cultures
 
@@ -85,7 +85,7 @@ In regulated environments, more professional cultures join in, and they decode t
 - To a **security engineer**, "risk" means threats and vulnerabilities, and "secure" means hard to attack.
 - To an **executive**, "risk" is often financial and strategic, weighed against cost.
 
-None of them is wrong. They're decoding with different character sets. (Case study 22, on clinical vs IT priorities, is built around this.)
+None of them is wrong. They're decoding with different character sets. (The clinical vs IT case file, Chapter 46, is built around this.)
 
 > **Not legal advice:** When a law is principles-based, how your organization interprets it is a decision for your compliance and legal teams. This chapter helps you see where interpretations differ. It doesn't tell you which one to adopt.
 
@@ -152,15 +152,15 @@ layer10# show culture-profile
 
 Back to Kenji and Joost and the two readings of "remote access."
 
-**The wrong first guess:** Kenji's first draft reply to Joost explains, a little impatiently, that "remote access" has always meant staff VPN, and that Halvorsen Europe has over-applied the policy. Before sending it, he forwards the draft to Priya Nair for a sanity check. Priya's response is one line: "Does the policy actually say that anywhere?"
+**The wrong first guess:** Kenji's first draft reply to Joost explains, a little impatiently, that "remote access" has always meant staff VPN, and that Halvorsen Europe has over-applied the policy. Before sending it, he asks Priya Nair for a sanity check. Her reply is one line: "Does the policy actually say that anywhere?"
 
 It doesn't.
 
-**`debug decode <rule>`:** Kenji and Joost get on a call, with Priya, and Kenji asks Joost to walk through his reading instead of defending his own. Joost's reasoning is straightforward. The policy says "remote access." Vendor support tunnels are access, and they're remote. If the authors had meant staff VPN only, they'd have written that. In his experience in the Netherlands, that's how a policy gets read, by the people who write them as well as the people who follow them.
+**`debug decode <rule>`:** On a call with Priya, Kenji asks Joost to walk through his reading instead of defending his own. Joost's reasoning is straightforward. The policy says "remote access." Vendor support tunnels are access, and they're remote. If the authors had meant staff VPN only, they'd have written that. In his experience in the Netherlands, that's how a policy gets read, by the people who write them as well as the people who follow them.
 
 Kenji explains the Canadian reading: the sentence was written when the VPN was the only remote path, and everyone has filled the gap the same way since.
 
-**`show parser-mode`:** Laid out side by side, both readers are reasonable, and the text is the problem. Canada has been parsing liberally and filling the gap with history. Rotterdam parses strictly and fills nothing. And the strict reading exposed something real: vendor access to the Canadian systems, through Corvid's jump host, is protected by a password and nothing else.
+**`show parser-mode`:** Side by side, both readers are reasonable, and the text is the problem. Canada has been parsing liberally and filling the gap with history. Rotterdam parses strictly and fills nothing. And the strict reading exposed something real: vendor access to the Canadian systems, through Corvid's jump host, is protected by a password and nothing else.
 
 **The fix:**
 

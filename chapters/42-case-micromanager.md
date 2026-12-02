@@ -68,21 +68,21 @@ Frame 7: Null, Dana -> bridge
 
 ## Follow stream
 
-When Priya asks Dana about it a few days later, Dana describes the morning plainly. She felt completely out of control. A fiber cut is in the carrier's hands, and the QoS fix was in Priya's. Dana had nothing to do except wait, and waiting while dispatch was degraded felt intolerable. And above her, the CFO's office had messaged Linda four times in the first hour, and Linda had messaged Dana every ten minutes, so Dana polled her engineers every few minutes to always have something fresher than Linda's last update. Marcus wasn't really snapping at Dana. He was snapping at the CFO's office, four hops upstream, through her.
+When Priya asks Dana about it a few days later, Dana describes the morning plainly. She felt out of control. The fiber cut was the carrier's, the QoS fix was Priya's, and waiting while dispatch was degraded felt intolerable. And above her, the CFO's office had messaged Linda four times in the first hour, and Linda had messaged Dana every ten minutes, so Dana polled her engineers every few minutes to always have something fresher than Linda's last update. Marcus's snap landed on Dana, but the pressure behind it started at the CFO's office, four hops upstream.
 
 This is a problem network monitoring already solved. Poll a device's SNMP counters too aggressively, and the polling itself loads the CPU, and a busy device gets busier. The fix is to stop polling and have the device send **traps**: push notifications when something changes, plus a predictable cadence for routine data.
 
-## Root cause and fix
+## Diagnosis and fix
 
 **The in-the-moment fix,** used at the next significant incident a month later: in the first ten minutes, Priya posts in the incident channel, "Dana, I'll be your single point of contact for status. I'll post an update here every 20 minutes, whether or not anything's changed, and immediately if anything big happens. Next update at 2:40." That's a trap. It gives Dana something reliable, so she has no reason to poll, and something to forward to Linda on a schedule, which breaks the cascade one level up.
 
-**The follow-up conversation,** run as a normal change, two days after the fiber cut, in Dana's office. Marcus opens: "What I said on the bridge was out of line, especially in front of everyone. I'm sorry." Dana says, honestly, that the 11 messages were about her own anxiety, not doubt about the team. Their interests are compatible: Dana needs to tell Linda something accurate and recent, and the engineers need uninterrupted time to fix things. Together they draft an incident communication standard: an incident lead who coordinates the fix, a comms lead who handles all status, updates on a fixed 20-minute cadence and immediately on any big change, and a one-paragraph leadership template. Leadership gets status from the comms lead's updates, not from direct messages to engineers.
+**The follow-up conversation,** run as a normal change, two days after the fiber cut, in Dana's office. Marcus opens: "What I said on the bridge was out of line, especially in front of everyone. I'm sorry." Dana says the 11 messages were about her own anxiety, not doubt about the team. Their interests are compatible: Dana needs to tell Linda something accurate and recent, and the engineers need uninterrupted time to fix things. Together they draft an incident communication standard: an incident lead who coordinates the fix, a comms lead who handles all status, updates on a fixed 20-minute cadence and immediately on any big change, and a one-paragraph leadership template. Leadership gets status from the comms lead's updates, not from direct messages to engineers.
 
 **The Layer 9 piece:** Dana takes the standard to Linda, who agrees to forward the comms lead's updates to the CFO's office directly, on the same cadence. One stream of traps replaces the whole cascade. They agree to trial it for three incidents and review it.
 
 ## Verification
 
-At the next significant incident, Priya is comms lead. Dana sends zero direct messages to engineers, and Linda forwards three updates to the CFO's office and gets no follow-up questions. After three incidents, the team makes one change: the comms lead can be anyone on the team, not just a senior engineer, because it turns out to be a good way for newer engineers to learn how incidents run. And at a later one-on-one, Dana mentions she's been working on the waiting part of incidents, and Marcus mentions he's been working on not unmuting when he's annoyed.
+At the next significant incident, Priya is comms lead. Dana sends zero direct messages to engineers, and Linda forwards three updates to the CFO's office and gets no follow-up questions. After three incidents, the team makes one change: the comms lead can be anyone on the team, not just a senior engineer, because it turns out to be a good way for newer engineers to learn how incidents run.
 
 ## Stack trace
 

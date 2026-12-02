@@ -80,3 +80,16 @@ Every pending entry was checked: the pinpoint exists and says what the chapter c
 | Whole-document citations (RFCs 761, 791, 2119, 3704, 9413; NIST CSF 2.0; ISO/IEC 27001:2022; IEEE 802.11-2020; EDPB 3/2018; OPC 2009; Tri-Agency 2021; 2 C.F.R. 200; FAR; CFTA; ACM 2018; AWS/Microsoft shared responsibility; PCI validation docs) | Cited as whole documents, no pinpoint | Existence and description checked | Confirmed |
 
 EUR-Lex and eCFR refuse automated fetches, so the EU articles were confirmed from faithful copies (legislation.gov.uk, mirrors) instead of the Official Journal. A human check against EUR-Lex before print is cheap and worth doing.
+
+## v0.11.0 recheck (2026-12-02)
+
+Ontario e-Laws read directly in a browser (consolidation current to 27 November 2026; last amendment 2025, c. 7).
+
+| Pinpoint | Claim | Source text | Result |
+|---|---|---|---|
+| PHIPA s. 17(4)(b) | Agent must notify the custodian at the first reasonable opportunity of theft, loss, or unauthorized use or disclosure | e-Laws | Confirmed. Chapter 5 previously described Halvorsen's duty as contractual only; corrected |
+| PHIPA s. 17(1), (2), (3) | Custodian responsible and may permit agents; agent limits in (2); custodian remains responsible in (3)(b) | e-Laws | Confirmed. Chapter 30 pinpoint widened to s. 17(1) and (2) |
+| PHIPA s. 10.1 | Electronic audit log added 2020, awaiting proclamation | e-Laws note "on a day to be named by proclamation" | Confirmed, still not in force |
+| PHIPA s. 12(1), (2), (3) | Reasonable steps; notice to individual; notice to Commissioner | e-Laws | Confirmed |
+| NIS2 infringements | Formal notices to 23 member states (November 2024), reasoned opinions to 19 (7 May 2025) | European Commission digital-strategy news pages (search results) | Confirmed |
+| Bill C-36 | First reading 15 June 2026; still before the House at year end | LEGISinfo listing; sources disagree on whether second reading debate has begun | Book states only "still before the House of Commons" |

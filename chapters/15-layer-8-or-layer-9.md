@@ -66,7 +66,7 @@ If the network and systems teams fight about change windows, do the apps and dat
 | Would stop | Always with this one person | Isolated | Layer 8, a pattern. Handle the behavior directly, and check whether it's above your pay grade |
 | Mixed | | | Probably both. Split it |
 
-> **Evidence check:** The tendency to over-explain others' behavior by character is well established. A related idea, that we explain our own behavior by situation and other people's by character, turned out to be much weaker than people assumed when it was tested across many studies (Malle, 2006). So don't assume you'd be more generous to yourself. Just assume your first explanation of someone else is too much about them and not enough about their circumstances.
+> **Evidence check (E1, E5):** The tendency to over-explain others' behavior by character is well established. A related idea, that we explain our own behavior by situation and other people's by character, turned out to be much weaker than people assumed when it was tested across many studies (Malle, 2006). So don't assume you'd be more generous to yourself. Just assume your first explanation of someone else is too much about them and not enough about their circumstances.
 
 ### When it's both
 
@@ -91,7 +91,7 @@ layer9# show version org
 
 **Funding model.** If IT is a **cost center**, every request is a cost, and the default question is "can we avoid spending this?" If IT **charges back** to business units, the units that pay get a louder voice. A lot of IT people take cost-center treatment personally. It's usually just the funding model.
 
-**Lifecycle.** Larry Greiner described organizations growing through long steady stretches broken by crises, each caused by the solution to the previous one (Greiner, 1972). A company grows on creativity until it needs real management, grows under central direction until people need autonomy, delegates until it loses control, and then adds coordination (processes, reviews, central planning) until that becomes what Greiner called a "crisis of red tape." That pattern explains a lot of IT conflict. The change process that feels like red tape was usually the fix for a real crisis, often an outage nobody wants to repeat. The people who were there remember why it exists. People who arrived later just see the paperwork.
+**Lifecycle.** Larry Greiner described organizations growing through long steady stretches broken by crises, each caused by the solution to the previous one (Greiner, 1972). A company grows on creativity until it needs real management, grows under central direction until people need autonomy, delegates until it loses control, and then adds coordination (processes, reviews, central planning) until that becomes what Greiner called a "crisis of red tape." That pattern explains a lot of IT conflict. The change process that feels like pointless paperwork was usually the fix for a real crisis, often an outage nobody wants to repeat. The people who were there remember why it exists. People who arrived later just see the paperwork.
 
 **Structure.** Henry Mintzberg described common configurations, each built around a different way of coordinating work (Mintzberg, 1979, 1983). Four show up constantly in IT:
 
@@ -102,7 +102,7 @@ layer9# show version org
 | Professional bureaucracy | Standard skills | Hospitals, universities: the professionals hold the power | IT standards vs professional autonomy |
 | Adhocracy | Mutual adjustment | Startups, DevOps teams | Speed vs stability, unclear ownership |
 
-> **Evidence check:** Greiner's phases are a descriptive model, not a law, and Mintzberg's configurations are ideal types. Real orgs are mixtures, and different parts of one org can look like different types. Use them as vocabulary, not boxes.
+> **Evidence check (E3):** Greiner's phases are a descriptive model, not a law, and Mintzberg's configurations are ideal types. Real orgs are mixtures, and different parts of one org can look like different types. Use them as vocabulary, not boxes.
 
 ### Platforms ship with different defaults
 
@@ -117,7 +117,7 @@ Different switch platforms ship with different spanning-tree defaults. Plug two 
 - **Sector:** private, but dependent on regulated customers and carriers, with a recent audit that created a CISO role reporting to the CFO.
 - **Size:** about 2,000 people, an IT department of about 40, several layers of management.
 - **Funding:** IT is a cost center reporting into operations. That's why the COO, Victor Lindqvist, is Linda's boss, and why every budget conversation starts with "what does this cost?"
-- **Lifecycle:** steady growth, now merging. Greiner would say well into the coordination phase, with red tape starting to show.
+- **Lifecycle:** steady growth, now merging. Greiner would say well into the coordination phase, with process weight starting to show.
 - **Structure:** mostly a machine bureaucracy in IT.
 
 Northway Transport, the company Halvorsen is buying, is about as different as it gets: under 300 people, six in IT, and a simple structure in which Joe Tremblay knows where everything is and approves everything himself. Two platforms with different defaults, about to be plugged together. Chapter 45 shows how that goes.

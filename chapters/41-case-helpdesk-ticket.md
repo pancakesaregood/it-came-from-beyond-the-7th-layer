@@ -6,7 +6,7 @@
 
 You've seen pieces of this already. Sam froze on a call with Beverly at 8.2 (Chapter 9). Beverly's request for admin rights became an interests conversation at 8.7 (Chapter 14). The CFO's complaint about month-end set off the dropped hop Tomás traced in Chapter 37. This is the whole trace, and it's the clearest example in the book of a conflict that felt personal to everyone in it and wasn't.
 
-On the 3rd of the month, Beverly Shaw, the accounts payable supervisor, opens a ticket: the invoice approval add-in in her finance application won't load. A tech re-registers it and closes the ticket in two hours. It's reopened on the 9th, then the 17th, each time fixed the same way. On the 27th, the day before month-end close, it fails again, and Beverly calls. On the 28th it fails before 9 a.m., and she emails Tomás Herrera with the subject line "Fourth time," copying Linda Park, the director of IT. Her controller mentions it to the CFO, who mentions it to Linda.
+On the 3rd of the month, Beverly Shaw, the accounts payable supervisor, opens a ticket: the invoice approval add-in in her finance application won't load. A tech re-registers it and closes the ticket in two hours. It's reopened on the 9th and the 17th, fixed the same way each time. On the 27th, the day before month-end close, it fails again, and Beverly calls. On the 28th it fails before 9 a.m., and she emails Tomás Herrera with the subject line "Fourth time," copying Linda Park, the director of IT. Her controller mentions it to the CFO, who mentions it to Linda.
 
 Tomás replies to everyone within ten minutes: "This is on me. My team should have caught this. I'll personally make sure it's resolved." He spends most of that day, and part of Saturday, keeping the add-in alive through close. Meanwhile, Sam Ortiz has decided Beverly hates him, and in the helpdesk chat the consensus has hardened: Beverly is "the AP nightmare."
 
@@ -72,18 +72,37 @@ Frame 7: Statement, Tomás -> Beverly, Linda, team
 
 Read in order, Beverly's emails are polite and factual at first, then "same issue as last week," then "this needs a permanent fix before month-end," then "fourth time." Her tone tracked the fault, not the person she was writing to, and every escalation came right after a reopen. The helpdesk's side is three template replies from three different techs, each containing no new information. Each side decoded the other through character: Beverly's urgency as hostility, the templates as indifference.
 
-## Root cause and fix
+## Diagnosis and fix
 
-The root was at Layer 9. The helpdesk was measured on time to close and first-contact resolution, and re-registering the add-in scored well on both, every time. There was no process for noticing a ticket reopened three times, and no practice of handing recurring incidents to someone whose job was to find the underlying cause. In ITIL terms, there was incident management and no problem management. The org was rewarding exactly the behavior that kept the problem alive. Underneath that, at 8.7, Beverly's interest was a month-end close that doesn't break, and "resolve the ticket" had shrunk to "the add-in loads now."
+There were two technical faults, and the first fix found only one. What kept both alive was at Layer 9. The helpdesk was measured on time to close and first-contact resolution, and re-registering the add-in scored well on both, every time. There was no process for noticing a ticket reopened three times, and no practice of handing recurring incidents to someone whose job was to find the underlying cause. In ITIL terms, there was incident management and no problem management. The org was rewarding the behavior that kept the problem alive. Underneath that, at 8.7, Beverly's interest was a month-end close that doesn't break, and "resolve the ticket" had shrunk to "the add-in loads now."
 
-- **The root cause.** Tomás opens a problem record and gives a senior tech protected time to work it. The tech correlates the failure dates with the vendor's release notes: every failure followed an automatic update of the add-in, which needs admin rights it doesn't have and fails silently. The following week, Beverly's admin-rights request (Chapter 14) gets the four-part fix: centrally deployed updates, a version pin during close week, a readiness check on the 25th, and a direct line to Tomás.
+Tomás opens a problem record and writes the diagnosis the way Chapter 35 asks for it, with what he doesn't know left visible:
+
+```
+stack# show diagnosis detail "Beverly's add-in, month-end"
+Observed:   5 failures in 25 days, each "fixed" by re-registering
+Missing:    [vendor update history; Beverly's side of the 27th call]
+H1  Vendor auto-update fails without admin rights      confidence: medium
+      for: Beverly's own theory (Ch. 14)       unknown: [release notes not checked yet]
+H2  Metric rewards closing over fixing (9.7)           confidence: high
+      role: contributing; keeps H1 alive whatever H1 turns out to be
+H3  Beverly escalates everything (8.6)                 dropped
+      against: her tone rose only after each reopen
+H4  Profile or cache problem on her laptop                untested
+Working:    H1, kept alive by H2
+Intervene:  9.7 first; version pin for H1; admin rights: not mine (Kenji)
+Wrong if:   a failure with no update before it -> reopen H4
+Escalate:   if the next close fails, to Linda, with this output
+```
+
+- **The first fault.** Tomás gives a senior tech protected time to work the problem record. The tech correlates the failure dates with the vendor's release notes: four of the five failures followed an automatic update of the add-in, which needs admin rights it doesn't have and fails silently. The following week, Beverly's admin-rights request (Chapter 14) gets the four-part fix: centrally deployed updates, a version pin during close week, a readiness check on the 25th, and a direct line to Tomás.
 - **Tomás stops absorbing.** He sends Linda a follow-up replacing "this is on me" with what the capture showed: a vendor update problem, a metric that rewarded closing over fixing, and the fixes underway. He asks Dana to add a **reopen rate** to the helpdesk metrics. Then he takes a day off.
-- **Sam.** Tomás shows him Beverly's four emails in a row. Sam reads them twice: "She's not mad at me. She's mad that it keeps breaking." That's the 8.2 reappraisal, done with real data.
+- **Sam.** Tomás shows him Beverly's emails in a row. "She's not mad at me. She's mad that it keeps breaking." That's the 8.2 reappraisal, done with real data.
 - **The channel.** If a ticket is reopened, the next contact is a phone call, and any reply has to contain at least one new piece of information.
 
 ## Verification
 
-The next month-end close has zero add-in tickets. The reopen rate flags two other recurring problems within two months. When the helpdesk starts the 25th-of-the-month readiness check, Beverly asks for Sam by name to run it. (A year later, the reopen rate itself becomes a target, which is its own story at 9.7, Chapter 22.)
+The first check fails. The add-in breaks again on the 26th of the next month, with no update anywhere near it. That's the "wrong if" line, so nobody reaches for the re-register button: the tech reopens H4. Five re-registrations had left a stale entry in Beverly's profile that the update fix couldn't touch. H1 was real, and it had hidden a second fault. Rebuilding the profile clears it, and the close after that has zero add-in tickets. The reopen rate flags two other recurring problems within two months, and Beverly starts asking for Sam by name for the readiness check. (A year later, the reopen rate itself becomes a target, which is its own story at 9.7, Chapter 22.)
 
 ## Stack trace
 
@@ -96,3 +115,4 @@ The next month-end close has zero add-in tickets. The reopen rate flags two othe
 | 2, 4 | 8.7 | Payload | "Resolved" meant restored, not fixed | Problem record; interests conversation |
 | 7 | 8 | Src, Type | Fault accepted before diagnosis | Replace with what the capture showed |
 | 2, 4 | 9.7 | DSCP | Metric rewarded closing over fixing | Reopen rate; problem management |
+| Next month, 26th | Host (1 to 7) | Profile | Stale profile entry left by the re-registers, masked by the first fix | Profile rebuilt after the "wrong if" test fired |

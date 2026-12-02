@@ -22,7 +22,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 - Fisher, R., Ury, W., & Patton, B. (2011). *Getting to yes: Negotiating agreement without giving in* (3rd ed.). Penguin.
 - Gottman, J. M., & DeClaire, J. (2001). *The relationship cure: A 5-step guide to strengthening your marriage, family, and friendships*. Crown.
-- *Personal Health Information Protection Act, 2004*, S.O. 2004, c. 3, Sched. A, s. 12(2) (Ontario). https://www.ontario.ca/laws/statute/04p03.
+- *Personal Health Information Protection Act, 2004*, S.O. 2004, c. 3, Sched. A, s. 12(2) and s. 17(4)(b) (Ontario). https://www.ontario.ca/laws/statute/04p03.
 - Watzlawick, P., Beavin, J. H., & Jackson, D. D. (1967). *Pragmatics of human communication: A study of interactional patterns, pathologies, and paradoxes*. W. W. Norton.
 - Weick, K. E. (1995). *Sensemaking in organizations*. Sage.
 
@@ -41,6 +41,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 07: The device profile
 
+- Ashton, M. C., Lee, K., Perugini, M., Szarota, P., de Vries, R. E., Di Blas, L., Boies, K., & De Raad, B. (2004). A six-factor structure of personality-descriptive adjectives: Solutions from psycholexical studies in seven languages. *Journal of Personality and Social Psychology, 86*(2), 356-366.
 - Antonioni, D. (1998). Relationship between the Big Five personality factors and conflict management styles. *International Journal of Conflict Management, 9*(4), 336-355.
 - Barrick, M. R., & Mount, M. K. (1991). The Big Five personality dimensions and job performance: A meta-analysis. *Personnel Psychology, 44*(1), 1-26.
 - Costa, P. T., Jr., & McCrae, R. R. (1992). *Revised NEO Personality Inventory (NEO PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual*. Psychological Assessment Resources.
@@ -58,6 +59,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 - Barnes, C. M., Schaubroeck, J., Huth, M., & Ghumman, S. (2011). Lack of sleep and unethical conduct. *Organizational Behavior and Human Decision Processes, 115*(2), 169-180.
 - Daft, R. L., & Lengel, R. H. (1986). Organizational information requirements, media richness and structural design. *Management Science, 32*(5), 554-571.
+- Dawson, D., & Reid, K. (1997). Fatigue, alcohol and performance impairment. *Nature, 388*(6639), 235.
 - Danziger, S., Levav, J., & Avnaim-Pesso, L. (2011). Extraneous factors in judicial decisions. *Proceedings of the National Academy of Sciences, 108*(17), 6889-6892.
 - Killgore, W. D. S. (2010). Effects of sleep deprivation on cognition. *Progress in Brain Research, 185*, 105-129.
 - Kruger, J., Epley, N., Parker, J., & Ng, Z.-W. (2005). Egocentrism over e-mail: Can we communicate as well as we think? *Journal of Personality and Social Psychology, 89*(6), 925-936.
@@ -112,6 +114,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 12: 8.5 Session
 
+- Blake, R. R., & Mouton, J. S. (1964). *The managerial grid*. Gulf Publishing.
 - Carrère, S., & Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. *Family Process, 38*(3), 293-301.
 - De Dreu, C. K. W., & Weingart, L. R. (2003). Task versus relationship conflict, team performance, and team member satisfaction: A meta-analysis. *Journal of Applied Psychology, 88*(4), 741-749.
 - de Wit, F. R. C., Greer, L. L., & Jehn, K. A. (2012). The paradox of intragroup conflict: A meta-analysis. *Journal of Applied Psychology, 97*(2), 360-390.
@@ -131,7 +134,8 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - Ross, L. (1977). The intuitive psychologist and his shortcomings: Distortions in the attribution process. In L. Berkowitz (Ed.), *Advances in experimental social psychology* (Vol. 10, pp. 173-220). Academic Press.
 - Ross, L., Greene, D., & House, P. (1977). The "false consensus effect": An egocentric bias in social perception and attribution processes. *Journal of Experimental Social Psychology, 13*(3), 279-301.
 - Ross, L., & Ward, A. (1996). Naive realism in everyday life: Implications for social conflict and misunderstanding. In E. S. Reed, E. Turiel, & T. Brown (Eds.), *Values and knowledge* (pp. 103-135). Lawrence Erlbaum Associates.
-- Schulz von Thun, F. (1981). *Miteinander reden 1: Störungen und Klärungen*. Rowohlt. (German only; no English translation exists.)
+- Schulz von Thun, F. (1981). *Miteinander reden 1: Störungen und Klärungen*. Rowohlt. (In German; no English edition found.)
+- Shannon, C. E., & Weaver, W. (1949). *The mathematical theory of communication*. University of Illinois Press.
 
 ## 14: 8.7 Application
 
@@ -169,11 +173,12 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - Brooks, F. P., Jr. (1975). *The mythical man-month: Essays on software engineering*. Addison-Wesley.
 - DeMarco, T. (2001). *Slack: Getting past burnout, busywork, and the myth of total efficiency*. Broadway Books.
 - Kim, G., Behr, K., & Spafford, G. (2013). *The Phoenix Project: A novel about IT, DevOps, and helping your business win*. IT Revolution Press.
-- Kingman, J. F. C. (1961). The single server queue in heavy traffic. *Mathematical Proceedings of the Cambridge Philosophical Society, 57*(4), 902-904.
+- Kingman, J. F. C. (1961). The single server queue in heavy traffic. *Proceedings of the Cambridge Philosophical Society, 57*(4), 902-904.
 - Yang, L., Holtz, D., Jaffe, S., Suri, S., Sinha, S., Weston, J., Joyce, C., Shah, N., Sherman, K., Hecht, B., & Teevan, J. (2022). The effects of remote work on collaboration among information workers. *Nature Human Behaviour, 6*(1), 43-54.
 
 ## 17: 9.2 Data Link
 
+- Conway, M. E. (1968). How do committees invent? *Datamation, 14*(4), 28-31.
 - Colfer, L. J., & Baldwin, C. Y. (2016). The mirroring hypothesis: Theory, evidence, and exceptions. *Industrial and Corporate Change, 25*(5), 709-738.
 - MacCormack, A., Baldwin, C., & Rusnak, J. (2012). Exploring the duality between product and organizational architectures: A test of the "mirroring" hypothesis. *Research Policy, 41*(8), 1309-1324.
 - Poppendieck, M., & Poppendieck, T. (2003). *Lean software development: An agile toolkit*. Addison-Wesley.
@@ -231,8 +236,6 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - National Institute of Standards and Technology. (2025). *Digital identity guidelines: Authentication and authenticator management* (NIST SP 800-63B-4). National Institute of Standards and Technology. https://csrc.nist.gov/pubs/sp/800/63/b/4/final.
 - PCI Security Standards Council. FAQ 1212 (the Council does not enforce compliance; payment brands and acquirers do) and FAQ 1590 (requirements 8.3.9 and 8.3.10.1 apply only to single-factor authentication). https://www.pcisecuritystandards.org/faqs/. Cited with PCI DSS v4.0.1, requirement 8.3.9.
 - **United States (Nevada).** Nevada Revised Statutes, NRS 603A.215 (data collectors that accept payment cards must comply with PCI DSS). https://www.leg.state.nv.us/nrs/nrs-603A.html.
-- U.S. Food and Drug Administration. (2016). *Postmarket management of cybersecurity in medical devices: Guidance for industry and Food and Drug Administration staff*. https://www.fda.gov/media/95862/download.
-- Health Canada. (2019). *Guidance document: Pre-market requirements for medical device cybersecurity*. https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/cybersecurity.html.
 - Cisco and IETF documentation on unicast reverse path forwarding: Baker, F., & Savola, P. (2004). *Ingress filtering for multihomed networks* (RFC 3704). https://www.rfc-editor.org/rfc/rfc3704.
 
 ## 24: 10.1 Physical
@@ -244,6 +247,8 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - European Data Protection Board. (2023). *Guidelines 05/2021 on the interplay between the application of Article 3 and the provisions on international transfers as per Chapter V of the GDPR* (final version, 24 February 2023). https://www.edpb.europa.eu/.
 - Office of the Privacy Commissioner of Canada. (2009). *Guidelines for processing personal data across borders*. https://www.priv.gc.ca/.
 - **Canada.** *Personal Information Protection and Electronic Documents Act*, S.C. 2000, c. 5, Sch. 1, principle 4.1.3. https://laws-lois.justice.gc.ca/.
+- **Canada.** Bill C-36, *Protecting Privacy and Consumer Data Act*, 45th Parliament, 1st session, first reading 15 June 2026. LEGISinfo, https://www.parl.ca/legisinfo/en/bill/45-1/c-36.
+- **Canada (Quebec).** *Act respecting the protection of personal information in the private sector*, CQLR c. P-39.1, s. 17 (assessment before communicating personal information outside Quebec), as amended by S.Q. 2021, c. 25; in force 22 September 2023. PIPEDA s. 26(2)(b) (exemption where a province has substantially similar legislation).
 - **Canada (British Columbia).** *Freedom of Information and Protection of Privacy Amendment Act, 2021* (Bill 22), royal assent 25 November 2021, removing most of the public-sector data residency requirement; disclosures outside Canada governed by s. 33.1 and regulation. https://www2.gov.bc.ca/.
 - **United States.** Clarifying Lawful Overseas Use of Data Act (CLOUD Act), enacted in the Consolidated Appropriations Act, 2018, Pub. L. 115-141, div. V.
 - Wi-Fi regulatory domains and 802.11d: IEEE. (2020). *IEEE Std 802.11-2020*.
@@ -271,6 +276,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 27: 10.4 Transport
 
+- **Netherlands.** *Cyberbeveiligingswet* (Dutch NIS2 law): Senate approval 7 July 2026; in force 15 August 2026 with the *Cyberbeveiligingsbesluit* (Staatsblad 2026, 189). Rijksoverheid, "Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf 15 augustus 2026 van kracht" (7 July 2026); NCSC, https://www.ncsc.nl/cyberbeveiligingswet-nis2.
 - Lipsky, M. (1980). *Street-level bureaucracy: Dilemmas of the individual in public services*. Russell Sage Foundation.
 - Pressman, J. L., & Wildavsky, A. (1973). *Implementation: How great expectations in Washington are dashed in Oakland*. University of California Press.
 - Bradner, S. (1997). *Key words for use in RFCs to indicate requirement levels* (RFC 2119). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc2119.
@@ -281,7 +287,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - **Canada (Ontario).** *Personal Health Information Protection Act, 2004*, S.O. 2004, c. 3, Sched. A. https://www.ontario.ca/laws/statute/04p03.
 - **European Union.** Consolidated version of the Treaty on the Functioning of the European Union, arts. 288 and 294. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E/TXT.
 - **European Union.** Regulation (EU) 2016/679 (General Data Protection Regulation), art. 99. https://eur-lex.europa.eu/eli/reg/2016/679/oj.
-- **European Union.** Directive (EU) 2022/2555 (NIS2 Directive), art. 41. https://eur-lex.europa.eu/eli/dir/2022/2555/oj.
+- **European Union.** Directive (EU) 2022/2555 (NIS2 Directive), art. 41. https://eur-lex.europa.eu/eli/dir/2022/2555/oj. European Commission, "Commission calls on 23 Member States to fully transpose the NIS2 Directive" (November 2024) and reasoned opinions to 19 Member States (7 May 2025), https://digital-strategy.ec.europa.eu/en/news/commission-calls-23-member-states-fully-transpose-nis2-directive.
 - **United States.** Administrative Procedure Act, 5 U.S.C. § 553 (rulemaking). https://uscode.house.gov/.
 - **United States.** HIPAA Security Rule, 45 C.F.R. § 164.306(d) (required and addressable implementation specifications) and § 164.312(e) (transmission security). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C.
 - **United States.** U.S. Department of Health and Human Services. (2025, January 6). HIPAA Security Rule to strengthen the cybersecurity of electronic protected health information (notice of proposed rulemaking). *Federal Register, 90*. Not finalized as of late 2026 per the regulatory agenda and secondary reporting.
@@ -317,7 +323,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - Baldwin, R., Cave, M., & Lodge, M. (2012). *Understanding regulation: Theory, strategy, and practice* (2nd ed.). Oxford University Press.
 - Fisher, R., Ury, W., & Patton, B. (2011). *Getting to yes: Negotiating agreement without giving in* (3rd ed.). Penguin.
 - **Canada.** PIPEDA, s. 3 (purpose).
-- **Canada (Ontario).** PHIPA, s. 1(a) (purposes) and s. 17(1) (agents).
+- **Canada (Ontario).** PHIPA, s. 1(a) (purposes) and s. 17(1) and (2) (agents).
 - **European Union.** GDPR recitals.
 - PCI Security Standards Council. (2024). *Payment Card Industry Data Security Standard: Requirements and testing procedures* (v4.0.1). Customized approach objectives.
 
@@ -334,6 +340,8 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 32: Up the stack
 
+- Detert, J. R., & Edmondson, A. C. (2011). Implicit voice theories: Taken-for-granted rules of self-censorship at work. *Academy of Management Journal, 54*(3), 461-488.
+- Morrison, E. W., & Milliken, F. J. (2000). Organizational silence: A barrier to change and development in a pluralistic world. *Academy of Management Review, 25*(4), 706-725.
 - Claise, B., Trammell, B., & Aitken, P. (Eds.). (2013). *Specification of the IP Flow Information Export (IPFIX) protocol for the exchange of flow information* (RFC 7011). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc7011.
 - Hirschman, A. O. (1970). *Exit, voice, and loyalty: Responses to decline in firms, organizations, and states*. Harvard University Press.
 - Phaal, P., Panchen, S., & McKee, N. (2001). *InMon Corporation's sFlow: A method for monitoring traffic in switched and routed networks* (RFC 3176). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc3176.
@@ -344,6 +352,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 33: Lost in transit
 
+- Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. *Nature Reviews Neuroscience, 10*(6), 410-422.
 - Srisuresh, P., & Egevang, K. (2001). *Traditional IP Network Address Translator (Traditional NAT)* (RFC 3022). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc3022.
 - Allport, G. W., & Postman, L. (1947). *The psychology of rumor*. Henry Holt.
 - Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science, 12*(2), 257-285.
@@ -414,11 +423,7 @@ No new citations (sources cited in earlier chapters).
 
 - Ury, W. (1991). *Getting past no: Negotiating with difficult people*. Bantam Books.
 - AXELOS. (2019). *ITIL foundation: ITIL 4 edition*. TSO.
-- **Case 18.** PHIPA ss. 6(1), 12(1), and 50 read on e-Laws; no general storage-location requirement found in the act.
-- **Case 19.** AICPA 2017 Trust Services Criteria, CC6.2 (removal of credentials when access is no longer authorized).
-- **Case 21.** GDPR, art. 4(1) (definition of personal data). PIPEDA, s. 2(1) (definition of personal information).
-- **Case 22.** PHIPA s. 12(1) and s. 10.1 (electronic audit log; enacted 2020 but awaiting proclamation in the current consolidation). Laboratory accreditation kept generic.
-- **Case 23.** NIS2 (Directive (EU) 2022/2555), arts. 2, 3, 20, 21, 21(2)(d), 23, 41, and Annexes I and II. https://eur-lex.europa.eu/eli/dir/2022/2555/oj. *Cyberbeveiligingswet* (Dutch NIS2 law): Senate approval 7 July 2026; in force 15 August 2026 with the *Cyberbeveiligingsbesluit* (Staatsblad 2026, 189). Rijksoverheid, "Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf 15 augustus 2026 van kracht" (7 July 2026); NCSC, https://www.ncsc.nl/cyberbeveiligingswet-nis2.
+- **Chapters 46 and 47.** PHIPA s. 12(1) and s. 10.1 (electronic audit log; enacted 2020 but awaiting proclamation in the current consolidation). Laboratory accreditation kept generic.
 
 ## 47: Case: the privacy rule that became a firewall fight
 

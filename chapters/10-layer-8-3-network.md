@@ -38,7 +38,7 @@ People route requests the same way. When a message comes in from you, the receiv
 
 When a router learns the same route from several sources, it picks the one with the lowest **administrative distance**, a ranking of how much it trusts each source. On Cisco gear, a directly connected network has an administrative distance of 0, a static route is 1, eBGP is 20, OSPF is 110, and RIP is 120 (Cisco Systems, n.d.-c). Something you can see directly beats something a neighbor told you.
 
-People are supposed to work like that. What you saw yourself should beat what someone told you about a person. In practice, we often let hearsay win. If a coworker tells you the new engineer is "kind of difficult," that route lands in your table before you've had a single direct interaction, and it gets treated as if it were connected.
+People are supposed to work like that. What you saw yourself should beat what someone told you about a person. In practice, hearsay often gets in first. If a coworker tells you the new engineer is "kind of difficult," that route lands in your table before you've had a single direct interaction, and it gets treated as if it were connected.
 
 **What this predicts:** when you have a strong opinion about someone, check where you learned it. `show ip route` tells you the source of every route. Ask yourself the same thing: did I see this, or did I hear it?
 
@@ -52,7 +52,7 @@ That's how trust works after inconsistency. If you're reliable sometimes and not
 
 1. **One flap doesn't suppress you.** Everyone drops a ball occasionally, and a single failure rarely ruins a relationship.
 2. **Repeated flaps do.** It's the pattern, not the incident.
-3. **You can't argue your way out of suppression.** A suppressed route doesn't come back because it announces that it's stable now. It comes back after enough time passes without new flaps. After you've broken trust, the fix is a stretch of boring, consistent behavior. Promises make it worse, because each broken promise is a new flap.
+3. **You can't argue your way out of suppression.** A suppressed route doesn't come back because it announces that it's stable now. It comes back after enough time passes without new flaps. After you've broken trust, the fix is a stretch of boring, consistent behavior. Promises only help if you keep them, and each broken one is a new flap.
 
 ### Hello and dead timers
 
@@ -90,7 +90,7 @@ Trust matters for real outcomes. A large meta-analysis found that trust in leade
 
 ### Different breaks, different repairs
 
-Not all trust failures are equal. Research on trust repair found that people respond differently depending on whether a violation looks like a failure of **competence** or of **integrity** (Kim et al., 2004). For competence failures, an apology tended to work better: owning the mistake signals you'll learn from it. Integrity failures were harder to repair, because people treat a single integrity violation as strong evidence about someone's character.
+Not all trust failures are equal. Research on trust repair found that people respond differently depending on whether a violation looks like a failure of **competence** or of **integrity** (Kim et al., 2004). For competence failures, apologizing worked better than denying: owning the mistake signals you'll learn from it. For integrity failures, denial worked better than apology when guilt was unclear, because people treat a single integrity violation as strong evidence about someone's character.
 
 In network terms: a competence failure is a link that went down. It happens, and if you fix it and it stays up, people move on. An integrity failure is a router that advertised a route it didn't have. That's much harder to forget, because it means nothing it advertises can be fully trusted.
 
@@ -106,7 +106,7 @@ Attachment theory started with John Bowlby's work on how children bond with care
 
 This is the source of the hello timer analogy. People with more anxious tendencies tend to run shorter timers. People with more avoidant tendencies tend to run longer ones, and may stop sending hellos under stress.
 
-> **Evidence check:** The trust model is strong and widely used. The research on competence vs integrity repair is solid. Attachment theory is well established for close relationships, and applying it at work is a younger, moderate-strength area. Use it as a lens for understanding mismatched check-in needs. Don't use it to label people. "She's anxiously attached" is a diagnosis, and you're not qualified to make it. "She seems to want more frequent updates than I give" is an observation you can act on.
+> **Evidence check (E1, E2):** The trust model is strong and widely used. The research on competence vs integrity repair is promising, but mostly from lab studies. Attachment theory is well established for close relationships, and applying it at work is a younger, moderate-strength area. Use it as a lens for understanding mismatched check-in needs. Don't use it to label people. "She's anxiously attached" is a diagnosis, and you're not qualified to make it. "She seems to want more frequent updates than I give" is an observation you can act on.
 
 ### Informal networks
 
@@ -187,7 +187,7 @@ You've been reliable for a month and the route still isn't back. Requests to tha
 
 - **Expect dampening.** A suppressed route comes back only after its penalty decays, and asking "are we good?" every week counts as another flap. Keep being consistent and stop checking on it.
 - **Settle for reachability.** You don't need a warm relationship. You need your requests to arrive and get worked. Put them in writing, make each one complete, and use the channel their team actually works from.
-- **Add a static route, in the open.** If the work can't wait, route through someone they already trust, like a shared lead, and say so: "I've asked our team lead to sit in, so nothing gets lost between us." Be honest about it. Done quietly, it's a backdoor, and it costs you more trust.
+- **Add a static route, in the open.** If the work can't wait, route through someone they already trust, like a shared lead, and say so: "I've asked our team lead to sit in, so nothing gets lost between us." Done quietly, it's a backdoor, and it costs you more trust.
 - **If it's blocking real work,** it's a Layer 9 problem now: an assignment or an escalation path (9.2 and 9.4, Chapters 17 and 19). Take it there as a work problem, with dates and tickets, and keep the relationship out of the complaint.
 
 > **Check your own stack:** Run `show ip route` on your opinions of the people you clash with most. How many of those routes did you learn directly? How many came from someone else?
@@ -198,19 +198,19 @@ Six months ago, Halvorsen's network team had an engineer, Derek, who made severa
 
 Priya Nair inherits Derek's unfinished project: migrating the data center server VLANs to a new pair of switches. It needs the systems team's cooperation for every cutover window.
 
-Priya does what she always does. She writes a clean, detailed change request and sends it to Grace Okafor's team for review. It sits for a week. She follows up. Another week. When a review finally comes back, it's full of questions that feel hostile, including one asking whether "the network team has considered the impact on production this time."
+Priya writes a clean, detailed change request and sends it to Grace Okafor's team for review. It sits for a week. She follows up. Another week. When a review finally comes back, it's full of questions that feel hostile, including one asking whether "the network team has considered the impact on production this time."
 
-**The wrong first guess:** Priya decides the systems team is obstructive. Maybe Grace doesn't respect her. Her instinct, as someone who avoids open conflict, is to keep quietly sending better-documented requests and hope something changes. Her manager's instinct is to escalate to Grace's director. Both treat it as a process problem or a people problem.
+**The wrong first guess:** Priya decides the systems team is obstructive. Maybe Grace doesn't respect her. Her instinct, as someone who avoids open conflict, is to send ever better-documented requests. Her manager's is to escalate to Grace's director.
 
 **The actual fault:** Run `traceroute` on the hostility. It comes from the systems team's history with this project, not with Priya. Their routing table has an entry for "the VLAN migration project" learned from Derek, and it's heavily dampened. Priya's requests are arriving with Derek's project name on them, and nobody told the systems team that the owner had changed or that the approach would be different. Priya never advertised the new route.
 
 There's also the phrase "this time," which points to an unrepaired integrity breach. In the systems team's table, the network team said changes were safe and then took servers down. That's a router advertising a route it didn't have.
 
-**The fix:** Priya asks Grace for 30 minutes in person. She's nervous. It's not her natural mode. But she starts plainly:
+**The fix:** Priya asks Grace for 30 minutes in person. She's nervous, but she starts plainly:
 
 "I've taken over the VLAN migration from Derek. I know it has history with your team. I want to tell you how I'm planning to run it, and I want to hear what went wrong last time so I don't repeat it."
 
-Grace is surprised. Nobody's ever asked. She talks for 15 minutes about the changes that went in without notice and the weekend her team spent rebuilding a cluster. Priya listens, takes notes, and asks two follow-up questions.
+Nobody's ever asked. Grace talks for 15 minutes about the changes that went in without notice and the weekend her team spent rebuilding a cluster. Priya listens, takes notes, and asks two follow-up questions.
 
 Then Priya makes a small, specific commitment: every cutover will have a systems team engineer on the call, and nothing moves without their go. She also sets a hello timer: a short written update every Friday, whether there's news or not.
 

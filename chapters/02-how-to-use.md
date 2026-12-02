@@ -31,7 +31,7 @@ The verbs mean what they mean on a router. **show** checks current state. **debu
 You'll see a few recurring boxes:
 
 - **Where the analogy breaks:** in every sublayer chapter. People, orgs, and laws aren't routers, and knowing where the model fails is part of using it well.
-- **Evidence check:** how strong the research is behind an idea.
+- **Evidence check:** how strong the research is behind an idea, by class (E1 to E5, below).
 - **Swap test:** at Layers 9 and 10, whether the problem would survive a change of people.
 - **Check your own stack** (or team, or hop): a reminder to look at your end first.
 - **Above your pay grade:** when to stop and escalate.
@@ -39,18 +39,19 @@ You'll see a few recurring boxes:
 - **Regulatory snapshot:** time-sensitive facts about a rule, dated so they're easy to check.
 - **Field note:** a short story from my own career.
 
-## Evidence tiers
+## Evidence classes
 
-This book leans on real research, and that research isn't all equally strong. I'll be upfront about which is which.
+This book leans on real research, and that research isn't all equally strong. I'll be upfront about which is which. Every **Evidence check** callout carries a class, like this: (E2). A callout that covers several ideas carries several.
 
-| Tier | Examples | How to treat it |
-|---|---|---|
-| Strong | Big Five personality traits, emotion regulation, sleep research, trust research, interest-based negotiation, psychological safety, the actual text of a law | Solid enough to build on |
-| Moderate | Attachment theory at work, Thomas-Kilmann conflict modes, French and Raven's bases of power | Useful, with limits you should know |
-| Contested | National culture dimensions, some org change models | Use the idea and the critique together |
-| Conversation tool | MBTI, DISC, Enneagram, HALT, SCARF | Shared vocabulary, not measurement |
+| Class | What it means | Examples | How to treat it |
+|---|---------|-------------|---------|
+| E1 | Strong evidence or settled consensus | Big Five traits, emotion regulation, sleep research, the actual text of a law | Solid enough to build on |
+| E2 | Published research with real limits | Psychological safety, trust repair, attachment at work, French and Raven's bases of power, DORA | Useful, with limits you should know |
+| E3 | Established professional practice | Interest-based negotiation, ITIL, blameless postmortems, Thomas-Kilmann modes as vocabulary | Proven in use, not in the lab |
+| E4 | This book's own heuristic or analogy | The sublayer map, the PDU model, every networking analogy | A lens to test, not a finding |
+| E5 | Contested or weakly supported | National culture dimensions, Maslow's strict hierarchy, MBTI, DISC, and Enneagram as measurement | Use the idea and the critique together |
 
-That last row matters. Your team probably uses at least one of those tools, and they can be a useful way to start a conversation. Just don't treat a four-letter code as a spec sheet.
+The classes are categories, not a ranking: a good E3 practice can be more useful at work than an E1 finding. And E4 covers the frame this whole book hangs on. Nobody has tested whether the layer model helps people diagnose conflict, so treat it as a tool you check against your own results. Your team probably uses at least one E5 tool, and it can be a useful way to start a conversation. Just don't treat a four-letter code as a spec sheet.
 
 ## Not legal advice
 
@@ -62,7 +63,7 @@ The examples follow one fictional company over about three years, so you can wat
 
 **Year one (Part II).** Halvorsen Freight is a regional logistics company with about 2,000 employees, three distribution centers, and a dispatch floor that runs 24/7. When dispatch goes down, trucks stop moving, so every outage has an audience. The IT department is about 40 people. Its managed services provider is Corvid.
 
-**Year two (Part III).** After an audit, Halvorsen creates a CISO role that reports to the CFO, not to IT. The director of IT consolidates network, systems, and helpdesk under one operations manager. And Halvorsen buys Northway Transport, a smaller carrier with a six-person IT team that runs everything on handshakes.
+**Year two (Part III).** After an audit, Halvorsen creates a CISO role that reports to the CFO, not to IT. The director of IT consolidates network, systems, and helpdesk under one operations manager, formalizing what Dana had been doing informally. And Halvorsen buys Northway Transport, a smaller carrier with a six-person IT team that runs everything on handshakes.
 
 **Year three (Part IV).** Halvorsen launches a clinical logistics division that moves lab specimens and medications for hospitals. That brings a contract with Kestrel Ridge Health, a hospital network in Ontario; another with Bramblewood Health System in the US; a subsidiary in Rotterdam, Halvorsen Europe; a customer portal that takes card payments; and customers who want audit reports.
 
@@ -75,7 +76,7 @@ The people you'll see most:
 - **For the clinical division:** Nadia Rahman (Halvorsen's privacy and compliance lead), and at Kestrel Ridge, Dr. Elena Marsh (director of laboratory medicine), Owen Tremblay (IT security manager), and Carla Mendes (procurement officer). Joe and Owen aren't related, so they always go by first names.
 - **Outside:** Ray Dufresne (account engineer at Corvid) and Mei Lin Zhao (lead auditor at an audit firm).
 
-Everyone in the cast is right sometimes and wrong sometimes. There's no villain, and no role (manager, security, compliance, auditor, user) is ever cast as the problem. That's deliberate, because in real conflicts there usually isn't one either. All the companies, people, and incidents are fictional. The laws, regulators, standards, and protocols are real.
+Everyone in the cast is right sometimes and wrong sometimes. There's no villain, and no role (manager, security, compliance, auditor, user) is ever cast as the problem. That's deliberate. In most workplace conflicts there isn't one, and when someone really is acting in bad faith, the list below is where to start. All the companies, people, and incidents are fictional. The laws, regulators, standards, and protocols are real.
 
 ## When to put the book down
 

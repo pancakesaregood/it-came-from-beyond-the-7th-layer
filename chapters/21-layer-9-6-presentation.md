@@ -81,7 +81,7 @@ Ron Westrum studied safety in organizations and described three types of culture
 | Oriented around | Power | Rules | Performance |
 | Cooperation | Low | Modest | High |
 | Messengers | Shot | Neglected | Trained |
-| Responsibilities | Shirked | Narrow | Shared |
+| Responsibility and risk | Shirked | Narrow | Risks shared |
 | Bridging between teams | Discouraged | Tolerated | Encouraged |
 | Failure leads to | Scapegoating | Justice | Inquiry |
 | New ideas | Get crushed | Lead to problems | Get implemented |
@@ -94,13 +94,13 @@ Amy Edmondson defined psychological safety as a shared belief that the team is s
 
 Two things about it are often misunderstood. It's a property of the **team**, not the individual, and it varies a lot between teams in the same organization (Edmondson, 2018). And it isn't the same as everyone being nice. A psychologically safe team can have sharp disagreements. What makes it safe is that disagreeing, or admitting a mistake, doesn't cost you.
 
-Google's internal study of what made its teams effective, Project Aristotle, also found psychological safety to be the most important factor (Duhigg, 2016).
+Google's internal Project Aristotle reportedly reached the same conclusion (Duhigg, 2016), but it's a company study reported by a journalist, not peer-reviewed research, so treat it as a famous example, not evidence.
 
 ### Blameless isn't consequence-free
 
-Blameless postmortems, popularized in web operations, are built on the idea that people who give honest accounts of their mistakes shouldn't be punished for them, because otherwise nobody gives honest accounts and the org stops learning (Allspaw, 2012). Sidney Dekker's work on just culture adds the necessary nuance: an organization can be blameless about honest mistakes and still hold people accountable for reckless or malicious behavior. The point is to draw that line deliberately, and fairly, rather than defaulting to blame whenever something goes wrong (Dekker, 2007).
+Blameless postmortems, popularized in web operations, are built on the idea that people who give honest accounts of their mistakes shouldn't be punished for them, because otherwise nobody gives honest accounts and the org stops learning (Allspaw, 2012). Sidney Dekker's work on just culture adds the nuance: blameless doesn't mean nobody's accountable, and the line between an honest mistake and reckless behavior isn't obvious, so what matters is who draws it and how. The point is to draw that line deliberately, and fairly, rather than defaulting to blame whenever something goes wrong (Dekker, 2007).
 
-> **Evidence check:** Psychological safety is one of the best-supported ideas in organizational research. Westrum's typology is supported mainly through the DORA research program, which is large-scale survey work. Schein's model is enormously influential but comes mostly from qualitative case work, so treat it as a way to see culture, not a measurement. Blameless postmortems are a practitioner approach, consistent with the research on safety and learning.
+> **Evidence check (E2, E3):** Psychological safety has a large and consistent research base, mostly survey-based and correlational. Westrum's typology is supported mainly through the DORA research program, which is large-scale survey work. Schein's model is enormously influential but comes mostly from qualitative case work, so treat it as a way to see culture, not a measurement. Blameless postmortems are a practitioner approach, consistent with the research on safety and learning.
 
 ## In the packet
 
@@ -149,11 +149,11 @@ layer9# show logging postmortem <incident>
 
 **Run your team's culture on purpose.** You can't change the org's firmware, but your team runs its own local image. What you reward, how you react to mistakes, and what you laugh at are the config.
 
-**Thank the messenger, every time.** When someone on your team reports a problem, especially one they caused, thank them before you do anything else. It's the single most useful habit at this layer. People watch what happens to the first person who speaks up.
+**Thank the messenger, every time.** When someone on your team reports a problem, especially one they caused, thank them before you do anything else. It's one of the most useful habits at this layer. People watch what happens to the first person who speaks up.
 
 **Go first.** Admit your own mistakes, out loud, early. If the most senior person on the team says "I think my change caused this," everyone else learns it's safe to say it too.
 
-**Run blameless reviews within your team.** Even if the org's process isn't blameless, your team's internal reviews can be. Start with "what made this look like the right call at the time?" rather than "who did this?"
+**Run blameless reviews within your team.** Your team's internal reviews can be blameless even if the org's aren't. Start with "what made this look like the right call at the time?" rather than "who did this?"
 
 **Separate accountability from blame.** Accountability means owning the follow-up: fixing it, sharing what you learned, changing the process. Blame means punishment. Be explicit about which one you're asking for.
 
@@ -175,13 +175,13 @@ layer9# show logging postmortem <incident>
 
 A month after a change at the Northway site caused a two-hour outage at one of its depots, Linda sends a short message to all of IT: "Going forward, please document all changes in the ticket before implementation. Thanks."
 
-She means it as routine hygiene. The auditors asked for better change records, and the Northway integration means more people are making changes in more places.
+She means it as routine hygiene: the auditors asked for better change records, and more people are making changes in more places.
 
 Three teams decode it three ways.
 
 **The network team** reads it as an accusation. The Northway outage was a network change, made by one of Northway's engineers under time pressure, and it wasn't in a ticket. When the postmortem reached leadership, the first question was who made the change. So the network team decodes Linda's message as "this is about you." Marcus says so, loudly, in the team chat.
 
-**The helpdesk** reads it as more paperwork. They make very few changes, and they're not sure the message applies to them, so they start documenting password resets as "changes" just in case.
+**The helpdesk** reads it as more paperwork. They make very few changes and aren't sure it applies to them, so they start documenting password resets as "changes" just in case.
 
 **Joe Tremblay's Northway team** reads it as Halvorsen bureaucracy arriving. They've never put changes in a ticket. Joe's reply to Dana is polite and short: "Understood."
 
@@ -189,13 +189,13 @@ Three teams decode it three ways.
 
 **Swap test:** Dana runs it. If a different network team had been through that outage and that postmortem, would they have read the message the same way? Yes. The reading came from the team's code page, and the code page was written in the postmortem. Joe's team would read anything from Halvorsen this way at this point in the merger. The helpdesk's confusion came from a message that didn't say who it applied to.
 
-Then Dana runs `show alert-handling` and doesn't love the result. During the outage, the Northway engineer who made the change admitted it within minutes, before anyone had worked it out. When the postmortem summary reached leadership, the first question was from Victor, asking for his name, and the name went into the report to the board. The engineer hasn't volunteered anything in a meeting since. Neither has anyone else on Joe's team.
+Then Dana runs `show alert-handling` and doesn't love the result. During the outage, the Northway engineer who made the change admitted it within minutes, before anyone had worked it out. When the postmortem summary reached leadership, the first question was from Victor, asking for his name, and the name went into the report to the board. Nobody on Joe's team has volunteered anything in a meeting since.
 
 **What Dana and Linda can do:** Linda reissues the message, with the why: "This comes from the audit findings. It isn't about any particular incident or team. It applies to changes to production systems and network devices, not to routine helpdesk requests. Questions to Dana." Three sentences, and most of the decoding problem goes away.
 
 Inside the network team, Marcus, who was loudest about the accusation, does something more useful once he's cooled down. He starts documenting every one of his own changes in the ticket, visibly, and at the next team meeting he says he skipped it on a change last year and got lucky. He's the most senior engineer on the team. People notice.
 
-Dana calls the Northway engineer who made the change and thanks him for owning it so quickly in the postmortem. She tells him the review should have started with what made the change look safe at the time. It's a small thing. He mentions it to Joe.
+Dana calls the Northway engineer who made the change and thanks him for owning it so quickly in the postmortem. She tells him the review should have started with what made the change look safe at the time. It's a small thing, and he mentions it to Joe.
 
 **What gets escalated:** Dana takes one point to Linda: the postmortem format. The first question at the last review was about a name, and the org has stopped hearing from the people closest to the problems. Linda agrees, and rewrites the postmortem template so its first question is "what made this change look safe at the time?" instead of "whose change was it?" The harder part, that the person who asked for the name was her boss, she takes to Victor herself, framed around what the org has stopped hearing.
 

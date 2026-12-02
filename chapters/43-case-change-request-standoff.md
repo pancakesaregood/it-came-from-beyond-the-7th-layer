@@ -22,7 +22,7 @@ Dana chooses top-down. The conflict is about one decision: one rule, one segment
 
 | No. | Time | Layer | Src | Dst | Type | Info |
 |---|---|---|---|---|---|---|
-| 1 | Last year | 10 | Auditors | Halvorsen | Finding | Third parties with inbound access to the payment-data segment, no compensating controls |
+| 1 | Last year | 10 | Auditors | Halvorsen | Finding | Third parties with inbound access to the billing-data segment, no compensating controls |
 | 2 | Last year | 9 | Security | Security team | Standard | New third-party access needs private connectivity or a signed risk acceptance |
 | 3 | Week 1 | 8 | Marcus | CAB | Request | Firewall rule from vendor ranges to the database |
 | 4 | Week 1 | 8 | Kenji | Marcus | Reject | "Scope is too broad" |
@@ -35,7 +35,7 @@ Dana chooses top-down. The conflict is about one decision: one rule, one segment
 Frame 5: Reject, Kenji -> Marcus (at CAB)
     Src: Kenji Sato
     Via: [stripped, should be: internal standard <- audit finding
-          <- payment data requirements]
+          <- audit finding on third-party access]
     Type: Reject [no reason code]
     Flags: CONF (the audit report's distribution is restricted)
     Payload: "Doesn't meet requirements for third-party access."
@@ -59,19 +59,19 @@ Frame 6: Message, Marcus -> CAB
 
 ## Follow stream
 
-Top-down finds it in the first two conversations. Marcus's interests: hit the cutover date, get a clear answer about what's acceptable so he can design to it, and not look like he's sneaking something risky past security. Kenji's interests: last year's audit produced a formal finding about this exact segment, which holds payment-related data. The auditors found third parties with inbound access and no documented compensating controls, and the remediation deadline is before the next audit. Since then, any new third-party access to that segment needs either private connectivity with restricted endpoints, or a documented risk acceptance signed by the director, with an expiry.
+Top-down finds it in the first two conversations. Marcus's interests: hit the cutover date, get a clear answer about what's acceptable so he can design to it, and not look like he's sneaking something risky past security. Kenji's interests: last year's audit produced a formal finding about this exact segment, which holds billing data. The auditors found third parties with inbound access and no documented compensating controls, with remediation due before the next audit. Since then, any new third-party access to that segment needs either private connectivity with restricted endpoints, or a documented risk acceptance signed by the director, with an expiry.
 
 Marcus had never heard of the finding. Nobody told the network team. So the conflict wasn't Marcus against Kenji. Both wanted a rule that met the requirement. Only one of them knew what it was.
 
-## Root cause and fix
+## Diagnosis and fix
 
 Dana gets them together for an hour, off the CAB agenda, and opens by stating both sets of interests out loud before anyone states a position. Then she asks Kenji one question: "Is there a version of the audit finding you can share with Marcus?" Kenji checks with the compliance lead and gets permission to share a summary of the finding and the two acceptable patterns. It takes 20 minutes. He's a little embarrassed he hadn't asked before. He'd assumed the answer was no.
 
 With the requirement on the table, they stop arguing about whether and start designing how. A risk acceptance would be fast but would put the risk on Linda's signature and solve nothing. An API layer would be cleanest but would take months. The vendor offers a site-to-site VPN with fixed endpoints, which, combined with a rule restricted to those endpoints and the database port, meets the first acceptable pattern in about two weeks.
 
-Two weeks is still tight against the cutover date. That's a Layer 9 problem, so Dana takes it: she calls the vendor's project manager, explains the compliance requirement, and negotiates a one-week extension at no penalty. The vendor has seen this before.
+Two weeks is still tight against the cutover date. That's a Layer 9 problem, so Dana takes it: she calls the vendor's project manager, explains the compliance requirement, and negotiates a one-week extension. It costs a small change fee, which Linda approves as cheaper than the penalty.
 
-Before they leave, Marcus says, "Sorry about the 'security says no to everything' thing. That wasn't fair." Kenji says, "I could've told you what I needed a lot sooner." Two repair attempts, and both take.
+Before they leave, Marcus says, "Sorry about the 'security says no to everything' thing. That wasn't fair." Kenji says, "I could've told you what I needed a lot sooner." Two repair attempts. Both mostly take.
 
 ## Verification
 

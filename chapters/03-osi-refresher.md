@@ -26,7 +26,7 @@ Every layer provides a service to the layer above and uses the service of the la
 
 The flip side is the property every troubleshooter learns the hard way: **if a lower layer fails, everything above it fails too.** You can have a perfect application config, and it won't matter if the cable's unplugged. The symptoms show up at the top (the app is down) while the cause sits at the bottom.
 
-Above OSI, this becomes the rule that lower layers gate upper layers. Someone who's exhausted (8.1) can't evaluate a reasonable proposal (8.7). A team with no capacity (9.1) can't follow a well-designed process (9.5).
+Above OSI, this becomes the rule that lower layers gate upper layers. Someone who's exhausted (8.1) is in poor shape to evaluate a reasonable proposal (8.7). A team with no capacity (9.1) can't follow a well-designed process (9.5).
 
 ### 2. Peers talk to peers
 
@@ -46,7 +46,7 @@ People work the same way. You start with something you want (8.7). It gets shape
 
 ### 4. You can isolate one layer at a time
 
-This is the property that makes the whole thing worth doing. Because each layer has a defined job, you can test them separately. Ping proves Layer 3 reachability without caring about the application. A link light proves Layer 1 without caring about IP. When you find the lowest layer that's failing, you've usually found your problem, or at least the first one.
+This is the property that makes the whole thing worth doing. Because each layer has a defined job, you can test them separately. Ping proves Layer 3 reachability without caring about the application. A link light tells you Layer 1 is at least up, without caring about IP. When you find the lowest layer that's failing, you've usually found your problem, or at least the first one.
 
 Without layers, troubleshooting is just staring at a symptom and guessing. With layers, it's a search with structure.
 

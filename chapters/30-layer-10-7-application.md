@@ -139,11 +139,11 @@ Back to Dana, Nadia, and the specimen data.
 
 **The wrong first guess:** The meeting stalls on positions. Dana wants the database copy. Nadia says the rules don't allow it. Linda Park, chairing, is about to ask Nadia for a formal opinion, which will take weeks and probably come back as "no."
 
-**`show interests`:** Priya, who's been asked to build the copy, asks a different question. "What does the analytics team actually need to see?" Dana thinks about it. Pickup times, drop-off times, locations, run IDs, delays, volumes by site and hour. Do they need patient identifiers? No. Do they need specimen barcodes? Not really, just a count. Do they need individual records at all? Probably not, as long as they can see patterns.
+**`show interests`:** Priya, asked to build the copy, asks a different question: "What does the analytics team actually need to see?" Pickup times, drop-off times, locations, run IDs, delays, volumes by site and hour. Do they need patient identifiers? No. Do they need specimen barcodes? Not really, just a count. Do they need individual records at all? Probably not, as long as they can see patterns.
 
 Then Priya asks Nadia the mirror question. "What's the rule protecting here?"
 
-**`show intent <rule>`:** Nadia walks through it plainly. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it.
+**`show intent <rule>`:** Nadia walks through it. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1) and (2)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it.
 
 Put that way, Dana's goal and the rule's purpose aren't in conflict at all. The analytics team doesn't need patient information. They need operational patterns.
 
@@ -151,11 +151,11 @@ Put that way, Dana's goal and the rule's purpose aren't in conflict at all. The 
 
 - **What Priya controls:** She designs an aggregated operations feed instead of a database copy: pickups and deliveries by site, hour, and run, with counts and timings, and no patient identifiers or barcodes. Small cells, such as a site with only one or two pickups in an hour, get rolled up so they can't be tied back to individual patients.
 - **What gets escalated:** Nadia reviews the design. Because the source data came to Halvorsen under its agreement with Kestrel Ridge, she doesn't decide alone whether the aggregated feed is acceptable. She takes it to Kestrel Ridge.
-- **Who they bring in:** Owen Tremblay and Kestrel Ridge's privacy office review the proposal. They're interested, because faster specimen delivery helps them too. They agree in writing to Halvorsen using the aggregated, de-identified feed for route planning, with conditions on retention and on not attempting to re-identify the data. Nadia files the agreement with the contract.
+- **Who they bring in:** Owen Tremblay and Kestrel Ridge's privacy office review the proposal. Faster specimen delivery helps them too. They agree in writing to Halvorsen using the aggregated, de-identified feed for route planning, with conditions on retention and on not attempting to re-identify the data. Nadia files the agreement with the contract.
 
 **Verification:** The analytics team gets its feed. Two months later, Dana's team consolidates three routes and cuts average specimen transit time. Kestrel Ridge's lab director mentions it in a quarterly review. Nadia adds a line to Halvorsen's data handling standard: proposed secondary uses of customer data start with the question "what's the protected interest?", not "can we?"
 
-The rule didn't stand in the way of a good outcome. It shaped the outcome into one that didn't put anyone at risk.
+The rule didn't block a good outcome. It shaped it into one that put nobody at risk.
 
 ## Key takeaways
 

@@ -22,7 +22,7 @@ The reason it's not one of the sublayers is that it shows up at every sublayer. 
 
 There are a lot of personality models. The one with by far the strongest research behind it is the **Big Five**, also called the five-factor model.
 
-It came from an unusual place. Researchers started from the idea that if a personality difference matters, people will have invented words for it. So they collected thousands of trait adjectives from the dictionary and used statistics to find out which ones clustered together. Over and over, across different samples and languages, five broad clusters fell out (Goldberg, 1990). Later work built standardized measures around those five (Costa & McCrae, 1992).
+It came from an unusual place. Researchers started from the idea that if a personality difference matters, people will have invented words for it. So they collected thousands of trait adjectives from the dictionary and used statistics to find out which ones clustered together. In English, and in many other languages, five broad clusters kept showing up (Goldberg, 1990), although some languages yield a sixth (Ashton et al., 2004). Later work built standardized measures around those five (Costa & McCrae, 1992).
 
 Here they are, in network terms.
 
@@ -42,11 +42,11 @@ Three things to get right about these traits:
 2. **Neither end is better.** Low Agreeableness is a liability in a customer-facing role and an asset when someone needs to tell a vendor their design won't work. High Openness is great for architecture and can be exhausting during a freeze window. Every setting has tradeoffs.
 3. **They're about tendencies, not certainties.** Someone high in Extraversion will usually talk first. Not always.
 
-> **Evidence check:** The Big Five is the best-supported model of personality we have. The traits show up across cultures, they're reasonably stable over time, and they predict real outcomes. Conscientiousness, for example, predicts job performance across a wide range of occupations (Barrick & Mount, 1991). A large replication effort found that most published links between Big Five traits and life outcomes replicated, though often with somewhat smaller effects than originally reported (Soto, 2019). That's a lot better than most of psychology manages.
+> **Evidence check (E1):** The Big Five is the best-supported model of personality we have. The traits show up across cultures, they're reasonably stable over time, and they predict real outcomes. Conscientiousness, for example, predicts job performance modestly but consistently across a wide range of occupations (Barrick & Mount, 1991). A large replication effort found that most published links between Big Five traits and life outcomes replicated, though often with somewhat smaller effects than originally reported (Soto, 2019). That's a lot better than most of psychology manages.
 
 ## Where each trait shows up in the stack
 
-This is where the device profile earns its place in the model. Each trait sets a default that matters most at one or two sublayers.
+This is where the device profile earns its place in the model. Each trait sets a default that matters most at one or two sublayers. The placements are this book's, not the research's.
 
 **Neuroticism shows up at 8.2.** People higher in Neuroticism tend to react more strongly to everyday stressors and take longer to come back down (Suls & Martin, 2005). In network terms, their storm control threshold is set lower. That's not a defect. It often comes with being the first to notice that something's wrong. But it means the same sharp comment on a bridge call costs them more.
 
@@ -72,9 +72,9 @@ Think of a trait as the five-minute utilization average on an interface. It tell
 
 ### Changing the running config costs CPU
 
-People can act against their defaults, but there's a cost. Brian Little's free trait theory suggests that people regularly act "out of character" for things they care about, like an introverted engineer giving a great presentation because the project matters, and that doing it for long stretches is tiring and needs recovery time afterward (Little, 2008).
+People can act against their defaults, but there's a cost. Brian Little's free trait theory suggests that people regularly act "out of character" for things they care about, like an introverted engineer giving a great presentation because the project matters, and that doing it for long stretches may be tiring and need recovery time afterward (Little, 2008). That cost hasn't been tested much, but it's a reasonable bet.
 
-That predicts something useful. When someone has been running against their defaults all day (the introvert who's been on calls since 8 a.m., the blunt engineer who's been diplomatic with a vendor for three hours), their reserves are low. That's a good time to expect them to fall back to defaults, and a bad time to start a hard conversation. It's also why stress pushes everyone back to startup config, as we saw at 8.2.
+That predicts something useful. When someone has been running against their defaults all day (the introvert who's been on calls since 8 a.m., the blunt engineer who's been diplomatic with a vendor for three hours), their reserves are low. That's a good time to expect them to fall back to defaults, and a bad time to start a hard conversation. Stress makes it worse, as we'll see at 8.2.
 
 ### Defaults change slowly over a lifetime
 
@@ -86,7 +86,7 @@ Your team has probably done at least one of these. Maybe there's a laminated DIS
 
 Think of them as **vendor datasheets**. A datasheet is genuinely useful. It gives you a shared vocabulary, a rough idea of what the product's for, and a starting point for a conversation. But nobody serious makes a purchasing decision on the datasheet alone. You want independent benchmarks. These tools are datasheets without much in the way of benchmarks.
 
-**MBTI (Myers-Briggs Type Indicator).** Sorts people into 16 types across four either-or splits. The problems are well documented. Many people get a different type when they retake it, even a few weeks later (Pittenger, 2005). The bigger issue is that the underlying scores aren't actually split into two groups. Most people score near the middle, and a small shift in answers flips the letter. When researchers compared MBTI to the Big Five, four of its scales lined up reasonably with four of the Big Five traits, and the model has no equivalent for the fifth, Neuroticism (McCrae & Costa, 1989). So MBTI is roughly four Big Five dials, forced into switches, with emotional reactivity left out.
+**MBTI (Myers-Briggs Type Indicator).** Sorts people into 16 types across four either-or splits. The problems are well documented. Many people get a different type when they retake it, even weeks later (Pittenger, 2005), because the underlying scores aren't split into two groups. Most people score near the middle, and a small shift in answers flips the letter. When researchers compared MBTI to the Big Five, four of its scales lined up reasonably with four of the Big Five traits, and the model has no equivalent for the fifth, Neuroticism (McCrae & Costa, 1989). So MBTI is roughly four Big Five dials, forced into switches, with emotional reactivity left out.
 
 **DISC.** Sorts people into four styles (Dominance, Influence, Steadiness, Conscientiousness), loosely based on ideas from William Marston (1928). Modern DISC assessments are mostly commercial products from different vendors, with limited independent, peer-reviewed validation.
 
@@ -101,11 +101,11 @@ None of this means you should roll your eyes when someone mentions their type. T
 - **Not as a measurement.** Don't make decisions based on someone's type. Don't assign work by type. Don't assume a type tells you what someone will do.
 - **Never as a weapon.** "That's such a D thing to say" isn't insight. It's a label, and it stops troubleshooting.
 
-> **Evidence check:** Big Five: strong. MBTI: weak reliability, and the either-or types don't match how the traits are actually distributed. DISC and Enneagram: limited independent evidence. All three: fine as conversation tools, not as measurements.
+> **Evidence check (E1, E3, E5):** Big Five: strong. MBTI: the four letters often flip on retest, and the either-or types don't match how the traits are actually distributed. DISC and Enneagram: limited independent evidence. All three: fine as conversation tools, not as measurements.
 
 ## How to use profiles without weaponizing them
 
-The device profile is the part of this model that's easiest to misuse, because personality labels feel like explanations. "She's just negative." "He's an extravert, he can't help it." Those sentences end the troubleshooting. They take a temporary state and turn it into a permanent label, which is exactly what Rule 5 warns against.
+The device profile is the part of this model that's easiest to misuse, because personality labels feel like explanations. "She's just negative." "He's an extravert, he can't help it." Those sentences end the troubleshooting. They take a temporary state and turn it into a permanent label, which is exactly what Rule 6 warns against.
 
 So here's how to use it properly.
 

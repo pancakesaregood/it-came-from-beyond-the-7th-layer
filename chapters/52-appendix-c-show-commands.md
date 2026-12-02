@@ -10,12 +10,21 @@ Every show command in the book, in the order it first appears, grouped by part. 
 
 ```
 stack# show layer
+! Where did this conflict surface, and where might it actually live?
 ! Would this carry on if I swapped the people? (Chapter 15)
 ! Has it happened before with others? Does it happen elsewhere?
 ! Is there a Directive inside this Message? A Rule inside the Directive?
+! What's the lowest sublayer I haven't checked yet?
 ```
 
 ### Chapter 5: The Payload Within
+
+```
+stack# show pdu <thing>
+! Is this a Message, a Directive, or a Rule?
+! Is there a Directive inside this Message? A Rule inside that Directive?
+! How was it delivered: broadcast, multicast, or unicast?
+```
 
 ```
 stack# show pdu detail <thing>
@@ -68,6 +77,13 @@ layer8# show environment self
 ! When did I last eat something real?
 ! How long have I been running hot: today, this week, this quarter?
 ! Am I hungry, angry, lonely, or tired right now?
+```
+
+```
+layer8# show environment peer
+! What time is it for them, and how long have they been up?
+! Have they been on this incident as long as I have?
+! Is this person running hot for weeks, not just today?
 ```
 
 ```
@@ -156,6 +172,13 @@ layer8# show session mode self
 ```
 
 ```
+layer8# show session state
+! Did we both agree to have this conversation, or did one of us start it?
+! Is the session still up, or has one of us mentally checked out?
+! Have I sent any keepalives, or has it all been content?
+```
+
+```
 layer8# debug session negotiation
 ! What does each of us want out of this conversation: a decision, a brainstorm, to vent?
 ! Have we said that out loud?
@@ -163,6 +186,13 @@ layer8# debug session negotiation
 ```
 
 ### Chapter 13: 8.6 Presentation: The Meaning That Mutated
+
+```
+layer8# show ip nat translations
+! What were the exact words? Not my summary, the words.
+! What did I translate them into?
+! Did this reach me directly, or through someone else?
+```
 
 ```
 layer8# debug decode <message>
@@ -175,7 +205,7 @@ layer8# debug decode <message>
 layer8# show alerts false-positive
 ! Does this match a signature from a past bad experience?
 ! What situation might the sender be in that would explain this?
-! Am I explaining their behavior with their character and mine with my situation?
+! Am I explaining their behavior with their character and skipping their situation?
 ```
 
 ### Chapter 14: 8.7 Application: The Secret Behind the Request
@@ -263,11 +293,10 @@ layer9# show vlan brief
 ```
 
 ```
-layer9# show ip route decision <topic>
-! Who actually decides this kind of thing? Not who's supposed to. Who does?
-! When two people disagree about it, whose view wins: title, expertise,
-!   budget, or relationships?
-! How did the last decision like this actually get made?
+layer9# show ip ospf neighbor
+! Which teams do we hand work to, and receive work from?
+! Which of those handoffs reliably complete, and which keep bouncing?
+! What mode are we supposed to be in with each team? Do they agree?
 ```
 
 ```
@@ -280,10 +309,25 @@ layer9# diff handoff-spec <team-a> <team-b>
 ### Chapter 18: 9.3 Network: The Invisible Org Chart
 
 ```
+layer9# show ip route decision <topic>
+! Who actually decides this kind of thing? Not who's supposed to. Who does?
+! When two people disagree about it, whose view wins: title, expertise,
+!   budget, or relationships?
+! How did the last decision like this actually get made?
+```
+
+```
 layer9# diff org-chart actual-paths
 ! Who do people go to for advice on this, regardless of title?
 ! Who has to be "okay with it" without being on any approval list?
 ! Who's in every important conversation but nowhere on the chart?
+```
+
+```
+layer9# show ip route | include Null0
+! Which proposals in the last year disappeared without a no?
+! What did they have in common? Same budget line? No sponsor?
+!   Same team's sign-off?
 ```
 
 ### Chapter 19: 9.4 Transport: Escalation From Beyond
@@ -387,6 +431,13 @@ layer9# debug incentives <team>
 ## Part IV: The Rules From Outer Space (Layer 10, the environment)
 
 ### Chapter 23: The Rule From Nowhere
+
+```
+layer10# show rule-source
+! Where does this requirement actually come from?
+! Statute, regulation, guidance, contract, standard, policy, procedure, or habit?
+! Can I see the actual text? Does it say what we've been told it says?
+```
 
 ```
 layer10# show rule-source detail
@@ -674,6 +725,17 @@ layer8# show baseline <relationship>
 ! When did it change? What else changed around the same time?
 ```
 
+```
+stack# show diagnosis detail <problem>
+! What did I observe, and what am I only inferring?
+! Which hypotheses are still standing? What fits each, and what doesn't?
+! Which is my working hypothesis, and how sure am I: low, medium, or high?
+! What's contributing, even if it isn't the main fault?
+! Where will I intervene? Is that the layer of the fault, or just one I can reach?
+! What result would tell me I'm wrong, and when will I check?
+! At what point does this stop being mine, and who gets it then?
+```
+
 ### Chapter 36: Choose Your Weapon
 
 ```
@@ -727,8 +789,123 @@ layer10# show exceptions
 ### Chapter 40: Call In the Authorities
 
 ```
+layer9# show ip bgp neighbors <stakeholder> advertised-routes
+! Who knows about my work, and what I need?
+! What does the other team get from working with mine?
+! Am I paying in my currency or theirs?
+```
+
+```
 stack# show tech-support
 ! Problem statement, impact, evidence, what I've tried, severity, the ask.
 ! Who owns the layer this belongs to?
 ! Absorb (with a date), escalate (to the owner), or exit? Which, and why?
 ```
+
+## Index
+
+Every command, alphabetically by what follows the prompt, with the chapter where it's explained.
+
+| Command | Chapter |
+|---|---|
+| `layer8# copy running-config startup-config` | 39 |
+| `layer8# debug decode <message>` | 13 |
+| `layer10# debug decode <rule>` | 29 |
+| `layer9# debug incentives <team>` | 22 |
+| `layer10# debug procurement-requirements` | 28 |
+| `layer8# debug session negotiation` | 12 |
+| `stack# decap <pdu>` | 36 |
+| `stack# decode-as <type> <pdu>` | 6 |
+| `layer9# diff espoused-values actual-behavior` | 21 |
+| `layer9# diff handoff-spec <team-a> <team-b>` | 17 |
+| `layer9# diff metrics outcomes` | 22 |
+| `layer9# diff org-chart actual-paths` | 18 |
+| `stack# monitor capture start` | 38 |
+| `layer8# ping <person>` | 11 |
+| `layer10# show advertisements` | 32 |
+| `layer9# show alert-handling` | 21 |
+| `layer8# show alerts false-positive` | 13 |
+| `layer10# show assurance-sessions` | 28 |
+| `layer9# show authoritative-source <topic>` | 19 |
+| `layer8# show baseline <relationship>` | 35 |
+| `layer10# show bgp neighbors` | 26 |
+| `layer8# show bgp neighbors` | 10 |
+| `stack# show cache <pdu>` | 34 |
+| `layer10# show certificate expiry` | 28 |
+| `layer9# show change-approvals pending` | 20 |
+| `stack# show conn <request>` | 33 |
+| `layer10# show culture-profile` | 29 |
+| `layer10# show data-location` | 24 |
+| `layer9# show decision-rights <topic>` | 20 |
+| `layer10# show demarc` | 25 |
+| `stack# show diagnosis detail <problem>` | 35 |
+| `layer9# show directive build <rule>` | 31 |
+| `layer8# show environment peer` | 8 |
+| `layer8# show environment self` | 8 |
+| `layer9# show escalation-path <issue>` | 19 |
+| `layer10# show exceptions` | 39 |
+| `layer10# show flow-down` | 25 |
+| `stack# show header <pdu>` | 6 |
+| `layer9# show history <conflict>` | 15 |
+| `layer10# show intent <rule>` | 30 |
+| `layer10# show interests` | 30 |
+| `layer8# show interests` | 14 |
+| `layer8# show interface status` | 9 |
+| `layer9# show interface utilization <team>` | 16 |
+| `layer9# show inventory` | 16 |
+| `layer9# show ip bgp neighbors <stakeholder> advertised-routes` | 40 |
+| `layer8# show ip nat translations` | 13 |
+| `stack# show ip nat translations` | 33 |
+| `layer9# show ip ospf neighbor` | 17 |
+| `layer8# show ip route <person>` | 10 |
+| `layer9# show ip route decision <topic>` | 18 |
+| `layer9# show ip route` \| `include Null0` | 18 |
+| `stack# show layer` | 1 |
+| `layer10# show legal-role <party>` | 25 |
+| `layer8# show logging` | 9 |
+| `layer9# show logging postmortem <incident>` | 21 |
+| `layer8# show media-type` | 8 |
+| `stack# show overhead <pdu>` | 31 |
+| `layer10# show parser-mode` | 29 |
+| `stack# show path-mtu <change>` | 33 |
+| `stack# show pdu <thing>` | 5 |
+| `stack# show pdu detail <thing>` | 5 |
+| `layer8# show policy-map` | 14 |
+| `layer9# show policy-map` | 22 |
+| `layer10# show positions` | 30 |
+| `layer8# show positions` | 14 |
+| `layer9# show power inline` | 16 |
+| `layer10# show protected-interest` | 30 |
+| `layer9# show punt-path <issue>` | 32 |
+| `layer9# show qos markings` | 19 |
+| `stack# show qos remarking <pdu>` | 34 |
+| `layer10# show regulatory-domain` | 24 |
+| `layer8# show retransmits` | 11 |
+| `layer10# show route-origin <requirement>` | 26 |
+| `layer10# show rule-clock` | 27 |
+| `layer10# show rule-source` | 23, 35 |
+| `layer10# show rule-source detail` | 23 |
+| `layer8# show running-config defaults` | 7 |
+| `layer9# show running-config my-team` | 35 |
+| `stack# show seq <topic>` | 33 |
+| `layer8# show session mode self` | 12 |
+| `layer8# show session state` | 12 |
+| `layer9# show sessions half-open` | 20 |
+| `layer10# show stakeholder salience` | 26 |
+| `layer8# show storm-control` | 9 |
+| `stack# show storm-control <channel>` | 34 |
+| `layer8# show tcp window <person>` | 11 |
+| `stack# show tech-support` | 40 |
+| `layer9# show telemetry <team>` | 32 |
+| `layer10# show translation-loss` | 27 |
+| `stack# show tunnel endpoints <conflict>` | 34 |
+| `layer9# show version org` | 15 |
+| `layer8# show version self` | 7 |
+| `layer9# show vlan brief` | 17 |
+| `layer9# test failover escalation` | 19 |
+| `layer9# test swap <person>` | 15 |
+| `layer10# traceroute <dataset>` | 24 |
+| `layer9# traceroute <decision>` | 37 |
+| `layer8# traceroute <message>` | 10 |
+| `stack# traceroute <message>` | 37 |
+| `layer10# traceroute <requirement>` | 27 |

@@ -6,7 +6,7 @@ Print it, pin it near your desk, or keep it open during your next incident.
 
 ## Before anything else
 
-**Is anyone at risk, or is this above your pay grade?** Harassment, threats, a crisis, a possible breach or reportable incident, a legal request, a question about whether a law applies, or suspected wrongdoing: stop troubleshooting and escalate (Chapters 2 and 40).
+**Is anyone at risk, or is this above your pay grade?** Harassment, threats, a crisis, a possible breach or reportable incident, a legal request, a question about whether a law applies, or suspected wrongdoing: stop troubleshooting and escalate (Chapters 2 and 40). Deliberate misconduct isn't a character diagnosis. It's a report.
 
 ## The ground rules
 

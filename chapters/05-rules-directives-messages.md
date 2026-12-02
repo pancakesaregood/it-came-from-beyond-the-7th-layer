@@ -26,13 +26,13 @@ The research arrived at the same structure from a different direction. Paul Watz
 
 In this book's terms, the relationship aspect is the Layer 8 header and the content is the payload. Their point about classification becomes the header's Type field, in Chapter 6.
 
-> **Evidence check:** Watzlawick, Beavin, and Jackson's book is a classic of communication theory, still widely cited. It's a theoretical framework built from clinical observation rather than controlled experiments, so treat it as a strong way of seeing communication, not as measured fact.
+> **Evidence check (E2):** Watzlawick, Beavin, and Jackson's book is a classic of communication theory, still widely cited. It's a theoretical framework built from clinical observation rather than controlled experiments, so treat it as a strong way of seeing communication, not as measured fact.
 
 ## Delivery modes
 
 PDUs are delivered three ways, and Rules show it best.
 
-**Broadcast.** Statutes and regulations reach everyone in a jurisdiction that the law's scope covers. You don't subscribe, and you can't unsubscribe. On a network, the only way out of a broadcast domain is a different VLAN. For a Rule, it's changing jurisdiction: moving data, operations, or legal entities, which is possible but rarely cheap.
+**Broadcast.** Statutes and regulations reach everyone in a jurisdiction that the law's scope covers. You don't subscribe, and you can't unsubscribe. On a network, you leave a broadcast domain only by moving to a different one. For a Rule, it's changing jurisdiction: moving data, operations, or legal entities, which is possible but rarely cheap.
 
 **Multicast.** Standards and certifications reach the organizations that joined the group. Nobody makes you pursue ISO/IEC 27001 certification or publish a SOC 2 report. You joined because customers wanted it. PCI DSS reaches you when you start taking cards. On a network, a host joins a multicast group with an IGMP membership report, and it can leave again. So can an org: drop the certification, stop taking cards. It just costs whatever you joined for.
 
@@ -102,7 +102,7 @@ Two steps are worth flagging for the opposite reason. **10.1 is a gate:** if a R
 
 Back to Sam's sticky note. Here's how it got there.
 
-**The Rule.** The **Purpose**: people whose personal information is exposed should find out in time to protect themselves. The **Prevailing reading** in Ontario health care treats "at the first reasonable opportunity" as fast. The **Criterion**: Kestrel Ridge's privacy office will ask how quickly Halvorsen told them. The **Instrument** is Ontario's health privacy statute, which requires the organization responsible for the information to notify affected individuals of theft, loss, or unauthorized use or disclosure at the first reasonable opportunity (PHIPA, s. 12(2)), plus Kestrel Ridge's contract with Halvorsen. The **Claim** is asserted by the province and by Kestrel Ridge as the customer. The **Obligation**: the statutory duty sits with Kestrel Ridge, and Halvorsen, acting on its behalf, owes Kestrel Ridge prompt notice under the contract. **Applicability**: Halvorsen holds Kestrel Ridge's patient information in Ontario, so yes.
+**The Rule.** The **Purpose**: people whose personal information is exposed should find out in time to protect themselves. The **Prevailing reading** in Ontario health care treats "at the first reasonable opportunity" as fast. The **Criterion**: Kestrel Ridge's privacy office will ask how quickly Halvorsen told them. The **Instrument** is Ontario's health privacy statute, which requires the organization responsible for the information to notify affected individuals of theft, loss, or unauthorized use or disclosure at the first reasonable opportunity (PHIPA, s. 12(2)), plus Kestrel Ridge's contract with Halvorsen. The **Claim** is asserted by the province and by Kestrel Ridge as the customer. The **Obligation**: the duty to notify patients sits with Kestrel Ridge, and Halvorsen, acting on its behalf, has to tell Kestrel Ridge at the first reasonable opportunity, under both the act (PHIPA, s. 17(4)(b)) and the contract. **Applicability**: Halvorsen holds Kestrel Ridge's patient information in Ontario, so yes.
 
 **The Directive.** The **Objective**: notify Kestrel Ridge of any suspected privacy incident within hours, not days. The **House reading**, after last year's audit: when in doubt, report. The **Decision**: Hélène approved the incident procedure, and Nadia owns it. The **Notice**: published in the incident runbook and briefed at the helpdesk team meeting. The **Mandate**: the CISO's name is on it, and the COO signed the contract. The **Assignment**: the helpdesk sees most incidents first, so it owns detection and escalation. The **Allocation**: Nadia carries an on-call phone, which is the commitment that makes the rest work.
 
@@ -142,4 +142,4 @@ stack# show pdu detail <thing>
 - The delivery mode (broadcast, multicast, unicast) tells you your options and who to talk to before you've read the payload.
 - The 21 sublayers are encapsulation steps, each with its own data type, and each layer's output is the next layer's payload.
 - A Directive with no Allocation looks perfect and does nothing.
-- Reading, House reading, and Prevailing reading are one family at three scales, and most cross-layer conflicts are mismatches between them.
+- Reading, House reading, and Prevailing reading are one family at three scales, and many cross-layer conflicts look like mismatches between them (a claim to test, not a finding).

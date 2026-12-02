@@ -14,11 +14,11 @@ The internet runs on **settlement-free peering**: two independent networks agree
 
 Allan Cohen and David Bradford built the best-known model of influence without authority around reciprocity: people trade in different **currencies**, such as inspiration (a worthwhile goal), task help (resources, information, getting something done), position (visibility, recognition), relationship (being heard and supported), and personal (gratitude, ownership) (Cohen & Bradford, 2017). The common mistake is paying in your own currency. A network engineer pitches every proposal on technical correctness, which does almost nothing for a finance partner who trades in risk and money.
 
-A team's interests are usually written in its scorecard (9.7, Chapter 22). Kenji wanted the apps team to involve security early, and he had no authority over them. Instead of escalating for a mandate, he read Darren's scorecard: the apps team was judged on delivery dates, and its most common cause of late slips was a security finding raised in final review. So Kenji offered a trade: 30 minutes in each project's design review, early, to flag anything that would fail final review while it was still cheap to change. Neither of the first two projects had a late security finding, and by the next quarter, Darren was asking Kenji to join.
+A team's interests are usually written in its scorecard (9.7, Chapter 22). Kenji wanted the apps team to involve security early, and he had no authority over them. Instead of escalating, he read Darren's scorecard: the apps team was judged on delivery dates, and its most common cause of late slips was a security finding raised in final review. So Kenji offered a trade: 30 minutes in each project's design review, early, to flag anything that would fail final review while it was still cheap to change. Neither of the first two projects had a late security finding, and by the next quarter, Darren was asking Kenji to join.
 
 Two more habits. **Advertise your routes:** good work nobody knows about isn't in anyone's routing table, so share outcomes, not effort, and credit others in the same message. And **find a sponsor** for things bigger than any exchange you can offer, with a clear, small ask and a reason it serves their goals (9.3, Chapter 18).
 
-None of this is scheming if it passes the **transparency test**: would you be comfortable if everyone involved knew exactly what you did and why? And never trade away a control. No exchange is worth skipping a security review or an audit requirement.
+None of this is scheming if it passes the **transparency test**: would you be comfortable if everyone involved knew exactly what you did and why? And never trade away a control. No exchange is worth skipping a security review or an audit requirement. Expect the same from the other side: if a counterpart keeps moving the goalposts after agreeing, stop trading and put the history in writing to whoever owns the relationship.
 
 ## Writing it up so the owner acts
 
@@ -33,7 +33,7 @@ Six rules make it work for a leadership reader:
 5. **Use the org's own numbers,** and show your working.
 6. **Make the ask specific:** what decision, from whom, by when.
 
-Keep it to a page, and pre-wire it: let the other teams involved see a draft before it goes up. When Tomás needed leadership to back a new ticket-priority scheme, his first draft started "the helpdesk has been under enormous pressure from operations, who mark everything as P1." Every word was true, and it would have gone nowhere: a complaint, blaming another team, with no ask. The version that went to Linda started "Decision needed: helpdesk priority definitions, by the end of the month," followed by a one-sentence recommendation, the problem in business terms, and two options. It got a decision in a week.
+If raising it could cost you, talk to someone you trust first, and know your formal channels before you need them. Keep it to a page, and pre-wire it: let the other teams involved see a draft before it goes up. When Tomás needed leadership to back a new ticket-priority scheme, his first draft started "the helpdesk has been under enormous pressure from operations, who mark everything as P1." Every word was true, and it would have gone nowhere: a complaint with no ask. The version that went to Linda started "Decision needed: helpdesk priority definitions, by the end of the month," followed by a one-sentence recommendation, the problem in business terms, and two options. It got a decision in a week.
 
 ## Working with auditors
 
@@ -41,7 +41,7 @@ At Layer 10, the people checking your work are often auditors, and working with 
 
 When an evidence request asked Priya to show, for a sample of changes, that each was authorized before it was implemented, her first response was a screenshot of the change dashboard showing 98% of changes approved. Mei Lin Zhao, the lead auditor, sent it back politely: for this test, she needed each sampled change's approval with its timestamp, and its implementation with its timestamp. It's the same as a vendor dispute about a disputed outage. Send a screenshot of your monitoring dashboard showing the link was "up," and they'll ask for logs. Send the capture, and the conversation's over.
 
-Auditors usually test a **sample**, so every instance of a control is in scope even though only some get picked. A control that works 98% of the time doesn't pass 98% of the test. It produces exceptions whenever the sample lands on the 2%. And they need **independence**. The Institute of Internal Auditors' Three Lines Model separates the people who own and operate controls (that's you), the people who advise on and oversee risk (compliance and security), and internal audit, which gives independent assurance (IIA, 2020). An auditor who designed your controls would be auditing their own work, which is why they'll explain what they need to see and won't tell you how to pass.
+Auditors usually test a **sample**, so every instance of a control is in scope even though only some get picked. A control that works 98% of the time doesn't pass 98% of the test. It produces exceptions whenever the sample lands on the 2%. And they need **independence**. The Institute of Internal Auditors' Three Lines Model separates the people who own and operate controls (that's you), the people who advise on and oversee risk (compliance and security), and internal audit, which gives independent assurance (IIA, 2020). That's why an auditor will explain what they need to see but won't tell you how to pass: they'd be auditing their own work.
 
 Priya matched implementation times from system logs for each sampled change, and disclosed the three she couldn't confirm rather than guessing. One couldn't be confirmed either way and became an exception, which was a design gap, not a people problem: the change workflow had no "implemented at" field. She and Grace added one, filled automatically. If you disagree with a finding, disagree with evidence, through compliance, in the management response.
 
@@ -59,7 +59,7 @@ Kenji's write-up was one page: the clause, quoted; the problem, impossible as wr
 
 ## Opening a TAC case
 
-Some problems need tools, access, or authority you don't have, and escalating them is the correct result of troubleshooting. Open a case when anything from Chapter 2's list is involved, when reasonable fixes keep failing, when there's a power imbalance that makes fixing it one-on-one unsafe or unrealistic, or when you're too close to it to troubleshoot fairly.
+Some problems need tools, access, or authority you don't have, and escalating them is the correct result of troubleshooting. Open a case when anything from Chapter 2's list is involved, when two reasonable fixes have failed, or a deadline you can't move will arrive before your next test, when there's a power imbalance that makes fixing it one-on-one unsafe or unrealistic, or when you're too close to it to troubleshoot fairly.
 
 | Situation | Where it usually goes |
 |---|---|
@@ -79,7 +79,7 @@ And sometimes, after you've diagnosed, influenced, written it up, and escalated,
 
 Albert Hirschman described two basic responses when an organization you belong to declines: **voice**, trying to change it from inside, and **exit**, leaving (Hirschman, 1970). Later researchers added the one people drift into without deciding: **neglect**, staying but disengaging (Rusbult et al., 1988). Picture a provider link that keeps flapping. Voice is opening a case and pushing. Absorbing is keeping the link and working around it, deliberately. Exit is changing providers. Neglect is ignoring the alarms. Three of those are reasonable engineering decisions in the right circumstances. One is how outages happen.
 
-**Absorbing well** is a decision with a date: "I'll live with the approval delays until the March review, then look again." Draw a boundary around what you'll carry and what you won't (you'll live with the slow process, and you won't skip the security review to get around it). Keep a log of what it costs, so you have evidence if things change. Protect your team without becoming a sponge: a lead who absorbs everything ends up protecting the fault, the way Tomás's "this is on me" protected a broken metric (Chapter 41). And watch the cost to you. If you're sleeping badly or snapping at people who don't deserve it, that's your own 8.1 and 8.2 telling you something.
+**Absorbing well** is a decision with a date: "I'll live with the approval delays until the March review, then look again." Draw a boundary around what you'll carry and what you won't (you'll live with the slow process, and you won't skip the security review to get around it). Log what it costs, so you have evidence if things change. Protect your team without becoming a sponge: a lead who absorbs everything ends up protecting the fault, the way Tomás's "this is on me" protected a broken metric (Chapter 41). And watch the cost to you. If you're sleeping badly or snapping at people who don't deserve it, that's your own 8.1 and 8.2 telling you something.
 
 **Escalating again** works more often than people expect, especially after a change in circumstances. Problems leadership wouldn't fund last quarter often get funded the week after they cause an outage. That's not cynical. It's the floating static route from 9.3: formal attention arrives when the dynamic routes fail.
 
@@ -92,7 +92,7 @@ Albert Hirschman described two basic responses when an organization you belong t
 ## Show commands
 
 ```
-layer9# show ip bgp advertised-routes
+layer9# show ip bgp neighbors <stakeholder> advertised-routes
 ! Who knows about my work, and what I need?
 ! What does the other team get from working with mine?
 ! Am I paying in my currency or theirs?

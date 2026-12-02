@@ -61,7 +61,7 @@ And on Cisco switches, recovery isn't automatic: err-disable recovery has to be 
 
 **What this predicts:** plan your thresholds and your recovery path before you need them. Know what pushes you over, and how you'll take a break and come back. A break without a recovery timer looks like a port that went down and never came back, which the other person will reasonably read as avoidance.
 
-> **Where the analogy breaks:** An err-disabled port has no memory of why it went down. Bounce it and it comes back clean. People remember. A storm in a conversation leaves residue: hurt, embarrassment, a mental note about who said what. That residue gets stored at 8.3, which is why a five-minute flood can cost a month of goodwill.
+> **Where the analogy breaks:** A switch logs why the port went down, and once the cause is fixed and you bounce it, the port holds no grudge. People remember. A storm in a conversation leaves residue: hurt, embarrassment, a mental note about who said what. That residue gets stored at 8.3, which is why a five-minute flood can cost a month of goodwill.
 
 ## The theory behind it
 
@@ -71,13 +71,13 @@ Walter Cannon described the "fight or flight" response more than a century ago (
 
 At work, fight looks like arguing, sarcasm, and CCing someone's manager. Flight looks like leaving the call or suddenly having another meeting. Freeze looks like going blank, over-apologizing, or the camera going off.
 
-The useful finding for us is what stress does to thinking. Under acute stress, the prefrontal cortex, the part that handles working memory and flexible reasoning, gets weaker, while older, more habitual responses get stronger (Arnsten, 2009). In plain terms: **under stress, you revert to your defaults.** Whatever your device profile ships with is what runs. That's why the person who's usually thoughtful turns sharp in an outage, and why the quiet person goes silent. They aren't choosing it. Their running config just fell back to startup config.
+The useful finding for us is what stress does to thinking. Under acute stress, the prefrontal cortex, the part that handles working memory and flexible reasoning, gets weaker, while older, more habitual responses get stronger (Arnsten, 2009). In plain terms: **under stress, you fall back on habit.** Your most practiced responses are what runs. That's partly why the person who's usually thoughtful turns sharp in an outage, and why the quiet person goes silent. It isn't much of a choice. Their running config just fell back to startup config.
 
 ### Flooding
 
 John Gottman spent decades studying couples in conflict, including measuring their physiology during arguments. He used the term **flooding** for the state where someone becomes so physiologically overwhelmed that they can no longer take in what their partner is saying, and he found it was strongly linked to how badly conflicts went (Gottman, 1994; Gottman & Silver, 1999). His practical advice was to take a real break when flooded, long enough for the body to calm down: at least 20 minutes, and spent on something genuinely calming rather than rehearsing the argument (The Gottman Institute, n.d.).
 
-> **Evidence check:** Gottman's work comes from couples, not coworkers. The underlying physiology (arousal impairs processing) is consistent with broader stress research, so it's reasonable to apply it at work, but the specific numbers come from a different context. Treat the 20-minute figure as a starting point, not a spec. "Amygdala hijack" (Goleman, 1995) is a handy popular label for the same idea, but it's a metaphor, not a description of how the brain works.
+> **Evidence check (E2, E4, E5):** Gottman's work comes from couples, not coworkers. The underlying physiology (arousal impairs processing) is consistent with broader stress research, so it's reasonable to apply it at work, but the specific numbers come from a different context. Treat the 20-minute figure as a starting point, not a spec. "Amygdala hijack" (Goleman, 1995) is a handy popular label for the same idea, but it's a metaphor, not a description of how the brain works.
 
 ### Gross's process model: five places to intervene
 
@@ -97,7 +97,7 @@ The key insight is that **earlier is cheaper**. It's the same principle as dropp
 
 Gross's research also compared two common strategies. **Reappraisal** means changing how you interpret the situation ("he's not attacking me, he's worried about the SLA"). **Suppression** means keeping a straight face while the feeling runs underneath.
 
-Suppression looks fine from outside, but people who habitually suppress tend to have worse well-being and relationships than people who reappraise (Gross & John, 2003). It uses up mental resources, so suppressors remember less of what was said (Richards & Gross, 2000), and the other person can tell: their blood pressure goes up and they feel less connected (Butler et al., 2003).
+Suppression looks fine from outside, but people who habitually suppress tend to have worse well-being and relationships than people who reappraise (Gross & John, 2003), at least in Western samples. It uses up mental resources, so suppressors remember less of what was said (Richards & Gross, 2000), and the other person feels it: their blood pressure goes up and they feel less connected (Butler et al., 2003).
 
 The network version is `clear counters`. The errors are still happening. The cable's still bad. You've just stopped looking at the number, and you're spending CPU pretending everything's fine. Meanwhile you're missing what's being said, because the cycles you'd use to listen are busy holding the lid down.
 
@@ -105,7 +105,7 @@ The network version is `clear counters`. The errors are still happening. The cab
 
 One simple, well-studied tool: put a name on the feeling. In brain imaging studies, labeling an emotion ("angry," "afraid") reduced amygdala activity compared with just looking at it (Lieberman et al., 2007). It's logging with a specific error code: "I'm embarrassed because I promised a fix and it failed" points at a cause you can work on, and "I'm mad" doesn't.
 
-> **Evidence check:** The process model and the reappraisal findings are strong and widely replicated. Affect labeling is well supported in the lab. Breathing techniques (below) have promising but younger evidence.
+> **Evidence check (E1, E2):** The process model and the reappraisal findings are strong and widely replicated. Affect labeling is well supported in the lab. Breathing techniques (below) have promising but younger evidence.
 
 ## In the packet
 
@@ -168,7 +168,7 @@ When you feel it starting:
 1. **Receive the whole message.** Finish reading. Let the person finish the sentence. Don't start composing until it's all in.
 2. **Name it.** Silently, specifically. "I'm feeling accused." That alone takes some pressure off.
 3. **Buffer the output.** Write the reply if you want to. Don't send it. Your drafts folder is a buffer.
-4. **Breathe, deliberately.** A few minutes a day of slow breathing with long exhales reduced arousal and improved mood in one recent study (Balban et al., 2023). It's free, and nobody on the bridge can tell.
+4. **Breathe, deliberately.** Five minutes a day of slow breathing with long exhales improved mood and slowed resting breathing over a month in one recent trial (Balban et al., 2023). Mid-call it's untested, but it's free, and nobody on the bridge can tell.
 
 ### When you're flooded: break the loop, with a recovery timer
 
@@ -192,7 +192,7 @@ Once the storm's over, go back up the stack. Re-decode what happened with the wh
 
 ### If it doesn't work
 
-Sometimes the other person ignores the timer. You ask to call back at 3:15, and the messages keep coming, maybe in a channel other people can see. A switch would drop the excess frames. You feel every one. So have a fail-closed plan ready.
+Sometimes the other person ignores the timer: you ask to call back at 3:15, and the messages keep coming, maybe in a public channel. A switch would drop the excess frames. You feel every one. So have a fail-closed plan ready.
 
 - **Say the timer once more, then hold it.** "I want to give this the attention it deserves, and I can't do that over chat. I'm stepping away until 3:15, and I'll call you then." Then mute the thread. Every reply before 3:15 resets the timer, like a port that flaps before it can recover.
 - **Get off the broadcast segment.** In a group channel: "Let's take this to a call. I'll post the outcome here." Then do both.
@@ -205,15 +205,15 @@ If it turns into threats or harassment, stop managing the storm and use the esca
 
 ## Scenario
 
-It's the last Thursday of the month at Halvorsen Freight, and Beverly Shaw's invoice approval add-in has failed again. It's the third time this month the same ticket has been reopened. Month-end close is tomorrow, and if invoices aren't approved, vendors don't get paid on time.
+It's the last Thursday of the month at Halvorsen Freight, and Beverly Shaw's invoice approval add-in has failed again. It's the third reopen this month. Month-end close is tomorrow, and if invoices aren't approved, vendors don't get paid.
 
 Beverly calls the helpdesk directly. Sam Ortiz, four months into his first IT job, picks up.
 
 "This is the third time," Beverly says. "Does anyone over there actually know what they're doing?"
 
-Sam freezes. He apologizes, then apologizes again. He can't find the ticket number, even though it's on his screen. Beverly asks when it'll be fixed, and Sam hears himself say, "Today, definitely." He has no idea whether that's true. The call ends.
+Sam freezes. He apologizes twice and can't find the ticket number, though it's on his screen. Beverly asks when it'll be fixed, and Sam hears himself say, "Today, definitely." He has no idea whether that's true. The call ends.
 
-Then the delayed storm hits. In the team chat, Sam types fast: *She's impossible. I didn't even touch this ticket before. Why am I getting yelled at for someone else's fix?* He starts drafting an email to Beverly that begins "With respect," which everyone knows is never with respect.
+Then the delayed storm hits. In the team chat, Sam types fast: *She's impossible. I didn't even touch this ticket before. Why am I getting yelled at for someone else's fix?* He starts an email to Beverly that begins "With respect," which is never with respect.
 
 **The wrong first guess:** Sam's read is that this is about Beverly: she's rude, and he should defend himself. If Tomás Herrera, the helpdesk lead, accepts that, he'll either back Sam against Beverly or tell Sam to toughen up. Both are fixes at the wrong layer.
 
@@ -225,7 +225,7 @@ Then the delayed storm hits. In the team chat, Sam types fast: *She's impossible
 4. **Reappraise.** Beverly has a deadline she doesn't control and a tool that's failed three times. She may have been close to flooded herself, which doesn't excuse her tone but rules out an argument as the fix.
 5. **Find the expensive sentence.** Tomás points to the one thing on the call that actually needs fixing: "Today, definitely." That was Sam's freeze talking, a promise made to make the pressure stop. If it doesn't happen, the next call will be worse.
 
-Sam calls Beverly back. He doesn't defend himself or relitigate the call. He says: "I want to correct something I said. I don't know yet if this will be fixed today. Here's what I do know: the ticket's been escalated to the apps team, and I'll update you by 3 p.m. either way."
+Sam calls Beverly back, and doesn't relitigate the call: "I want to correct something I said. I don't know yet if this will be fixed today. Here's what I do know: the ticket's been escalated to the apps team, and I'll update you by 3 p.m. either way."
 
 **Verification:** At 3 p.m., Sam calls with a real update. Beverly's reply is short but civil, and she doesn't CC anyone. The link's up and passing traffic.
 

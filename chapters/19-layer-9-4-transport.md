@@ -76,7 +76,7 @@ Richard Daft and Robert Lengel's media richness theory says channels differ in h
 
 ### Interruptions are expensive
 
-Gloria Mark and her colleagues found that when people were interrupted, they compensated by working faster, but at the cost of more stress, frustration, and effort (Mark et al., 2008). Leslie Perlow studied a team of software engineers who were constantly interrupted, a pattern she called a "time famine," and found that setting aside protected quiet time improved how much they got done (Perlow, 1999).
+Gloria Mark and her colleagues found that when people were interrupted, they compensated by working faster, but at the cost of more stress, frustration, and effort (Mark et al., 2008). Leslie Perlow studied software engineers who were constantly interrupted and always short of time, a feeling she called a "time famine." Scheduled quiet time raised their self-rated productivity, but the gains faded once the study ended and the old incentives came back (Perlow, 1999).
 
 For 9.4, this means channel choice has a cost on the receiving end. Chat feels free to the sender. For the receiver, every message is an interrupt. Orgs where every request arrives by direct message end up with engineers who never get uninterrupted time and who start to resent the people sending them.
 
@@ -92,7 +92,7 @@ Site reliability engineering practice separates the people fixing an incident fr
 
 ITIL defines priority using impact and urgency (AXELOS, 2019). Whatever framework your org uses, the principle is the same: priority is a property of the problem, assessed against shared criteria, not a feeling the requester attaches to it.
 
-> **Evidence check:** The interruption research and media richness theory are well established. Rogelberg's meeting research is solid. SRE incident roles and ITIL priority definitions are practitioner frameworks, widely used and sensible, rather than research findings.
+> **Evidence check (E2, E3):** The interruption findings are consistent but mostly come from small or single-site studies. Media richness is widely used, with mixed support for newer media. Rogelberg's meeting research is mostly survey-based. SRE incident roles and ITIL priority definitions are practitioner frameworks, widely used and sensible, rather than research findings.
 
 ## In the packet
 
@@ -153,7 +153,7 @@ layer9# test failover escalation
 
 ### What you can do
 
-**Declare your team's systems of record.** Tell everyone you work with, in writing, where requests to your team go, where your changes are scheduled, and where your status lives. Then be disciplined about it: when something gets agreed in chat, update the ticket and say so in the thread ("Updated the ticket, that's the source of truth").
+**Declare your team's systems of record.** Tell everyone you work with, in writing, where requests to your team go, where your changes are scheduled, and where your status lives. When something gets agreed in chat, update the ticket and say so in the thread ("Updated the ticket, that's the source of truth").
 
 **Own your intake.** Make sure every channel that requests can arrive on has someone watching it. Close or redirect the dead ones.
 
@@ -161,7 +161,7 @@ layer9# test failover escalation
 
 **Pick channels by what they're carrying.** Routine requests go in tickets. Quick questions go in chat. Ambiguous or tense issues get a call. Decisions go in writing. Incident status goes in one place, on a predictable schedule.
 
-**Protect focus time.** Agree with your team on blocks where chat can wait. Perlow's quiet time worked because it was a team agreement, not one person ignoring messages.
+**Protect focus time.** Agree with your team on blocks where chat can wait. Perlow's quiet time helped because it was a team agreement, not one person ignoring messages, and it faded when nobody kept it up.
 
 **Set up an incident comms role.** On any significant incident, one person (not the person fixing it) owns updates to stakeholders, on a set cadence. If your org doesn't do this formally, your team can still do it.
 
@@ -180,7 +180,7 @@ layer9# test failover escalation
 
 ## Scenario
 
-Tomás Herrera's helpdesk has a priority problem. Since the Northway integration started, almost every request from operations comes in marked P1. The dispatch floor marks everything P1. So do some of the operations directors, often by phone. Out of habit, so do a few managers who've learned it works.
+Tomás Herrera's helpdesk has a priority problem. Since the Northway integration started, almost every request from operations comes in marked P1. The dispatch floor marks everything P1, and so do some operations directors and a few managers who've learned it works.
 
 Tomás's team has done what any helpdesk would do: they triage by volume. Whoever calls most, escalates fastest, or has the most senior name attached gets served first. The teams that put in a ticket and wait politely, like accounts payable and HR, have started to notice they're always last. Beverly Shaw has started calling Linda directly, which only proves the point.
 
@@ -188,7 +188,7 @@ Sam Ortiz, a year into the job, says it out loud in a team meeting: "We're not r
 
 **The wrong first guess:** The helpdesk's read is that operations is entitled and pushy. Operations' read is that the helpdesk is slow. Linda's read, after the third call from Beverly, is that Tomás needs to manage his team's response times better.
 
-**Swap test:** Tomás pulls the numbers. Over the last month, more than 40% of tickets were marked P1. Most of those, on any reasonable definition, weren't. When the dispatch floor at the second distribution center actually went down for an hour, its ticket sat behind a dozen "P1" password resets. Different requesters, different helpdesk staff, same result. It's a QoS scheme where every application marks EF, and no one's enforcing a trust boundary.
+**Swap test:** Tomás pulls the numbers. Over the last month, more than 40% of tickets were marked P1. Most, on any reasonable definition, weren't. When the dispatch floor at the second distribution center actually went down for an hour, its ticket sat behind a dozen "P1" password resets. Different requesters, different helpdesk staff, same result. It's a QoS scheme where every application marks EF, and no one's enforcing a trust boundary.
 
 **The fix:** Tomás drafts a one-page priority definition using impact and urgency:
 
@@ -197,13 +197,13 @@ Sam Ortiz, a year into the job, says it out loud in a team meeting: "We're not r
 - **P3:** one person is affected and there's a workaround.
 - **P4:** requests and questions.
 
-The key change: the helpdesk sets priority. Requesters describe the problem and its impact. The helpdesk classifies it against the definition and tells the requester which level it is and why.
+The key change: requesters describe the problem and its impact, and the helpdesk sets the priority against the definition and says why.
 
-Tomás knows he can't enforce that on his own. The first time the helpdesk tells an operations director their request is a P3, the director will call Linda. So he takes it to Dana, and Dana takes it to Linda with Tomás's numbers, including the hour the real outage waited in line.
+Tomás can't enforce that alone: the first operations director told "P3" will call Linda. So he takes it to Dana, and Dana takes it to Linda with Tomás's numbers, including the hour the real outage waited in line.
 
 **What gets escalated:** Linda knows the trust boundary will only hold if someone above the operations directors backs it. She brings it to Victor, framed in his terms: real dispatch outages are waiting behind password resets, and that costs trucks on the road. Victor sends a short note to the operations directors endorsing the definitions. That's the 9.3 move that makes the 9.4 fix stick.
 
-**Verification:** Two months later, P1s are down to a small fraction of tickets, and genuine dispatch outages get an engineer on the phone within minutes. Rosa Delgado, the dispatch floor supervisor, was annoyed at first when her printer jam came back as a P3. She changed her mind the week a dispatch terminal failure got handled in 15 minutes. Beverly's month-end tickets now come in as P2s, and she's stopped calling Linda.
+**Verification:** Two months later, P1s are down to a small fraction of tickets, and genuine dispatch outages get an engineer on the phone within minutes. Rosa Delgado, the dispatch floor supervisor, was annoyed when her printer jam came back as a P3, until a dispatch terminal failure got handled in 15 minutes. Beverly's month-end tickets now come in as P2s, and she's stopped calling Linda.
 
 ## Key takeaways
 

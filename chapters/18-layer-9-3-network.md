@@ -41,7 +41,7 @@ And when several sources advertise a route to the same decision, the org install
 
 1. **If you're invoking formal authority, your dynamic routes are probably down.** Escalating through the hierarchy works, but it's slower and cruder, and it tells everyone the relationship routes failed.
 2. **The org chart matters most in a crisis.** Conflicts, outages, and reorgs are exactly when the floating static route gets installed.
-3. **Before you pitch anything, find the lowest-AD source for this kind of decision.** A great proposal advertised by a high-AD source loses to a mediocre one advertised by a low-AD source, every time. (In some orgs, like a military unit, the static route wins every time. That's part of the org profile, Chapter 15.)
+3. **Before you pitch anything, find the lowest-AD source for this kind of decision.** A great proposal advertised by a high-AD source usually loses to a mediocre one advertised by a low-AD source. (In some orgs, like a military unit, the static route wins every time. That's part of the org profile, Chapter 15.)
 
 ### Null routes: where proposals go to die
 
@@ -66,15 +66,15 @@ The classic framework comes from John French and Bertram Raven, who described fi
 | Coercive | The ability to impose costs | The CAB chair who can push your change to next week |
 | Expert | Knowledge others depend on | The only engineer who understands the storage platform |
 | Referent | Respect people want to be associated with | The senior engineer everyone listens to because they've earned it |
-| Informational | Control of information others need | Whoever sees the budget plan before anyone else |
+| Informational | A reason or evidence that changes minds on its own merits | The engineer whose packet capture settles the argument |
 
 The useful insight for most IT people is that **legitimate power is only one of six.** Individual contributors often hold a lot of expert and informational power, and some build referent power over years. That's why a senior engineer with no direct reports can effectively veto a director's technical decision.
 
-> **Evidence check:** French and Raven's framework is one of the most widely cited in organizational behavior, and it holds up well as a way to think about where influence comes from. Measuring the bases precisely has been harder, and early field studies had real methodological problems (Podsakoff & Schriesheim, 1985). Use it as a lens, not a measurement tool. The informal network research below is on firmer ground.
+> **Evidence check (E2):** French and Raven's framework is one of the most widely cited in organizational behavior, and it holds up well as a way to think about where influence comes from. Measuring the bases precisely has been harder, and early field studies had real methodological problems (Podsakoff & Schriesheim, 1985). Use it as a lens, not a measurement tool. The informal network research below is on firmer ground.
 
 ### Powerlessness corrupts too
 
-Rosabeth Moss Kanter made an argument in 1979 that's especially useful for techs who are frustrated with their managers. She described power as the ability to get things done, and showed that managers without real power often become controlling and rules-bound, focused on small details, because the small details are the only things they can control (Kanter, 1979). She called it a power failure in management circuits, which is a phrase any network engineer can appreciate.
+Rosabeth Moss Kanter made an argument in 1979 that's especially useful for techs who are frustrated with their managers. She described power as the ability to get things done, and argued, from her research inside large companies, that managers without real power often become controlling and rules-bound, focused on small details, because the small details are the only things they can control (Kanter, 1979). She called it a power failure in management circuits, which is a phrase any network engineer can appreciate.
 
 That changes how you read a lot of manager behavior. The manager who scrutinizes every change request may not distrust you. They may have no upstream route: no budget authority, no seat in the meeting where priorities get set, no real way to deliver what their team needs. So they filter locally, because it's the only lever they have.
 
@@ -124,7 +124,7 @@ layer9# diff org-chart actual-paths
 ```
 
 ```
-layer9# show ip route null0
+layer9# show ip route | include Null0
 ! Which proposals in the last year disappeared without a no?
 ! What did they have in common? Same budget line? No sponsor?
 !   Same team's sign-off?
@@ -134,9 +134,9 @@ layer9# show ip route null0
 
 ### What you can do
 
-**Map before you pitch.** The single most useful question in this chapter is one you can ask your manager: "Who else should I talk to before this goes forward?" Most managers know the answer. Most people never ask.
+**Map before you pitch.** One of the most useful questions in this chapter is one you can ask your manager: "Who else should I talk to before this goes forward?" Most managers know the answer. Most people never ask.
 
-**Pre-wire the decision.** Talk to the low-AD sources one on one, before the meeting. People rarely support a proposal they're seeing for the first time in front of an audience, especially if it affects their team. A meeting where everyone has already seen the proposal and been heard confirms a decision. A meeting where it's a surprise defers one.
+**Pre-wire the decision.** Talk to the low-AD sources one on one, before the meeting. People rarely support a proposal they first see in front of an audience, especially one that affects their team. A meeting where everyone has already seen the proposal and been heard confirms a decision. A meeting where it's a surprise defers one.
 
 **Use the power you actually have.** Most readers have more expert and informational power than they use. Share what you know, keep the connectors current, and be the person whose data is always right. Referent power comes later, from a long run of being reliable: 8.3's route dampening, scaled up.
 
@@ -144,9 +144,9 @@ layer9# show ip route null0
 
 **Treat blockers as people with interests.** A blocker is usually protecting something: their team's workload, a past bad experience, an audit finding, a budget. Find out what (8.7, Chapter 14, covers interests and positions). A blocker whose interest you address often becomes your strongest supporter.
 
-**Don't build shadow routes.** Going around the people who own a decision creates exactly the conflict this book is trying to fix, even when it works. Use the informal paths to understand and to pre-wire. Don't use them to bypass owners.
+**Don't build shadow routes.** Going around a decision's owners creates exactly the conflict this book is trying to fix, even when it works. Use the informal paths to understand and to pre-wire. Don't use them to bypass owners.
 
-> **Check your own team:** Run `show ip route null0` on the requests that come *to* your team. Requests your team never formally rejects, but never quite gets to, are someone else's black hole.
+> **Check your own team:** Run `show ip route | include Null0` on the requests that come *to* your team. Requests your team never formally rejects, but never quite gets to, are someone else's black hole.
 
 ### What to escalate
 
@@ -156,7 +156,7 @@ layer9# show ip route null0
 
 Frame these structurally, never personally. "Decisions about monitoring tools keep stalling because the systems team has to approve them informally but isn't in the formal review" will get a hearing. "Grace has too much influence" won't, and it shouldn't.
 
-> **Swap test:** In the scenario below, imagine Grace left and someone equally good replaced her. Would network proposals that touch the servers still need the systems team's informal blessing? Almost certainly. Her team carries the impact, and after past incidents, it has earned the right to be asked. So Grace's influence is a symptom. The fault is a decision right that exists in practice and nowhere on paper. Informal power almost always fills a gap in formal power.
+> **Swap test:** In the scenario below, imagine Grace left and someone equally good replaced her. Would network proposals that touch the servers still need the systems team's informal blessing? Almost certainly. Her team carries the impact, and after past incidents, it has earned the right to be asked. So Grace's influence is a symptom. The fault is a decision right that exists in practice and nowhere on paper. Informal power usually fills a gap in formal power.
 
 ## Scenario
 
@@ -172,15 +172,15 @@ Dana Kowalski, her manager, likes it. "Put it in for the budget review." Priya d
 
 Dana explains. She submits a ranked list to Linda. Linda builds the IT capital plan with Farah Siddiqui, the finance business partner. Dana doesn't attend that meeting. Her yes was real, but it was one line on a list in a room she isn't in. (Kanter would recognize it: Dana is accountable for her team's tools and has very little say over whether they get funded.)
 
-Priya books 20 minutes with Farah, framed as "I'd like to understand how you evaluate requests so I can submit better ones." Farah, a little surprised, is glad to explain. Her model ranks requests by what they reduce, whether cost, risk, or downtime, with a number attached. "Better visibility" scores close to zero. She isn't against monitoring. She has nothing to put in the column. That's the null route.
+Priya books 20 minutes with Farah, framed as "I'd like to understand how you evaluate requests so I can submit better ones." Farah is glad to explain. Her model ranks requests by what they reduce, whether cost, risk, or downtime, with a number attached. "Better visibility" scores close to zero. She isn't against monitoring. She has nothing to put in the column. That's the null route.
 
 Then Tomás Herrera, who's been at Halvorsen longer than almost anyone and talks to every team, mentions something in passing. Whenever a request touches the servers, Linda asks Grace Okafor, the systems lead, "Is this going to cause us problems?" Grace isn't on any approval list. But after some bad experiences with network changes, her answer is effectively a veto. Priya's platform would put agents on every server, and Grace has never heard of it.
 
 **The fix:** Priya pre-wires, starting with the lowest-AD source for anything that touches servers.
 
-She meets Grace first and asks what would make a monitoring platform useful or dangerous for the systems team. Grace's interest is specific: during outages, her team gets blamed while they wait for the network team to rule things out, and they have no visibility of their own. Priya changes the design to be agentless where possible, with shared dashboards for the systems team. Grace goes from unaware to interested.
+She meets Grace first and asks what would make a monitoring platform useful or dangerous for the systems team. Grace's interest is specific: during outages, her team gets blamed while they wait for the network team to rule things out, and they have no visibility of their own. Priya makes the design agentless where possible, with shared dashboards for the systems team, and Grace goes from unaware to interested.
 
-Then Priya rewrites the proposal in Farah's currency: outage hours from two years of postmortems, the average time spent identifying the failed component, and what that cost in dispatch downtime and after-hours staffing. Every number comes from Halvorsen's own records, and she shows her working. She proposes a phased rollout to cut the first year's cost.
+Then Priya rewrites the proposal in Farah's currency: outage hours from two years of postmortems, the average time spent identifying the failed component, and what that cost in dispatch downtime and after-hours staffing. Every number comes from Halvorsen's own records, with her working shown, and a phased rollout cuts the first year's cost.
 
 Dana submits it, noting that the systems team supports it. Linda asks Grace the usual question, and this time Grace says, "We want this."
 

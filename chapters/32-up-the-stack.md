@@ -2,7 +2,7 @@
 
 *Up the Stack: Punts, Telemetry, and Advertisements*
 
-In February of year three, Tomás Herrera notices that the helpdesk's ticket reopen rate has crept up from about 4% to 11%. He's fairly sure he knows why: since the Northway integration, his team's been measured hard on time to close, and two of his techs have started closing tickets the moment a workaround works, without checking that the fault is fixed.
+In February of year three, Tomás Herrera notices that the helpdesk's ticket reopen rate has crept up from about 4% to 11%. He's fairly sure he knows why: the user-confirmation sample was quietly dropped after the Northway integration, and since then his team's been measured hard on time to close, and two of his techs have started closing tickets the moment a workaround works, without checking that the fault is fixed.
 
 He mentions it to Dana in their weekly one-on-one. Dana's had six escalations that week, two of them from the COO's office. She nods, says it's worth looking at, and writes it at the bottom of a long list.
 
@@ -18,7 +18,7 @@ A router has a **data plane** that forwards packets fast, in hardware, without l
 
 Punts are expensive, and a flood of them can take a router down. So routers protect the CPU with **control plane policing** (CoPP): rate limits on punted traffic, by class. Routing protocol traffic gets a high limit and everything else gets less, and when a limit is exceeded, punts get dropped. That keeps the router alive. It also means some legitimate punts never arrive.
 
-The control plane also needs to know what the data plane is doing without examining every packet. So it gets **telemetry**: interface counters and flow records, often sampled, so only one packet in a thousand gets recorded. The control plane sees aggregates and samples, never the whole stream.
+The people running the network also need to know what the data plane is doing without examining every packet. So they get **telemetry**: interface counters that count everything but only as totals, and flow records that are often sampled, one packet in a thousand. They see aggregates and samples, never the whole stream.
 
 ### Across the layers
 
@@ -34,11 +34,11 @@ An organization's day-to-day work is its data plane, flowing through people and 
 
 **Punts get NAT'd on the way up, too.** "Two engineers raised concerns about the migration timeline" becomes "IT is pushing back on the project." Each translation makes the punt easier for the control plane to classify, and less accurate. When you punt something up, keep the Via field: say who it came from and exactly what they said.
 
-> **Evidence check:** Hirschman's framework is a classic in economics and organization studies. The silence research is well established in management studies. Neither is a precise model of any one team, so use them as lenses.
+> **Evidence check (E2):** Hirschman's framework is a classic in economics and organization studies. The silence research is well established in management studies. Neither is a precise model of any one team, so use them as lenses.
 
 ### Rebuilding the telemetry
 
-After the resignations, Linda and Dana changed what their control plane could see. Reopen rate went onto Dana's weekly dashboard next to time to close, because together they show whether fast closes are real closes. Dana started skip-level coffees, one helpdesk tech a week, with one question: "What's slowing you down that I don't know about?" That's sampled telemetry with a far richer record per sample than a survey score. She told her team leads that concerns about how a metric is changing behavior now go to the top of her list, which is a CoPP policy change: early signals about the system get a higher limit than late signals about a symptom. And the next survey summary flagged blank sections as "no data," with a note asking managers to follow up. Two follow-ups turned up issues nobody had written down.
+After the resignations, Linda and Dana changed what their control plane could see. Reopen rate went back onto Dana's weekly dashboard, next to time to close, because together they show whether fast closes are real closes. Dana started skip-level coffees, one helpdesk tech a week, with one question: "What's slowing you down that I don't know about?" That's sampled telemetry, with a far richer record per sample than a survey score. She told her team leads that concerns about how a metric is changing behavior now go to the top of her list, which is a CoPP policy change: early signals about the system get a higher limit than late signals about a symptom. And the next survey summary flagged blank sections as "no data," with a note asking managers to follow up. Two follow-ups turned up issues nobody had written down.
 
 None of it was expensive. It was about deciding, on purpose, which signals the control plane would see.
 
@@ -50,19 +50,19 @@ None of that is Halvorsen following a Rule. It's Halvorsen talking back to Layer
 
 ### The networking behavior
 
-Your network **advertises** its prefixes to upstream providers and peers. A well-run upstream doesn't accept just any advertisement: it checks that you're entitled to the prefix, using prefix lists and increasingly RPKI, signed authorizations that say which network may originate which prefix. Advertise a prefix you can't actually deliver traffic to, and you've created a black hole. Many specific routes can be **aggregated** into one summary, which keeps the table manageable and hides detail. And advertisements propagate slowly: once they're out, they're out.
+Your network **advertises** its prefixes to upstream providers and peers. A well-run upstream doesn't accept just any advertisement: it checks that you're entitled to the prefix, using prefix lists and increasingly RPKI, signed authorizations that say which network may originate which prefix. Advertise a prefix you can't actually deliver traffic to, and you've created a black hole. Many specific routes can be **aggregated** into one summary, which keeps the table manageable and hides detail. And advertisements travel fast and get recorded: you can withdraw a bad one, but route collectors already have a copy.
 
 ### Across the layers
 
-**Assurance reports are signed advertisements.** A SOC 2 report or an ISO/IEC 27001 certificate is the org saying "here's what our controls do," with a third-party check attached, like an RPKI signature (10.5, Chapter 28). Customers don't have to take Halvorsen's word. They read an auditor's opinion. **What this predicts:** advertisements backed by independent evidence get accepted, and unbacked ones get filtered. And the black-hole rule applies: an org that claims controls it doesn't operate, in a questionnaire or a sales pitch, is announcing a prefix it can't deliver. It works until an auditor samples the evidence or an incident tests the control.
+**Assurance reports are signed advertisements.** A SOC 2 report or an ISO/IEC 27001 certificate is the org saying "here's what our controls do," with a third-party check attached, like an RPKI signature (10.5, Chapter 28). Customers read an auditor's opinion instead of taking Halvorsen's word. **What this predicts:** advertisements backed by independent evidence get accepted, and unbacked ones get filtered. And the black-hole rule applies: an org that claims controls it doesn't operate, in a questionnaire or a sales pitch, is announcing a prefix it can't deliver. It works until an auditor samples the evidence or an incident tests the control.
 
-**Incident reports are advertisements with strict timers.** NIS2, for example, sets staged reporting for significant incidents: an early warning within 24 hours of becoming aware, a notification within 72 hours, and a final report within a month (NIS2, art. 23). The cross-layer point is that the timer starts at Layer 10 but the information has to come all the way up from Layer 8: someone on the data plane has to notice the incident and punt it, fast, through every layer, to the person who can report it. A punt that sits at the bottom of a manager's list for a week can turn a 24-hour obligation into a missed one.
+**Incident reports are advertisements with strict timers.** NIS2, for example, sets staged reporting for significant incidents: an early warning within 24 hours of becoming aware, a notification within 72 hours, and a final report within a month of that notification (NIS2, art. 23). The cross-layer point is that the timer starts at Layer 10 but the information has to come all the way up from Layer 8: someone on the data plane has to notice the incident and punt it, fast, through every layer, to the person who can report it. A punt that sits at the bottom of a manager's list for a week can turn a 24-hour obligation into a missed one.
 
 > **Regulatory snapshot (as of 2026):** These NIS2 timelines come from the directive itself. National transposing laws set the details. Check your own jurisdiction's version with your compliance team.
 
 **Participation shapes the Rules themselves.** Consultation responses to proposed rules, comments on draft standards, and positions taken by industry associations are the slowest, most global advertisements. An association's position is route aggregation: the regulator sees the summary, not the members inside it. Participating in rule-making is a normal, legitimate part of how these systems are designed to work, whatever anyone's view of a particular rule.
 
-And here's the cross-layer catch: an org's upstream advertisements are only as accurate as the punts and telemetry that reached the person writing them. When Linda's working group drafted guidance recommending MFA on every login, including the shared tablets drivers use in their trucks, she asked Tomás and Joe Tremblay first. Joe's answer was specific: drivers wear gloves half the year, the tablets are shared across shifts, and per-login MFA had produced a workaround at Northway within a week, a code taped to the back of the tablet. Linda's comment recommended MFA tied to the driver's badge at shift start, plus device controls, and the final guidance included an alternative along those lines. That was a punt from Layer 8 that made it all the way to Layer 10.
+And here's the cross-layer catch: an org's upstream advertisements are only as accurate as the punts and telemetry that reached the person writing them. When Linda's working group drafted guidance recommending MFA on every login, including drivers' shared truck tablets, she asked Tomás and Joe Tremblay first. Joe's answer was specific: drivers wear gloves half the year, the tablets are shared across shifts, and per-login MFA had produced a workaround at Northway within a week, a code taped to the back of the tablet. Linda's comment recommended MFA tied to the driver's badge at shift start, plus device controls, and the final guidance included an alternative along those lines. That was a punt from Layer 8 that made it all the way to Layer 10.
 
 ### A questionnaire, read as a route advertisement
 

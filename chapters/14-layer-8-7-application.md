@@ -74,7 +74,7 @@ The core framework for this layer comes from Roger Fisher and William Ury's *Get
 3. **Invent options for mutual gain.** Brainstorm before you decide. Don't assume the pie is fixed. (Two applications, one port: look for the proxy before you pick a loser.)
 4. **Insist on objective criteria.** Settle disagreements by reference to something both sides accept as fair: vendor documentation, policy, data, precedent. Not by who pushes harder. (Query the authoritative server, not the loudest cache.)
 
-The book opens with an old story that Fisher and Ury credit to the management writer Mary Parker Follett. In her original 1925 version, she was in a small reading room at the Harvard Library. Someone wanted the window open. She wanted it shut. The positions were incompatible: a window can't be open and shut. But the interests weren't. The other person wanted fresh air. Follett didn't want a cold draft blowing on her. So they opened the window in the empty room next door: fresh air, no draft (Follett, 1941). Neither position was satisfied. Both interests were.
+*Getting to Yes* tells an old story that Fisher and Ury credit, in their acknowledgments, to the management writer Mary Parker Follett. In her original 1925 version, she was in a small reading room at the Harvard Library. Someone wanted the window open. She wanted it shut. The positions were incompatible: a window can't be open and shut. But the interests weren't. The other person wanted fresh air. Follett didn't want a cold draft blowing on her. So they opened the window in the empty room next door: fresh air, no draft (Follett, 1941). Neither position was satisfied. Both interests were.
 
 Fisher and Ury also gave us the **BATNA**: your Best Alternative To a Negotiated Agreement. It's what you'll do if this conversation doesn't produce a deal. Knowing yours keeps you from accepting a bad deal or rejecting a good one. Knowing theirs helps you understand why they're holding firm.
 
@@ -88,7 +88,7 @@ William Ury's follow-up, *Getting Past No* (Ury, 1991), focuses on difficult cou
 - **Competence:** feeling effective and capable at what you do.
 - **Relatedness:** feeling connected to and respected by the people around you.
 
-Research in workplaces backs this up. A large review found that satisfying these three needs is consistently linked to better well-being, motivation, and performance at work, and that frustrating them is linked to the opposite (Van den Broeck et al., 2016).
+Research in workplaces backs this up. A large review found that satisfying these three needs is consistently linked to better well-being and motivation at work, and more modestly to performance, and that frustrating them is linked to the opposite (Van den Broeck et al., 2016).
 
 These are the infrastructure services. Plenty of IT conflicts make more sense once you see which need is under threat:
 
@@ -98,11 +98,11 @@ These are the infrastructure services. Plenty of IT conflicts make more sense on
 
 The person won't say "my need for autonomy is being frustrated." They'll argue about the process.
 
-> **Evidence check:** Self-Determination Theory is well supported, including in workplace research. You may know Maslow's hierarchy of needs better. It's a famous pyramid, but when researchers tested it, they found little support for the strict ranking it proposes (Wahba & Bridwell, 1976). It's fine as a poster. Use SDT for troubleshooting. You may also run into **SCARF** (Status, Certainty, Autonomy, Relatedness, Fairness), a popular model from the leadership consulting world (Rock, 2008). It's a decent checklist, but its neuroscience framing goes well beyond the evidence. Treat it as a conversation tool.
+> **Evidence check (E1, E3, E5):** Self-Determination Theory is well supported, including in workplace research. You may know Maslow's hierarchy of needs better. It's a famous pyramid, but when researchers tested it, they found little support for the strict ranking it proposes (Wahba & Bridwell, 1976). It's fine as a poster. Use SDT for troubleshooting. You may also run into **SCARF** (Status, Certainty, Autonomy, Relatedness, Fairness), a popular model from the leadership consulting world (Rock, 2008). It's a decent checklist, but its neuroscience framing goes well beyond the evidence. Treat it as a conversation tool.
 
 ### Values
 
-Shalom Schwartz's research on values across dozens of countries found a consistent set of basic values and, importantly, consistent **tensions** between them (Schwartz, 1992). Some values naturally pull against each other: valuing security, conformity, and tradition tends to conflict with valuing self-direction and stimulation.
+Shalom Schwartz's research on values, first across 20 countries and later many more, found a consistent set of basic values and, importantly, consistent **tensions** between them (Schwartz, 1992). Some values naturally pull against each other: valuing security, conformity, and tradition tends to conflict with valuing self-direction and stimulation.
 
 IT lives on that fault line. Security and change control sit on one side. Innovation, speed, and autonomy sit on the other. When Kenji and Marcus argue about a firewall change, each of them is often standing on a value the other one is pushing against, and the change is just where they meet.
 
@@ -172,7 +172,7 @@ Write the designs down before you rank them. Separating "what could work" from "
 
 ### Query the authoritative source
 
-When two people quote different answers, they're usually reading two caches. DNS settles that by asking the authoritative server for the zone, not whichever resolver answered first. Do the same: agree on the authoritative source before you look at the answer. "Can we agree the vendor's support matrix decides this, whichever way it comes out?" Then go read it together.
+When two people quote different answers, they're usually reading two caches. In DNS you'd settle it by querying the zone's authoritative server directly, not whichever resolver answered first. Do the same: agree on the authoritative source before you look at the answer. "Can we agree the vendor's support matrix decides this, whichever way it comes out?" Then go read it together.
 
 Good authoritative sources are the vendor documentation, the security policy, the SLA, the monitoring data, the RFC, or what similar organizations do. Fisher and Ury call these objective criteria. Agreeing on the source first matters, because once someone has seen the answer, they'll argue about which server counts. It moves the argument from "my opinion vs yours" to two engineers reading the same record.
 
@@ -208,11 +208,11 @@ Tomás Herrera escalates it to Kenji Sato in security, and Kenji's answer is fas
 
 Now there's a meeting on the calendar, and everyone's walking in with a position.
 
-**The wrong first guess:** It looks like a values clash. Security vs the business. Kenji's going to defend the policy. Beverly's going to argue she's being blocked from doing her job. The controller's going to want IT to explain why they're making month-end harder. Best case, someone compromises: maybe temporary admin rights for month-end week, which satisfies nobody and creates an audit problem.
+**The wrong first guess:** It looks like a values clash. Security vs the business. Kenji will defend the policy, Beverly will argue she's blocked from doing her job, and the controller will want IT to explain itself. Best case, someone compromises: maybe temporary admin rights for month-end week, which satisfies nobody and creates an audit problem.
 
 **The actual fault:** Tomás asks for 15 minutes with Beverly before the meeting, and he asks the X question: "Walk me through what goes wrong at month-end. What would admin rights let you do?"
 
-It turns out the invoice approval add-in, the one that kept failing last month, updates itself automatically. When it tries to update, it needs admin rights, and on her laptop it fails silently. The next time she opens it, it's half-updated and broken. That's why the ticket kept getting reopened: each fix got undone by the next auto-update. Beverly had worked out on her own that if she had admin rights, the update would succeed. She's not wrong.
+It turns out the invoice approval add-in, the one that kept failing last month, updates itself automatically. The update needs admin rights, fails silently on her laptop, and leaves the add-in half-updated and broken. That's why the ticket kept getting reopened: most fixes got undone by the next auto-update. Beverly had worked out on her own that if she had admin rights, the update would succeed. She's not wrong.
 
 Her interests, once they're on the table:
 
@@ -236,11 +236,11 @@ Then they invent options:
 - Have the helpdesk run a quick readiness check on the finance team's add-ins on the 25th of every month.
 - Give Beverly a direct line to Tomás during close week.
 
-They do all four. Kenji's interest is served: no admin rights, no audit finding. Beverly's interest is served: close won't break because of the add-in. The direct line and the readiness check take care of the relatedness and competence piece. She has a partner in IT now, not a ticket queue.
+They do all four. Kenji gets no admin rights and no audit finding. Beverly gets a close that won't break on the add-in, and the direct line and readiness check take care of relatedness and competence. She has a partner in IT now, not a ticket queue.
 
 The golden bridge: Kenji makes a point of saying in the meeting, in front of the controller, that Beverly figured out the auto-update problem before IT did. That's true, and it lets her walk out having won something.
 
-**Verification:** The next month-end close goes through without a single add-in ticket. Beverly sends Tomás a two-line thank-you email and CCs the controller.
+**Verification:** Within two closes, month-end goes through without a single add-in ticket (Chapter 41 explains the extra month). Beverly sends Tomás a two-line thank-you email and CCs the controller.
 
 (How the original ticket got to this point, and why it took four reopens and a director's CC to get here, is its own story, and it goes all the way up to Layer 9. Chapter 41 traces it.)
 
@@ -250,6 +250,6 @@ The golden bridge: Kenji makes a point of saying in the meeting, in front of the
 
 - Positions are what people ask for. Interests are why. Positions often conflict when interests don't.
 - Most hard requests are XY problems. Ask what the person is trying to accomplish.
-- Three core needs sit under almost everything: autonomy, competence, and relatedness. When one is threatened, the argument shows up somewhere else.
+- Three core needs sit under a lot of conflict: autonomy, competence, and relatedness. When one is threatened, the argument shows up somewhere else.
 - Use objective criteria to move from "my opinion vs yours" to "what does the standard say?"
 - Some values really do clash. Don't merge them. Route on a different field, or push the decision to policy.

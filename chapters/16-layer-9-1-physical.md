@@ -35,7 +35,7 @@ The usual gap: the people who can see the shortage aren't the people who can fix
 
 A PoE switch has a power budget, a fixed number of watts it can deliver across all its ports. Plug in phones, access points, and cameras, and each one draws its share. As long as the total stays under the budget, everything works and nobody notices.
 
-When demand exceeds the budget, the switch has to choose. Many platforms let you set a priority for each port, so that when power runs short, the lowest-priority devices get shed first. If nobody configured priorities, the switch falls back to a default, often something like port order, which means the device that loses power is the one that happens to be plugged into the wrong port.
+When demand exceeds the budget, the switch has to choose. Many platforms let you set a priority for each port, so that when power runs short, the lowest-priority devices get shed first. If nobody configured priorities, the switch falls back to a default, often first come, first served, or port order, which means the device that loses out is the one that plugged in last or into the wrong port.
 
 Orgs run power budgets constantly. Headcount and money get allocated across projects, and everything works until the total demand exceeds the budget. Then something gets shed. If leadership has set priorities, the shedding is predictable and people can plan around it. If they haven't, it's decided by the org's default, which is usually some mix of who escalated first, who argued hardest, and whose sponsor is more senior.
 
@@ -79,7 +79,7 @@ Tom DeMarco made the management case in a book called *Slack*: organizations tha
 
 Fred Brooks observed that adding people to a late software project makes it later (Brooks, 1975). New people need to be trained by the people who are already overloaded, and every new person adds communication paths. With *n* people, there are *n(n-1)/2* possible pairs. Five people have 10 paths. Ten have 45.
 
-The general lesson for 9.1: headcount relief has latency. Approving a new hire doesn't add capacity this month. It usually reduces it for a while. Conflicts that need relief now can't wait for hiring.
+Brooks was talking about late software projects, but the lesson carries: headcount relief has latency. Approving a new hire doesn't add capacity this month. It usually reduces it for a while. Conflicts that need relief now can't wait for hiring.
 
 ### Distance changes who talks to whom
 
@@ -89,7 +89,7 @@ Remote work changes the shape of that rather than removing it. A large study of 
 
 For conflict, the important part is the cross-group ties. Those weak ties are the backdoor links that smooth over friction between teams (8.3, Chapter 10, covers how much informal links carry). When placement changes, they're the first thing to go, and seams that used to be fine start to grind.
 
-> **Evidence check:** The queueing math is solid; how closely real teams follow it varies, but the shape of the curve holds. Brooks's law is an observation from experience, widely accepted in software. Allen's work is old but well replicated in spirit, and the Yang et al. study is large and recent, though it covers one company during an unusual period.
+> **Evidence check (E1, E2, E3):** The queueing math is solid; how closely real teams follow it varies, but the shape of the curve holds. Brooks's law is a rule of thumb from experience, widely accepted in software, not a measured result. Allen's work is old but well replicated in spirit, and the Yang et al. study is large and recent, though it covers one company during an unusual period.
 
 ## In the packet
 
@@ -136,15 +136,15 @@ layer9# show inventory
 
 ### What you can do
 
-**Make the queue visible.** Most capacity conflicts are invisible to the people who could fix them. A simple list of what your team is working on, what's waiting, and how long things are waiting does more than any complaint. A board, a shared list, a ticket report: anything that turns "we're swamped" into a number.
+**Make the queue visible.** Most capacity conflicts are invisible to the people who could fix them. A list of what your team is working on, what's waiting, and for how long does more than any complaint. A board, a shared list, a ticket report: anything that turns "we're swamped" into a number.
 
-**Say no with options.** "We can't do that" starts a fight. "We can do A or B by the 15th, not both. Which one matters more?" moves the decision to the person who should make it. It also changes the conversation from your willingness to the org's capacity.
+**Say no with options.** "We can't do that" starts a fight. "We can do A or B by the 15th, not both. Which one matters more?" moves the decision to the person who should make it. It also moves the conversation from your willingness to the org's capacity.
 
-**Push the priority decision up, not sideways.** When two teams compete for the same resource, the worst outcome is the two of them fighting it out. Go together to the person who owns both budgets, with the demand, the capacity, and the options. That's setting PoE priorities: you can't set them yourself, but you can make sure the person who can doesn't get to skip it.
+**Push the priority decision up, not sideways.** When two teams compete for the same resource, don't fight it out. Go together to the person who owns both budgets, with the demand, the capacity, and the options. That's setting PoE priorities: you can't set them yourself, but you can make sure the person who can doesn't get to skip it.
 
 **Plan for the peaks.** If you know month-end or the merger is coming, say so early, and agree priorities before the crunch. It's far easier to decide who gets shed before the budget runs out than during.
 
-**Protect some slack.** Team leads can often hold back a little capacity for unplanned work and incidents without asking anyone. Call it what it is: incident headroom. A team at 85% planned utilization will deliver more than a team at 100%, because the unplanned work will happen either way.
+**Protect some slack.** Team leads can often hold back a little capacity for unplanned work and incidents without asking anyone. Call it what it is: incident headroom. A team planned at 85% will usually finish more of its planned work on time than a team planned at 100%, because the unplanned work happens either way.
 
 **Rebuild cross-team links on purpose.** If your team went remote or moved sites, the informal links to neighboring teams won't rebuild themselves. Set up a regular short sync with the teams you hand work to, before you need it.
 
@@ -174,7 +174,7 @@ The conversation in Linda's office goes badly. Darren says the merger is the com
 
 **Swap test:** Linda runs it in her head and doesn't like the answer. Any two managers with these two projects would have collided, because there are two contractors and about three contractors' worth of work over the next eight weeks, and no one, including her, has said which project comes first. It's a PoE budget with no port priorities. The default shedding rule is "whoever argues harder," and both of them are arguing as hard as they can.
 
-**The fix:** Linda asks Dana and Darren to come back the next day with one page, together: both projects, the contractor hours each needs, the hours available, and three options. They're both annoyed at having to do it jointly, and then both slightly surprised by how quickly the page comes together once they're filling in the same table.
+**The fix:** Linda asks Dana and Darren to come back the next day with one page, together: both projects, the contractor hours each needs, the hours available, and three options. They're both annoyed at doing it jointly, and then surprised how quickly the page comes together once they're filling in the same table.
 
 The options:
 
@@ -182,7 +182,7 @@ The options:
 2. Refresh first, and the Northway go-live slips past the quarter.
 3. Both on schedule, with a third contractor for two months.
 
-Linda takes it to Farah, who asks what each slip costs. Darren has the answer for Northway: dispatch at the new site running on manual workarounds. Dana has the answer for the refresh: three months more on unsupported switches, with a quote for extended support. Farah finds enough budget for a third contractor for one month, not two.
+Linda takes it to Farah, who asks what each slip costs. Darren's answer: dispatch at the new site on manual workarounds. Dana's: three more months on unsupported switches, with a quote for extended support. Farah finds enough budget for a third contractor for one month, not two.
 
 Linda makes the call: Northway gets priority, the third contractor covers part of the gap, and the refresh slips four weeks instead of six. She tells both teams why, in the same message.
 

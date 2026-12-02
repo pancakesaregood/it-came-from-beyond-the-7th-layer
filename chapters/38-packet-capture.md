@@ -12,13 +12,13 @@ Your brain is a dissector that runs automatically, and it doesn't show you the r
 
 ### The ladder of inference
 
-Chris Argyris described how fast people climb from data to conclusions, and Peter Senge and colleagues later popularized it as the **ladder of inference** (Argyris, 1990; Senge et al., 1994): observable data, then the data you selected, then the meaning you added, your assumptions, your conclusions, your beliefs, and finally your actions. It all happens in seconds, and the beliefs at the top then shape which data you notice at the bottom next time. That's a feedback loop. Once you believe a coworker is dismissive, or a team is obstructive, or "compliance" says no to everything, you keep noticing the evidence that fits.
+Chris Argyris described how fast people climb from data to conclusions, and Peter Senge and colleagues later popularized it as the **ladder of inference** (Argyris, 1990; Senge et al., 1994): observable data, then the data you selected, then the meaning you added, your assumptions, your conclusions, your beliefs, and finally your actions. It happens in seconds, and the beliefs at the top shape which data you notice next time: a feedback loop. Once you believe a coworker is dismissive, or a team is obstructive, or "compliance" says no to everything, you keep noticing the evidence that fits.
 
 ### Capture filters vs display filters
 
 Wireshark offers two kinds of filters, and the difference is a lesson in bias. A **display filter** hides packets from view but keeps them; change it later and everything's still there. A **capture filter** discards packets before they're saved, and once they're gone, they're gone.
 
-Confirmation bias is a capture filter. When you already believe something about a person or a team, you don't just interpret new evidence through that belief. You stop recording the evidence that doesn't fit, and later, when you review what happened, the contradicting data isn't there. **What this predicts:** capture broadly and filter later. Write down what happened before you decide what it means, including the things that don't fit your theory.
+Confirmation bias is a capture filter. When you already believe something about a person or a team, you look for, notice, and weigh the evidence that fits, and explain away what doesn't. Later, when you review what happened, the contradicting data is hard to find. **What this predicts:** capture broadly and filter later. Write down what happened before you decide what it means, including the things that don't fit your theory.
 
 ### Observation vs evaluation
 
@@ -33,7 +33,7 @@ Marshall Rosenberg's Nonviolent Communication makes a distinction that's exactly
 
 Observations are less satisfying to say. They're also much harder to argue with, much easier to troubleshoot, and much less likely to start a fight when you say them out loud.
 
-> **Evidence check:** The ladder of inference is a practitioner model, not a research finding, though it's consistent with research on attribution and confirmation bias. Nonviolent Communication is widely used, and the observation and evaluation distinction is useful, but rigorous research on NVC as a whole is limited. Use both as tools.
+> **Evidence check (E3, E5):** The ladder of inference is a practitioner model, not a research finding, though it's consistent with research on attribution and confirmation bias. Nonviolent Communication is widely used, and the observation and evaluation distinction is useful, but rigorous research on NVC as a whole is limited. Use both as tools.
 
 ## How to take a capture
 
@@ -48,15 +48,15 @@ Tomás ran a two-week capture before his conversation with Dana (Chapter 37). Hi
 
 ## The capture format
 
-For the problems that cross layers, it helps to write the capture the way you'd write up a real trace, so you can see exactly which hop broke the PDU. The cases in Part VII use this format, and Appendix E has a blank worksheet.
+For the problems that cross layers, it helps to write the capture the way you'd write up a real trace, so you can see which hops changed the PDU. The cases in Part VII use this format, and Appendix E has a blank worksheet.
 
 **Capture summary.** A frame list, five to twelve frames, one line each. Inside a capture, a **frame** is a numbered event in the trace, exactly as Wireshark uses the word. It's the one exception to this book's rule that human data never gets called a frame, packet, or segment.
 
 | No. | Time | Layer | Src | Dst | Type | Info |
 |---|---|---|---|---|---|---|
-| 1 | Mar 4 | 10 | Kestrel Ridge | Halvorsen | Contract | Access logging clause |
-| 2 | Mar 11 | 9 | CISO | IT Ops | Policy | "Full capture, 13 months" |
-| 3 | Mar 20 | 8 | Kenji | Marcus | Message | "Not relitigating it" |
+| 1 | Day 0 | 10 | Kestrel Ridge | Halvorsen | Contract | Access logging clause |
+| 2 | Day 14 | 9 | CISO | IT Ops | Policy | "Full capture, 13 months" |
+| 3 | Day 21 | 8 | Kenji | Marcus | Message | "Not relitigating it" |
 
 **Frame details.** Three to five frames expanded field by field, in header order, with bad fields marked the way Wireshark marks them:
 
@@ -65,7 +65,7 @@ Frame 2: Directive, 9.5 -> 9.2 (CISO -> IT Ops)
     Src: Hélène Gagnon (CISO)
     Via: [stripped, should be: Nadia <- Kestrel Ridge contract, sched. B]
     Type: Policy
-    DSCP: EF (stated) / AF11 (resourced)
+    DSCP: EF (stated) / BE (resourced)
     Checksum: [incorrect: scope widened at 9.6]
     Payload: "Full packet capture on the clinical VLAN, retained 13 months"
 ```
@@ -74,7 +74,7 @@ Frame 2: Directive, 9.5 -> 9.2 (CISO -> IT Ops)
 
 **Follow stream.** The exchange read end to end, in prose, as the people involved experienced it. This is where you put the frames back together and see the conversation the way each endpoint saw it.
 
-**Root cause and fix.** Which layer and which header broke, what fixed it, and how it was verified end to end.
+**Diagnosis and fix.** The working hypothesis, what contributed, what you ruled out and how sure you are, what fixed it, and how it was verified end to end.
 
 **Stack trace.** A one-table summary: frame, layer, field, fault, and fix.
 
@@ -105,7 +105,7 @@ stack# monitor capture start
 ## Key takeaways
 
 - Your brain is a dissector that presents its decode as data. Look at the raw capture first.
-- Confirmation bias is a capture filter: it throws away the evidence that doesn't fit. Capture broadly and filter later.
+- Confirmation bias is a capture filter: it filters out the evidence that doesn't fit. Capture broadly and filter later.
 - Write observations, not evaluations: exact words, timestamps, both ends, over time.
 - For problems that cross layers, write the capture as a trace: frame list, frame details, expert info, follow stream, root cause, stack trace.
 - A capture is for understanding, not ammunition. If it starts to look like a dossier, stop.

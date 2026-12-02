@@ -12,13 +12,13 @@ Below that, nothing. The details never followed.
 
 So you start asking. Which regulation? Nobody's sure. One person thinks it's a privacy rule, another thinks it's the card payment standard. Which protocols count as legacy? Telnet, obviously. But SNMPv2c on the management network? The cleartext syslog feed the SIEM depends on? And "across the environment" includes the out-of-band network that only exists so you can fix things when everything else is broken?
 
-That's a transport problem. Somewhere upstream, someone sent a requirement. By the time it reached you, it had been forwarded, summarized, reinterpreted, and stripped of its headers. Your job is to work out what the original said.
+That's a transport problem. Somewhere upstream, someone sent a requirement, and by the time it reached you it had been forwarded, summarized, and stripped of its headers. Your job is to work out what the original said.
 
 ## What lives at this layer
 
 10.4 is about how rules travel: how they get made, and how they get delivered from the place they're written to the place they're configured.
 
-Every requirement you deal with passed through a chain of hops on its way to you. The full chain usually looks something like this:
+Every requirement reached you through a chain of hops. The full chain usually looks like this:
 
 1. **Statute.** A legislature passes an act.
 2. **Regulation.** A government or agency makes detailed rules under the act's authority.
@@ -35,15 +35,15 @@ Not every requirement passes through every hop, but every hop translates. Two th
 
 ### Every hop rewrites the packet
 
-In a well-behaved network, routers forward packets without changing the payload. They decrement TTL, rewrite the Layer 2 header, and send it on. The data that arrives is the data that left.
+In a well-behaved network, routers forward packets without changing the payload. They decrement TTL, rewrite the Layer 2 header, and send it on.
 
-Rules don't travel like that. Every hop in the chain rewrites the payload. The closest network equivalent is a path where **every router runs NAT with an application-layer gateway**: each hop doesn't only forward the requirement, it reads it, reinterprets it, and rewrites it in its own terms before sending it on. A statute says "reasonable safeguards." The regulator's guidance describes what it looks for. The customer contract says "encrypt in transit." The internal policy says "all data shall be protected using approved cryptography." The internal standard lists approved ciphers and banned protocols. The procedure says "disable all unencrypted protocols." By the last hop, the payload has been rewritten six times, and each rewrite was reasonable on its own.
+Rules don't travel like that. Every hop in the chain rewrites the payload. The closest network equivalent is a path where **every router runs NAT with an application-layer gateway**: each hop reads the requirement, reinterprets it, and rewrites it in its own terms before sending it on. A statute says "reasonable safeguards." The regulator's guidance describes what it looks for. The customer contract says "encrypt in transit." The internal policy says "all data shall be protected using approved cryptography." The internal standard lists approved ciphers and banned protocols. The procedure says "disable all unencrypted protocols." By the last hop, the payload has been rewritten six times, and each rewrite was reasonable on its own.
 
 **What this predicts:** when a requirement seems strange, don't argue with the version that reached you. Traceroute it. Find the hop where it changed shape, because that's the hop whose owner can fix it.
 
 ### Fragmentation: pieces that lose their headers
 
-Here's a less obvious one. When an IPv4 packet is too big for a link's MTU, it can get fragmented. The detail that matters: **only the first fragment carries the transport header.** The later fragments have the IP header but no TCP or UDP port numbers. A firewall looking at fragment three has no idea which application it belongs to. That's why fragments cause so much trouble for ACLs and stateful inspection.
+When an IPv4 packet is too big for a link's MTU, it can get fragmented. The detail that matters: **only the first fragment carries the transport header.** The later fragments have the IP header but no TCP or UDP port numbers. A firewall looking at fragment three has no idea which application it belongs to, which is why fragments trouble ACLs and stateful inspection.
 
 Big rules get fragmented the same way. A regulation with a scope section, definitions, exceptions, and a purpose clause gets broken into pieces as it moves down the chain. The procedure that reaches your team is fragment seven. It has a requirement in it ("disable unencrypted protocols") but not the header that said which data it applied to, which systems were in scope, or what risk it was meant to address.
 
@@ -57,7 +57,7 @@ Two more network behaviors show up here. **Convergence:** after a topology chang
 
 ### How rules get made
 
-The mechanisms differ by jurisdiction, but the pattern is similar: a legislature passes an act, and detailed rules get made under it, usually with a chance for public comment.
+The mechanisms differ by jurisdiction, but the pattern is similar: an act, then detailed rules under it, usually with public comment.
 
 - **United States (federal).** Agencies make regulations through notice-and-comment rulemaking: a proposed rule in the Federal Register, public comment, then a final rule, generally at least 30 days before it takes effect (5 U.S.C. § 553). HIPAA's Privacy and Security Rules were made this way.
 - **Canada.** Proposed federal regulations are usually published in Part I of the *Canada Gazette* for comment before final regulations appear in Part II. Provinces have their own processes; Ontario's PHIPA is a provincial statute with its own regulations.
@@ -71,12 +71,12 @@ That's a transport detail worth remembering: a directive adds a hop. Between the
 
 Every rule has two clocks running.
 
-The first is the **rule's clock**: when it was adopted, when it takes effect, and any transition periods along the way. The second is **your org's clock**: when your org changes what it does. The gap between them is where most Layer 10 pain lives, and a lot of that gap is designed in on purpose, because nobody can change overnight.
+The first is the **rule's clock**: when it was adopted, when it takes effect, and any transition periods along the way. The second is **your org's clock**: when your org changes what it does. The gap between them is where most Layer 10 pain lives, and much of it is designed in, because nobody can change overnight.
 
 > **Regulatory snapshot (as of 2026):**
 > - The **GDPR** was adopted in 2016 and applied from 25 May 2018 (GDPR, art. 99). That's a two-year transition built into the rule.
-> - **NIS2** is a directive. Member states had to transpose it into national law by 17 October 2024 (NIS2, art. 41). Many didn't meet that date, and national laws arrived on different timelines. The Netherlands' law, for example, took effect on 15 August 2026. By late 2026, most member states had national laws in force, a few still didn't, and the Commission had started infringement proceedings against the stragglers. Check the current status for any country you operate in.
-> - **PCI DSS v4.0** was published in 2022, with a set of new requirements treated as best practice until 31 March 2025, after which they became mandatory for assessments. The previous version, v3.2.1, was retired on 31 March 2024. A minor revision, v4.0.1, followed in 2024.
+> - **NIS2** is a directive. Member states had to transpose it into national law by 17 October 2024 (NIS2, art. 41). Many didn't meet that date, and national laws arrived on different timelines. The Netherlands' law, for example, took effect on 15 August 2026. By late 2026, most member states had national laws in force, a few still didn't, and the Commission had opened infringement proceedings against the late states back in November 2024. Check the current status for any country you operate in.
+> - **PCI DSS v4.0** was published in 2022, with a set of new requirements treated as best practice until 31 March 2025, after which they became mandatory for assessments. The previous version, v3.2.1, was retired on 31 March 2024. A minor revision, v4.0.1, followed in 2024 and replaced v4.0 at the end of that year.
 >
 > Check the current status of anything here against the primary source before relying on it.
 
@@ -86,13 +86,13 @@ The practical lesson: whenever someone says "the new rule requires," ask which c
 
 Jeffrey Pressman and Aaron Wildavsky's *Implementation* (1973) followed a federal program from Washington to the city where it was supposed to happen, and showed how it stalled. Their key point works like path availability: when something has to pass through many decision points, high odds at each multiply into poor odds overall. Illustratively, eight hops at 95% each gives about 66% end to end. Michael Lipsky's *Street-Level Bureaucracy* (1980) added that the people at the last hop make many small judgment calls that effectively become the policy. The engineer who decides whether "all unencrypted protocols" includes the out-of-band network is making policy too, so make those calls deliberately and write them down.
 
-> **Evidence check:** Both books are widely cited classics about government programs, not IT departments. They describe tendencies, not laws. The 95% figure is hypothetical, not from either book.
+> **Evidence check (E2):** Both books are widely cited classics about government programs, not IT departments. They describe tendencies, not laws. The 95% figure is hypothetical, not from either book.
 
 ### The internal hops: policy, standard, procedure
 
-The last few hops happen inside your org, and that's where translation loss is most common and easiest to fix. Most orgs end up with a policy (what we commit to, owned by leadership), standards (the specific rules, often owned by security), and procedures (how to do it, owned by the team doing the work), and each should point upward to the one it implements (Chapter 23). When they don't, you can't traceroute a requirement, and the hop that added "on all networks" becomes impossible to find.
+The last few hops happen inside your org, where translation loss is most common and easiest to fix. Most orgs end up with a policy (what we commit to, owned by leadership), standards (the specific rules, often owned by security), and procedures (how to do it, owned by the team doing the work), and each should point upward to the one it implements (Chapter 23). When they don't, you can't traceroute a requirement, and the hop that added "on all networks" becomes impossible to find.
 
-One more detail at these hops is worth knowing about, because it trips people up constantly: **requirement keywords**. RFC 2119 gave network people MUST, SHOULD, and MAY. Rules have their own versions, and they don't always mean what you'd guess. The HIPAA Security Rule is a good example. It splits implementation specifications into "required" and "addressable" (45 C.F.R. § 164.306(d)). Addressable doesn't mean optional. It means the organization has to assess whether the specification is reasonable and appropriate, and if it decides not to implement it, it has to document why and implement an equivalent alternative where that's reasonable. Encryption of data in transmission is one of the addressable specifications (45 C.F.R. § 164.312(e)(2)(ii)). It's easy for "addressable" to turn into "optional" or "mandatory everywhere" a couple of hops later, and both are translation errors.
+One more detail trips people up constantly: **requirement keywords**. RFC 2119 gave network people MUST, SHOULD, and MAY. Rules have their own versions, and they don't always mean what you'd guess. The HIPAA Security Rule is a good example. It splits implementation specifications into "required" and "addressable" (45 C.F.R. § 164.306(d)). Addressable doesn't mean optional. It means the organization has to assess whether the specification is reasonable and appropriate, and if it decides not to implement it, it has to document why and implement an equivalent alternative where that's reasonable. Encryption of data in transmission is one of the addressable specifications (45 C.F.R. § 164.312(e)(2)(ii)). It's easy for "addressable" to turn into "optional" or "mandatory everywhere" a couple of hops later, and both are translation errors.
 
 > **Regulatory snapshot (as of 2026):** HHS proposed changes to the HIPAA Security Rule in early 2025, including removing the required and addressable distinction. As of late 2026, it hadn't been published as a final rule. Check the Federal Register for its current status.
 
@@ -100,7 +100,7 @@ One more detail at these hops is worth knowing about, because it trips people up
 
 At 10.4, a Rule picks up its **Instrument**: the actual text, with its effective dates. In header terms, this sets the Rule's **Cache TTL** (when it takes effect, when it's reviewed, when transition periods end) and its **Checksum**, the one copy every later version can be compared against end to end.
 
-The most common cross-layer failure that starts here is a cached Directive that outlives its Instrument. The Rule changes, but the internal policy written from the old version stays cached at Layer 9, and the people trained on the old policy keep acting on it at Layer 8. Every hop checks itself against the hop before it, and every check passes, while the whole chain is enforcing a text that no longer exists. Chapter 34 covers stale caches at every layer.
+The most common cross-layer failure that starts here is a cached Directive that outlives its Instrument. The Rule changes, but the internal policy written from the old version stays cached at Layer 9, and the people trained on the old policy keep acting on it at Layer 8. Every hop checks itself against the one before, every check passes, and the whole chain enforces a text that no longer exists. Chapter 34 covers stale caches at every layer.
 
 ## Failure symptoms
 

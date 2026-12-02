@@ -83,7 +83,7 @@ Procurement belongs at this layer because it's a structured session between an o
 - In **Canada**, trade agreements such as the Canadian Free Trade Agreement set procurement rules for covered public bodies above thresholds, and provinces have their own requirements. Ontario hospitals, for example, are among the designated broader public sector organizations subject to the province's Broader Public Sector Procurement Directive, issued under the *Broader Public Sector Accountability Act, 2010*.
 - In the **US**, federal procurement is governed by the Federal Acquisition Regulation, and states and other public bodies have their own rules.
 
-The practical upshot for IT: once a public tender is issued, the buyer usually can't just negotiate with the vendor they like best, change the requirements partway through, or let one bidder fix a mistake that others didn't get a chance to fix. That can feel like inflexibility. It's actually the fairness rule that protects every bidder, including the one you prefer. (Case study 20 is about exactly this.)
+The practical upshot for IT: once a public tender is issued, the buyer usually can't just negotiate with the vendor they like best, change the requirements partway through, or let one bidder fix a mistake that others didn't get a chance to fix. That can feel like inflexibility. It's actually the fairness rule that protects every bidder, including the one you prefer.
 
 ### The critique: audit as ritual
 
@@ -91,7 +91,7 @@ It would be dishonest to talk about assurance without mentioning its critics. In
 
 The other side is just as real. Assurance exists because relying parties can't inspect your systems themselves. A hospital can't send its security team to audit every vendor, and a card brand can't inspect every merchant. Independent assurance is how trust scales between organizations that don't know each other. Skip the debate about whether audits are good. Ask whether your controls would still exist if nobody checked. If the answer is yes, the audit is a keepalive on something real.
 
-> **Evidence check:** Power's critique is influential and widely discussed in accounting and governance research. It's an argument about tendencies in audit-heavy systems, not proof that any particular audit is pointless.
+> **Evidence check (E2):** Power's critique is influential and widely discussed in accounting and governance research. It's an argument about tendencies in audit-heavy systems, not proof that any particular audit is pointless.
 
 ## In the packet
 
@@ -157,16 +157,16 @@ layer10# debug procurement-requirements
 
 Back to Dana and the Type 2 report that can't exist yet.
 
-**The wrong first guess:** Dana's first reaction is to ask Mei Lin whether Calder can "speed it up." Mei Lin's answer is kind but firm: the period is the period. An auditor who issued a Type 2 report covering a period that hadn't happened would be issuing a report with no basis, and no relying party should trust it. Dana's second reaction is to assume the contract renewal is lost. Neither reaction asks what Bramblewood actually needs.
+**The wrong first guess:** Dana's first reaction is to ask Mei Lin whether Calder can "speed it up." Mei Lin's answer is kind but firm: the period is the period. A Type 2 report covering a period that hadn't happened would have no basis, and no relying party should trust it. Dana's second reaction is to assume the contract renewal is lost. Neither reaction asks what Bramblewood actually needs.
 
-**`show assurance-sessions`:** Nadia Rahman takes over the conversation. She asks three questions. What does Bramblewood's vendor risk team need the report *for*? What do they accept from vendors who are partway through? And what can Halvorsen honestly provide now?
+**`show assurance-sessions`:** Nadia Rahman takes over with three questions. What does Bramblewood's vendor risk team need the report *for*? What do they accept from vendors who are partway through? And what can Halvorsen honestly provide now?
 
 **`show certificate expiry`:** Nadia and Mei Lin lay out a realistic timeline. Calder can do a readiness assessment now to find gaps. Halvorsen can get a **Type 1** report in about two months, covering the design of its controls at a point in time. The **Type 2** observation period can start right after that and run for an initial period, with the first Type 2 report available afterward.
 
 **The fix:**
 
-- **What Dana controls:** She calls Bramblewood's account contact the same week, before the renewal date gets close, and corrects her commitment. She doesn't spin it. She explains what a Type 2 report is, why it covers a period, and what Halvorsen can provide when.
-- **What gets escalated:** Linda Park and Nadia talk to Bramblewood's vendor risk team directly. It turns out Bramblewood's policy, like many organizations' policies, allows vendors to provide a Type 1 report plus a plan and a date for the Type 2, along with answers to Bramblewood's own security questionnaire in the meantime. The contract renews with a clause requiring the Type 2 report by a specific date.
+- **What Dana controls:** She calls Bramblewood's account contact the same week and corrects her commitment without spin: what a Type 2 report is, why it covers a period, and what Halvorsen can provide when.
+- **What gets escalated:** Linda Park and Nadia talk to Bramblewood's vendor risk team directly. Bramblewood's policy, like many, allows vendors to provide a Type 1 report plus a plan and a date for the Type 2, along with answers to Bramblewood's own security questionnaire in the meantime. The contract renews with a clause requiring the Type 2 report by a specific date.
 - **Who they bring in:** Calder runs the readiness assessment. Priya Nair leads the evidence work. Her first priority is making evidence a side effect of normal work, so the Type 2 period doesn't turn into nine months of screenshots.
 
 **Verification:** The Type 1 report arrives on schedule. The Type 2 observation period starts the following week, and Priya's automated evidence collection runs throughout. Nadia adds every assurance session Halvorsen holds to a single calendar with expiry dates, owners, and the lead time for each renewal. The next time anyone asks when a report will be ready, the answer is already written down.

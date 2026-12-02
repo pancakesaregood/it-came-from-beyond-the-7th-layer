@@ -83,10 +83,14 @@ You don't need the answer yet. You need a first guess, so you know which tools t
 
 ```
 stack# show layer
+! Where did this conflict surface, and where might it actually live?
 ! Would this carry on if I swapped the people? (Chapter 15)
 ! Has it happened before with others? Does it happen elsewhere?
 ! Is there a Directive inside this Message? A Rule inside the Directive?
+! What's the lowest sublayer I haven't checked yet?
 ```
+
+Then ask why it's broken: by accident, by structure, by incentive, or on purpose. Test them in that order, on evidence.
 
 Tomás's first instinct is Layer 8: Dana's attitude. But the timing (two months) and the behavior (routing work around a lead) could just as easily be a Layer 9 change he hasn't heard about. He holds both possibilities open.
 
@@ -96,9 +100,9 @@ Every part of this book has used the same discipline, and it fits in eight steps
 
 1. **Capture first.** Before you react, write down the exact PDU: the words, the document, the time, who sent it, who else got it. Not your summary (Chapter 38).
 2. **Identify the PDU.** Is it a Message, a Directive, or a Rule? What Type is it: a fact, a request, a decision, a statute, a contract (Chapters 5 and 6)?
-3. **Read the headers.** Src, Dst, Via, DSCP, Flags, Hop limit, Cache TTL. The fields you can't fill in are your next questions (Chapter 6).
+3. **Read the headers.** Src, Dst, Via, Type, DSCP, Hop limit, Flags, Seq, Cache TTL, Trace ID, Checksum. The fields you can't fill in are your next questions (Chapter 6).
 4. **Follow the path.** Trace it back through Via, hop by hop, toward its source (Chapter 37).
-5. **Find the corrupted layer.** Where did it change shape? Usually a reading mismatch, a stripped or rewritten header, a missing lower layer, or a stale cache (Chapter 36).
+5. **Find the corrupted layers.** Where did it change shape? Keep two or three hypotheses alive until a test rules one out. Usually a reading mismatch, a stripped or rewritten header, a missing lower layer, or a stale cache (Chapter 36).
 6. **Check headers against payload.** Is this conflict about the payload, or about a header? If people agree once they see the payload, fixing the header ends it. If they don't, it's a real disagreement (Chapter 36).
 7. **Fix at the layer that broke,** and at every layer that broke (Chapters 39 and 40).
 8. **Verify end to end** with the original source, not the last hop (Chapter 39).
@@ -124,7 +128,7 @@ Nobody runs all eight steps on every annoying email, and you shouldn't. Most PDU
 
 ### Hypotheses are layer hypotheses
 
-The most important discipline in the whole method is in step 5. When you form a hypothesis about a person, your first one will almost always be a character judgment: "she doesn't respect me," "he's lazy," "that team is territorial," "compliance just says no." That's the fundamental attribution error (8.6, Chapter 13), and it makes a terrible hypothesis, because there's no good way to test it and no clear fix.
+The most important discipline in the whole method is in step 5. When you form a hypothesis about a person, your first one will usually be a character judgment: "she doesn't respect me," "he's lazy," "that team is territorial," "compliance just says no." That's the fundamental attribution error (8.6, Chapter 13), and it makes a terrible hypothesis, because there's no good way to test it and no clear fix.
 
 Replace it with a **layer hypothesis**. Instead of "Dana doesn't respect me," try:
 
@@ -132,8 +136,22 @@ Replace it with a **layer hypothesis**. Instead of "Dana doesn't respect me," tr
 - "Dana doesn't know her direct assignments are causing conflicts." (8.4: the message never got delivered.)
 - "Something changed at Layer 9 two months ago that I never heard about." (A Directive that skipped a hop.)
 - "Dana and I want different things about how the helpdesk is run." (8.7.)
+- "Someone benefits from this staying the way it is." (A 9.7 incentive, maybe deliberate. Test it last, on behavior, never on motive.)
 
-Each is testable, and each points to a different fix. That's the whole point of the model.
+Each is testable, and each points to a different fix. That's the whole point of the model. Rank them, say how sure you are, and name the result that would prove each one wrong.
+
+```
+stack# show diagnosis detail <problem>
+! What did I observe, and what am I only inferring?
+! Which hypotheses are still standing? What fits each, and what doesn't?
+! Which is my working hypothesis, and how sure am I: low, medium, or high?
+! What's contributing, even if it isn't the main fault?
+! Where will I intervene? Is that the layer of the fault, or just one I can reach?
+! What result would tell me I'm wrong, and when will I check?
+! At what point does this stop being mine, and who gets it then?
+```
+
+Confidence is a word, not a number. "Medium" is honest. "73%" is a guess in a lab coat.
 
 > **Where the analogy breaks:** A network doesn't notice you troubleshooting it. People do, and so do teams. Asking questions changes the situation, and a badly handled "investigation" can make someone feel watched or accused. Keep your gathering and testing light, and remember that the other end is running its own stack the whole time, possibly troubleshooting you.
 
