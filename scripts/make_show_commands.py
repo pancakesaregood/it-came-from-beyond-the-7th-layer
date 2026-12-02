@@ -19,6 +19,7 @@ PARTS = [
 ]
 
 seen = set()
+index = {}  # command line -> chapters where it first appears as a block
 by_part = {name: [] for name, _ in PARTS}
 for path in sorted(glob.glob("chapters/[0-9][0-9]-*.md")):
     num = int(os.path.basename(path)[:2])
@@ -27,7 +28,11 @@ for path in sorted(glob.glob("chapters/[0-9][0-9]-*.md")):
         continue
     text = open(path, encoding="utf-8").read()
     title = text.splitlines()[0].lstrip("# ").strip()
-    for block in re.findall(r"```\n(.*?)```", text, flags=re.S):
+    # Pair fences properly: a block opens on its own ``` line (optionally with a language
+    # tag) and closes on the next ``` line. Tagged blocks (mermaid) aren't commands.
+    for tag, block in re.findall(r"^```([^\n]*)\n(.*?)^```", text, flags=re.S | re.M):
+        if tag.strip():
+            continue
         lines = block.rstrip("\n").splitlines()
         if not lines or not lines[0].startswith(PROMPTS):
             continue
@@ -37,18 +42,19 @@ for path in sorted(glob.glob("chapters/[0-9][0-9]-*.md")):
             continue  # the method-order summary block; skip it
         if '"' in cmds[0] or num == 2:
             continue  # worked-example output or the README sample, not the full command
-        key = cmds[0].split()[0] + " " + " ".join(cmds[0].split()[1:3])
+        key = " ".join(cmds[0].split())  # whole command line: "show ip bgp" and "show ip ospf" are different commands
         block = block.rstrip("\n")
         if key in seen:
             # keep the fullest version, at its first location
             for items in by_part.values():
                 for i, (n, ti, b) in enumerate(items):
-                    first = b.splitlines()[0].split()[:3]
-                    if first == block.splitlines()[0].split()[:3] and len(block) > len(b):
+                    if b.splitlines()[0].split() == block.splitlines()[0].split() and len(block) > len(b):
                         items[i] = (n, ti, block)
             continue
         seen.add(key)
         by_part[part].append((num, title, block))
+        for c in cmds:
+            index.setdefault(" ".join(c.split()), set()).add(num)
 
 out = ["# Appendix C: The Command Codex", "", "*Show Commands*", "",
        "Every show command in the book, in the order it first appears, grouped by part. "
@@ -71,5 +77,14 @@ for name, _ in PARTS:
         out.append(block)
         out.append("```")
         out.append("")
-open("chapters/52-appendix-c-show-commands.md", "w", encoding="utf-8").write("\n".join(out))
+out += ["## Index", "",
+        "Every command, alphabetically by what follows the prompt, with the chapter where it's explained.", "",
+        "| Command | Chapter |", "|---|---|"]
+for cmd in sorted(index, key=lambda c: (c.split(" ", 1)[1].lower(), c)):
+    # A pipe can't be escaped inside inline code in a pipe table, so close the
+    # code span around it: `show ip route `\|` include Null0`.
+    shown = " \\| ".join(f"`{part.strip()}`" for part in cmd.split("|"))
+    out.append(f"| {shown} | {', '.join(str(n) for n in sorted(index[cmd]))} |")
+out.append("")
+open("chapters/52-appendix-c-show-commands.md", "w", encoding="utf-8", newline="\n").write("\n".join(out))
 print(sum(len(v) for v in by_part.values()), "command blocks")

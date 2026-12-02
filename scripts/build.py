@@ -31,8 +31,8 @@ DIAGRAM_ALT = {
     "04-the-stack-above-the-stack-diagram-1": "Nested boxes: the Message (Layer 8) wraps a Directive (Layer 9), which wraps a Rule (Layer 10). Each carries its own header in front of the payload, the purpose. The Layer 8 header holds tone, timing, relationship, and mood; the Layer 9 header holds owner, deadline, channel, and metric; the Layer 10 header holds jurisdiction, role, and source.",
     "04-the-stack-above-the-stack-diagram-2": "The map, top to bottom: Layer 10, the environment, passes a Rule wrapped by the org to Layer 9, the organization, which passes a Directive wrapped by a person to Layer 8, the person, which puts a Message on the wire to Layers 1 to 7, the network you already know.",
     "35-before-you-touch-anything-diagram-1": "Flowchart of the checks before any method: safety first, then your own state, then whether this is worth troubleshooting at all, then which direction the problem is traveling.",
-    "51-appendix-b-flowcharts-diagram-1": "Chart 1, triage: safety and escalation checks, your own hop, whether to let it go, and the swap test that decides between Layer 8 and the layers above it.",
-    "51-appendix-b-flowcharts-diagram-2": "Chart 2, the method: capture, identify, read the headers, follow the path, find the corrupted layer, decide payload or header, fix at each layer, verify end to end.",
+    "51-appendix-b-flowcharts-diagram-1": "Chart 1, triage: safety and escalation checks, your own hop, whether to let it go, and the swap test that decides between Layer 8, the layers above it, or a split between both.",
+    "51-appendix-b-flowcharts-diagram-2": "Chart 2, the method: capture, identify, read the headers, follow the path, find where it changed, decide payload or header, fix at each layer, verify end to end, and if it didn't hold, go back or absorb, escalate, or exit.",
     "51-appendix-b-flowcharts-diagram-3": "Chart 4, is this really a rule: escalate breaches and legal demands now; if no source is named, traceroute to one or treat it as habit; classify it with the rule-source table; check it says what you were told; read the intent; then comply, use a compensating control, take an exception with an owner and expiry, or escalate a fix to the rule's owner.",
     "53-appendix-d-full-stack-diagram-1": "Nested boxes: the Message (Layer 8) wraps a Directive (Layer 9), which wraps a Rule (Layer 10), with each layer's header in front of the payload, the purpose.",
 }
@@ -272,7 +272,10 @@ def build_pdf(pandoc, files, cover=None):
         typ = os.path.join(SRC, "book.typ")
         run(pandoc_base(pandoc) + files + ["-s", "-t", "typst", "-o", typ], cwd=SRC)
         rel = os.path.relpath(cover, SRC).replace("\\", "/")
-        page = ('#page(width: 8.5in, height: 11in, margin: 0pt, fill: rgb("#101a22"))'
+        # Pandoc wraps tables in figures, which can't break across pages by default;
+        # a long table (the Codex index) would overprint its last rows at the page foot.
+        page = ('#show figure: set block(breakable: true)\n'
+                '#page(width: 8.5in, height: 11in, margin: 0pt, fill: rgb("#101a22"))'
                 f'[#align(center + horizon)[#image("{rel}", height: 100%)]]\n'
                 '#counter(page).update(1)\n')
         body = open(typ, encoding="utf-8").read()

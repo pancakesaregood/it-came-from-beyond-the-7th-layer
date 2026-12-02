@@ -109,21 +109,17 @@ div.callout-label p {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin: 0 0 0.35em 0;
+  /* Label text inherits the reader's text colour. Fixed label colours can't reach
+     4.5:1 contrast on both light and dark reader themes; the border carries the hue. */
 }
 div.callout-analogy   { border-left-color: #d9a33f; background: rgba(217, 163, 63, 0.10); }
-div.callout-analogy   div.callout-label p { color: #b07d1e; }
 div.callout-evidence  { border-left-color: #4a86c5; background: rgba(74, 134, 197, 0.10); }
-div.callout-evidence  div.callout-label p { color: #3a74b0; }
 div.callout-paygrade  { border-left-color: #d0574f; background: rgba(208, 87, 79, 0.10); }
-div.callout-paygrade  div.callout-label p { color: #c0443c; }
 div.callout-legal     { border-left-color: #8a63b8; background: rgba(138, 99, 184, 0.10); }
-div.callout-legal     div.callout-label p { color: #7a53a8; }
 div.callout-check     { border-left-color: #5f9a5a; background: rgba(95, 154, 90, 0.11); }
-div.callout-check     div.callout-label p { color: #4d8648; }
 div.callout-snapshot  { border-left-color: #6b7f8f; background: rgba(107, 127, 143, 0.12); }
-div.callout-snapshot  div.callout-label p { color: #5b6f7f; }
 div.callout-fieldnote { border-left-color: #c9a24a; background: rgba(201, 162, 74, 0.10); font-style: italic; }
-div.callout-fieldnote div.callout-label p { color: #a8842e; font-style: normal; }
+div.callout-fieldnote div.callout-label p { font-style: normal; }
 
 /* Plain blockquotes (quotations) */
 blockquote {

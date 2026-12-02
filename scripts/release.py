@@ -10,7 +10,8 @@ What it does:
   * audiobook: refreshes the narration script, re-renders only chapters whose
     text changed (GPU), repackages the M4B, zips the MP3s
     (--reuse-audio skips rendering and ships the audio already in dist/)
-  * builds the site with download sizes filled in
+  * builds the site with download sizes filled in, then checks its links,
+    anchors, alt text, and headings (scripts/check_output.py)
   * tags, pushes, creates the GitHub release with stable asset names, so
     .../releases/latest/download/<name> always serves the newest version
   * publishes build/site to the gh-pages branch (GitHub Pages)
@@ -76,6 +77,7 @@ def main():
 
     if args.site_only:
         sh([sys.executable, "scripts/build.py", "--site"])
+        sh([sys.executable, "scripts/check_output.py"])
         publish_site("Site update (no new release)")
         print("Site republished.")
         return
@@ -123,6 +125,7 @@ def main():
 
     # Site (after staging, so sizes are known)
     sh([py, "scripts/build.py", "--site"])
+    sh([py, "scripts/check_output.py"])  # inspect the generated pages, not just the exit code
 
     if args.dry_run:
         print("Dry run: nothing published.")

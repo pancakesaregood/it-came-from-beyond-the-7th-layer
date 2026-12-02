@@ -1,0 +1,27 @@
+# Manuscript checks on every push and pull request.
+# Runs only what needs no pandoc or typst: house-style lint and the phrasing scan.
+# The full build (EPUB with EPUBCheck, PDF, web edition) and scripts/check_output.py
+# run locally before each release (see scripts/release.py).
+name: Manuscript checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: House-style lint
+        run: python scripts/lint.py
+      - name: Phrasing scan (report only)
+        run: python scripts/tells.py
+      - name: Command Codex matches the chapters
+        run: |
+          python scripts/make_show_commands.py
+          git diff --exit-code chapters/52-appendix-c-show-commands.md
