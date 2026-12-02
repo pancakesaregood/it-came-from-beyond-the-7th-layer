@@ -151,6 +151,14 @@ A few more:
 
 Physical layer problems include *when* a message arrives. A message at 9:40 p.m. reads differently than the same message at 10 a.m. If something can wait, schedule it to send in the morning.
 
+### If it doesn't work
+
+Sometimes you can't fix the power. It's your on-call week, the baby is three weeks old, and the meeting can't move. Then the fix is to change what the session is allowed to do.
+
+- **Downgrade the session, not the decision.** "I'm running on four hours of sleep. I can listen now and decide tomorrow." Hold anything hard to reverse until you're back on clean power (one-way doors, 9.5, Chapter 20).
+- **If the other person won't upgrade the link,** add a second one. "Text is losing too much here. Two minutes on a call?" If they still want it in chat, write the risky part slowly, and say which parts you're unsure of.
+- **If it keeps happening to the same person or team,** you're looking at a capacity problem. Nobody's character caused it. Take it to whoever owns staffing and on-call load (9.1, Chapter 16).
+
 > **Check your own stack:** Before you decide someone is being difficult, run `show environment self`. A lot of "they're being impossible" turns out to be "I haven't eaten since six."
 
 ## Scenario

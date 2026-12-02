@@ -14,7 +14,7 @@ ROOT_FILES = ["outline.md", "style-guide.md", "references.md"]
 PROMPTS = {"layer8#", "layer9#", "layer10#", "stack#"}
 
 # Word targets by chapter number (from outline.md). Sublayer chapters default to 3,000.
-TARGETS = {1: 2200, 2: 1500, 3: 1100, 4: 3200, 5: 3000, 6: 2700, 7: 2400,
+TARGETS = {1: 2200, 2: 1500, 3: 1100, 4: 3200, 5: 3000, 6: 1900, 7: 2400, 8: 3200, 9: 3200, 10: 3200, 11: 3200, 12: 3200, 13: 3200, 14: 3200,
            15: 2600, 23: 2800, 31: 2800, 32: 2400, 33: 3000, 34: 2800,
            35: 2000, 36: 2200, 37: 2600, 38: 2000, 39: 2400, 40: 2300, 49: 1200}
 SUBLAYER_CHAPTERS = set(range(8, 15)) | set(range(16, 23)) | set(range(24, 31))

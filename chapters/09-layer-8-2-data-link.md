@@ -20,7 +20,7 @@ Three things live here:
 - **Flooding.** The point where arousal gets high enough that you can't process new information well. You can still talk. You just can't really listen, and you can't think flexibly.
 - **Regulation.** What you do with the signal once it arrives. Notice it, check it, change how you're reading the situation, or let it through unfiltered.
 
-A quick but important point: **emotions aren't the error.** Anger, fear, and embarrassment are data. They often carry real information ("this matters to me," "something here is unfair," "I'm about to get blamed"). Data Link doesn't exist to stop traffic from arriving. It exists to check it before it gets forwarded. The goal of this layer is to stop forwarding what hasn't been checked. You'll still feel things.
+**Emotions aren't the error.** Anger, fear, and embarrassment are data, and they often carry real information ("this matters to me," "I'm about to get blamed"). Data Link doesn't stop traffic from arriving. It checks it before it gets forwarded.
 
 ## The networking analogy
 
@@ -43,7 +43,7 @@ Emotional regulation starts with the same check. "I'm angry right now" is an FCS
 
 ### Flooding is a broadcast storm
 
-Ethernet has no TTL. If you build a Layer 2 loop and nothing blocks it, broadcast frames circle forever, multiplying at every switch. Within seconds the links saturate, CPUs peg, and MAC tables flap. Everything on that segment fails, and here's the cruel part: **so does management traffic**. You often can't even SSH in to fix it, because the management plane is drowning too.
+Ethernet has no TTL. If you build a Layer 2 loop and nothing blocks it, broadcast frames circle forever, multiplying at every switch. Within seconds the links saturate, CPUs peg, and MAC tables flap. Everything on that segment fails, including **management traffic**. You often can't even SSH in to fix it.
 
 Flooding works the same way. Once arousal crosses a threshold, the same channel you'd use to reason your way out (attention, working memory, flexible thinking) is saturated. You can't troubleshoot from inside the storm.
 
@@ -59,7 +59,7 @@ When a port violates a protection like port security or BPDU guard, a Cisco swit
 
 And on Cisco switches, recovery isn't automatic: err-disable recovery has to be enabled for each cause, and when it is, there's a timer, 300 seconds by default (Cisco Systems, n.d.-b).
 
-**What this predicts:** plan your thresholds and your recovery path before you need them. Know what tends to push you over, and know in advance how you'll take a break and how you'll come back. A break without a recovery timer looks exactly like a port that went down and never came back, which the other person will reasonably read as avoidance.
+**What this predicts:** plan your thresholds and your recovery path before you need them. Know what pushes you over, and how you'll take a break and come back. A break without a recovery timer looks like a port that went down and never came back, which the other person will reasonably read as avoidance.
 
 > **Where the analogy breaks:** An err-disabled port has no memory of why it went down. Bounce it and it comes back clean. People remember. A storm in a conversation leaves residue: hurt, embarrassment, a mental note about who said what. That residue gets stored at 8.3, which is why a five-minute flood can cost a month of goodwill.
 
@@ -190,6 +190,17 @@ If you're past the threshold, stop. But stop well:
 
 Once the storm's over, go back up the stack. Re-decode what happened with the whole message in hand (Gross's stage 4). Was it really an attack, or was it someone scared about a deadline? Then resume the session properly, which is 8.5's job.
 
+### If it doesn't work
+
+Sometimes the other person ignores the timer. You ask to call back at 3:15, and the messages keep coming, maybe in a channel other people can see. A switch would drop the excess frames. You feel every one. So have a fail-closed plan ready.
+
+- **Say the timer once more, then hold it.** "I want to give this the attention it deserves, and I can't do that over chat. I'm stepping away until 3:15, and I'll call you then." Then mute the thread. Every reply before 3:15 resets the timer, like a port that flaps before it can recover.
+- **Get off the broadcast segment.** In a group channel: "Let's take this to a call. I'll post the outcome here." Then do both.
+- **Fire the timer you set.** Call at 3:15, even if it's gone quiet. A timer that never fires teaches people to ignore the next one.
+- **If they're still flooded at 3:15,** reset once, shorter, and show you heard them: "Sounds like the outage hit your team hardest. Tomorrow at nine?"
+
+If it turns into threats or harassment, stop managing the storm and use the escalation note at the end of this chapter.
+
 > **Check your own stack:** If everyone around you seems to be overreacting, check your own output. Sometimes you're the loop.
 
 ## Scenario
@@ -202,16 +213,16 @@ Beverly calls the helpdesk directly. Sam Ortiz, four months into his first IT jo
 
 Sam freezes. He apologizes, then apologizes again. He can't find the ticket number, even though it's on his screen. Beverly asks when it'll be fixed, and Sam hears himself say, "Today, definitely." He has no idea whether that's true. The call ends.
 
-Then the delayed storm hits. In the helpdesk team chat, Sam types fast: *She's impossible. I didn't even touch this ticket before. Why am I getting yelled at for someone else's fix?* He starts drafting an email to Beverly that begins "With respect," which everyone knows is never with respect.
+Then the delayed storm hits. In the team chat, Sam types fast: *She's impossible. I didn't even touch this ticket before. Why am I getting yelled at for someone else's fix?* He starts drafting an email to Beverly that begins "With respect," which everyone knows is never with respect.
 
 **The wrong first guess:** Sam's read is that this is about Beverly: she's rude, and he should defend himself. If Tomás Herrera, the helpdesk lead, accepts that, he'll either back Sam against Beverly or tell Sam to toughen up. Both are fixes at the wrong layer.
 
 **What Tomás actually does:** He sees the chat, walks over, and doesn't touch the facts at all.
 
-1. **`show interface status`.** "Hey. Walk with me to get a coffee?" He's not asking about Beverly yet. He's checking whether Sam's link is up.
+1. **`show interface status`.** "Hey. Walk with me to get a coffee?" He's checking whether Sam's link is up.
 2. **Break the loop.** On the way, Tomás says, "Don't send that email yet. Leave it in drafts. We'll look at it in 20 minutes." The draft stays in the buffer.
 3. **`show logging`.** Back at the desk, Tomás asks what Beverly actually said, word for word. Hearing it out loud, Sam realizes she never insulted him personally. Asked to name what he's feeling, he says: "Embarrassed. And scared I'll get blamed when it breaks again."
-4. **Reappraise.** Beverly has a deadline she doesn't control and a tool that's failed three times. She may have been close to flooded herself. That doesn't make her tone fine, but it means the fix isn't an argument.
+4. **Reappraise.** Beverly has a deadline she doesn't control and a tool that's failed three times. She may have been close to flooded herself, which doesn't excuse her tone but rules out an argument as the fix.
 5. **Find the expensive sentence.** Tomás points to the one thing on the call that actually needs fixing: "Today, definitely." That was Sam's freeze talking, a promise made to make the pressure stop. If it doesn't happen, the next call will be worse.
 
 Sam calls Beverly back. He doesn't defend himself or relitigate the call. He says: "I want to correct something I said. I don't know yet if this will be fixed today. Here's what I do know: the ticket's been escalated to the apps team, and I'll update you by 3 p.m. either way."

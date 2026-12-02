@@ -22,9 +22,13 @@ Tomás restores the Via field instead of guessing. Dana asks Linda, and the chai
 
 PAT happens for ordinary reasons. "Leadership decided" is shorter than a three-hop chain, a shared address sounds more final than one person's reading, and sometimes the relay doesn't want the pushback aimed at a colleague. Rumor research found that stories passed from person to person get shorter and lose detail, a process Allport and Postman called **leveling** (Allport & Postman, 1947), and sources are among the first details to go.
 
+That gives the header its **Hop limit**: how many times a PDU can be retold before you should stop trusting it and go back to the source. Network people will recognize the mechanism. RFC 791 defined IP's TTL field in seconds, but in practice every router decrements it by one and drops the packet at zero, which is why IPv6 renamed it Hop Limit (RFC 8200). Every human hop costs fidelity the same way, and "leadership decided" is what a Directive looks like after four of them.
+
 Sometimes generalizing a source is the right call. When the helpdesk got a new rule for calls from Kestrel Ridge clinics, the trigger was one complaint about one tech. Dana passed it on as "this came from customer feedback at Kestrel Ridge," not "this is because of a complaint about Sam." That's PAT used deliberately: it hides one detail that would do harm and keeps the rest, including who to ask. The test is whether a receiver with a real question can still reach someone who can answer it.
 
 **The fix:** restore Via by asking each hop in turn until you reach a name. For recurring Directives, like security policies and schedule changes, publish a named owner people can ask. That's a port forward: a static mapping from the shared address to a real inside host. And don't PAT on your own hop.
+
+For Directives built from a Rule, carry a **Trace ID**, the header's last field. In software, a request that passes through dozens of services carries a shared identifier so it can be followed end to end (the W3C's Trace Context recommendation standardizes it). A requirement ID that travels from the contract clause to the policy to the change ticket does the same job. Without it, nobody can tell that ticket CHG-4471 exists because of clause 4.3 in a customer contract, and every PAT along the way becomes permanent.
 
 ## Too big to land: path MTU
 

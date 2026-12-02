@@ -175,6 +175,15 @@ When you catch yourself explaining someone's behavior with their character, ask 
 
 If you heard it secondhand, go get the original. Ask the person directly, or read the actual message. NAT is lossy.
 
+### If it doesn't work
+
+You've explained what you meant, and they still read it the bad way. Or you've tried to generate alternatives, and you still read them the bad way.
+
+- **Restate once, and own the encoding.** "That's not what I meant, and I can see how it read that way. What I meant was this." Then stop. Arguing about the decoding sends more traffic through the same broken decoder.
+- **Let the pattern do the work.** Once a reading is stored at 8.3, one explanation won't overwrite it. A run of messages that decode cleanly will (Chapter 10).
+- **If it's your decoder that won't budge,** get a second parser: ask someone with no stake to read the message cold and tell you what it says.
+- **If the gap follows a team, profession, or country,** it's a house reading, not a personal flaw (9.6, Chapter 21). Name the difference out loud, then agree on one written definition for the words that keep misfiring.
+
 > **Check your own stack:** Who on your team do you most often decode badly? Pick one recent message from them and run `debug decode` on it. Write down three alternative readings. If you couldn't come up with any, your signature for that person may be tuned too tight.
 
 ## Scenario

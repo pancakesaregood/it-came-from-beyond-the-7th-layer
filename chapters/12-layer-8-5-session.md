@@ -187,6 +187,15 @@ layer8# debug session negotiation
 - **Name what's still open.** "We didn't settle the rollback question. Can we pick that up Thursday?"
 - **Write it down.** A two-line follow-up message is your session ticket for next time.
 
+### If it doesn't work
+
+You planned the FIN and got a RST. "Whatever, do what you want," and they're gone. Now the session is half open, and you're not sure what was agreed.
+
+- **Don't retransmit down the hallway.** Chasing someone mid-reset turns one RST into two.
+- **Write your own session ticket within a day.** "Since we ended quickly, here's where I think we landed: X. I'll do Y on Tuesday unless you tell me otherwise by Monday. If I've got it wrong, tell me what I missed." It records the state, sets a default, and leaves the door open, all without assigning blame.
+- **Reopen with a handshake, not a retry.** Propose a time and one line of agenda instead of walking back in with the same opening.
+- **If it ends in a RST every time,** add a session broker: a third person in the room whose only job is to summarize at the end. If the RSTs happen because nobody can actually say yes, the problem is decision rights (9.5, Chapter 20), and no closing technique will fix that.
+
 > **Check your own stack:** Which mode do you fall into when you're tired or stressed? That's your default. Most of the fixes at this layer come down to noticing it and choosing something else when the situation calls for it.
 
 ## Scenario

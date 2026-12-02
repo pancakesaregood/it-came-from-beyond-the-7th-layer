@@ -55,6 +55,39 @@ flowchart LR
     H10 ~~~ P
 ```
 
+## The full header
+
+Every PDU carries the same header. Chapter 6 introduces the six core fields; the rest arrive where they're first needed.
+
+```
++-------------------------------+-------------------------------+
+|  Src (who it's really from)   |  Dst (who it's really for)    |
++-------------------------------+-------------------------------+
+|  Via (every hop it passed through, original source first)     |
++---------------+---------------+---------------+---------------+
+|  Type         |  DSCP         |  Hop limit    |  Flags        |
+|               |  (stated)     |               |  URG DF CONF  |
+|               |               |               |  POL          |
++---------------+---------------+---------------+---------------+
+|  Cache TTL (how long receivers keep it)  |  Seq | Trace ID    |
++-------------------------------------------------+-------------+
+|  Checksum (meant vs received; end to end, not hop by hop)     |
++---------------------------------------------------------------+
+|  Payload (usually the smallest part)                          |
++---------------------------------------------------------------+
+```
+
+| Field | What it asks | Introduced |
+|---|---|---|
+| Src, Dst, Via | Who it's really from, who has to act on it, and every hop between | Chapter 6 |
+| Type | What kind of thing it is, so the receiver knows how to parse it | Chapter 6 |
+| DSCP | Stated priority, always compared with resourced priority | Chapter 6 |
+| Checksum | Whether what arrived matches what was meant, end to end | Chapter 6 |
+| Payload | The actual content | Chapter 6 |
+| Seq, Flags | Order of arrival; URG, DF, CONF, POL | 9.4, Chapter 19 |
+| Cache TTL | How long receivers keep acting on it | 9.5, Chapter 20 |
+| Hop limit, Trace ID | How many retellings; the ID that ties a ticket back to its Rule | Chapter 33 |
+
 ## Three directions of traffic
 
 | Direction | What happens | Chapters |

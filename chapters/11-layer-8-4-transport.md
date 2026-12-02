@@ -171,6 +171,15 @@ layer8# show retransmits
 - **Fix duplex mismatches.** If you're both talking at once, stop and hand over the floor. "Go ahead, I'll listen, then I want two minutes."
 - **Close the loop in writing.** After an important conversation, send a short summary: what was decided, who's doing what, by when. It's the final ACK.
 
+### If it doesn't work
+
+You paraphrased, they said "yes, exactly," and they still built something else. Or you've asked twice and got no reply.
+
+- **Change the transport, not the volume.** If speech isn't landing, write it. If writing isn't landing, draw it. Saying the same thing louder is congestion collapse.
+- **Ask for their checksum instead of resending yours.** "Before we hang up, what's your version of what we agreed?" A mismatch now costs one minute. Finding it next week costs the work.
+- **If you get no ACK, set a timeout with a default.** "If I don't hear back by Thursday noon, I'll go ahead with option B." That's a retransmit timer with defined behavior, and it keeps silence from blocking you. Pick a default you'd be comfortable defending.
+- **If one channel keeps dropping things,** like a shared inbox nobody watches or a chat nobody reads, it's a channel problem. Take it to whoever owns the channel (9.4, Chapter 19).
+
 > **Check your own stack:** Next time you're about to say "I already told them," ask yourself whether you told them over UDP or TCP.
 
 ## Scenario

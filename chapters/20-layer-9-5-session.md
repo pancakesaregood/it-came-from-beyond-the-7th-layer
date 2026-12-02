@@ -84,7 +84,11 @@ It's a corporate letter, not research, but it's a useful sorting question for go
 
 At 9.5, a Directive picks up its **Decision**: who approved it, and under what authority. In header terms, this writes **Src**. It's the field people most need when they want to question a Directive, and the one most often stripped on the way down ("it's been decided").
 
-Decisions also carry a **Cache TTL**, and the most common cross-layer failure that starts here is a decision that outlives the conditions that justified it. An emergency approval rule written after a bad outage stays in force for years after the risk has changed. Because it's Layer 9 policy, people treat it as permanent, and because it was written in a crisis, it often encodes a grudge. Chapter 34 covers stale caches at every layer, and how to expire them.
+Decisions also carry a **Cache TTL**: how long receivers keep acting on a PDU. Network people know this mechanism from DNS records and ARP entries, which have lifetimes in seconds. A resolver keeps using a cached answer until it expires, whether or not the source has changed. A Rule's Cache TTL might be its review date. A Directive's is however long the decision stays valid. A Message's is how long the receiver remembers it, which can be a very long time when the Message was a bad one.
+
+Don't confuse it with IP's TTL field, which despite the name is a hop count. That one has its own field here, Hop limit, in Chapter 33. This book never uses bare "TTL."
+
+The most common cross-layer failure that starts here is a decision that outlives the conditions that justified it. An emergency approval rule written after a bad outage stays in force for years after the risk has changed. Because it's Layer 9 policy, people treat it as permanent, and because it was written in a crisis, it often encodes a grudge. Chapter 34 covers stale caches at every layer, and how to expire them.
 
 ## Failure symptoms
 

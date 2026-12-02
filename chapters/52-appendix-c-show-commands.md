@@ -30,9 +30,9 @@ stack# show pdu detail <thing>
 stack# show header <pdu>
 ! Src and Dst: who's it really from, and who's it really for?
 ! Type: fact, feeling, request, decision? Statute or contract?
+! Via: who did it pass through, starting from the original source?
 ! DSCP: what priority does it claim, and what's actually resourced?
-! Hop limit: how many times has this been retold?
-! Cache TTL: how long will people keep acting on it?
+! Checksum: does what arrived match what the source meant?
 ```
 
 ```

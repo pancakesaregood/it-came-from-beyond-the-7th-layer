@@ -45,9 +45,9 @@ And when several sources advertise a route to the same decision, the org install
 
 ### Null routes: where proposals go to die
 
-A static route pointing at `Null0` sends matching traffic into a black hole. If the interface has `no ip unreachables` configured, the router doesn't even send an ICMP message back. The sender just never hears anything, and from their side, it looks exactly like a slow network.
+A static route pointing at `Null0` sends matching traffic into a black hole. If the interface has `no ip unreachables` configured, the router doesn't even send an ICMP message back. The sender never hears anything, and from their side, it looks exactly like a slow network.
 
-Some proposals hit null routes. Nobody rejects them, because rejecting would mean someone owning the "no." They just vanish into "still being looked at." Often it isn't deliberate. The proposal reached a hop that didn't have the authority to approve it and didn't want to be the one to kill it, so it sat there.
+Some proposals hit null routes. Nobody rejects them, because rejecting would mean someone owning the "no." They vanish into "still being looked at." Often it isn't deliberate. The proposal reached a hop that didn't have the authority to approve it and didn't want to be the one to kill it, so it sat there.
 
 **What this predicts:** a proposal that disappears without a no isn't slow. It's blackholed. Resending it louder doesn't help, any more than retransmitting into a null route does. You have to find the hop where it's being dropped, which means tracing the path (Chapter 37).
 
@@ -160,7 +160,7 @@ Frame these structurally, never personally. "Decisions about monitoring tools ke
 
 ## Scenario
 
-It's year two at Halvorsen. Priya Nair has wanted a proper network monitoring platform for two years. The current setup is SNMP polling and a few scripts, and in the last major outage, it took 40 minutes just to work out which link had failed. She writes it up: a platform at about $40,000 a year, with better visibility, faster troubleshooting, and fewer blind spots.
+It's year two at Halvorsen. Priya Nair has wanted a proper network monitoring platform for two years. The current setup is SNMP polling and a few scripts, and in the last major outage, it took 40 minutes to work out which link had failed. She writes it up: a platform at about $40,000 a year, with better visibility, faster troubleshooting, and fewer blind spots.
 
 Dana Kowalski, her manager, likes it. "Put it in for the budget review." Priya does. It doesn't make the cut: "deferred to next cycle." The next cycle, she submits it again with more detail: "not this year." Nobody ever says no, and nobody explains why.
 
@@ -172,7 +172,7 @@ Dana Kowalski, her manager, likes it. "Put it in for the budget review." Priya d
 
 Dana explains. She submits a ranked list to Linda. Linda builds the IT capital plan with Farah Siddiqui, the finance business partner. Dana doesn't attend that meeting. Her yes was real, but it was one line on a list in a room she isn't in. (Kanter would recognize it: Dana is accountable for her team's tools and has very little say over whether they get funded.)
 
-Priya books 20 minutes with Farah, framed as "I'd like to understand how you evaluate requests so I can submit better ones." Farah, a little surprised, is glad to explain. Her model ranks requests by what they reduce, whether cost, risk, or downtime, with a number attached. "Better visibility" scores close to zero. She isn't against monitoring. She just has nothing to put in the column. That's the null route.
+Priya books 20 minutes with Farah, framed as "I'd like to understand how you evaluate requests so I can submit better ones." Farah, a little surprised, is glad to explain. Her model ranks requests by what they reduce, whether cost, risk, or downtime, with a number attached. "Better visibility" scores close to zero. She isn't against monitoring. She has nothing to put in the column. That's the null route.
 
 Then Tomás Herrera, who's been at Halvorsen longer than almost anyone and talks to every team, mentions something in passing. Whenever a request touches the servers, Linda asks Grace Okafor, the systems lead, "Is this going to cause us problems?" Grace isn't on any approval list. But after some bad experiences with network changes, her answer is effectively a veto. Priya's platform would put agents on every server, and Grace has never heard of it.
 

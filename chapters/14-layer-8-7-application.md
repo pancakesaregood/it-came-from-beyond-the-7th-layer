@@ -71,8 +71,8 @@ The core framework for this layer comes from Roger Fisher and William Ury's *Get
 
 1. **Separate the people from the problem.** Deal with the relationship (8.3 through 8.6) and the substance (8.7) as separate things.
 2. **Focus on interests, not positions.** Positions are often incompatible. The interests behind them often aren't.
-3. **Invent options for mutual gain.** Brainstorm before you decide. Don't assume the pie is fixed.
-4. **Insist on objective criteria.** Settle disagreements by reference to something both sides accept as fair: vendor documentation, policy, data, precedent. Not by who pushes harder.
+3. **Invent options for mutual gain.** Brainstorm before you decide. Don't assume the pie is fixed. (Two applications, one port: look for the proxy before you pick a loser.)
+4. **Insist on objective criteria.** Settle disagreements by reference to something both sides accept as fair: vendor documentation, policy, data, precedent. Not by who pushes harder. (Query the authoritative server, not the loudest cache.)
 
 The book opens with an old story that Fisher and Ury credit to the management writer Mary Parker Follett. In her original 1925 version, she was in a small reading room at the Harvard Library. Someone wanted the window open. She wanted it shut. The positions were incompatible: a window can't be open and shut. But the interests weren't. The other person wanted fresh air. Follett didn't want a cold draft blowing on her. So they opened the window in the empty room next door: fresh air, no draft (Follett, 1941). Neither position was satisfied. Both interests were.
 
@@ -164,21 +164,33 @@ When someone hands you a position, ask about the interest behind it. The phrasin
 
 Interests work both ways. If you're the one saying no, say why in terms of your interest, not your position. "Policy says no" is a position. "If this server gets compromised, it can reach the payment system, and that's an audit finding we can't afford" is an interest, and it invites problem-solving instead of escalation.
 
-### Invent before you decide
+### Design before you choose
 
-Once both sides' interests are on the table, brainstorm options before evaluating any of them. Separating "come up with ideas" from "pick one" keeps people from shooting down options before they're fully formed. Look for the window in the next room.
+Once both sides' interests are on the table, treat it as a design problem: two applications want one port. Before anyone evaluates anything, list every architecture that could carry both. A reverse proxy is one service fronting both, like a shared intake for two teams' requests. Split routing sends the change through one path and the emergency fix through another. A separate address means the pilot gets its own segment. A schedule-based ACL means one team gets the window weeknights and the other gets it weekends.
 
-### Use objective criteria
+Write the designs down before you rank them. Separating "what could work" from "which one" keeps people from killing a design before it's drawn, which is what Fisher and Ury mean by inventing options before deciding. Compromise sounds like losing. A design with two services up sounds like engineering. And remember the window in the next room: the best design often changes a field nobody was arguing about.
 
-When you're stuck, find something both sides accept as fair: vendor documentation, the security policy, the SLA, monitoring data, what similar organizations do. It moves the argument from "my opinion vs yours" to "what does the standard say?"
+### Query the authoritative source
+
+When two people quote different answers, they're usually reading two caches. DNS settles that by asking the authoritative server for the zone, not whichever resolver answered first. Do the same: agree on the authoritative source before you look at the answer. "Can we agree the vendor's support matrix decides this, whichever way it comes out?" Then go read it together.
+
+Good authoritative sources are the vendor documentation, the security policy, the SLA, the monitoring data, the RFC, or what similar organizations do. Fisher and Ury call these objective criteria. Agreeing on the source first matters, because once someone has seen the answer, they'll argue about which server counts. It moves the argument from "my opinion vs yours" to two engineers reading the same record.
 
 ### Check the infrastructure services
 
 If the argument seems too big for its topic, ask yourself which core need might be threatened. Then address that directly. Sometimes giving someone a real choice in how something gets done (autonomy), acknowledging their expertise (competence), or including them in the decision (relatedness) dissolves a conflict that looked like it was about something else.
 
-### Build a golden bridge
+### Let them announce the route
 
-Make it easy for the other person to say yes. Give them a way to agree that doesn't look like losing. Credit their concern, include their idea, let them announce the solution.
+A good failover is graceful: traffic moves to the new path without anyone seeing a drop. Give the other person the same thing. Make it easy to say yes without it looking like losing. Credit their concern, build their idea into the design, and let them announce the solution to their team. Ury calls it building a golden bridge. In routing terms, the best path wins faster when its owner gets to advertise it.
+
+### If it doesn't work
+
+Sometimes every design fails one side's interest. It's one port, there's no proxy, and the two of you have stopped making progress.
+
+- **Know your backup route.** Before the meeting, know what happens if there's no agreement. That's your BATNA, and it's a floating static route: you don't use it unless the dynamic path fails, but it keeps you from accepting a bad deal just to end the argument.
+- **Escalate together.** Don't escalate against each other. "We've got two designs, and each one protects something real. Let's take both to Linda, with what each one costs." A joint escalation with both interests stated fairly gets decided on the merits. A race to the manager's office gets decided on who arrived first.
+- **Hand values clashes to policy.** If the same fight comes back every month, the next section applies.
 
 ### Route values conflicts to policy
 

@@ -37,7 +37,7 @@ Not every requirement passes through every hop, but every hop translates. Two th
 
 In a well-behaved network, routers forward packets without changing the payload. They decrement TTL, rewrite the Layer 2 header, and send it on. The data that arrives is the data that left.
 
-Rules don't travel like that. Every hop in the chain rewrites the payload. The closest network equivalent is a path where **every router runs NAT with an application-layer gateway**: each hop doesn't just forward the requirement, it reads it, reinterprets it, and rewrites it in its own terms before sending it on. A statute says "reasonable safeguards." The regulator's guidance describes what it looks for. The customer contract says "encrypt in transit." The internal policy says "all data shall be protected using approved cryptography." The internal standard lists approved ciphers and banned protocols. The procedure says "disable all unencrypted protocols." By the last hop, the payload has been rewritten six times, and each rewrite was reasonable on its own.
+Rules don't travel like that. Every hop in the chain rewrites the payload. The closest network equivalent is a path where **every router runs NAT with an application-layer gateway**: each hop doesn't only forward the requirement, it reads it, reinterprets it, and rewrites it in its own terms before sending it on. A statute says "reasonable safeguards." The regulator's guidance describes what it looks for. The customer contract says "encrypt in transit." The internal policy says "all data shall be protected using approved cryptography." The internal standard lists approved ciphers and banned protocols. The procedure says "disable all unencrypted protocols." By the last hop, the payload has been rewritten six times, and each rewrite was reasonable on its own.
 
 **What this predicts:** when a requirement seems strange, don't argue with the version that reached you. Traceroute it. Find the hop where it changed shape, because that's the hop whose owner can fix it.
 
@@ -51,7 +51,7 @@ Big rules get fragmented the same way. A regulation with a scope section, defini
 
 Two more network behaviors show up here. **Convergence:** after a topology change, routers briefly disagree, and orgs converge on a new rule the same way, with some teams enforcing last year's version for months. That's normal, not proof of carelessness, so plan for it. **Silent drops:** the guidance that clarified scope was published but never forwarded, or the exception a customer agreed to lives in the inbox of someone who left. If a requirement seems to have no context, assume some was dropped, and deliver rule changes like TCP, to named owners who acknowledge them, not like UDP to a distribution list (8.4, Chapter 11).
 
-> **Where the analogy breaks:** Routers don't have opinions about packets. Every hop in a rule's delivery chain does: a lawyer's caution, an auditor's past experience, an engineer's preference for a simple rule. Some of those rewrites add real value, like turning "reasonable" into something you can configure. Some translation is unavoidable. The goal is translation you can trace. Also, packets don't change in flight. Rules do: regulations get amended and standards get new versions while your org is still converging on the last one.
+> **Where the analogy breaks:** Routers don't have opinions about packets. Every hop in a rule's delivery chain does: a lawyer's caution, an auditor's past experience, an engineer's preference for a simple rule. Some of those rewrites add real value, like turning "reasonable" into something you can configure. The goal is translation you can trace. Also, packets don't change in flight. Rules do: regulations get amended and standards get new versions while your org is still converging on the last one.
 
 ## The framework behind it
 
@@ -71,7 +71,7 @@ That's a transport detail worth remembering: a directive adds a hop. Between the
 
 Every rule has two clocks running.
 
-The first is the **rule's clock**: when it was adopted, when it takes effect, and any transition periods along the way. The second is **your org's clock**: when your org actually changes what it does. The gap between them is where most Layer 10 pain lives, and a lot of that gap is designed in on purpose, because nobody can change overnight.
+The first is the **rule's clock**: when it was adopted, when it takes effect, and any transition periods along the way. The second is **your org's clock**: when your org changes what it does. The gap between them is where most Layer 10 pain lives, and a lot of that gap is designed in on purpose, because nobody can change overnight.
 
 > **Regulatory snapshot (as of 2026):**
 > - The **GDPR** was adopted in 2016 and applied from 25 May 2018 (GDPR, art. 99). That's a two-year transition built into the rule.
@@ -92,7 +92,7 @@ Jeffrey Pressman and Aaron Wildavsky's *Implementation* (1973) followed a federa
 
 The last few hops happen inside your org, and that's where translation loss is most common and easiest to fix. Most orgs end up with a policy (what we commit to, owned by leadership), standards (the specific rules, often owned by security), and procedures (how to do it, owned by the team doing the work), and each should point upward to the one it implements (Chapter 23). When they don't, you can't traceroute a requirement, and the hop that added "on all networks" becomes impossible to find.
 
-One more detail at these hops is worth knowing about, because it trips people up constantly: **requirement keywords**. RFC 2119 gave network people MUST, SHOULD, and MAY. Rules have their own versions, and they don't always mean what you'd guess. The HIPAA Security Rule is a good example. It splits implementation specifications into "required" and "addressable" (45 C.F.R. § 164.306(d)). Addressable doesn't mean optional. It means the organization has to assess whether the specification is reasonable and appropriate, and if it decides not to implement it, it has to document why and implement an equivalent alternative where that's reasonable. Encryption of data in transmission is one of the addressable specifications (45 C.F.R. § 164.312(e)(2)(ii)). It's very easy for "addressable" to turn into "optional" or "mandatory everywhere" a couple of hops later, and both are translation errors.
+One more detail at these hops is worth knowing about, because it trips people up constantly: **requirement keywords**. RFC 2119 gave network people MUST, SHOULD, and MAY. Rules have their own versions, and they don't always mean what you'd guess. The HIPAA Security Rule is a good example. It splits implementation specifications into "required" and "addressable" (45 C.F.R. § 164.306(d)). Addressable doesn't mean optional. It means the organization has to assess whether the specification is reasonable and appropriate, and if it decides not to implement it, it has to document why and implement an equivalent alternative where that's reasonable. Encryption of data in transmission is one of the addressable specifications (45 C.F.R. § 164.312(e)(2)(ii)). It's easy for "addressable" to turn into "optional" or "mandatory everywhere" a couple of hops later, and both are translation errors.
 
 > **Regulatory snapshot (as of 2026):** HHS proposed changes to the HIPAA Security Rule in early 2025, including removing the required and addressable distinction. As of late 2026, it hadn't been published as a final rule. Check the Federal Register for its current status.
 
@@ -148,13 +148,13 @@ layer10# show translation-loss
 
 ### What to escalate
 
-- **Scope added at an internal hop.** If an internal standard is broader than its source, raise it with the standard's owner. Bring the source text and your traceroute. Keep it about the scope, not the person who wrote it.
+- **Scope added at an internal hop.** If an internal standard is broader than its source, raise it with the standard's owner. Bring the source text and your traceroute, and keep it about the scope.
 - **Conflicting versions.** If two teams are enforcing different readings, escalate to whoever owns the rule so there's one answer. Don't settle it between the two teams.
-- **Unrealistic deadlines.** If an internal deadline is tighter than the rule's own clock, ask who set it and why. Sometimes there's a good reason (an audit date, a contract renewal). Sometimes the deadline just got compressed as it was forwarded.
+- **Unrealistic deadlines.** If an internal deadline is tighter than the rule's own clock, ask who set it and why. Sometimes there's a good reason (an audit date, a contract renewal). Sometimes the deadline got compressed in forwarding.
 
 ### Who to bring in
 
-- **Your compliance or privacy team** to confirm what the external source actually requires, and whether a stricter internal reading was deliberate.
+- **Your compliance or privacy team** to confirm what the external source requires, and whether a stricter internal reading was deliberate.
 - **Legal** when the question is about what a law or contract means, or whether it applies to you at all.
 - **The policy or standard owner** for anything added at an internal hop.
 - **The customer's security or compliance contact** when a requirement came in through a contract, because they can tell you what they meant.
@@ -163,7 +163,7 @@ layer10# show translation-loss
 
 ## Scenario
 
-Halvorsen Clinical Logistics has just signed its anchor contract with Kestrel Ridge Health. Halvorsen will move lab specimens between Kestrel Ridge's sites, and to do that, its tracking system will hold some personal health information: patient identifiers tied to specimen barcodes.
+Halvorsen Clinical Logistics has signed its anchor contract with Kestrel Ridge Health. Halvorsen will move lab specimens between Kestrel Ridge's sites, and to do that, its tracking system will hold some personal health information: patient identifiers tied to specimen barcodes.
 
 The contract's security schedule includes this sentence: "The Vendor shall encrypt all Personal Health Information in transit."
 

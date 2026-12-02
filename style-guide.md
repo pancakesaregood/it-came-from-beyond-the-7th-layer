@@ -255,7 +255,7 @@ The master list lives in Chapter 2. Stop and escalate, in writing, when there's 
 ## 11. Length targets
 
 - Total: about 120,000 to 130,000 words.
-- Sublayer chapters: about 3,000 words. Profile chapters: about 2,500. Part V chapters: about 2,800. Method chapters: 2,000 to 2,600. Cases: about 1,600.
+- Sublayer chapters: about 3,000 words (3,200 for 8.1 to 8.7, which carry an "If it doesn't work" fallback in their Fixes since 0.10.0). Chapter 6: about 1,900 (six core header fields; the rest arrive where they're first used). Profile chapters: about 2,500. Part V chapters: about 2,800. Method chapters: 2,000 to 2,600. Cases: about 1,600.
 - A chapter more than 15% over its target gets trimmed before it's marked done.
 
 ## 12. Pre-submit checklist (per chapter)

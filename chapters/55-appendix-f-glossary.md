@@ -42,11 +42,11 @@ Terms from the whole book, with the chapter where each one is covered. Psycholog
 
 **DSCP.** A PDU's stated priority, always distinguished from its resourced priority (Ch. 6, 34).
 
-**Hop limit.** How many times a PDU has been retold (Ch. 6).
+**Hop limit.** How many times a PDU has been retold (Ch. 33).
 
-**Cache TTL.** How long receivers keep acting on a PDU (Ch. 6, 34).
+**Cache TTL.** How long receivers keep acting on a PDU (Ch. 20, 34).
 
-**Flags.** URG and DF (real), CONF and POL (invented for this book) (Ch. 6).
+**Flags.** URG and DF (real), CONF and POL (invented for this book) (Ch. 19).
 
 **Checksum.** Whether what arrived matches what was meant. Hop-by-hop checks don't prove end-to-end fidelity (Ch. 6, 11).
 

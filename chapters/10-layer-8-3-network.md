@@ -181,6 +181,15 @@ If you've taken on new work, a new role, or a project from someone else, tell pe
 
 If you and someone else keep clashing about how often you talk, make it explicit. Agree on a cadence. It takes the guessing out, and it stops both sides from reading meaning into silence.
 
+### If it doesn't work
+
+You've been reliable for a month and the route still isn't back. Requests to that person still stall.
+
+- **Expect dampening.** A suppressed route comes back only after its penalty decays, and asking "are we good?" every week counts as another flap. Keep being consistent and stop checking on it.
+- **Settle for reachability.** You don't need a warm relationship. You need your requests to arrive and get worked. Put them in writing, make each one complete, and use the channel their team actually works from.
+- **Add a static route, in the open.** If the work can't wait, route through someone they already trust, like a shared lead, and say so: "I've asked our team lead to sit in, so nothing gets lost between us." Be honest about it. Done quietly, it's a backdoor, and it costs you more trust.
+- **If it's blocking real work,** it's a Layer 9 problem now: an assignment or an escalation path (9.2 and 9.4, Chapters 17 and 19). Take it there as a work problem, with dates and tickets, and keep the relationship out of the complaint.
+
 > **Check your own stack:** Run `show ip route` on your opinions of the people you clash with most. How many of those routes did you learn directly? How many came from someone else?
 
 ## Scenario

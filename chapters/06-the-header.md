@@ -2,7 +2,7 @@
 
 *The Header*
 
-The most useful thing Wireshark ever taught me is that the payload is usually the least interesting part of a packet. When something's broken, it's almost always in the headers: the wrong source, an expired hop count, a flag that shouldn't be set, a checksum that doesn't match. You learn to read headers first, because that's where the network writes down what it thinks is going on.
+The most useful thing Wireshark ever taught me is that the payload is usually the least interesting part of a packet. When something's broken, it's almost always in the headers: the wrong source, a priority nobody honored, a checksum that doesn't match. You learn to read headers first, because that's where the network writes down what it thinks is going on.
 
 People and organizations write headers too. They're just invisible. Nobody stamps "originally from the customer, forwarded twice, marked urgent but unfunded" on an email. But those fields are there, implicitly, on every Rule, Directive, and Message, and they're where most cross-layer faults live.
 
@@ -15,18 +15,18 @@ This chapter makes them explicit: one header format, the same at every layer, so
 |  Src (who it's really from)   |  Dst (who it's really for)    |
 +-------------------------------+-------------------------------+
 |  Via (every hop it passed through, original source first)     |
-+---------------+---------------+---------------+---------------+
-|  Type         |  DSCP         |  Hop limit    |  Flags        |
-|               |  (stated)     |               |  URG DF CONF  |
-|               |               |               |  POL          |
-+---------------+---------------+---------------+---------------+
-|  Cache TTL (how long receivers keep it)  |  Seq | Trace ID    |
-+-------------------------------------------------+-------------+
++-------------------------------+-------------------------------+
+|  Type (fact, request, policy, statute...)                     |
++-------------------------------+-------------------------------+
+|  DSCP (stated priority)  |  resourced priority                |
++-------------------------------+-------------------------------+
 |  Checksum (meant vs received; end to end, not hop by hop)     |
 +---------------------------------------------------------------+
 |  Payload (usually the smallest part)                          |
 +---------------------------------------------------------------+
 ```
+
+Six fields, and you'll use all of them in the next few chapters. Don't memorize the diagram. Each chapter brings back the fields it uses, and five more (Flags, Seq, Cache TTL, Hop limit, and Trace ID) arrive later, in the chapters where they first earn their place. Appendix D has the full header on one page when you want it.
 
 ## Src, Dst, and Via
 
@@ -55,31 +55,11 @@ Programmers have a precise vocabulary for what goes wrong, and it's worth borrow
 
 Types also shift at layer boundaries. A Rule of type "guidance" becomes a Directive of type "policy," then a Message of type "order." Each change is one small relabeling, and by the end, advice has become a mandate.
 
-## Hop limit and Cache TTL
-
-It's tempting to use one field, TTL, for both "how many times this has been retold" and "how long people remember it." Those are different mechanisms, and network people know the difference.
-
-**IP's TTL field is a hop count.** RFC 791 originally defined it in seconds, but in practice every router decrements it by one and drops the packet at zero, which is why IPv6 renamed it Hop Limit (RFC 8200). **Time-based expiry is a cache.** DNS records and ARP entries have lifetimes in seconds, and a resolver keeps using a cached answer until it expires, whether or not the source has changed.
-
-So this book uses two fields, and never bare "TTL":
-
-- **Hop limit** is how many times a PDU can be retold before you should stop trusting it and go back to the source. Rumor research going back to the 1940s found that stories passed from person to person get shorter, sharper, and reshaped to fit what the teller expects (Allport & Postman, 1947). Every hop costs fidelity.
-- **Cache TTL** is how long receivers keep acting on it. A Rule's might be its review date. A Directive's is however long the decision stays valid. A Message's is how long the receiver remembers it, which can be a very long time when the Message was a bad one (Chapter 34).
-
 ## DSCP
 
 The DSCP field marks a packet's priority (RFC 2474). The sender sets it, but devices at a **trust boundary** decide whether to honor the marking or re-mark it. An IP phone can mark its traffic for expedited forwarding, and a switch port that doesn't trust the phone will reset it.
 
 Every PDU carries a stated priority, and every boundary decides whether to honor it. A Rule arrives marked critical by a regulator, and the org's risk appetite re-marks it. A Directive arrives marked top priority by an executive, and each manager with a queue to protect re-marks it. So this book always separates **stated** priority (the marking) from **resourced** priority (what actually gets staffed and queued). The gap between them is one of the most reliable sources of conflict in the stack.
-
-## Flags
-
-Four flags. Two are real and two are invented for this book, and it's worth being honest about which is which.
-
-- **URG (real).** TCP's urgent flag was implemented so inconsistently that RFC 6093 recommended new applications not use it at all. That's an accurate description of "URGENT" in a subject line.
-- **DF (real).** Don't fragment. If a DF packet is too big for a link, the router drops it and sends back an ICMP message so the sender can shrink it (RFC 1191). If something blocks that ICMP message, large packets just vanish (RFC 2923). The human version is a big change marked "must land as a whole, no discussion," sent down a path where nobody feels able to say "this is too much at once" (Chapter 33).
-- **CONF (invented):** confidential, not for forwarding.
-- **POL (invented):** political, meaning that how this one routes depends on who's backing it (Chapter 18). It never means party politics.
 
 ## Checksum
 
@@ -89,11 +69,9 @@ The IPv4 header checksum is recalculated at every router, because the hop count 
 
 **What this predicts:** a chain of managers each saying "got it" is a series of hop-by-hop checksums. Every one can be valid, and the engineer at the bottom can still be building the wrong thing. The only check that works is end to end: go back to the original source and confirm.
 
-## Payload, Seq, and Trace ID
+## Payload
 
 The **Payload** is the actual content. In a well-designed packet, it's most of the bytes. In a Message carrying a Directive carrying a Rule, the payload (the Rule's purpose) is often one sentence under everything else (Chapter 31).
-
-Two extended fields come up when they matter. **Seq** is order: TCP numbers every byte so the receiver can reassemble segments correctly, and human PDUs don't come with sequence numbers, so a rumor that arrives before the announcement gets processed first (Chapter 33). **Trace ID** is borrowed from software: in a system where one request passes through dozens of services, each passes along a shared identifier so the request can be followed end to end (the W3C's Trace Context recommendation standardizes it). A requirement ID that travels from the contract clause to the policy to the change ticket does the same job. Without it, nobody can tell that ticket CHG-4471 exists because of clause 4.3 in a customer contract.
 
 ## Reading the headers on a real Directive
 
@@ -110,8 +88,6 @@ Directive (as received)
     Via: [empty]
     Type: [implicit: policy? request?]
     DSCP: EF ("No exceptions")
-    Flags: URG
-    Cache TTL: [unknown: permanent?]
     Checksum: [not checked]
     Payload: "All vendor remote sessions need manager approval
               before they open."
@@ -126,16 +102,16 @@ Directive (reconstructed)
     Via: audit finding 2.4 (vendor access not reviewed)
          <- insurer renewal questionnaire, question 11
          <- Hélène <- Dana
-    Type: Policy (temporary, pending a tooling change)
+    Type: Policy (temporary, until the access broker
+          goes live in Q3)
     DSCP: stated EF; resourced: no extra on-call
-    Cache TTL: until the access broker goes live (Q3)
     Checksum: the finding asks for "evidence of review,"
               not "approval before every session"
     Payload: "Vendor remote sessions must be reviewed; we're
               doing it with pre-approval until the tool is in."
 ```
 
-The reconstruction changes almost everything. The Cache TTL isn't permanent. The priority was stated as expedited but not resourced, so overnight sessions will just get stuck. And the end-to-end checksum shows a gap: the auditor asked for evidence that vendor access is reviewed, which could mean reviewing session logs the next morning rather than pre-approving every session at 2 a.m.
+The reconstruction changes almost everything. The policy isn't permanent. The priority was stated as expedited but not resourced, so overnight sessions will just get stuck. And the end-to-end checksum shows a gap: the auditor asked for evidence that vendor access is reviewed, which could mean reviewing session logs the next morning rather than pre-approving every session at 2 a.m.
 
 So Tomás goes back to Hélène with one specific proposal: pre-approval during business hours and next-morning review of overnight sessions, until the access broker is live. Hélène checks it against the finding with Nadia and says yes.
 
@@ -149,9 +125,9 @@ That's what the header is for. It doesn't tell you the answer. It tells you whic
 stack# show header <pdu>
 ! Src and Dst: who's it really from, and who's it really for?
 ! Type: fact, feeling, request, decision? Statute or contract?
+! Via: who did it pass through, starting from the original source?
 ! DSCP: what priority does it claim, and what's actually resourced?
-! Hop limit: how many times has this been retold?
-! Cache TTL: how long will people keep acting on it?
+! Checksum: does what arrived match what the source meant?
 ```
 
 ```
@@ -177,8 +153,8 @@ stack# decode-as <type> <pdu>
 
 ## Key takeaways
 
-- Every PDU carries the same header: Src, Dst, Via, Type, DSCP, Hop limit, Flags, Cache TTL, Checksum, and Payload, plus Seq and Trace ID.
+- Every PDU carries the same header. Six fields do most of the work: Src, Dst, Via, Type, DSCP, and Checksum, around the Payload. Five more arrive later, where they're needed.
 - Via is the X-Forwarded-For field. Stripping it is how "it came from above" happens.
 - Most messages don't declare their Type, so receivers guess, and type mismatch, coercion, and null explain many arguments that seem to be about content.
-- Stated and resourced priority diverge at trust boundaries. Hop limit counts retellings; Cache TTL is how long people keep acting on something.
+- Stated and resourced priority diverge at trust boundaries.
 - Hop-by-hop checks can all pass while the end-to-end result is wrong. Verify with the original source.

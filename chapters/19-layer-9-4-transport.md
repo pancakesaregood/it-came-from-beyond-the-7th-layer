@@ -96,7 +96,14 @@ ITIL defines priority using impact and urgency (AXELOS, 2019). Whatever framewor
 
 ## In the packet
 
-At 9.4, a Directive picks up its **Notice**: the channel it travels on, and whether delivery is confirmed. In header terms, this is where **Seq** gets lost. A Directive that goes out on three channels at once arrives in three different orders to three different people, and none of the channels carries a sequence number.
+At 9.4, a Directive picks up its **Notice**: the channel it travels on, and whether delivery is confirmed. In header terms, this is where **Seq** gets lost. Seq is order: TCP numbers every byte so the receiver can put segments back together correctly, whatever order they arrive in. Human PDUs don't come with sequence numbers. A Directive that goes out on three channels at once arrives in three different orders to three different people, and none of the channels carries one.
+
+Notices also carry **Flags**, the header's last control field. This book uses four. Two are real and two are invented, and it's worth being honest about which is which.
+
+- **URG (real).** TCP's urgent flag was implemented so inconsistently that RFC 6093 recommended new applications not use it at all. That's an accurate description of "URGENT" in a subject line, and of an escalation path where everything is marked urgent.
+- **DF (real).** Don't fragment. If a DF packet is too big for a link, the router drops it and sends back an ICMP message so the sender can shrink it (RFC 1191). If something blocks that ICMP message, large packets just vanish (RFC 2923). The human version is a big change marked "must land as a whole, no discussion," sent down a path where nobody feels able to say "this is too much at once" (Chapter 33).
+- **CONF (invented):** confidential, not for forwarding.
+- **POL (invented):** political, meaning that how this one routes depends on who's backing it (9.3, Chapter 18). It never means party politics.
 
 The most common cross-layer failure that starts here is the rumor that arrives first. When the official channel is slow and the informal one is fast, people receive the hallway version before the announcement, build their understanding on it, and then read the real announcement through it. That's out-of-order delivery, and the people who built state on the early segment don't throw it away just because a later one disagrees. Chapter 33 covers loss, jitter, and order across layers.
 

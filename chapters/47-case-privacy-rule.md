@@ -4,7 +4,7 @@
 
 **Year three. Method: decapsulation and the full capture. Direction: down the stack, from Layer 10 to Layer 8, plus one punt back up.**
 
-The change review is going fine until item seven. Item seven is a change request from IT operations: enable full packet capture on the clinical VLAN, retain everything for 13 months. Marcus Webb, who'll have to build it, has left a comment on the ticket. It's polite, mostly. It points out that capturing every packet on that segment means storing patient data for 13 months on a box that was never designed to hold it, and asks whether that's really what anyone wants.
+The change review is going fine until item seven. Item seven is a change request from IT operations: enable full packet capture on the clinical VLAN, retain everything for 13 months. Marcus Webb, who'll have to build it, has left a comment on the ticket. It's polite, mostly. It points out that capturing every packet on that segment means storing patient data for 13 months on a box that was never designed to hold it, and asks whether that's what anyone wants.
 
 Kenji Sato, from security, doesn't look up from his laptop. "It's a regulatory requirement. We're not relitigating it."
 
@@ -136,7 +136,7 @@ Frame 8 is where Layer 8 takes over. Marcus's comment in frame 6 was a fact: sto
 
 ## Follow stream
 
-A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The engineer who'd have to build it saw that it would create the very privacy risk it was meant to prevent, and said so. The security engineer, holding what he believed was a regulation, read that as resistance. The network engineer, dismissed by someone he'd clashed with before, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
+A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The engineer who'd have to build it saw that it would create the privacy risk it was meant to prevent, and said so. The security engineer, holding what he believed was a regulation, read that as resistance. The network engineer, dismissed by someone he'd clashed with before, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
 
 ## Root cause and fix
 
@@ -144,11 +144,11 @@ A hospital asked its vendor, in a contract, for access logs so it could tell pat
 
 **How Priya fixed it:**
 
-1. **Captured first,** before talking to anyone, so the conversation started from documents, not memories.
+1. **Captured first,** before talking to anyone, so the conversation started from documents.
 2. **Restored Via.** She asked Nadia for the original requirement (frame 10). Nadia sent the contract clause and her own summary, both of which said "access logs," not "packet capture."
 3. **Decapsulated to the purpose.** Nadia asked Owen Tremblay at Kestrel Ridge, through the contract's channel, what the clause was for. His answer (frame 11): the hospital needs to be able to tell a patient who viewed their record. Packet captures can't answer it well, and they store far more patient data than the hospital wants anyone to keep.
 4. **Checksummed end to end.** Nadia read the proposed design back to Owen before anyone built it: the tracking platform's own access audit log, exported to the SIEM, retained 12 months, with network flow metadata (no payloads) for security monitoring. Owen confirmed it matched the clause.
-5. **Fixed at the layer that broke.** Hélène issued a revised Directive (frame 12) with the Via field filled in, the Type corrected to "contract obligation," the payload matching the contract, and storage for 12 months of logs actually funded.
+5. **Fixed at the layer that broke.** Hélène issued a revised Directive (frame 12) with the Via field filled in, the Type corrected to "contract obligation," the payload matching the contract, and storage for 12 months of logs funded.
 6. **Repaired Layer 8 separately.** Priya showed Marcus and Kenji the capture together. Kenji saw he'd faithfully relayed a corrupted Directive, and Marcus saw that frame 6 had been right and frame 8 hadn't helped. Last spring's firewall dispute got its own meeting.
 
 **Verified:** Two months later, Kestrel Ridge requested access logs for a patient complaint. Halvorsen produced them the same day.
