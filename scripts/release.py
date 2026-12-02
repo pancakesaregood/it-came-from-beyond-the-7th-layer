@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--site-only", action="store_true",
                     help="rebuild and republish the page for the current version, without a new release")
+    ap.add_argument("--use-existing-tag", action="store_true",
+                    help="release a version whose tag was already pushed (must be in HEAD's history)")
     args = ap.parse_args()
 
     if args.site_only:
@@ -89,8 +91,14 @@ def main():
 
     if not args.allow_dirty and out(["git", "status", "--porcelain"]):
         sys.exit("Working tree has uncommitted changes. Commit them first (or --allow-dirty for a dry run).")
-    if out(["git", "tag", "--list", tag]):
-        sys.exit(f"Tag {tag} already exists. Bump VERSION.")
+    tag_exists = bool(out(["git", "tag", "--list", tag]))
+    if tag_exists and not args.use_existing_tag:
+        sys.exit(f"Tag {tag} already exists. Bump VERSION, or pass --use-existing-tag.")
+    if args.use_existing_tag:
+        if not tag_exists:
+            sys.exit(f"--use-existing-tag: no tag {tag}.")
+        if subprocess.run(["git", "merge-base", "--is-ancestor", tag, "HEAD"], cwd=ROOT).returncode:
+            sys.exit(f"--use-existing-tag: {tag} is not in HEAD's history.")
 
     py = sys.executable
     sh([py, "scripts/lint.py"])
@@ -132,8 +140,11 @@ def main():
         return
 
     # Tag and release
-    sh(["git", "tag", "-a", tag, "-m", f"It Came From Beyond the 7th Layer {tag}"])
-    sh(["git", "push", "origin", "HEAD", tag])
+    if args.use_existing_tag:
+        sh(["git", "push", "origin", "HEAD"])
+    else:
+        sh(["git", "tag", "-a", tag, "-m", f"It Came From Beyond the 7th Layer {tag}"])
+        sh(["git", "push", "origin", "HEAD", tag])
     notes_file = os.path.join(REL, "NOTES.md")
     with open(notes_file, "w", encoding="utf-8") as fh:
         fh.write(notes + "\n\n**Downloads** below. Licensed CC BY-NC-SA 4.0: free to share, please don't sell it.\n")

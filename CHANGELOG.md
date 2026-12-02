@@ -2,7 +2,7 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
-## 0.11.0 (author review candidate, not released)
+## 0.11.0 (2026-12-02)
 
 A hardening pass: accuracy, credibility, and field usability, with no new layers, chapters, or cast. AI-assisted audits, checked by the editor against the text; no human expert has reviewed this version yet. Full records in `editorial/v0.11.0/`.
 
@@ -15,7 +15,7 @@ A hardening pass: accuracy, credibility, and field usability, with no new layers
 - **Field tools.** Appendix C lists every command (six had been dropped by a generator bug) and has an index. The triage chart has a "partly" branch. The worksheet gains alternatives, confidence, Seq, Trace ID, and Chapter 38's three-column note.
 - **Publishing.** EPUB callout labels now pass contrast on light and dark reader themes. Long tables break across PDF pages. A new check inspects the web edition's links, anchors, alt text, and headings, and CI runs lint, the phrasing scan, and a Codex consistency check.
 - **Length.** 123,851 to 125,321 words (+1.2%), mostly appendix tools and case revisions, after about 700 words of cuts.
-- Audiobook not yet re-rendered for this version.
+- Audiobook re-rendered for every changed chapter.
 
 ## 0.10.0 (2026-12-02)
 
