@@ -88,8 +88,18 @@
   function setup(data) {
     var segs = data.segments, blocks = pageBlocks(), map = align(segs, blocks);
 
+    // Reading comes first: the page shows one small "Listen along" button, and the
+    // player (with highlighting) only appears when someone asks for it.
+    var wrap = document.createElement("div");
+    wrap.className = "readalong-wrap";
+    var open = document.createElement("button");
+    open.type = "button";
+    open.className = "ra-open";
+    open.innerHTML = "&#127911; Listen along <span>(" + Math.round(data.duration / 60) + " min audio)</span>";
+    wrap.appendChild(open);
     var bar = document.createElement("div");
     bar.className = "readalong";
+    bar.hidden = true;
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Listen to this chapter");
     bar.innerHTML =
@@ -99,9 +109,11 @@
       '<select class="ra-speed" aria-label="Speed">' +
       '<option value="0.85">0.85&times;</option><option value="1" selected>1&times;</option>' +
       '<option value="1.15">1.15&times;</option><option value="1.3">1.3&times;</option><option value="1.5">1.5&times;</option></select>' +
-      '<label class="ra-follow"><input type="checkbox" checked> Follow along</label>';
+      '<label class="ra-follow"><input type="checkbox" checked> Follow along</label>' +
+      '<button type="button" class="ra-close" aria-label="Close the player and stop the narration">&times;</button>';
+    wrap.appendChild(bar);
     var sub = h1.nextElementSibling && h1.nextElementSibling.matches(".subtitle") ? h1.nextElementSibling : h1;
-    sub.parentNode.insertBefore(bar, sub.nextSibling);
+    sub.parentNode.insertBefore(wrap, sub.nextSibling);
 
     var audio = new Audio();
     audio.preload = "none";
@@ -115,6 +127,23 @@
     if (saved > 5 && saved < data.duration - 10) {
       time.textContent = "Resume at " + fmt(saved) + " / " + fmt(data.duration);
     }
+
+    function live() { return document.body.classList.contains("ra-live"); }
+    open.addEventListener("click", function () {
+      open.hidden = true;
+      bar.hidden = false;
+      document.body.classList.add("ra-live");
+      play.click();
+      play.focus();
+    });
+    bar.querySelector(".ra-close").addEventListener("click", function () {
+      audio.pause();
+      document.body.classList.remove("ra-live");
+      highlight(-1);
+      bar.hidden = true;
+      open.hidden = false;
+      open.focus();
+    });
 
     play.addEventListener("click", function () {
       if (audio.paused) {
@@ -144,6 +173,7 @@
 
     function highlight(i) {
       var el = null;
+      if (!live()) i = -1;
       for (var k = i; k >= 0; k--) if (map[k] >= 0) { el = blocks[map[k]]; break; }
       if (el === active) return;
       if (active) active.classList.remove("ra-on");
@@ -186,7 +216,7 @@
       if (first[bi] === undefined) return;
       el.classList.add("ra-seekable");
       el.addEventListener("click", function (e) {
-        if (!started || e.target.closest("a, button, input, select, label")) return;
+        if (!live() || e.target.closest("a, button, input, select, label")) return;
         if (window.getSelection && String(window.getSelection()).length) return;
         audio.currentTime = segs[first[bi]][2];
         lastUserScroll = 0;

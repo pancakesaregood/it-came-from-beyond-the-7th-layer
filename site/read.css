@@ -75,6 +75,15 @@ aside.suggest .suggest-small { font-size: 0.8rem; opacity: 0.7; margin: 0; }
 .readalong .ra-seek { flex: 1 1 140px; min-width: 100px; }
 .readalong .ra-time { font-variant-numeric: tabular-nums; opacity: 0.85; }
 .readalong .ra-follow { white-space: nowrap; }
+.readalong .ra-close { margin-left: auto; font-size: 1.1rem; line-height: 1; padding: 2px 9px; }
+.readalong[hidden], .ra-open[hidden] { display: none; }
+.ra-open {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.82rem;
+  margin: 0.2em 0 1.2em; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.5); background: transparent; color: inherit; opacity: 0.85;
+}
+.ra-open:hover, .ra-open:focus-visible { opacity: 1; }
+.ra-open span { opacity: 0.75; }
 .ra-on { background: #fff1b8; box-shadow: -6px 0 0 #fff1b8, 6px 0 0 #fff1b8; border-radius: 3px; transition: background 0.3s; }
 tr.ra-on td, tr.ra-on th { background: #fff1b8; }
 .ra-live .ra-seekable { cursor: pointer; }
