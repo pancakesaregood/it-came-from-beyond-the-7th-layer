@@ -27,11 +27,11 @@
       <p class="free">Free. No sign-up. Share it with your team.</p>
       <div class="cta">
         <a class="btn primary" href="read/">Read online</a>
-        <a class="btn" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer.pdf">PDF</a>
-        <a class="btn" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer.epub">EPUB</a>
+        <a class="btn" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer.pdf">PDF</a>
+        <a class="btn" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer.epub">EPUB</a>
         <a class="btn" href="#audiobook">Audiobook</a>
       </div>
-      <p class="version"><span class="badge">v{{VERSION}}</span> public preview &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/main/CHANGELOG.md">what's new</a></p>
+      <p class="version"><span class="badge">v{{VERSION}}</span> public preview &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/{{TAG}}/CHANGELOG.md">what's new</a></p>
     </div>
   </div>
 </header>
@@ -46,22 +46,22 @@
       <span class="what">The whole book in your browser, one chapter per page. Optional read-along audio and reading settings, including dyslexia-friendly fonts and spacing.</span>
     </a>
     <div class="card card-split">
-      <a class="card-main" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer.pdf">
+      <a class="card-main" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer.pdf">
         <span class="fmt">PDF</span>
         <span class="what">Letter size, print-ready, about 350 pages. {{SIZE_PDF}}</span>
       </a>
-      <a class="card-alt" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer-dyslexia-friendly.pdf">Dyslexia-friendly PDF</a>
+      <a class="card-alt" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer-dyslexia-friendly.pdf">Dyslexia-friendly PDF</a>
       <span class="what card-alt-note">Larger text, wider spacing, no justified lines. {{SIZE_PDF_DYSLEXIA}}</span>
     </div>
-    <a class="card" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer.epub">
+    <a class="card" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer.epub">
       <span class="fmt">EPUB</span>
       <span class="what">For Apple Books, Kobo, Google Play Books, and most readers. Works in dark mode. {{SIZE_EPUB}}</span>
     </a>
-    <a class="card" id="audiobook" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer.m4b">
+    <a class="card" id="audiobook" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer.m4b">
       <span class="fmt">Audiobook (M4B)</span>
       <span class="what">About 14 hours, one file with chapter markers. For Apple Books and audiobook apps. {{SIZE_M4B}}</span>
     </a>
-    <a class="card" href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases/latest/download/it-came-from-beyond-the-7th-layer-mp3.zip">
+    <a class="card" href="{{DOWNLOAD_BASE}}it-came-from-beyond-the-7th-layer-mp3.zip">
       <span class="fmt">Audiobook (MP3s)</span>
       <span class="what">One MP3 per chapter, zipped, for any player. {{SIZE_MP3ZIP}}</span>
     </a>
@@ -88,7 +88,7 @@
   <h2>A living book</h2>
   <p>This book is updated as it goes. Each version gets a number and a GitHub release with every format, and the links on this page always point to the newest one.</p>
   <ul class="links">
-    <li><a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/main/CHANGELOG.md">Changelog</a>: what changed in each version.</li>
+    <li><a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/{{TAG}}/CHANGELOG.md">Changelog</a>: what changed in each version.</li>
     <li><a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/releases">All releases</a>: every earlier version, kept.</li>
     <li><a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new/choose">Suggest a correction</a>: a typo, a wrong citation, a law that changed, or a word the audiobook mispronounces. Reading online? Every chapter has a link at the bottom that fills in the details for you. <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/main/CONTRIBUTING.md">How corrections work</a>.</li>
     <li><a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer">Source on GitHub</a>: the Markdown manuscript and the build.</li>

@@ -159,3 +159,17 @@ p.back-link { display: flex; flex-wrap: wrap; align-items: center; justify-conte
   font: inherit; padding: 4px 14px; border-radius: 6px; cursor: pointer;
   border: 1px solid rgba(128, 128, 128, 0.6); background: transparent; color: inherit;
 }
+
+/* Status line under the player (errors, buffering): quiet, inline, never a pop-up. */
+.readalong .ra-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; }
+.readalong .ra-status:empty { display: none; }
+.readalong .ra-prev, .readalong .ra-next { padding: 4px 8px; }
+/* Visible keyboard focus on every control the reader adds. */
+.readalong :is(button, select, input):focus-visible, .ra-open:focus-visible,
+.rs-open:focus-visible, .rs-panel :is(button, input):focus-visible {
+  outline: 3px solid #c98a00; outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  .readalong :is(button, select, input):focus-visible, .ra-open:focus-visible,
+  .rs-open:focus-visible, .rs-panel :is(button, input):focus-visible { outline-color: #f0b429; }
+}

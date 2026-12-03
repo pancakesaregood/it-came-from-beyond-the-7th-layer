@@ -17,9 +17,23 @@
   };
   var LABELS = { font: "Font", size: "Text size", spacing: "Spacing", emphasis: "Emphasis" };
 
+  // Storage can be disabled, full, or private, and saved values can be stale or
+  // malformed. Every access is guarded, and only known options are accepted.
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  };
+  function allowed(k, v) {
+    return OPTIONS[k] && OPTIONS[k].some(function (o) { return o[0] === v; });
+  }
   function load() {
-    try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || "{}")); }
-    catch (e) { return Object.assign({}, DEFAULTS); }
+    var out = {}, raw = null;
+    try { raw = JSON.parse(store.get(KEY) || "{}"); } catch (e) { raw = {}; }
+    Object.keys(DEFAULTS).forEach(function (k) {
+      out[k] = raw && typeof raw === "object" && allowed(k, raw[k]) ? raw[k] : DEFAULTS[k];
+    });
+    return out;
   }
   function apply(s) {
     Object.keys(DEFAULTS).forEach(function (k) {
@@ -56,12 +70,13 @@
       });
       html += "</fieldset>";
     });
-    html += '<p class="rs-note">Saved on this device. Research on dyslexia fonts is mixed, so try a few: ' +
-            'spacing and size help many readers more than the font does.</p>' +
+    html += '<p class="rs-note">Research on dyslexia fonts is mixed, so try a few: ' +
+            'spacing and size help many readers more than the font does. <span class="rs-saved" role="status" aria-live="polite">Saved on this device.</span></p>' +
             '<div class="rs-actions"><button type="button" class="rs-reset">Reset</button>' +
             '<button type="button" class="rs-done">Done</button></div>';
     panel.innerHTML = html;
     host.parentNode.insertBefore(panel, host.nextSibling);
+    var note = panel.querySelector(".rs-saved");
 
     function toggle(show) {
       panel.hidden = !show;
@@ -74,14 +89,16 @@
     panel.addEventListener("change", function (e) {
       var m = /^rs-(\w+)$/.exec(e.target.name || "");
       if (!m) return;
+      if (!allowed(m[1], e.target.value)) return;
       settings[m[1]] = e.target.value;
       apply(settings);
-      localStorage.setItem(KEY, JSON.stringify(settings));
+      var ok = store.set(KEY, JSON.stringify(settings));
+      note.textContent = ok ? "Saved on this device." : "Applied to this page. Your browser isn't letting it be saved, so it won't carry to other pages.";
     });
     panel.querySelector(".rs-reset").addEventListener("click", function () {
       settings = Object.assign({}, DEFAULTS);
       apply(settings);
-      localStorage.removeItem(KEY);
+      store.del(KEY);
       Array.prototype.forEach.call(panel.querySelectorAll("input"), function (i) {
         i.checked = settings[i.name.slice(3)] === i.value;
       });

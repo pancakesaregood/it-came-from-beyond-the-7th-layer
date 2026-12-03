@@ -412,7 +412,8 @@ def add_read_along(read):
                             "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", web], check=True)
         shutil.copy(web, os.path.join(out, f"{num:02d}.mp3"))
         with open(os.path.join(out, f"{num:02d}.json"), "w", encoding="utf-8") as fh:
-            json.dump({"duration": timing["duration"], "segments": timing["segments"]}, fh, ensure_ascii=False)
+            json.dump({"rev": timing.get("key", ""), "duration": timing["duration"], "segments": timing["segments"]},
+                      fh, ensure_ascii=False)
         done += 1
     shutil.copy(os.path.join(ROOT, "site", "read-along.js"), os.path.join(read, "read-along.js"))
     msg = f"Read-along: {done} chapters"
@@ -445,14 +446,29 @@ def build_site(pandoc, files, cover=None):
     shutil.copytree(os.path.join(ROOT, "site", "fonts"), os.path.join(read, "fonts"), dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, "site", "read-settings.js"), os.path.join(read, "read-settings.js"))
     # the landing page and its assets, with the version and download sizes filled in
+    # Sizes come from the release manifest when there is one for this version, so the
+    # page advertises the files actually published, not whatever was rebuilt locally.
+    import json
+    manifest = {}
+    mpath = os.path.join(DIST, "release", "manifest.json")
+    if os.path.exists(mpath):
+        m = json.load(open(mpath, encoding="utf-8"))
+        if m.get("version") == version():
+            manifest = {a["name"]: a["bytes"] for a in m.get("artifacts", [])}
+
     def size(path):
-        if not os.path.exists(path):
+        name = os.path.basename(path)
+        staged = os.path.join(DIST, "release", name)
+        n = manifest.get(name) or (os.path.getsize(staged) if os.path.exists(staged) else 0)
+        if not n:
             return ""
-        mb = os.path.getsize(path) / 1e6
+        mb = n / 1e6
         return f"({mb:,.0f} MB)" if mb >= 10 else f"({mb:.1f} MB)"
     stem = "it-came-from-beyond-the-7th-layer"
     fills = {
         "{{VERSION}}": version(),
+        "{{TAG}}": f"v{version()}",
+        "{{DOWNLOAD_BASE}}": f"{REPO}/releases/download/v{version()}/",
         "{{SIZE_PDF}}": size(os.path.join(DIST, stem + ".pdf")),
         "{{SIZE_PDF_DYSLEXIA}}": size(os.path.join(DIST, stem + "-dyslexia-friendly.pdf")),
         "{{SIZE_EPUB}}": size(os.path.join(DIST, stem + ".epub")),

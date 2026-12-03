@@ -10,8 +10,13 @@ What it does:
   * audiobook: refreshes the narration script, re-renders only chapters whose
     text changed (GPU), repackages the M4B, zips the MP3s
     (--reuse-audio skips rendering and ships the audio already in dist/)
-  * builds the site with download sizes filled in, then checks its links,
-    anchors, alt text, and headings (scripts/check_output.py)
+  * builds the site with download links pinned to this tag and sizes filled in,
+    then checks its links, anchors, alt text, and headings (scripts/check_output.py)
+  * release gate (scripts/verify_release.py): every artifact staged, the same version
+    in both PDFs, the EPUB, and the page, audio timings in sync with the text; writes
+    manifest.json and SHA256SUMS.txt, which ship with the release
+  * after uploading, checks the published assets against the manifest before the
+    page goes up
   * tags, pushes, creates the GitHub release with stable asset names, so
     .../releases/latest/download/<name> always serves the newest version
   * publishes build/site to the gh-pages branch (GitHub Pages)
@@ -78,8 +83,12 @@ def main():
     args = ap.parse_args()
 
     if args.site_only:
+        # The page advertises one release, so that release has to exist and be complete
+        # before the page goes up. This fetches its manifest, so sizes match what's published.
+        sh([sys.executable, "scripts/verify_release.py", "--remote"])
         sh([sys.executable, "scripts/build.py", "--site"])
         sh([sys.executable, "scripts/check_output.py"])
+        sh([sys.executable, "scripts/verify_release.py", "--remote", "--site"])
         publish_site("Site update (no new release)")
         print("Site republished.")
         return
@@ -135,6 +144,9 @@ def main():
     # Site (after staging, so sizes are known)
     sh([py, "scripts/build.py", "--site"])
     sh([py, "scripts/check_output.py"])  # inspect the generated pages, not just the exit code
+    # Release gate: one version across every artifact, audio in sync with the text, links
+    # pinned to this tag. Writes manifest.json and SHA256SUMS.txt only if it passes.
+    sh([py, "scripts/verify_release.py", "--manifest"])
 
     if args.dry_run:
         print("Dry run: nothing published.")
@@ -150,10 +162,12 @@ def main():
     with open(notes_file, "w", encoding="utf-8") as fh:
         fh.write(notes + "\n\n**Downloads** below. Licensed CC BY-NC-SA 4.0: free to share, please don't sell it.\n")
     assets = [os.path.join(REL, f) for f in (STEM + ".pdf", STEM + "-dyslexia-friendly.pdf", STEM + ".epub",
-                                              STEM + ".m4b", STEM + "-mp3.zip")]
+                                              STEM + ".m4b", STEM + "-mp3.zip", "manifest.json", "SHA256SUMS.txt")]
     sh(["gh", "release", "create", tag, "--title", f"{tag}" + (" (public preview)" if version.startswith("0.") else ""),
         "--notes-file", notes_file, "--latest"] + assets)
 
+    # Don't put a page up for a release that didn't arrive whole.
+    sh([py, "scripts/verify_release.py", "--remote"])
     publish_site(f"Site for {tag}")
     print(f"Released {tag}.")
 
