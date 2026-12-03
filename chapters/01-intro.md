@@ -82,10 +82,6 @@ Every one of those transfers. What's been missing isn't the skill. It's the map.
 
 We do have a few habits that work against us. We like to fix things fast, and sometimes a person needs to be heard before they can hear a fix. We treat emotion as noise, when how someone feels is often the most important signal on the wire. We treat power as slightly dirty, so we don't look at it, and then we're surprised when a decision gets made somewhere we didn't expect. And we believe the best technical argument wins, when it often loses to an argument that was better routed. Each is a troubleshooting error, not a personality flaw, and troubleshooting errors are fixable.
 
-> **Field note:** My worst bridge call wasn't one where I was wrong. It was one where I was right. We'd had intermittent drops for two days, and the systems team was sure it was the network. I was sure it wasn't. On day three, I got a packet capture that proved it: their server was resetting the sessions. I posted it in the team channel with the message "As I said yesterday." The capture was correct. The systems lead dropped off the call, stopped answering my messages for a week, and found three reasons to reject my next change request. I won the argument and lost a month. The technical fault was on their end. The Layer 8 fault was entirely on mine.
-
-<!-- FIELD NOTE: composite placeholder. Replace with the author's own story. -->
-
 ## What this book is and isn't
 
 **It's a model.** Three layers above OSI, seven sublayers each, a cross-cutting tool for each layer, and the units that travel between them.
@@ -103,6 +99,8 @@ And here's what it isn't:
 **It isn't a way to win arguments or play politics.** If you use this model to prove someone else is broken, you've missed the point. It diagnoses a connection, a configuration, or a path at a moment in time. It never diagnoses a person, a team, or a regulator.
 
 **It isn't a license to blame "the system" for everything.** Some problems really are about one person. The tests in this book cut both ways.
+
+> **Field note:** The first public versions of this book called it *A Network Engineer's Guide*. I'm a network analyst, and in Ontario "engineer" is a regulated title, on the cover of a book about how rules reach people. I noticed, the way you notice a misconfigured interface before it causes an outage, and changed it. I'm not exempt from the stack either. Chapter 31 has the trace.
 
 ## The promise
 

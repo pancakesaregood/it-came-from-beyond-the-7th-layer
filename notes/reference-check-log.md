@@ -104,3 +104,12 @@ Ontario e-Laws read directly in a browser (consolidation current to 27 November 
 | PSDPA ss. 12, 13 | Disclosure to supervisor or designated senior officer; disclosure to the Commissioner | Justice Laws | Confirmed |
 | PSDPA s. 19.1(2), (3) | Reprisal complaint within 60 days of knowing (Commissioner may extend) | Justice Laws | Confirmed |
 | PHIPA s. 70 | No dismissal, discipline, or other disadvantage for good-faith disclosure to the Commissioner, or refusing to contravene the act | Ontario e-Laws, read in a browser | Confirmed |
+
+## v0.12.0 "The Title That Came From Layer 10" (2026-12-02)
+
+| Pinpoint | Claim | Source text | Result |
+|---|---|---|---|
+| PEA, R.S.O. 1990, c. P.28, s. 40(2)(a.1) | Offence for a non-licensee to use the title "engineer" in a manner that will lead to the belief that the person may engage in the practice of professional engineering | Ontario e-Laws, read in a browser (current to 2026-11-27; last amendment 2024, c. 28, Sched. 23) | Confirmed |
+| PEA s. 40(2.1) | Burden of proving the use won't lead to that belief is on the defendant | e-Laws | Confirmed |
+| PEA s. 1 | Definition of "practice of professional engineering" (engineering principles, safeguarding life, health, property, economic interests, public welfare, environment) | e-Laws | Confirmed |
+| PEO enforcement FAQ | Title "Engineer" restricted to Ontario licence holders under s. 40(2)(a.1); established exceptions (flight, train, sound, aircraft maintenance, operating, hoisting engineer); unlicensed "software engineer" treated as a violation | peo.on.ca, read in a browser | Confirmed (regulator's position, not a court ruling) |

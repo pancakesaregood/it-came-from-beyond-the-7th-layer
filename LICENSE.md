@@ -2,7 +2,7 @@
 
 ## The book
 
-*It Came From Beyond the 7th Layer: A Network Engineer's Guide to People, Politics, and Policy*, copyright © 2026 Jarnold B. Poppins, is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA 4.0).
+*It Came From Beyond the 7th Layer: A Field Guide to People, Politics, and Policy for Network and IT Pros*, copyright © 2026 Jarnold B. Poppins, is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA 4.0).
 
 That covers the text, the audiobook, the cover, and the diagrams: everything in `chapters/`, `front/`, `cover/`, `references.md`, and every edition built from them (PDF, EPUB, web, and audio).
 

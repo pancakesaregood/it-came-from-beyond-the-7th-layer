@@ -249,6 +249,7 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - **Canada.** *Personal Information Protection and Electronic Documents Act*, S.C. 2000, c. 5, Sch. 1, principle 4.1.3. https://laws-lois.justice.gc.ca/.
 - **Canada.** Bill C-36, *Protecting Privacy and Consumer Data Act*, 45th Parliament, 1st session, first reading 15 June 2026. LEGISinfo, https://www.parl.ca/legisinfo/en/bill/45-1/c-36.
 - **Canada (Quebec).** *Act respecting the protection of personal information in the private sector*, CQLR c. P-39.1, s. 17 (assessment before communicating personal information outside Quebec), as amended by S.Q. 2021, c. 25; in force 22 September 2023. PIPEDA s. 26(2)(b) (exemption where a province has substantially similar legislation).
+- **Canada (Ontario).** *Professional Engineers Act*, R.S.O. 1990, c. P.28, s. 40(2)(a.1). https://www.ontario.ca/laws/statute/90p28.
 - **Canada (British Columbia).** *Freedom of Information and Protection of Privacy Amendment Act, 2021* (Bill 22), royal assent 25 November 2021, removing most of the public-sector data residency requirement; disclosures outside Canada governed by s. 33.1 and regulation. https://www2.gov.bc.ca/.
 - **United States.** Clarifying Lawful Overseas Use of Data Act (CLOUD Act), enacted in the Consolidated Appropriations Act, 2018, Pub. L. 115-141, div. V.
 - Wi-Fi regulatory domains and 802.11d: IEEE. (2020). *IEEE Std 802.11-2020*.
@@ -329,6 +330,8 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 
 ## 31: Down the stack
 
+- **Canada (Ontario).** *Professional Engineers Act*, R.S.O. 1990, c. P.28, ss. 1 ("practice of professional engineering"), 40(2)(a.1), 40(2)(b), 40(2.1). https://www.ontario.ca/laws/statute/90p28.
+- Professional Engineers Ontario. (n.d.). *Unlicensed practice enforcement FAQs*. Retrieved December 2, 2026, from https://www.peo.on.ca/public-protection/complaints-and-illegal-practice/unlicensed-practice-enforcement-faq.
 - Lipsky, M. (1980). *Street-level bureaucracy: Dilemmas of the individual in public services*. Russell Sage Foundation.
 - PCI Security Standards Council. (2024). *Payment Card Industry Data Security Standard: Requirements and testing procedures* (Version 4.0.1), requirement 10.5.1. https://www.pcisecuritystandards.org/document_library/.
 - Pressman, J. L., & Wildavsky, A. (1973). *Implementation: How great expectations in Washington are dashed in Oakland*. University of California Press.

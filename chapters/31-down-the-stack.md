@@ -87,6 +87,37 @@ After Kenji's 11 days, Priya and Grace sorted six months of change requests by p
 
 > **Where the analogy breaks:** A cable is either plugged in or it isn't. An Allocation can be partial: some budget, some people, some of the time, so the Directive works for a while and then fails, like a link that flaps. And a link doesn't care what it carries, while a person wrapping a Directive does: their own reading leaks into every header they add. Header bytes cost only bandwidth. Org headers cost time and goodwill, and some of them also build the trust that lets a skeptical team accept a change at all. Cut carefully.
 
+## Case in miniature: The Title That Came From Layer 10
+
+This book has a capture of its own. Its first public versions carried the subtitle *A Network Engineer's Guide to People, Politics, and Policy*. I'm a network analyst, not a licensed engineer, in Ontario, where "engineer" is more than a word (Chapter 1). The first fix took one commit, and it wasn't the last (Chapter 39). The trace is the useful part.
+
+**The Rule.** Ontario's *Professional Engineers Act* makes it an offence for someone without a license to use the title "engineer" in a way that will lead people to believe they may practice professional engineering, and, in a prosecution, puts the burden of showing it won't on the person using it (s. 40(2)(a.1), (2.1)). A broader clause covers any term or description with the same effect (s. 40(2)(b)). The **Purpose** is that the public can rely on anyone calling themselves an engineer being licensed and accountable for the work. The **Prevailing reading** is the regulator's, and it's broader than the text: Professional Engineers Ontario says the title is restricted to license holders, with a small number of established exceptions, such as sound engineer and flight engineer, and treats unlicensed "software engineer" as a violation (PEO, n.d.). **Applicability**: an Ontario author, describing their own work on a public book. Whether a subtitle crossed the line is a legal question I can't answer. I didn't need to answer it to act.
+
+**The Directive.** The publishing project is one person and a build pipeline, but it still carries Layer 9 headers. The **Objective** was a book readers could trust about rules. The **Decision** and the **Assignment** were both mine. The **Allocation** it needed was small and already on hand, which is part of why acting was easy.
+
+**The Message.** The **Utterance** said engineer. My **Interest** was "a network person's guide." The **Reading** that mattered was someone else's: a reader deciding whether to trust the book, or anyone deciding whether its author was claiming a license. My experience didn't change. Its description did.
+
+**Layers 1 to 7.** One commit changed eight files: the cover source, the title page, the book's metadata, the web page, the README, the contributor guide, the audiobook's credits, and the changelog. The cover subtitle went from 13.5 to 12 points to fit.
+
+```
+stack# show diagnosis detail "Book subtitle"
+Observed:   subtitle reads "A Network Engineer's Guide"; author is a
+            network analyst in Ontario
+Missing:    [whether the old subtitle actually broke s. 40(2)]
+H1  Could read as claiming a protected title       confidence: medium
+      for: PEA s. 40(2)(a.1), (b); PEO guidance
+H2  Only describes the intended readers            confidence: low
+      against: it's on the cover, next to my name
+Working:    H1 is enough to act on; the fix is cheap and reversible
+Intervene:  8.4, the wording (decided at 9.5); nothing at 10.x is mine
+Wrong if:   never: the change doesn't depend on H1 being proved
+Escalate:   if anyone asks, to a lawyer; the book makes no legal finding
+```
+
+The fix was the smallest one that met the constraint. The model stayed, the argument stayed, and so did the word wherever it describes someone else: the engineering culture in Schein's research, the software engineers in Perlow's study, and Marcus's job title, which is what his employer calls him, as much of the industry does. Whether it should, in Ontario, is the same question one level down, and it's Halvorsen's to answer, not mine. A search-and-replace would have changed those too, and been wrong every time. Changing the sources also didn't prove the fix had reached everything, which is Chapter 39's half of the story.
+
+I wrote a book about the strange things that happen above Layer 7. Then I found Layer 10 on my own cover.
+
 ## Show commands
 
 ```

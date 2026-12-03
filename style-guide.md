@@ -4,11 +4,11 @@ This is the running config for the one-volume book built from the four *Troubles
 
 ## 1. Who we're writing for
 
-Network engineers, sysadmins, helpdesk techs, and IT managers. They think in packets, stacks, and change windows, they know OSI and TCP/IP cold, and they have a finely tuned detector for fluff. They've never read a psychology paper, an org theory textbook, or a regulation, and don't want to start. They want something they can use in tomorrow's incident bridge, change review, or audit meeting.
+Network pros (whatever their job title says), sysadmins, helpdesk techs, and IT managers. They think in packets, stacks, and change windows, they know OSI and TCP/IP cold, and they have a finely tuned detector for fluff. They've never read a psychology paper, an org theory textbook, or a regulation, and don't want to start. They want something they can use in tomorrow's incident bridge, change review, or audit meeting.
 
 ## 2. Voice
 
-Written by a network guy, for network people. A senior engineer explaining something over lunch to someone sharp but frustrated.
+Written by a network guy, for network people. A senior network pro explaining something over lunch to someone sharp but frustrated.
 
 - **Casual and direct.** Short sentences and fragments are fine. Get to the point.
 - **First person singular** for the author ("I've watched this happen on a dozen bridges"). **Second person** for the reader.
@@ -27,6 +27,10 @@ Each source book had a flip, and the combined book keeps all four:
 - **You're a hop.** Every reader wraps and unwraps PDUs for someone else.
 
 Humor targets protocols, headers, processes, situations, and the author's own mistakes. Never a person, role, profession, team, org, regulator, government, or party. Compliance, security, privacy, legal, procurement, and auditors are **allies with constraints**.
+
+### The word "engineer" (since v0.12.0)
+
+"Engineer" is restricted in Ontario: without a license you can't use it in a way that suggests you may practice professional engineering (*Professional Engineers Act*, s. 40(2)(a.1), (b)), and Professional Engineers Ontario reads that broadly. The author isn't licensed. Never describe the author, the narrator, or the book as an engineer or an engineer's guide; the book is for "network and IT pros." Keep the word where it's accurate and someone else's: characters' job titles, researchers' own terms (Schein's engineering culture, software engineers in a study), field names (site reliability engineering, social engineering), and quotations. Generic statements about the occupation ("every network engineer knows") describe readers, not the author, and are allowed, but prefer "network people" in new text, and avoid lines that include the narrator ("every engineer has..."; five existing ones await the author's review). Don't search-and-replace the word; decide each use. Chapter 31 tells the story.
 
 ## 3. Hard rules
 

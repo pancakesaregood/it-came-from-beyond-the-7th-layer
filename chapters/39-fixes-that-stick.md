@@ -68,6 +68,8 @@ Keep the write-up short, and end it with a request to confirm: "Here's what I to
 
 The last step is the one people skip. "My manager confirmed it" and "the ticket's closed" are hop-by-hop checksums. They're useful, and they aren't verification. Confirm with the original source ("is this what you meant?"), and then verify the outcome, not the paperwork: the log is actually retained, the change actually goes through in normal time, the person actually stops routing around you.
 
+Changing the source isn't the same as verifying the output. When this book changed its subtitle (Chapter 31), the commit fixed every file I knew about. A search across the whole repository afterward found two more: the license file still carried the old subtitle, and the style guide described the book's voice as "a senior engineer." A check of everything outside the files found a third: the repository's description on GitHub still called it "a free book for network engineers." All three are fixed now. The earlier releases and their tags still hold the old text, and they stay, because rewriting a published release would break what people downloaded. Search the whole system, read the rendered output, and write down what you left on purpose.
+
 ## Tomás and Dana: the fix
 
 Back to the running example. The fault was a four-hour target for urgent tickets that never reached Tomás, plus Dana's workaround, which she didn't know was causing conflicts. It needs a well-run normal change, not an escalation.

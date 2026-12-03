@@ -179,6 +179,6 @@ Same checkpoints as the books:
 
 ## Questions
 
-1. **Title.** Decided 2026-12-01: *It Came From Beyond the 7th Layer: A Network Engineer's Guide to People, Politics, and Policy*, with B-movie chapter titles (see style-guide section 7). Earlier options were: *Troubleshooting Layer 8: The Whole Stack*, *Troubleshooting Layers 8 to 10*, or *Above the Application Layer*. Subtitle along the lines of *A Network Engineer's Guide to People, Organizations, and the Rules Above Them*.
+1. **Title.** Subtitle changed 2026-12-02 to *A Field Guide to People, Politics, and Policy for Network and IT Pros* (see Chapter 31). Decided 2026-12-01: *It Came From Beyond the 7th Layer: A Network Engineer's Guide to People, Politics, and Policy*, with B-movie chapter titles (see style-guide section 7). Earlier options were: *Troubleshooting Layer 8: The Whole Stack*, *Troubleshooting Layers 8 to 10*, or *Above the Application Layer*. Subtitle along the lines of *A Network Engineer's Guide to People, Organizations, and the Rules Above Them*.
 2. **The cases.** Are these the right eight? The Layer 10 side is lighter (two cases rooted there, plus two that cross into it). Swapping in B3 23 (a new regulation with a deadline) for one of the Layer 8 cases would balance it.
 3. **One timeline.** Is the three-year Halvorsen arc right, or would you rather the cases and scenarios float free of a timeline?

@@ -65,6 +65,8 @@ The European Data Protection Board has published detailed guidance on how it rea
 
 Canadian and US laws have their own scope rules, and they work differently. Canada's federal private-sector privacy law, PIPEDA, applies to organizations' commercial activities, while provinces have their own laws for their public sectors, and where a province has a substantially similar private-sector or health law (Quebec, BC, and Alberta, or health laws such as Ontario's PHIPA, among others), that law generally applies instead within the province, though PIPEDA still applies when information crosses a provincial or national border. Ontario's PHIPA, for example, covers personal health information held by health information custodians and the agents acting for them. In the US, HIPAA's rules apply to covered entities (most health plans, health care clearinghouses, and providers that conduct certain transactions electronically) and to their business associates.
 
+Words can have jurisdiction too. In Ontario, someone without a license can't use the title "engineer" in a way that suggests they may practice professional engineering (*Professional Engineers Act*, s. 40(2)(a.1)), and the regulator reads that broadly. Other provinces and countries draw their own lines, some tighter and some looser. This book changed its own subtitle for that reason (Chapter 31).
+
 None of those scope rules is about geography alone. They're about who you are, what you do, and for whom. That's why 10.1 and 10.2 sit next to each other.
 
 ### Cross-border transfers
