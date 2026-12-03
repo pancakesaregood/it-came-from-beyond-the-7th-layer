@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Invasion of the Header Fields</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-part-ii-strange-signals-from-layer-8.html" accesskey="n" rel="next">Part II: Strange Signals From Layer 8</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="5-ch-05.html" accesskey="p" rel="previous">The Payload Within</a>
+</span>
+</div>
+</nav>
+<h1 data-number="6" id="ch-06">Invasion of the Header Fields</h1>
+<div class="subtitle">
+<p>The Header</p>
+</div>
+<p>The most useful thing Wireshark ever taught me is that the payload is
+usually the least interesting part of a packet. When something’s broken,
+it’s usually in the headers: the wrong source, a priority nobody
+honored, a checksum that doesn’t match. You learn to read headers first,
+because that’s where the network writes down what it thinks is going
+on.</p>
+<p>People and organizations write headers too. They’re just invisible.
+Nobody stamps “originally from the customer, forwarded twice, marked
+urgent but unfunded” on an email. But those fields are there,
+implicitly, on every Rule, Directive, and Message, and they’re where
+most cross-layer faults live.</p>
+<p>This chapter makes them explicit: one header format, the same at
+every layer, so you can run the same checks everywhere.</p>
+<h2 data-number="6.1" id="the-format">The format</h2>
+<pre><code>+-------------------------------+-------------------------------+
+|  Src (who it&#39;s really from)   |  Dst (who it&#39;s really for)    |
++-------------------------------+-------------------------------+
+|  Via (every hop it passed through, original source first)     |
++-------------------------------+-------------------------------+
+|  Type (fact, request, policy, statute...)                     |
++-------------------------------+-------------------------------+
+|  DSCP (stated priority)  |  resourced priority                |
++-------------------------------+-------------------------------+
+|  Checksum (meant vs received; end to end, not hop by hop)     |
++---------------------------------------------------------------+
+|  Payload (usually the smallest part)                          |
++---------------------------------------------------------------+</code></pre>
+<p>Six fields, and you’ll use all of them in the next few chapters.
+Don’t memorize the diagram. Each chapter brings back the fields it uses,
+and five more (Flags, Seq, Cache TTL, Hop limit, and Trace ID) arrive
+later, in the chapters where they first earn their place. Appendix <a
+href="53-appendix-d.html#appendix-d">D</a> has the full header on one
+page when you want it.</p>
+<h2 data-number="6.2" id="src-dst-and-via">Src, Dst, and Via</h2>
+<p><strong>Src and Dst</strong> are who it’s really from and who it’s
+really for. Not who sent the email, but who originated the content. Not
+who’s on the To line, but who has to act on it. For a Rule, Src is the
+institution that issued it. For a Directive, it’s the decision owner.
+For a Message, it’s the person actually speaking.</p>
+<p><strong>Via</strong> is the field you’ll use most. When web traffic
+passes through a proxy, the server sees the proxy’s address, not the
+client’s. The web worked around that with the X-Forwarded-For header,
+and later standardized a Forwarded header that records the original
+client and each proxy along the way (RFC 7239). Without it, the server
+can’t tell who it’s really talking to.</p>
+<p>Via is that field for Layers 8 to 10: the original source, then every
+hop. “It came from above” is a Message with Via stripped. So is “per
+regulatory requirements” on a Directive whose real source is a customer
+contract.</p>
+<p><strong>What this predicts:</strong> if you can’t fill in Via, you
+can’t verify anything. The first question for any PDU that’s causing
+trouble is “who did this really come from, and who forwarded it to
+me?”</p>
+<h2 data-number="6.3" id="type">Type</h2>
+<p>Every Ethernet frame carries an EtherType that tells the receiver how
+to parse the payload: IPv4, IPv6, ARP. Without it, the receiver would
+have to guess.</p>
+<p>Every PDU in this stack has a type too, and it’s almost always
+implicit. A Rule might be a statute, a regulation, guidance, a contract
+obligation, a standard, or a norm (the rule-source table in Chapter <a
+href="23-ch-23.html#ch-23">23</a> is a full type list for Rules). A
+Directive might be a policy, a decision, a priority, a request, or an
+FYI. A Message might be a fact, a feeling, a request, a decision, or a
+bid for connection.</p>
+<p>Most human communication leaves the Type field blank, and the
+receiver fills it in. Watzlawick, Beavin, and Jackson’s point that the
+relationship aspect of a message classifies its content (Chapter <a
+href="5-ch-05.html#ch-05">5</a>) is exactly this: the type travels in
+the outer header, in tone and relationship, and it’s the part most
+likely to be misread.</p>
+<p>Programmers have a precise vocabulary for what goes wrong, and it’s
+worth borrowing even if you don’t write code. In a programming language,
+every value has a type (a number, some text, true or false), and the
+language has rules about what happens when you hand it the wrong
+one.</p>
+<ul>
+<li><strong>Type mismatch</strong> is sending one type where the
+receiver expected another. A manager asks “Are we going ahead with the
+cutover?” and gets “I’m really worried about it”: a feeling where a
+decision was expected. A tech says “That outage was brutal” and gets
+back “Root cause was a failed optic”: a fact where an acknowledgment was
+needed.</li>
+<li><strong>Implicit coercion</strong> is the receiver converting a
+value without being asked, the way some languages decide the text
+<code>"0"</code> equals the number zero. “The change window ran over”
+arrives as “you ran over the change window.” Nobody decided to convert
+it. It happened in the parser, and it tends to follow predictable paths:
+personal bias (8.6, Chapter <a href="13-ch-13.html#ch-13">13</a>) and an
+org’s culture (9.6, Chapter <a href="21-ch-21.html#ch-21">21</a>) both
+push neutral facts toward “accusation.”</li>
+<li><strong>Null</strong> is the absence of a value, and receivers
+almost never treat it as “no data.” No reply gets read as “they’re
+ignoring me.” No announcement about a rumored reorg gets read as
+confirmation. Don’t confuse it with a <code>Null0</code> route (Chapter
+<a href="18-ch-18.html#ch-18">18</a>), which is the opposite failure:
+there, the sender’s request dies in a black hole. With a null value,
+nothing was sent, and the receiver invents a payload anyway.</li>
+<li><strong>A schema</strong> is a shared definition of what a message
+should contain. Ticket templates, change request forms, and incident
+reports are schemas, and they’re underrated, because a schema with a
+required “source” field is what keeps Via from getting stripped.</li>
+</ul>
+<p>Types also shift at layer boundaries. A Rule of type “guidance”
+becomes a Directive of type “policy,” then a Message of type “order.”
+Each change is one small relabeling, and by the end, advice has become a
+mandate.</p>
+<h2 data-number="6.4" id="dscp">DSCP</h2>
+<p>The DSCP field marks a packet’s priority (RFC 2474). The sender sets
+it, but devices at a <strong>trust boundary</strong> decide whether to
+honor the marking or re-mark it. An IP phone can mark its traffic for
+expedited forwarding, and a switch port that doesn’t trust the phone
+will reset it.</p>
+<p>Every PDU carries a stated priority, and every boundary decides
+whether to honor it. A Rule arrives marked critical by a regulator, and
+the org’s risk appetite re-marks it. A Directive arrives marked top
+priority by an executive, and each manager with a queue to protect
+re-marks it. So this book always separates <strong>stated</strong>
+priority (the marking) from <strong>resourced</strong> priority (what
+actually gets staffed and queued). The gap between them is one of the
+most reliable sources of conflict in the stack.</p>
+<h2 data-number="6.5" id="checksum">Checksum</h2>
+<p>At 8.4 (Chapter <a href="11-ch-11.html#ch-11">11</a>), a checksum is
+paraphrasing back what you heard to confirm it arrived intact. Across
+several hops, there’s a catch.</p>
+<p>The IPv4 header checksum is recalculated at every router, because
+every router decrements the TTL. So a valid header checksum proves only
+that each hop got a clean copy of the header from the previous one. It
+proves nothing about whether what arrived matches what the original
+sender sent. Jerome Saltzer, David Reed, and David Clark made the
+general argument in a famous 1984 paper: some functions, like checking
+that data arrived correctly, can only be done completely by the
+endpoints (Saltzer et al., 1984).</p>
+<p><strong>What this predicts:</strong> a chain of managers each saying
+“got it” is a series of hop-by-hop checksums. Every one can be valid,
+and the tech at the bottom can still be building the wrong thing. The
+only check that works is end to end: go back to the original source and
+confirm.</p>
+<h2 data-number="6.6" id="payload">Payload</h2>
+<p>The <strong>Payload</strong> is the actual content. In a
+well-designed packet, it’s most of the bytes. In a Message carrying a
+Directive carrying a Rule, the payload (the Rule’s purpose) is often one
+sentence under everything else (Chapter <a
+href="31-ch-31.html#ch-31">31</a>).</p>
+<h2 data-number="6.7"
+id="reading-the-headers-on-a-real-directive">Reading the headers on a
+real Directive</h2>
+<p>In year three, Tomás Herrera finds this in his inbox on a Monday:</p>
+<blockquote>
+<p>“Starting next week, all vendor remote access sessions must be
+reviewed and approved by a manager before they’re opened. No exceptions.
+Thanks, Dana.”</p>
+</blockquote>
+<p>Here’s the header, reconstructed from what arrived:</p>
+<pre><code>Directive (as received)
+    Src: Dana Kowalski
+    Dst: IT team leads (multicast)
+    Via: [empty]
+    Type: [implicit: policy? request?]
+    DSCP: EF (&quot;No exceptions&quot;)
+    Checksum: [not checked]
+    Payload: &quot;All vendor remote sessions need manager approval
+              before they open.&quot;</code></pre>
+<p>Every question Tomás has is a missing field. Who decided this? Why?
+Is it permanent? What about the overnight vendor support calls, when no
+manager is awake to approve? He asks Dana, who points him to Kenji, who
+points him to a cyber insurer’s renewal questionnaire and a recent audit
+finding. Here’s the same Directive with the header filled in:</p>
+<pre><code>Directive (reconstructed)
+    Src: Hélène Gagnon (CISO), relayed by Dana
+    Dst: IT team leads
+    Via: audit finding 2.4 (vendor access not reviewed)
+         &lt;- insurer renewal questionnaire, question 11
+         &lt;- Hélène &lt;- Dana
+    Type: Policy (temporary, until the access broker
+          goes live in Q3)
+    DSCP: stated EF; resourced: no extra on-call
+    Checksum: the finding asks for &quot;evidence of review,&quot;
+              not &quot;approval before every session&quot;
+    Payload: &quot;Vendor remote sessions must be reviewed; we&#39;re
+              doing it with pre-approval until the tool is in.&quot;</code></pre>
+<p>The reconstruction changes almost everything. The policy isn’t
+permanent. The priority was stated as expedited but not resourced, so
+overnight sessions will just get stuck. And the end-to-end checksum
+shows a gap: the auditor asked for evidence that vendor access is
+reviewed, which could mean reviewing session logs the next morning
+rather than pre-approving every session at 2 a.m.</p>
+<p>So Tomás goes back to Hélène with one specific proposal: pre-approval
+during business hours and next-morning review of overnight sessions,
+until the access broker is live. Hélène checks it against the finding
+with Nadia and says yes.</p>
+<p>That’s what the header is for. It doesn’t tell you the answer. It
+tells you which questions you’re missing.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Real headers are written down. These mostly aren’t. Nobody fills in a
+Via field on a hallway conversation, and the Type of a Message usually
+lives in tone of voice. That’s the whole difficulty: you have to
+reconstruct the headers after the fact, by asking. And people aren’t
+compilers: the same sentence can legitimately be two types at once
+(“that outage was brutal” is both a fact and a bid). The format’s value
+is that it tells you which questions to ask.</p>
+</div>
+<h2 data-number="6.8" id="show-commands-2">Show commands</h2>
+<pre><code>stack# show header &lt;pdu&gt;
+! Src and Dst: who&#39;s it really from, and who&#39;s it really for?
+! Type: fact, feeling, request, decision? Statute or contract?
+! Via: who did it pass through, starting from the original source?
+! DSCP: what priority does it claim, and what&#39;s actually resourced?
+! Checksum: does what arrived match what the source meant?</code></pre>
+<pre><code>stack# decode-as &lt;type&gt; &lt;pdu&gt;
+! Re-read this as a different type. What if it was a fact, not criticism?
+! What if it was an FYI, not a request? Does the conflict survive?</code></pre>
+<h2 data-number="6.9" id="fixes">Fixes</h2>
+<h3 data-number="6.9.1" id="what-you-control">What you control</h3>
+<ul>
+<li><strong>Fill in your own headers when you forward
+something.</strong> Say where it came from, what type it is, and what
+priority it really has. Most of us strip the same three fields every
+time: Via, Type, and the difference between stated and resourced
+priority. One sentence puts them back.</li>
+<li><strong>Type your own messages.</strong> “Just an FYI,” “I need a
+decision,” “for the log.” One phrase saves a round trip.</li>
+<li><strong>Run <code>decode-as</code> before you reply.</strong> If a
+message stings, try reading it as a different type. If the sting goes
+away, you may have coerced it.</li>
+<li><strong>Treat silence as “no data,” and ask.</strong> Don’t fill a
+null with your worst guess.</li>
+<li><strong>Check end to end.</strong> For anything that matters,
+confirm with the original source, not just the last hop.</li>
+</ul>
+<h3 data-number="6.9.2" id="what-to-escalate">What to escalate</h3>
+<ul>
+<li><strong>Directives with stripped Via fields.</strong> If a Directive
+cites “requirements” with no source, ask its owner for the source
+(Chapter <a href="37-ch-37.html#ch-37">37</a> has the full method).</li>
+<li><strong>Channels with no schema</strong> for things that matter.
+Propose a template with Source and Type as required fields.</li>
+</ul>
+<h2 data-number="6.10" id="key-takeaways-2">Key takeaways</h2>
+<ul>
+<li>Every PDU carries the same header. Six fields do most of the work:
+Src, Dst, Via, Type, DSCP, and Checksum, around the Payload. Five more
+arrive later, where they’re needed.</li>
+<li>Via is the X-Forwarded-For field. Stripping it is how “it came from
+above” happens.</li>
+<li>Most messages don’t declare their Type, so receivers guess, and type
+mismatch, coercion, and null explain many arguments that seem to be
+about content.</li>
+<li>Stated and resourced priority diverge at trust boundaries.</li>
+<li>Hop-by-hop checks can all pass while the end-to-end result is wrong.
+Verify with the original source.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=6.%20Invasion%20of%20the%20Header%20Fields&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=6.%20Invasion%20of%20the%20Header%20Fields&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/06-the-header.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

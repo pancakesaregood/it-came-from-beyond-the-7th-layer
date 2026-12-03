@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>It Came From Beyond the 7th Layer</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+</span>
+<span class="navlink">
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-copyright.html" accesskey="n" rel="next">Copyright</a>
+</span>
+<span class="navlink">
+</span>
+</div>
+</nav>
+<header id="title-block-header">
+<h1 class="title">It Came From Beyond the 7th Layer</h1>
+<p class="subtitle">A Field Guide to People, Politics, and Policy for
+Network and IT Pros</p>
+<p class="author">Jarnold B. Poppins</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="1-ch-01.html#ch-01" id="toc-ch-01">They Live Above Layer
+7</a></li>
+<li><a href="2-ch-02.html#ch-02" id="toc-ch-02">Read This Before the
+Lights Go Out</a></li>
+<li><a
+href="-part-i-the-experiment-begins.html#part-i-the-experiment-begins"
+id="toc-part-i-the-experiment-begins">Part I: The Experiment
+Begins</a></li>
+<li><a href="3-ch-03.html#ch-03" id="toc-ch-03">The Seven Layers You
+Thought You Knew</a></li>
+<li><a href="4-ch-04.html#ch-04" id="toc-ch-04">It Lurks Above the
+Stack</a></li>
+<li><a href="5-ch-05.html#ch-05" id="toc-ch-05">The Payload
+Within</a></li>
+<li><a href="6-ch-06.html#ch-06" id="toc-ch-06">Invasion of the Header
+Fields</a></li>
+<li><a
+href="-part-ii-strange-signals-from-layer-8.html#part-ii-strange-signals-from-layer-8"
+id="toc-part-ii-strange-signals-from-layer-8">Part II: Strange Signals
+From Layer 8</a></li>
+<li><a href="7-ch-07.html#ch-07" id="toc-ch-07">I Was a Teenage Default
+Config</a></li>
+<li><a href="8-ch-08.html#ch-08" id="toc-ch-08">8.1 Physical: Night of
+the Living On-Call</a></li>
+<li><a href="9-ch-09.html#ch-09" id="toc-ch-09">8.2 Data Link: Attack of
+the Broadcast Storm</a></li>
+<li><a href="10-ch-10.html#ch-10" id="toc-ch-10">8.3 Network: Revenge of
+the Routing Table</a></li>
+<li><a href="11-ch-11.html#ch-11" id="toc-ch-11">8.4 Transport: The
+Message That Never Arrived</a></li>
+<li><a href="12-ch-12.html#ch-12" id="toc-ch-12">8.5 Session: The
+Conversation Nobody Dared to Open</a></li>
+<li><a href="13-ch-13.html#ch-13" id="toc-ch-13">8.6 Presentation: The
+Meaning That Mutated</a></li>
+<li><a href="14-ch-14.html#ch-14" id="toc-ch-14">8.7 Application: The
+Secret Behind the Request</a></li>
+<li><a
+href="-part-iii-it-came-from-the-org-chart.html#part-iii-it-came-from-the-org-chart"
+id="toc-part-iii-it-came-from-the-org-chart">Part III: It Came From the
+Org Chart</a></li>
+<li><a href="15-ch-15.html#ch-15" id="toc-ch-15">The Org That Wore a
+Human Face</a></li>
+<li><a href="16-ch-16.html#ch-16" id="toc-ch-16">9.1 Physical: The
+Incredible Shrinking Headcount</a></li>
+<li><a href="17-ch-17.html#ch-17" id="toc-ch-17">9.2 Data Link: The
+Thing in the Handoff</a></li>
+<li><a href="18-ch-18.html#ch-18" id="toc-ch-18">9.3 Network: The
+Invisible Org Chart</a></li>
+<li><a href="19-ch-19.html#ch-19" id="toc-ch-19">9.4 Transport:
+Escalation From Beyond</a></li>
+<li><a href="20-ch-20.html#ch-20" id="toc-ch-20">9.5 Session: The
+Committee That Would Not Decide</a></li>
+<li><a href="21-ch-21.html#ch-21" id="toc-ch-21">9.6 Presentation:
+Invasion of the Culture Snatchers</a></li>
+<li><a href="22-ch-22.html#ch-22" id="toc-ch-22">9.7 Application: The
+Metric That Ate the Mission</a></li>
+<li><a
+href="-part-iv-the-rules-from-outer-space.html#part-iv-the-rules-from-outer-space"
+id="toc-part-iv-the-rules-from-outer-space">Part IV: The Rules From
+Outer Space</a></li>
+<li><a href="23-ch-23.html#ch-23" id="toc-ch-23">The Rule From
+Nowhere</a></li>
+<li><a href="24-ch-24.html#ch-24" id="toc-ch-24">10.1 Physical: The Data
+That Crossed the Border</a></li>
+<li><a href="25-ch-25.html#ch-25" id="toc-ch-25">10.2 Data Link: Who
+Goes There?</a></li>
+<li><a href="26-ch-26.html#ch-26" id="toc-ch-26">10.3 Network: They Came
+From the Regulator</a></li>
+<li><a href="27-ch-27.html#ch-27" id="toc-ch-27">10.4 Transport: The Law
+That Took Years to Land</a></li>
+<li><a href="28-ch-28.html#ch-28" id="toc-ch-28">10.5 Session: Night of
+the Living Audit</a></li>
+<li><a href="29-ch-29.html#ch-29" id="toc-ch-29">10.6 Presentation: Same
+Rule, Different Planet</a></li>
+<li><a href="30-ch-30.html#ch-30" id="toc-ch-30">10.7 Application: What
+the Rule Was Trying to Save</a></li>
+<li><a href="-part-v-it-spreads.html#part-v-it-spreads"
+id="toc-part-v-it-spreads">Part V: It Spreads</a></li>
+<li><a href="31-ch-31.html#ch-31" id="toc-ch-31">It Came Down the
+Stack</a></li>
+<li><a href="32-ch-32.html#ch-32" id="toc-ch-32">The Signal From
+Below</a></li>
+<li><a href="33-ch-33.html#ch-33" id="toc-ch-33">Vanished in
+Transit</a></li>
+<li><a href="34-ch-34.html#ch-34" id="toc-ch-34">The Conflict That
+Grew</a></li>
+<li><a href="-part-vi-how-to-stop-it.html#part-vi-how-to-stop-it"
+id="toc-part-vi-how-to-stop-it">Part VI: How to Stop It</a></li>
+<li><a href="35-ch-35.html#ch-35" id="toc-ch-35">Don’t Touch It
+Yet!</a></li>
+<li><a href="36-ch-36.html#ch-36" id="toc-ch-36">Choose Your
+Weapon</a></li>
+<li><a href="37-ch-37.html#ch-37" id="toc-ch-37">Trace It to Its
+Lair</a></li>
+<li><a href="38-ch-38.html#ch-38" id="toc-ch-38">Caught on
+Capture</a></li>
+<li><a href="39-ch-39.html#ch-39" id="toc-ch-39">Make Sure It Stays
+Dead</a></li>
+<li><a href="40-ch-40.html#ch-40" id="toc-ch-40">Call In the
+Authorities</a></li>
+<li><a href="-part-vii-the-case-files.html#part-vii-the-case-files"
+id="toc-part-vii-the-case-files">Part VII: The Case Files</a></li>
+<li><a href="41-ch-41.html#ch-41" id="toc-ch-41">Case File: The Ticket
+That Wouldn’t Close</a></li>
+<li><a href="42-ch-42.html#ch-42" id="toc-ch-42">Case File: The Bridge
+Call That Never Ended</a></li>
+<li><a href="43-ch-43.html#ch-43" id="toc-ch-43">Case File: Showdown at
+the Change Board</a></li>
+<li><a href="44-ch-44.html#ch-44" id="toc-ch-44">Case File: The
+Untouchable Vendor</a></li>
+<li><a href="45-ch-45.html#ch-45" id="toc-ch-45">Case File: When Two
+Networks Collide</a></li>
+<li><a href="46-ch-46.html#ch-46" id="toc-ch-46">Case File: Two Worlds,
+One Ward</a></li>
+<li><a href="47-ch-47.html#ch-47" id="toc-ch-47">Case File: The Privacy
+Rule That Attacked the Firewall</a></li>
+<li><a href="48-ch-48.html#ch-48" id="toc-ch-48">Case File: The Grudge
+That Would Not Die</a></li>
+<li><a href="-the-end.html#the-end" id="toc-the-end">The End?</a></li>
+<li><a href="49-ch-49.html#ch-49" id="toc-ch-49">Return From Beyond the
+7th Layer</a></li>
+<li><a href="-appendices.html#appendices"
+id="toc-appendices">Appendices</a></li>
+<li><a href="50-appendix-a.html#appendix-a" id="toc-appendix-a">Appendix
+A: The Survival Kit</a></li>
+<li><a href="51-appendix-b.html#appendix-b" id="toc-appendix-b">Appendix
+B: Escape Routes</a></li>
+<li><a href="52-appendix-c.html#appendix-c" id="toc-appendix-c">Appendix
+C: The Command Codex</a></li>
+<li><a href="53-appendix-d.html#appendix-d" id="toc-appendix-d">Appendix
+D: The Full Stack, Exposed</a></li>
+<li><a href="54-appendix-e.html#appendix-e" id="toc-appendix-e">Appendix
+E: The Field Kit</a></li>
+<li><a href="55-appendix-f.html#appendix-f" id="toc-appendix-f">Appendix
+F: The Lexicon</a></li>
+<li><a href="-references.html#references"
+id="toc-references">References</a></li>
+</ul>
+</nav>
+
+<aside class="suggest"><p>Spot a mistake? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new/choose">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/blob/main/CONTRIBUTING.md">How corrections work</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

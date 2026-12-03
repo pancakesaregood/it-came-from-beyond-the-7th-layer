@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Make Sure It Stays Dead</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="40-ch-40.html" accesskey="n" rel="next">Call In the Authorities</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="38-ch-38.html" accesskey="p" rel="previous">Caught on Capture</a>
+</span>
+</div>
+</nav>
+<h1 data-number="39" id="ch-39">Make Sure It Stays Dead</h1>
+<div class="subtitle">
+<p>Fixes That Stick</p>
+</div>
+<p>You’ve found the fault. Now comes the part where most network outages
+actually happen: the fix.</p>
+<p>Every tech has a story about the change that was supposed to fix one
+thing and broke three others. Pushed at 2 p.m. on a Tuesday without
+telling anyone. Applied to every switch at once without testing one
+first. No rollback plan, made by someone who was sure it would work.
+Change management exists because good techs with correct diagnoses still
+cause outages, and the same is true above Layer 7. You can diagnose a
+conflict, a structural fault, or a broken requirement perfectly and
+still make it worse with a badly handled fix.</p>
+<p>This chapter covers steps 7 and 8 of the method: fixing so the change
+reaches the layer that broke, and making sure it holds.</p>
+<h2 data-number="39.1" id="treat-fixes-like-changes">Treat fixes like
+changes</h2>
+<p>ITIL sorts changes into three broad types: <strong>standard</strong>
+(low risk, pre-approved, routine), <strong>normal</strong> (assessed and
+approved before they happen), and <strong>emergency</strong> (made fast
+when something’s broken, and reviewed afterward) (AXELOS, 2019). Fixes
+at every layer fit the same buckets.</p>
+<ul>
+<li><strong>Standard changes</strong> are routine maintenance: a weekly
+status update, a quick check-in, saying thanks. Just do them.</li>
+<li><strong>Normal changes</strong> alter how people or teams work
+together: a new agreement, a new process, a revised standard. They need
+planning, and the people affected need to be involved.</li>
+<li><strong>Emergency changes</strong> are in-the-moment moves, like
+breaking the loop when someone’s flooded (8.2, Chapter <a
+href="9-ch-09.html#ch-09">9</a>). Make them, then review them: “Sorry I
+cut the call short yesterday. Can we pick it back up?”</li>
+</ul>
+<p>For a normal change, answer the questions a good change request
+answers. What will be different, and which layer’s fault does it fix?
+Who else needs to know? When is a good window (not mid-incident, not
+4:55 on a Friday, not during month-end close)? Is everyone’s stack in a
+state to do this? What’s the rollback plan? And how will you know it
+worked?</p>
+<p>Two habits do most of the work. <strong>Change one thing at a
+time,</strong> the one that tests your working hypothesis, so you know
+what worked. And <strong>use a trial period.</strong> “Let’s try this
+for two weeks, then check how it’s going” is easier to agree to, lowers
+the stakes for both sides, and builds verification into the plan.</p>
+<h2 data-number="39.2" id="org-changes-cant-be-rolled-back">Org changes
+can’t be rolled back</h2>
+<p>At Layer 9, the fix is often itself an org change: a new process, a
+new owner, a reorg. Those deserve at least the discipline you’d give a
+core switch replacement, and arguably more, for three reasons.</p>
+<p><strong>You can’t roll back.</strong> A switch config can be restored
+from backup. A reorg can be reversed on paper, but people have already
+reacted: some updated their résumés, some lost a role they cared about.
+Treat it as a one-way door, and test before you commit. A
+<strong>pilot</strong> is a canary deployment: try the change with one
+team or one site, watch what happens, and expand only if it’s
+healthy.</p>
+<p><strong>The change and the transition happen at different
+speeds.</strong> William Bridges distinguished the
+<strong>change</strong>, the external event (the new org chart, the new
+tool, on a date), from the <strong>transition</strong>, the internal
+process people go through to let go of the old way and work in the new
+one, over months (Bridges, 1991). Most org changes plan the first and
+forget the second. Name what’s ending, out loud. People lose real
+things: a manager they liked, autonomy, a team identity. Acknowledging
+it costs nothing.</p>
+<p><strong>The outage is quiet.</strong> When a network change fails,
+things stop. When an org change fails, things slow down and good people
+leave six months later, and the connection is hard to see. So define
+success before you start, and measure it.</p>
+<p>When Halvorsen redid Northway’s move into the on-call rotation after
+Day 1 (Chapter <a href="33-ch-33.html#ch-33">33</a>), Dana’s first draft
+was an email: Northway joins the rotation on the 1st. She stopped and
+wrote a method of procedure instead: a one-month pilot with Northway’s
+network issues paging Halvorsen’s on-call and Joe’s team shadowing, the
+old phone tree kept live as a fallback, and a review at the end. The
+pilot surfaced two problems before cutover: depot managers didn’t know
+the new number, and one site’s alerts weren’t reaching the paging system
+at all.</p>
+<h2 data-number="39.3"
+id="at-layer-10-read-the-intent-then-fix-to-it">At Layer 10: read the
+intent, then fix to it</h2>
+<p>At Layer 10, the fix is rarely changing the Rule. It’s usually
+meeting it better, and that starts with knowing what it’s for.</p>
+<h3 data-number="39.3.1"
+id="the-design-guide-not-just-the-command-reference">The design guide,
+not just the command reference</h3>
+<p>Network vendors publish two kinds of documentation. The
+<strong>command reference</strong> tells you exactly what each command
+does. The <strong>design guide</strong> tells you why you’d use it and
+which problem it solves. When the command reference leaves you stuck
+between two valid options, you read the design guide.</p>
+<p>Rules have both, and most people only read the command reference: the
+literal text. The design guide is the intent: purpose clauses, recitals,
+regulator guidance and decisions, and, for contracts and internal
+policies, the people who wrote them (10.7, Chapter <a
+href="30-ch-30.html#ch-30">30</a>). And intent can point either way.
+Sometimes it shows a rule is narrower than its text. Sometimes it’s
+broader.</p>
+<p>In year three, Kestrel Ridge’s contract said “The Vendor shall not
+store Personal Health Information on removable media.” Halvorsen’s
+drivers carry handheld scanners that cache pickups offline in rural
+areas. Read literally, the clause didn’t apply to scanners, and Marcus
+could have written “not applicable.” Instead he asked what the clause
+was for. It sat in a schedule titled “Protection of PHI on portable and
+mobile devices,” and Owen confirmed it was added after another hospital
+lost a USB drive: the concern was any portable device. So Marcus and
+Nadia went back to Owen with a proposal, not a waiver request: an
+encrypted scanner cache, keys managed centrally, and only the minimum
+data needed to sync. Owen agreed in writing that it met the clause’s
+intent.</p>
+<p>Bring intent as a <strong>question, not a loophole</strong>. “The
+clause only says removable media, so it doesn’t apply” uses the text to
+dodge the purpose, and teaches your compliance team to stop trusting
+you. “I think the risk this clause is aimed at applies to the scanners
+too, and here’s how we’d address it” works in both directions, including
+when intent points to a narrower reading.</p>
+<h3 data-number="39.3.2"
+id="compensating-controls-and-exceptions">Compensating controls and
+exceptions</h3>
+<p>When you can’t meet a requirement as written, there are two
+legitimate tools, and they’re often confused. A <strong>compensating
+control</strong> meets the requirement’s intent another way: the risk is
+still managed, just differently. An <strong>exception</strong> (or
+waiver, or risk acceptance) formally acknowledges that the requirement
+isn’t being met, and that someone with the authority has accepted the
+remaining risk, for a defined period. One says “we’re managing this
+differently,” the other “we’re carrying this risk, knowingly, for now.”
+Both are legitimate. Pretending one is the other isn’t. And some
+requirements allow neither: an internal exception doesn’t change what a
+law or contract requires (Chapter <a
+href="23-ch-23.html#ch-23">23</a>).</p>
+<p>Think of them as static routes in your compliance routing table.
+Documented, with a description of what they’re for, who added them, and
+why, they’re healthy. Undocumented, they look exactly like a failure to
+the next auditor, tech, or incident. And exceptions should work like a
+time-based ACL, with an expiry date built in. An exception with no
+expiry isn’t an exception. It’s a permanent policy change made without
+the policy owner’s review.</p>
+<p>PCI DSS has one of the most structured approaches, worth borrowing
+even if you never touch card data. A compensating control has to meet
+the intent and rigor of the original requirement, provide a similar
+level of defense, go beyond what other requirements already demand, and
+be proportionate to the risk, and the standard provides a worksheet for
+documenting the constraint, the objective, the risk, the control, its
+validation, and its maintenance (PCI DSS v4.0.1, Appendices B and C).
+That’s a good record for any framework.</p>
+<p>Halvorsen Europe’s warehouse system couldn’t do MFA, and it was due
+for replacement in 18 months, while Halvorsen’s own policy required MFA
+for all remote access. Joost and Kenji designed controls to the intent
+(stopping a stolen password from getting in remotely): access only
+through the VPN, which does require MFA, restricted to the supervisor
+group, with alerts on failed logins. Kenji tested and approved it as
+policy owner, and Linda signed off on the remaining risk, with a
+12-month expiry tied to the replacement project. Eleven months later,
+the register flagged it. The project had slipped, and the exception was
+renewed once, for three months, with the reason written down.</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>Whether a compensating control is acceptable under a regulation or
+contract is for compliance, the assessor, and sometimes the counterparty
+to decide. Internal approval doesn’t change an external requirement.</p>
+</div>
+<h2 data-number="39.4" id="copy-run-start">copy run start</h2>
+<p>On a router, changes go into the running config immediately, and if
+you don’t save them to the startup config, they’re gone on the next
+reload. Agreements live in the running config too. They’re active right
+after the conversation. But reloads happen constantly: someone goes on
+vacation, a reorg happens, a new person joins, three months pass and
+everyone remembers it differently. Agreements that weren’t written down
+get lost, and then you have the same argument again, plus a new one
+about what you agreed.</p>
+<p>Keep the write-up short, and end it with a request to confirm:
+“Here’s what I took away. Did I miss anything?” That makes it a
+checksum, not a declaration. Put team agreements where the process
+lives, in the runbook or the wiki. If a fix depends on someone
+remembering to do something every time, a checklist or template is more
+reliable than good intentions (Gawande, 2009). And for bigger conflicts,
+a short blameless review helps: what happened, what made it seem
+reasonable at the time, which layers failed, and what would catch it
+earlier (Beyer et al., 2016).</p>
+<h2 data-number="39.5" id="verify-end-to-end">Verify end to end</h2>
+<p>The last step is the one people skip. “My manager confirmed it” and
+“the ticket’s closed” are hop-by-hop checksums. They’re useful, and they
+aren’t verification. Confirm with the original source (“is this what you
+meant?”), and then verify the outcome, not the paperwork: the log is
+actually retained, the change actually goes through in normal time, the
+person actually stops routing around you.</p>
+<p>Changing the source isn’t the same as verifying the output. When this
+book changed its subtitle (Chapter <a
+href="31-ch-31.html#ch-31">31</a>), the commit fixed every file I knew
+about. A search across the whole repository afterward found two more:
+the license file still carried the old subtitle, and the style guide
+described the book’s voice as “a senior engineer.” A check of everything
+outside the files found a third: the repository’s description on GitHub
+still called it “a free book for network engineers.” All three are fixed
+now. The earlier releases and their tags still hold the old text, and
+they stay, because rewriting a published release would break what people
+downloaded. Search the whole system, read the rendered output, and write
+down what you left on purpose.</p>
+<h2 data-number="39.6" id="tomás-and-dana-the-fix">Tomás and Dana: the
+fix</h2>
+<p>Back to the running example. The fault was a four-hour target for
+urgent tickets that never reached Tomás, plus Dana’s workaround, which
+she didn’t know was causing conflicts. It needs a well-run normal
+change, not an escalation.</p>
+<p>They pick their next one-on-one as the window. They agree on one
+change, as a two-week trial: urgent tickets from finance and dispatch go
+to Tomás’s queue lead, with a 30-minute assignment target so the
+four-hour SLA has room, and Dana stops assigning directly except in a
+real emergency, when she copies Tomás. The rollback plan: if any urgent
+ticket misses the target during the trial, they meet the next day. Tomás
+sends a summary ending “Let me know if I missed anything,” and Dana adds
+one thing, a weekly count of response times she can report to Linda. The
+assignment target goes into the helpdesk runbook.</p>
+<p>There’s a Layer 9 fix too. Dana raises the dropped hop with Linda,
+and they agree that any change to a service target gets added to the
+service catalog and announced in writing, not just at a staff meeting.
+That closes the whole class of fault, not just this instance.</p>
+<p>Two weeks later, every urgent ticket has met the target, and Dana
+hasn’t needed to assign one directly. They make it permanent. Tomás says
+later that the most useful part was finding out that “Dana doesn’t
+respect me” didn’t survive the evidence.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A config change does exactly what it says, every time. A change to
+how people work together depends on everyone choosing to keep doing it,
+so verification becomes a habit of checking in until the new behavior is
+just how things work.</p>
+</div>
+<h2 data-number="39.7" id="show-commands-32">Show commands</h2>
+<pre><code>layer8# copy running-config startup-config
+! What did we agree to? Who&#39;s doing what, by when?
+! How will we know it&#39;s working, and what do we do if it isn&#39;t?</code></pre>
+<pre><code>layer10# show exceptions
+! Which requirements aren&#39;t being met as written, and why?
+! Is each one a compensating control or an exception? Who accepted the risk?
+! When does each one expire, and who&#39;s watching the date?</code></pre>
+<h2 data-number="39.8" id="key-takeaways-35">Key takeaways</h2>
+<ul>
+<li>Treat fixes like changes at every layer: plan them, pick the window,
+change one thing at a time, use trial periods, and have a rollback
+plan.</li>
+<li>Org changes can’t be rolled back, and the transition takes longer
+than the change. Pilot first, and name what’s ending.</li>
+<li>At Layer 10, read the intent before you decide something doesn’t
+apply, and bring it as a question, not a loophole.</li>
+<li>A compensating control manages a risk differently; an exception
+carries it knowingly. Document both, and give every exception an expiry
+date.</li>
+<li>Write down what you agreed, and verify end to end, with the original
+source and the actual outcome.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=39.%20Make%20Sure%20It%20Stays%20Dead&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=39.%20Make%20Sure%20It%20Stays%20Dead&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/39-fixes-that-stick.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

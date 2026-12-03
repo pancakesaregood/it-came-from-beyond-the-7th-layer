@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: The Untouchable Vendor</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="45-ch-45.html" accesskey="n" rel="next">Case File: When Two Networks Collide</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="43-ch-43.html" accesskey="p" rel="previous">Case File: Showdown at the Change Board</a>
+</span>
+</div>
+</nav>
+<h1 data-number="44" id="ch-44">Case File: The Untouchable Vendor</h1>
+<div class="subtitle">
+<p>The Vendor Nobody’s Allowed to Criticize</p>
+</div>
+<div class="case-meta">
+<p>Years one and two. Method: follow the path, then write it up.
+Direction: sideways across an org boundary, then up.</p>
+</div>
+<p>Corvid Managed Services shows up in this book a lot, and this case is
+why Halvorsen and Corvid can still talk. It happens in two rounds, a
+year apart, and the first made the second possible.</p>
+<h2 data-number="44.1"
+id="round-one-supports-became-will-configure">Round one: “supports”
+became “will configure”</h2>
+<p>In year one, Corvid is rolling out SD-WAN across Halvorsen’s three
+distribution centers, and the second site has slipped three times. When
+Halvorsen asks about local internet breakout at site 2, Ray Dufresne,
+Corvid’s account tech, replies: “Local breakout configuration is outside
+the scope defined in section 4.2 of the SOW.” Everyone remembers Corvid
+saying breakout was included, and the team channel fills with “Ray’s
+hiding behind the contract again.” Someone forwards the thread to Linda,
+who emails Corvid’s account manager asking why her team is getting the
+runaround. Ray hears about it from his own manager, and his replies get
+even more formal.</p>
+<p>Priya Nair, the day-to-day contact, follows the path. Three teammates
+say breakout was promised at the project kickoff. The kickoff notes,
+written by a Halvorsen coordinator, say “Corvid will configure local
+breakout at each site.” The coordinator wrote that after a pre-sales
+call with a Corvid presales tech, not Ray, whose follow-up email said:
+“Our platform supports local breakout at each site, and we can scope it
+into the engagement if needed.” <strong>“Supports” became “will
+configure” in one hop</strong>, and nobody downstream ever saw the
+original. Ray joined the account after the sale and had never seen
+either document. The slipped dates traced too: Ray had given each one
+verbally, before Corvid’s technical scheduling confirmed it.</p>
+<p>Priya called Ray, apologized for the secondhand escalation, and
+walked him through the path. Breakout became a change order, which Linda
+approved with a note acknowledging the confusion started on Halvorsen’s
+side. Dates went in writing only once Corvid’s technical team confirmed
+them, in a shared action log. Site 2 cut over on the first written
+date.</p>
+<p>That’s the route this case runs on.</p>
+<h2 data-number="44.2" id="round-two-the-contract-that-didnt-grow">Round
+two: the contract that didn’t grow</h2>
+<p>Three years earlier, Victor Lindqvist, the COO, had moved Halvorsen’s
+after-hours network monitoring to Corvid. It was his initiative, it
+saved money, and he’d presented it to the board as a success. In year
+two, after the Northway integration adds six sites, Corvid’s after-hours
+response starts slipping. Twice in two months, a depot WAN link is down
+overnight for more than three hours before anyone from Corvid engages,
+and the depot managers end up calling Dana’s team at 4 a.m.</p>
+<p>Everybody in IT knows Corvid is struggling. Nobody says so where it
+counts. Linda’s monthly report to Victor describes vendor performance as
+“broadly on track, with some challenges at new sites.” The techs
+complain about Ray in team meetings, but not to Ray.</p>
+<h3 data-number="44.2.1" id="the-wrong-first-guess-3">The wrong first
+guess</h3>
+<p>The techs’ read is Layer 8: Ray hides behind the contract, and Linda
+is too political to tell Victor the truth. Ray’s read is that Halvorsen
+keeps asking for things that aren’t in the contract.</p>
+<h3 data-number="44.2.2" id="capture-summary-3">Capture summary</h3>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3 years ago</td>
+<td>9</td>
+<td>Victor</td>
+<td>Board</td>
+<td>Decision</td>
+<td>Corvid contract for 22 named sites; Victor sponsors it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Year two</td>
+<td>9</td>
+<td>Integration</td>
+<td>Corvid</td>
+<td>Notice</td>
+<td>Six Northway sites added to monitoring by email</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Overnight, twice</td>
+<td>10</td>
+<td>Corvid</td>
+<td>Depots</td>
+<td>SLA event</td>
+<td>Alert acknowledged in under a minute; no human for 3+ hours</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Monthly</td>
+<td>9</td>
+<td>Linda</td>
+<td>Victor</td>
+<td>Report</td>
+<td>“Broadly on track, some challenges at new sites”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ongoing</td>
+<td>8</td>
+<td>Techs</td>
+<td>Each other</td>
+<td>Complaint</td>
+<td>About Ray, not to Ray</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Frame 4: Report, Linda -&gt; Victor
+    Src: Linda Park
+    DSCP: [re-marked from: overnight outages at six sites
+           to: &quot;some challenges&quot;]
+    Flags: POL (the contract is Victor&#39;s initiative)
+    Checksum: [incorrect: the report and the data disagree]</code></pre>
+<h3 data-number="44.2.3" id="expert-info-3">Expert info</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>2</td>
+<td>The six sites were added by email, never by contract amendment
+(10.2)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>3</td>
+<td>The SLA measured acknowledgement, which Corvid met, and not
+engagement, which is where the gap was. Green on the one number in the
+contract, red at the depots (9.7)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>4</td>
+<td>Bad news re-marked at every hop on the way up, because criticizing
+Corvid looked like criticizing Victor’s decision. The route to the one
+person who could fix it was effectively null-routed (9.3, 9.6)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>1, 4</td>
+<td>The contract’s sponsor was also the person receiving its performance
+reports, a conflict of interest nobody named (9.3)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>5</td>
+<td>Complaints traveled sideways instead of to the endpoint</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="44.2.4" id="diagnosis-and-fix-3">Diagnosis and fix</h3>
+<p>The swap test suggested structure: most account techs in Ray’s seat
+would lean on the SOW, and any director in Linda’s seat would hesitate
+to tell a COO his signature project was failing. When Priya finally read
+the contract properly, it covered the original 22 sites by name, and the
+six new ones had never been added. Asked privately, Ray told her what he
+couldn’t say on a call: Corvid’s night team was sized for 22 sites. He
+needed a contract change to get more people.</p>
+<p>On this point, Ray’s interest and Halvorsen’s lined up. A bigger
+contract was also Corvid’s interest, so Priya checked his numbers
+against Halvorsen’s own monitoring before she put her name next to his.
+Then she treated him as an ally, which is the first step of influence
+without authority (Chapter <a href="40-ch-40.html#ch-40">40</a>), and
+they reviewed every after-hours incident at the six sites over two
+months: alert, acknowledgement, first human engagement, resolution.
+Acknowledgement averaged under a minute. First human engagement averaged
+over two hours.</p>
+<p>They wrote it up together, which mattered. A complaint from IT about
+the vendor would have read as a complaint about Victor’s decision. A
+joint finding that the contract no longer fit the estate was something
+else. And they built what William Ury calls a <strong>golden
+bridge</strong>, a way to change position without losing face (Ury,
+1991):</p>
+<blockquote>
+<p>The Corvid model has worked well for three years. The Northway
+integration has grown the estate by about a quarter, and the contract
+hasn’t grown with it. The current SLA measures acknowledgement, which
+Corvid meets, but not engagement, which is where the gap is.</p>
+</blockquote>
+<p>That framing was also true. The original decision had been sound. The
+org had changed underneath it.</p>
+<p>Linda took it to Victor with three options: do nothing, with 4 a.m.
+calls continuing; amend the contract to add the six sites and an
+engagement SLA of 30 minutes, at a higher monthly fee; or bring Northway
+site monitoring in-house, at two hires and a platform. Pricing option 3
+showed how locked in Halvorsen was: Corvid held the only copy of the
+depot runbooks. She also told Victor she’d been describing vendor
+performance more gently than the data supported, and that her report
+would carry the vendor’s numbers in a table from now on. That was the
+hardest sentence of the meeting.</p>
+<p>Victor’s first answer was “let’s give it another quarter.” Linda put
+a date on it and kept the table going. Five weeks later a depot link
+went down overnight for four hours again, and the next morning Victor
+picked option 2, with a clause giving Halvorsen its own copy of the
+runbooks. He asked why it had taken a year to reach him, and Linda told
+him, honestly, that people had been reluctant to criticize something
+he’d championed. He was quiet for a moment, then asked for a quarterly
+vendor review of all major contracts, with the same kind of table.</p>
+<h2 data-number="44.3" id="verification-3">Verification</h2>
+<p>The amendment was signed within a month, and Corvid added staff to
+the night team. First human engagement at the Northway sites dropped
+under 30 minutes in the first quarter, and Dana’s team stopped getting 4
+a.m. calls. Ray said the joint write-up was what got the headcount
+approved inside Corvid. In the first quarterly vendor review, Linda’s
+table showed one other vendor below target, and it got fixed without
+anyone treating it as a verdict on anyone’s judgment.</p>
+<h2 data-number="44.4" id="stack-trace-3">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round one</td>
+<td>8.3, 8.4</td>
+<td>Via, Checksum</td>
+<td>“Supports” became “will configure”; verbal dates never
+confirmed</td>
+<td>Traced to source; dates in writing; shared log</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10.2</td>
+<td>Obligation</td>
+<td>Lock-in never priced: Corvid held the only runbooks</td>
+<td>Runbook copy written into the amendment</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10.2</td>
+<td>Obligation</td>
+<td>Six sites added by email, never by contract</td>
+<td>Formal amendment</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9.7</td>
+<td>Objective</td>
+<td>SLA measured acknowledgement, not engagement</td>
+<td>Engagement SLA</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9.3</td>
+<td>Mandate</td>
+<td>Sponsor’s project couldn’t be criticized, and the sponsor also
+received its reports</td>
+<td>Joint finding with a golden bridge; escalated twice</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9.6</td>
+<td>DSCP</td>
+<td>Bad news softened at every hop</td>
+<td>Vendor numbers in the report; quarterly reviews</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.3</td>
+<td>Bid</td>
+<td>Complaints about Ray, not to him</td>
+<td>Priya went to the endpoint</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=44.%20Case%20File%3A%20The%20Untouchable%20Vendor&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=44.%20Case%20File%3A%20The%20Untouchable%20Vendor&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/44-case-vendor.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

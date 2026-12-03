@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.2 Data Link: Attack of the Broadcast Storm</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="10-ch-10.html" accesskey="n" rel="next">8.3 Network: Revenge of the Routing Table</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="8-ch-08.html" accesskey="p" rel="previous">8.1 Physical: Night of the Living On-Call</a>
+</span>
+</div>
+</nav>
+<h1 data-number="9" id="ch-09">8.2 Data Link: Attack of the Broadcast
+Storm</h1>
+<div class="subtitle">
+<p>Error Detection and Broadcast Storms</p>
+</div>
+<p>You’re 40 minutes into an incident. You’ve already ruled out the
+network twice, with evidence, and posted the evidence in the channel.
+Then someone who just joined the bridge unmutes and asks, “Has anyone
+checked whether it’s the network?”</p>
+<p>You feel it before you think it. Heat in your face. Jaw tight. Your
+hands are already on the keyboard. In the next 90 seconds you type
+something sharp, maybe something true, definitely something you’ll be
+explaining to your manager tomorrow.</p>
+<p>Here’s what’s worth noticing about those 90 seconds: none of the
+layers that usually make you good at your job were involved. You didn’t
+weigh the person’s intent. You didn’t think about the relationship. You
+didn’t consider what they actually needed. A signal came in, something
+in your body fired, and the output went straight to the wire without
+passing through anything that could have checked it.</p>
+<p>That’s a Data Link failure. Something went out corrupted, and nobody
+ran the check before forwarding it.</p>
+<h2 data-number="9.1" id="what-lives-at-this-layer-1">What lives at this
+layer</h2>
+<p>8.2 is the link between the body (8.1) and everything above it. It’s
+where raw physical state turns into emotional signal, and where that
+signal either gets checked or gets passed straight up and out.</p>
+<p>Three things live here:</p>
+<ul>
+<li><strong>The threat response.</strong> Fight, flight, and freeze.
+Your body’s fast, automatic reaction to something it reads as a threat.
+At work the threat is almost never physical, but your nervous system
+doesn’t care much about the difference between a tiger and a VP asking
+why the change failed.</li>
+<li><strong>Flooding.</strong> The point where arousal gets high enough
+that you can’t process new information well. You can still talk. You
+just can’t really listen, and you can’t think flexibly.</li>
+<li><strong>Regulation.</strong> What you do with the signal once it
+arrives. Notice it, check it, change how you’re reading the situation,
+or let it through unfiltered.</li>
+</ul>
+<p><strong>Emotions aren’t the error.</strong> Anger, fear, and
+embarrassment are data, and they often carry real information (“this
+matters to me,” “I’m about to get blamed”). Data Link doesn’t stop
+traffic from arriving. It checks it before it gets forwarded.</p>
+<h2 data-number="9.2" id="the-networking-analogy-1">The networking
+analogy</h2>
+<p>Layer 2 has a simple, unglamorous job: take bits from the wire,
+assemble them into frames, check that each frame arrived intact, and
+only pass good frames up the stack. A bad frame gets dropped right
+there, before it can confuse anything above.</p>
+<p>That gives us two analogies, and each one predicts a fix.</p>
+<h3 data-number="9.2.1"
+id="cut-through-vs-store-and-forward">Cut-through vs
+store-and-forward</h3>
+<p>Every Ethernet frame ends with a frame check sequence, a 32-bit CRC
+the receiver recalculates (IEEE, 2022). The question is when the check
+happens. Switches can forward frames two ways:</p>
+<ul>
+<li><strong>Store-and-forward</strong> switches receive the entire
+frame, check the FCS, and only then forward it. Slightly slower, but
+corrupted frames get dropped.</li>
+<li><strong>Cut-through</strong> switches start forwarding as soon as
+they’ve read the destination address, before the rest of the frame
+(including the FCS) has even arrived. Faster, but they forward corrupted
+frames, because by the time they could check, the frame’s already
+gone.</li>
+</ul>
+<p>Under stress, people switch to cut-through mode. You read the first
+line of the email and start composing the reply. You hear the first half
+of the question and start answering. By the time the end of the message
+arrives, the one that would have told you it wasn’t an attack, your
+response is already on the wire.</p>
+<p>Emotional regulation starts with the same check. “I’m angry right
+now” is an FCS check: it doesn’t fix anything, but it’s the moment
+something gets flagged instead of forwarded.</p>
+<p><strong>What this predicts:</strong> the fix isn’t “be less angry.”
+It’s “switch to store-and-forward.” Read the whole email. Let the person
+finish. Then check. The latency is worth it.</p>
+<h3 data-number="9.2.2" id="flooding-is-a-broadcast-storm">Flooding is a
+broadcast storm</h3>
+<p>Ethernet has no TTL. If you build a Layer 2 loop and nothing blocks
+it, broadcast frames circle forever, multiplying at every switch. Within
+seconds the links saturate, CPUs peg, and MAC tables flap. Everything on
+that segment fails, including <strong>management traffic</strong>. You
+often can’t even SSH in to fix it.</p>
+<p>Flooding works the same way. Once arousal crosses a threshold, the
+same channel you’d use to reason your way out (attention, working
+memory, flexible thinking) is saturated. You can’t troubleshoot from
+inside the storm.</p>
+<p>And notice what makes a storm: <strong>a loop</strong>. It takes at
+least two links. In conflict, the loop is usually two people. My sharp
+reply raises your arousal, your sharper reply raises mine, and the
+traffic multiplies with every pass.</p>
+<p><strong>What this predicts:</strong> you don’t fix a broadcast storm
+by sending better packets into it. You break the loop. Pull a cable,
+shut a port, let the storm die and the tables settle, and then bring the
+link back up carefully. In a conversation, that means stopping. Not
+winning the next exchange. Stopping.</p>
+<h3 data-number="9.2.3" id="storm-control-and-err-disabled-ports">Storm
+control and err-disabled ports</h3>
+<p><strong>Storm control</strong> sets a threshold for broadcast
+traffic, and an action when it’s exceeded, and you configure it
+<strong>in advance</strong>. Nobody sets thresholds during a storm.</p>
+<p>When a port violates a protection like port security or BPDU guard, a
+Cisco switch can put it into <strong>err-disabled</strong> state: the
+port shuts itself down to protect the network. That’s freeze. The system
+goes quiet, not because it’s fine, but because it’s protecting
+itself.</p>
+<p>And on Cisco switches, recovery isn’t automatic: err-disable recovery
+has to be enabled for each cause, and when it is, there’s a timer, 300
+seconds by default (Cisco Systems, n.d.-b).</p>
+<p><strong>What this predicts:</strong> plan your thresholds and your
+recovery path before you need them. Know what pushes you over, and how
+you’ll take a break and come back. A break without a recovery timer
+looks like a port that went down and never came back, which the other
+person will reasonably read as avoidance.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A switch logs why the port went down, and once the cause is fixed and
+you bounce it, the port holds no grudge. People remember. A storm in a
+conversation leaves residue: hurt, embarrassment, a mental note about
+who said what. That residue gets stored at 8.3, which is why a
+five-minute flood can cost a month of goodwill.</p>
+</div>
+<h2 data-number="9.3" id="the-theory-behind-it-1">The theory behind
+it</h2>
+<h3 data-number="9.3.1" id="fight-flight-and-freeze">Fight, flight, and
+freeze</h3>
+<p>Walter Cannon described the “fight or flight” response more than a
+century ago (Cannon, 1915): a fast, automatic mobilization of the body
+to deal with threat. Heart rate up, breathing faster, blood moving
+toward the big muscles. Later research added <strong>freeze</strong>, a
+state of stillness and heightened vigilance that shows up across
+species, including humans (Roelofs, 2017).</p>
+<p>At work, fight looks like arguing, sarcasm, and CCing someone’s
+manager. Flight looks like leaving the call or suddenly having another
+meeting. Freeze looks like going blank, over-apologizing, or the camera
+going off.</p>
+<p>The useful finding for us is what stress does to thinking. Under
+acute stress, the prefrontal cortex, the part that handles working
+memory and flexible reasoning, gets weaker, while older, more habitual
+responses get stronger (Arnsten, 2009). In plain terms: <strong>under
+stress, you fall back on habit.</strong> Your most practiced responses
+are what runs. That’s partly why the person who’s usually thoughtful
+turns sharp in an outage, and why the quiet person goes silent. It isn’t
+much of a choice. Their running config just fell back to startup
+config.</p>
+<h3 data-number="9.3.2" id="flooding">Flooding</h3>
+<p>John Gottman spent decades studying couples in conflict, including
+measuring their physiology during arguments. He used the term
+<strong>flooding</strong> for the state where someone becomes so
+physiologically overwhelmed that they can no longer take in what their
+partner is saying, and he found it was strongly linked to how badly
+conflicts went (Gottman, 1994; Gottman &amp; Silver, 1999). His
+practical advice was to take a real break when flooded, long enough for
+the body to calm down: at least 20 minutes, and spent on something
+genuinely calming rather than rehearsing the argument (The Gottman
+Institute, n.d.).</p>
+<blockquote>
+<p><strong>Evidence check (E2, E4, E5):</strong> Gottman’s work comes
+from couples, not coworkers. The underlying physiology (arousal impairs
+processing) is consistent with broader stress research, so it’s
+reasonable to apply it at work, but the specific numbers come from a
+different context. Treat the 20-minute figure as a starting point, not a
+spec. “Amygdala hijack” (Goleman, 1995) is a handy popular label for the
+same idea, but it’s a metaphor, not a description of how the brain
+works.</p>
+</blockquote>
+<h3 data-number="9.3.3"
+id="grosss-process-model-five-places-to-intervene">Gross’s process
+model: five places to intervene</h3>
+<p>The most useful framework for this layer comes from James Gross,
+whose <strong>process model of emotion regulation</strong> is one of the
+best-supported ideas in the field (Gross, 1998). It says you can
+regulate at five points, in order, as an emotion develops:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it means</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Situation selection</td>
+<td>Choosing which situations you walk into</td>
+<td>Path selection: don’t route through the congested link</td>
+</tr>
+<tr>
+<td>2. Situation modification</td>
+<td>Changing the situation once you’re in it</td>
+<td>Changing the link: move from email to a call, add a third party</td>
+</tr>
+<tr>
+<td>3. Attentional deployment</td>
+<td>Choosing what you focus on</td>
+<td>Capture filters: what you’re actually looking at</td>
+</tr>
+<tr>
+<td>4. Cognitive change</td>
+<td>Changing how you interpret it (reappraisal)</td>
+<td>Re-decoding with the right character set</td>
+</tr>
+<tr>
+<td>5. Response modulation</td>
+<td>Managing the reaction once it’s already fired</td>
+<td>Rate-limiting the output</td>
+</tr>
+</tbody>
+</table>
+<p>The key insight is that <strong>earlier is cheaper</strong>. It’s the
+same principle as dropping bad traffic at the edge with an ingress ACL
+instead of letting it into the core. By the time you’re at stage 5, the
+emotion is fully running and you’re spending effort to contain it. At
+stages 1 and 2, you sometimes avoid generating it at all. That doesn’t
+mean avoiding hard conversations. It means not scheduling one at 4:55 on
+a Friday after a failed change.</p>
+<h3 data-number="9.3.4" id="suppression-is-clear-counters">Suppression
+is <code>clear counters</code></h3>
+<p>Gross’s research also compared two common strategies.
+<strong>Reappraisal</strong> means changing how you interpret the
+situation (“he’s not attacking me, he’s worried about the SLA”).
+<strong>Suppression</strong> means keeping a straight face while the
+feeling runs underneath.</p>
+<p>Suppression looks fine from outside, but people who habitually
+suppress tend to have worse well-being and relationships than people who
+reappraise (Gross &amp; John, 2003), at least in Western samples. It
+uses up mental resources, so suppressors remember less of what was said
+(Richards &amp; Gross, 2000), and the other person feels it: their blood
+pressure goes up and they feel less connected (Butler et al., 2003).</p>
+<p>The network version is <code>clear counters</code>. The errors are
+still happening. The cable’s still bad. You’ve just stopped looking at
+the number, and you’re spending CPU pretending everything’s fine.
+Meanwhile you’re missing what’s being said, because the cycles you’d use
+to listen are busy holding the lid down.</p>
+<h3 data-number="9.3.5" id="name-it-logging-with-a-real-error-code">Name
+it: logging with a real error code</h3>
+<p>One simple, well-studied tool: put a name on the feeling. In brain
+imaging studies, labeling an emotion (“angry,” “afraid”) reduced
+amygdala activity compared with just looking at it (Lieberman et al.,
+2007). It’s logging with a specific error code: “I’m embarrassed because
+I promised a fix and it failed” points at a cause you can work on, and
+“I’m mad” doesn’t.</p>
+<blockquote>
+<p><strong>Evidence check (E1, E2):</strong> The process model and the
+reappraisal findings are strong and widely replicated. Affect labeling
+is well supported in the lab. Breathing techniques (below) have
+promising but younger evidence.</p>
+</blockquote>
+<h2 data-number="9.4" id="in-the-packet-1">In the packet</h2>
+<p>At 8.2, a Message picks up its <strong>Affect</strong>: the emotional
+state around it, and whether that state was checked before the Message
+went out. It’s the last error check before the wire. In header terms,
+Affect mostly writes the <strong>DSCP</strong> field. A flooded sender
+marks everything urgent, and a flooded receiver reads everything as
+urgent, whatever the original marking said.</p>
+<p>The most common cross-layer failure that starts here is a storm that
+doesn’t stay in one layer. One person’s flooded reply-all becomes a
+team’s panic, the team’s panic becomes an all-staff email, and the
+all-staff email becomes an emergency policy that outlives the incident
+by years. It started at 8.2, and it ended as a Directive. Chapter <a
+href="34-ch-34.html#ch-34">34</a> follows storms across layers.</p>
+<h2 data-number="9.5" id="failure-symptoms-1">Failure symptoms</h2>
+<p>8.2 failures are usually easy to spot in other people and
+surprisingly hard to spot in yourself. A few common ones:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely state</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replying within seconds to a message that deserved thought</td>
+<td>Cut-through forwarding</td>
+<td>Forwarding before the FCS arrives</td>
+</tr>
+<tr>
+<td>“Always,” “never,” all caps, sarcasm</td>
+<td>Fight</td>
+<td>Errors hitting the wire</td>
+</tr>
+<tr>
+<td>Repeating the same point louder</td>
+<td>Fight, flooding</td>
+<td>Retransmitting into congestion</td>
+</tr>
+<tr>
+<td>Going quiet mid-call, camera off, “fine”</td>
+<td>Freeze or flight</td>
+<td>Err-disabled port</td>
+</tr>
+<tr>
+<td>Can’t remember what the other person just said</td>
+<td>Flooding or suppression</td>
+<td>Input queue drops</td>
+</tr>
+<tr>
+<td>Heat in the face, tight jaw, pounding heart, tunnel vision</td>
+<td>Arousal climbing</td>
+<td>Utilization climbing toward the storm threshold</td>
+</tr>
+</tbody>
+</table>
+<p>Before you go after an 8.2 problem, <strong>check 8.1 first.</strong>
+Climbing CRC errors are usually a Layer 1 problem, and someone who’s
+been up for 20 hours has a sleep problem wearing a Data Link
+costume.</p>
+<h2 data-number="9.6" id="show-commands-5">Show commands</h2>
+<p>These work on yourself first. You can ask gentler versions of them
+about another person, but remember: you’re observing, not
+diagnosing.</p>
+<pre><code>layer8# show interface status
+! Am I up, down, or err-disabled right now?
+! Could I take in new information if someone handed it to me?
+! Am I reading to understand, or reading to reply?</code></pre>
+<pre><code>layer8# show logging
+! What exactly triggered this? The actual words, not my summary.
+! When did my reaction start, and what happened right before?
+! If I had to name the feeling with one specific word, what is it?</code></pre>
+<pre><code>layer8# show storm-control
+! What usually pushes me over? (Being interrupted? Being blamed? Being ignored?)
+! How close am I to that threshold right now?
+! What&#39;s my plan when I hit it, and how will I come back?</code></pre>
+<h2 data-number="9.7" id="fixes-2">Fixes</h2>
+<h3 data-number="9.7.1" id="before-configure-storm-control">Before:
+configure storm control</h3>
+<ul>
+<li><strong>Know your triggers.</strong> Being talked over, having your
+expertise questioned, being blamed in front of others. Write yours down.
+You can’t set a threshold you don’t know.</li>
+<li><strong>Choose the situation.</strong> Not when either of you is
+exhausted, rushed, or mid-incident. It’s Gross’s stage 1, and the
+cheapest fix in the book.</li>
+<li><strong>Choose the medium.</strong> Some conversations will flood
+over text and stay fine over a call. If a thread’s getting hotter with
+every reply, change the link (8.1, Chapter <a
+href="8-ch-08.html#ch-08">8</a>).</li>
+</ul>
+<h3 data-number="9.7.2" id="during-switch-to-store-and-forward">During:
+switch to store-and-forward</h3>
+<p>When you feel it starting:</p>
+<ol type="1">
+<li><strong>Receive the whole message.</strong> Finish reading. Let the
+person finish the sentence. Don’t start composing until it’s all
+in.</li>
+<li><strong>Name it.</strong> Silently, specifically. “I’m feeling
+accused.” That alone takes some pressure off.</li>
+<li><strong>Buffer the output.</strong> Write the reply if you want to.
+Don’t send it. Your drafts folder is a buffer.</li>
+<li><strong>Breathe, deliberately.</strong> Five minutes a day of slow
+breathing with long exhales improved mood and slowed resting breathing
+over a month in one recent trial (Balban et al., 2023). Mid-call it’s
+untested, but it’s free, and nobody on the bridge can tell.</li>
+</ol>
+<h3 data-number="9.7.3"
+id="when-youre-flooded-break-the-loop-with-a-recovery-timer">When you’re
+flooded: break the loop, with a recovery timer</h3>
+<p>If you’re past the threshold, stop. But stop well:</p>
+<ul>
+<li><strong>Say you’re pausing.</strong> “I want to get this right and
+I’m not thinking clearly right now.”</li>
+<li><strong>Set the recovery timer out loud.</strong> “Can I call you
+back at 3:15?” This is the part people skip, and it’s the part that
+matters. A break with a time attached is errdisable recovery. A break
+without one is a dead port.</li>
+<li><strong>Use the break for recovery, not rehearsal.</strong>
+Rehearsing your best comeback keeps the storm running on a different
+link.</li>
+<li><strong>Come back when you said you would.</strong> Silence after a
+promised return reads as flight.</li>
+</ul>
+<h3 data-number="9.7.4" id="when-the-other-person-is-flooded">When the
+other person is flooded</h3>
+<ul>
+<li><strong>Don’t argue the facts.</strong> Your facts are fine. They’re
+going into a storm.</li>
+<li><strong>Lower the load.</strong> Slower, shorter, fewer points.
+Their receive window has shrunk (8.4, Chapter <a
+href="11-ch-11.html#ch-11">11</a>).</li>
+<li><strong>Never say “calm down.”</strong> It’s sending more broadcasts
+into a storm to ask it to stop.</li>
+<li><strong>Offer the break, with a recovery path.</strong> “This
+matters, and I want to get it right. Want to pick this up at two?”</li>
+</ul>
+<h3 data-number="9.7.5" id="after-reappraise-and-resume">After:
+reappraise and resume</h3>
+<p>Once the storm’s over, go back up the stack. Re-decode what happened
+with the whole message in hand (Gross’s stage 4). Was it really an
+attack, or was it someone scared about a deadline? Then resume the
+session properly, which is 8.5’s job.</p>
+<h3 data-number="9.7.6" id="if-it-doesnt-work-1">If it doesn’t work</h3>
+<p>Sometimes the other person ignores the timer: you ask to call back at
+3:15, and the messages keep coming, maybe in a public channel. A switch
+would drop the excess frames. You feel every one. So have a fail-closed
+plan ready.</p>
+<ul>
+<li><strong>Say the timer once more, then hold it.</strong> “I want to
+give this the attention it deserves, and I can’t do that over chat. I’m
+stepping away until 3:15, and I’ll call you then.” Then mute the thread.
+Every reply before 3:15 resets the timer, like a port that flaps before
+it can recover.</li>
+<li><strong>Get off the broadcast segment.</strong> In a group channel:
+“Let’s take this to a call. I’ll post the outcome here.” Then do
+both.</li>
+<li><strong>Fire the timer you set.</strong> Call at 3:15, even if it’s
+gone quiet. A timer that never fires teaches people to ignore the next
+one.</li>
+<li><strong>If they’re still flooded at 3:15,</strong> reset once,
+shorter, and show you heard them: “Sounds like the outage hit your team
+hardest. Tomorrow at nine?”</li>
+</ul>
+<p>If it turns into threats or harassment, stop managing the storm and
+use the escalation note at the end of this chapter.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>If everyone around you seems to be overreacting, check your own
+output. Sometimes you’re the loop.</p>
+</div>
+<h2 data-number="9.8" id="scenario-1">Scenario</h2>
+<p>It’s the last Thursday of the month at Halvorsen Freight, and Beverly
+Shaw’s invoice approval add-in has failed again. It’s the third reopen
+this month. Month-end close is tomorrow, and if invoices aren’t
+approved, vendors don’t get paid.</p>
+<p>Beverly calls the helpdesk directly. Sam Ortiz, four months into his
+first IT job, picks up.</p>
+<p>“This is the third time,” Beverly says. “Does anyone over there
+actually know what they’re doing?”</p>
+<p>Sam freezes. He apologizes twice and can’t find the ticket number,
+though it’s on his screen. Beverly asks when it’ll be fixed, and Sam
+hears himself say, “Today, definitely.” He has no idea whether that’s
+true. The call ends.</p>
+<p>Then the delayed storm hits. In the team chat, Sam types fast:
+<em>She’s impossible. I didn’t even touch this ticket before. Why am I
+getting yelled at for someone else’s fix?</em> He starts an email to
+Beverly that begins “With respect,” which is never with respect.</p>
+<p><strong>The wrong first guess:</strong> Sam’s read is that this is
+about Beverly: she’s rude, and he should defend himself. If Tomás
+Herrera, the helpdesk lead, accepts that, he’ll either back Sam against
+Beverly or tell Sam to toughen up. Both are fixes at the wrong
+layer.</p>
+<p><strong>What Tomás actually does:</strong> He sees the chat, walks
+over, and doesn’t touch the facts at all.</p>
+<ol type="1">
+<li><strong><code>show interface status</code>.</strong> “Hey. Walk with
+me to get a coffee?” He’s checking whether Sam’s link is up.</li>
+<li><strong>Break the loop.</strong> On the way, Tomás says, “Don’t send
+that email yet. Leave it in drafts. We’ll look at it in 20 minutes.” The
+draft stays in the buffer.</li>
+<li><strong><code>show logging</code>.</strong> Back at the desk, Tomás
+asks what Beverly actually said, word for word. Hearing it out loud, Sam
+realizes she never insulted him personally. Asked to name what he’s
+feeling, he says: “Embarrassed. And scared I’ll get blamed when it
+breaks again.”</li>
+<li><strong>Reappraise.</strong> Beverly has a deadline she doesn’t
+control and a tool that’s failed three times. She may have been close to
+flooded herself, which doesn’t excuse her tone but rules out an argument
+as the fix.</li>
+<li><strong>Find the expensive sentence.</strong> Tomás points to the
+one thing on the call that actually needs fixing: “Today, definitely.”
+That was Sam’s freeze talking, a promise made to make the pressure stop.
+If it doesn’t happen, the next call will be worse.</li>
+</ol>
+<p>Sam calls Beverly back, and doesn’t relitigate the call: “I want to
+correct something I said. I don’t know yet if this will be fixed today.
+Here’s what I do know: the ticket’s been escalated to the apps team, and
+I’ll update you by 3 p.m. either way.”</p>
+<p><strong>Verification:</strong> At 3 p.m., Sam calls with a real
+update. Beverly’s reply is short but civil, and she doesn’t CC anyone.
+The link’s up and passing traffic.</p>
+<p>The root cause of the ticket, and why it keeps coming back, isn’t an
+8.2 problem at all. We’ll find it at 8.7 (Chapter <a
+href="14-ch-14.html#ch-14">14</a>), and the full story is the case in
+Chapter <a href="41-ch-41.html#ch-41">41</a>.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Normal anger and anxiety at work are what this chapter is for. Some
+things aren’t. If someone’s anger turns into threats, intimidation, or
+anything that makes people feel unsafe, involve your manager, HR, or
+security right away, and emergency services if there’s immediate danger.
+If you or a coworker are having panic attacks, can’t function after
+conflicts, or seem overwhelmed for weeks rather than minutes, that’s a
+job for your Employee Assistance Program or a licensed professional. You
+don’t need to figure out what’s going on. You just need to escalate to
+someone who can.</p>
+</div>
+<h2 data-number="9.9" id="key-takeaways-5">Key takeaways</h2>
+<ul>
+<li>8.2 is where body state turns into emotional signal. Emotions aren’t
+errors. Forwarding them unchecked is.</li>
+<li>Under stress, people switch to cut-through forwarding. The fix is
+store-and-forward: take in the whole message before you respond.</li>
+<li>Flooding is a broadcast storm. You can’t troubleshoot from inside
+it. Break the loop first, and always set a recovery timer.</li>
+<li>Regulate early. Choosing the situation and the medium beats managing
+a reaction that’s already running.</li>
+<li>Suppression is <code>clear counters</code>. It hides the errors,
+costs you CPU, and the other person can tell. Reappraisal and naming the
+feeling work better.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=9.%208.2%20Data%20Link%3A%20Attack%20of%20the%20Broadcast%20Storm&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=9.%208.2%20Data%20Link%3A%20Attack%20of%20the%20Broadcast%20Storm&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/09-layer-8-2-data-link.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

@@ -1,0 +1,175 @@
+/* Read-online edition: the ebook stylesheet plus page chrome for pandoc's chunked HTML. */
+@import url("epub.css");
+
+body {
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  background: #fbfaf7;
+  color: #1d242a;
+  font-size: 1.07rem;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #121a20; color: #d9e4ea; }
+  a { border-bottom-color: rgba(200, 200, 200, 0.5); }
+  img { background: #fff; padding: 6px; }
+}
+
+/* pandoc's chunked navigation bars */
+nav.navigation, .nav, nav[role="doc-pagelist"] {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  margin-bottom: 1.5em;
+}
+footer nav, body > nav:last-of-type { border-bottom: none; border-top: 1px solid rgba(128, 128, 128, 0.35); margin-top: 3em; }
+
+/* back to the download page */
+p.back-link {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+  opacity: 0.75;
+}
+p.back-link a { border-bottom: none; }
+
+/* the table of contents page */
+#TOC ul, nav#TOC ul { list-style: none; padding-left: 0.8em; }
+#TOC li { margin: 0.35em 0; }
+
+h1 { page-break-before: auto; break-before: auto; }
+
+/* "Suggest a correction" footer on every page */
+aside.suggest {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.88rem;
+  margin: 3em 0 1em;
+  padding: 0.9em 1.1em;
+  border-left: 4px solid #8fbf6f;
+  background: rgba(143, 191, 111, 0.10);
+  border-radius: 0 4px 4px 0;
+}
+aside.suggest p { margin: 0 0 0.3em; }
+aside.suggest .suggest-small { font-size: 0.8rem; opacity: 0.7; margin: 0; }
+
+/* Read-along player (read-along.js): a sticky bar under the chapter title, and a
+   highlight on whatever the narration is reading. Colors pass 4.5:1 for the text. */
+.readalong {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0.6em 0 1.4em; padding: 8px 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.85rem;
+  background: #fbfaf7; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px;
+}
+.readalong button, .readalong select {
+  font: inherit; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.6); background: transparent; color: inherit; cursor: pointer;
+}
+.readalong .ra-play { font-weight: 600; min-width: 6.5em; }
+.readalong .ra-seek { flex: 1 1 140px; min-width: 100px; }
+.readalong .ra-time { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.readalong .ra-follow { white-space: nowrap; }
+.readalong .ra-close { margin-left: auto; font-size: 1.1rem; line-height: 1; padding: 2px 9px; }
+.readalong[hidden], .ra-open[hidden] { display: none; }
+.ra-open {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.82rem;
+  margin: 0.2em 0 1.2em; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.5); background: transparent; color: inherit; opacity: 0.85;
+}
+.ra-open:hover, .ra-open:focus-visible { opacity: 1; }
+.ra-open span { opacity: 0.75; }
+/* The paragraph being read: a clear fill plus an amber bar in the left margin, so the
+   position is obvious at a glance in either theme. */
+.ra-on {
+  background: #fff1b8; border-radius: 3px; transition: background 0.25s;
+  box-shadow: -8px 0 0 #fff1b8, 8px 0 0 #fff1b8, -13px 0 0 #c98a00;
+}
+tr.ra-on td, tr.ra-on th { background: #fff1b8; }
+tr.ra-on { box-shadow: none; }
+.ra-live .ra-seekable { cursor: pointer; }
+.ra-live .ra-seekable:not(.ra-on):hover {
+  background: rgba(128, 128, 128, 0.13); border-radius: 3px;
+  box-shadow: -8px 0 0 rgba(128, 128, 128, 0.13), 8px 0 0 rgba(128, 128, 128, 0.13);
+}
+@media (prefers-color-scheme: dark) {
+  .readalong { background: #121a20; }
+  .ra-on { background: #4d4110; box-shadow: -8px 0 0 #4d4110, 8px 0 0 #4d4110, -13px 0 0 #f0b429; }
+  tr.ra-on td, tr.ra-on th { background: #4d4110; }
+  tr.ra-on { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ra-on { transition: none; } }
+
+/* Reading settings (read-settings.js). Fonts are bundled under read/fonts with their
+   SIL Open Font License files. Nothing changes until a reader picks a setting. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+html[data-rs-font="atkinson"] body, html[data-rs-font="atkinson"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif; }
+html[data-rs-font="opendyslexic"] body, html[data-rs-font="opendyslexic"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "OpenDyslexic", "Segoe UI", Arial, sans-serif; }
+html[data-rs-font="sans"] body, html[data-rs-font="sans"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "Segoe UI", system-ui, -apple-system, Arial, Verdana, sans-serif; }
+html[data-rs-size="115"] body { font-size: 1.23rem; }
+html[data-rs-size="130"] body { font-size: 1.39rem; }
+html[data-rs-size="115"] body, html[data-rs-size="130"] body { max-width: 48em; }
+html[data-rs-spacing="wide"] body :is(p, li, td, th, blockquote) {
+  letter-spacing: 0.025em; word-spacing: 0.1em; line-height: 1.75;
+  -webkit-hyphens: none; hyphens: none;
+}
+html[data-rs-spacing="wide"] body p { margin-bottom: 1.1em; }
+/* OpenDyslexic is already wide; extra tracking on top makes words fall apart. */
+html[data-rs-font="opendyslexic"][data-rs-spacing="wide"] body :is(p, li, td, th, blockquote) { letter-spacing: 0.005em; word-spacing: 0.06em; }
+html[data-rs-font="opendyslexic"] body { font-size: 0.97rem; }
+html[data-rs-font="opendyslexic"][data-rs-size="115"] body { font-size: 1.12rem; }
+html[data-rs-font="opendyslexic"][data-rs-size="130"] body { font-size: 1.27rem; }
+html[data-rs-emphasis="bold"] body em, html[data-rs-emphasis="bold"] body i { font-style: normal; font-weight: 700; }
+html[data-rs-emphasis="bold"] body em em { font-weight: 700; }
+html[data-rs-emphasis="bold"] body :is(.subtitle, .case-meta, blockquote) { font-style: normal; }
+
+p.back-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.rs-open {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.82rem;
+  padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.5); background: transparent; color: inherit;
+}
+.rs-open span { font-weight: 700; margin-right: 2px; }
+.rs-panel {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.9rem;
+  margin: 0 0 1.5em; padding: 12px 16px; border: 1px solid rgba(128, 128, 128, 0.45); border-radius: 10px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 10px 20px;
+  letter-spacing: normal; word-spacing: normal;
+}
+.rs-panel[hidden] { display: none; }
+.rs-panel fieldset { border: none; margin: 0; padding: 0; }
+.rs-panel legend { font-weight: 700; margin-bottom: 4px; padding: 0; }
+.rs-panel label { display: block; padding: 3px 0; cursor: pointer; }
+.rs-panel .rs-note { grid-column: 1 / -1; margin: 0; font-size: 0.82rem; opacity: 0.85; }
+.rs-panel .rs-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+.rs-panel .rs-actions button {
+  font: inherit; padding: 4px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.6); background: transparent; color: inherit;
+}
+
+/* Status line under the player (errors, buffering): quiet, inline, never a pop-up. */
+.readalong .ra-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; }
+.readalong .ra-status:empty { display: none; }
+.readalong .ra-prev, .readalong .ra-next { padding: 4px 8px; }
+/* Visible keyboard focus on every control the reader adds. */
+.readalong :is(button, select, input):focus-visible, .ra-open:focus-visible,
+.rs-open:focus-visible, .rs-panel :is(button, input):focus-visible {
+  outline: 3px solid #c98a00; outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  .readalong :is(button, select, input):focus-visible, .ra-open:focus-visible,
+  .rs-open:focus-visible, .rs-panel :is(button, input):focus-visible { outline-color: #f0b429; }
+}

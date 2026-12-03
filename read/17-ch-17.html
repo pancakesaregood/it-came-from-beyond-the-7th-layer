@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.2 Data Link: The Thing in the Handoff</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="18-ch-18.html" accesskey="n" rel="next">9.3 Network: The Invisible Org Chart</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="16-ch-16.html" accesskey="p" rel="previous">9.1 Physical: The Incredible Shrinking Headcount</a>
+</span>
+</div>
+</nav>
+<h1 data-number="17" id="ch-17">9.2 Data Link: The Thing in the
+Handoff</h1>
+<div class="subtitle">
+<p>Boundaries and Handoffs</p>
+</div>
+<p>The ticket has been reassigned four times.</p>
+<p>The systems team built a new server and opened a ticket for the
+network team: “New server needs network connectivity.” The network team
+kicked it back: “Missing info. Which VLAN? How many NICs? Bonded?”
+Systems filled in the VLAN and sent it back. Network kicked it back
+again: “Need rack and port location.” Systems added the rack. Network
+asked whether the NICs should be in an LACP bundle. By then, the
+sysadmin had stopped replying, and the network specialist had started
+telling people that systems “never gives us what we need.”</p>
+<p>Nobody in that thread was lazy. Each team had a complete, sensible
+idea of what a finished request looks like. They just didn’t have the
+same idea, and nobody had ever written either one down.</p>
+<p>That’s 9.2. The work is fine on both sides. It gets dropped at the
+boundary.</p>
+<h2 data-number="17.1" id="what-lives-at-this-layer-8">What lives at
+this layer</h2>
+<p>9.2 is where teams meet. It covers how the org is divided up, and how
+work crosses those divisions.</p>
+<ul>
+<li><strong>Team boundaries.</strong> Who’s on which team, and what each
+team owns.</li>
+<li><strong>Reporting lines.</strong> The org chart, including the
+dotted lines.</li>
+<li><strong>Ownership seams.</strong> The places where one team’s
+responsibility ends and the next one’s begins, and the work that falls
+in the gap.</li>
+<li><strong>Handoffs.</strong> Every point where work leaves one team
+and enters another.</li>
+<li><strong>Interaction modes.</strong> How two teams are supposed to
+work together: closely, through a defined service, or not much at
+all.</li>
+</ul>
+<h2 data-number="17.2" id="who-owns-this-layer-1">Who owns this
+layer</h2>
+<ul>
+<li><strong>Directors</strong> and whoever draws the org chart own the
+boundaries.</li>
+<li><strong>Team leads</strong> own their side of each handoff: what
+they send, what they’ll accept, and how fast they respond.</li>
+<li><strong>The seams themselves are usually unowned.</strong> Work that
+sits between two teams belongs to neither by default, which is why it’s
+where conflict collects.</li>
+</ul>
+<p>Team leads have more control at this layer than almost anywhere else
+in the stack. You can’t move the boundary, but you can define your side
+of every handoff, today, without anyone’s permission.</p>
+<h2 data-number="17.3" id="the-networking-analogy-8">The networking
+analogy</h2>
+<h3 data-number="17.3.1" id="teams-are-broadcast-domains">Teams are
+broadcast domains</h3>
+<p>Inside a VLAN, every broadcast reaches every host. Across a VLAN
+boundary, nothing crosses unless something routes it.</p>
+<p>Teams work the same way. Inside a team, information spreads almost
+for free: the standup, the team chat, overheard conversations, the
+shared on-call channel. Everyone just knows things. Across a team
+boundary, none of that happens. A decision announced in your team’s chat
+doesn’t reach the team next door unless someone deliberately forwards
+it.</p>
+<p><strong>What this predicts:</strong> a lot of cross-team conflict is
+one team assuming the other knows something that was only ever broadcast
+inside their own VLAN. “We told everyone” usually means “we told
+everyone in our broadcast domain.” The fix is a router: someone whose
+job it is to forward the right updates across the boundary.</p>
+<h3 data-number="17.3.2" id="stuck-in-exstart-the-mtu-mismatch">Stuck in
+EXSTART: the MTU mismatch</h3>
+<p>Here’s a fault anyone who’s run OSPF has met at least once. Two
+routers see each other’s hellos. They reach 2-WAY. They start exchanging
+database descriptions to build a full adjacency, and then they get
+stuck. <code>show ip ospf neighbor</code> shows the neighbor sitting in
+EXSTART or EXCHANGE, retrying, never reaching FULL. No routes ever get
+exchanged.</p>
+<p>The usual cause is an MTU mismatch. Each side’s database description
+packets announce its interface MTU, a router refuses a neighbor claiming
+a bigger MTU than its own, and the exchange can never finish. Everything
+else is configured correctly. The routers are perfectly willing. They
+just have different ideas about how big a frame is allowed to be.</p>
+<p>That’s the ticket at the top of this chapter. Systems and network can
+see each other. They’re in the same meetings, they’re friendly enough,
+they even report to the same manager now. But every handoff gets stuck
+partway, because each team has a different definition of a complete
+request. The exchange retries, and retries, and never reaches FULL.</p>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>More hellos won’t fix it.</strong> Team-building, more
+meetings, and “just talk to each other” are hello packets. These teams
+already see each other. The adjacency is failing at a later stage.</li>
+<li><strong>You have to match the MTU.</strong> Both sides need to
+agree, in writing, on what a complete handoff contains.</li>
+<li><strong>Watch out for <code>ip ospf mtu-ignore</code>.</strong>
+There’s a command that tells OSPF to ignore the mismatch and form the
+adjacency anyway. It works, until a big packet comes along and gets
+silently dropped. The org version is one team quietly absorbing
+incomplete handoffs, filling in the gaps themselves, and never saying
+so. It looks like it’s working. It’s actually hiding the mismatch until
+the day the person who’s been compensating goes on vacation.</li>
+</ol>
+<h3 data-number="17.3.3"
+id="dual-reporting-is-a-native-vlan-mismatch">Dual reporting is a native
+VLAN mismatch</h3>
+<p>On an 802.1Q trunk, traffic for the native VLAN travels untagged. If
+the two ends of the trunk disagree about which VLAN is native, untagged
+traffic from one VLAN comes out the other end in a different one. Things
+leak between VLANs, nothing obviously breaks, and the switches may log a
+native VLAN mismatch that nobody reads.</p>
+<p>Dual reporting lines work like that. Someone with a solid line to one
+manager and a dotted line to another gets work from both. Explicit
+requests are like tagged traffic: everyone knows which line they belong
+to. But a lot of work arrives untagged: “can you just look at this,”
+“it’d be great if,” “when you get a minute.” Each manager quietly
+assumes their untagged requests are the native ones, the ones that take
+priority by default. The person in the middle gets traffic leaking
+between their two jobs and absorbs the conflict.</p>
+<p><strong>What this predicts:</strong> tag everything. Any work that
+could belong to either line should say which line it’s on. And the two
+managers need to agree on the default, explicitly, together, so the
+person in the middle isn’t the one deciding which of their bosses to
+disappoint.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Network boundaries are crisp. Team boundaries are fuzzy: people
+belong to several groups at once, work spans teams, and “who owns this”
+is often a matter of opinion. Teams also have feelings about their
+boundaries. Move a VLAN and nobody minds. Move a team boundary and
+people grieve, defend territory, and remember. Finally, a native VLAN
+mismatch hurts the network. A dual reporting mismatch hurts a person,
+which is a much bigger deal.</p>
+</div>
+<h2 data-number="17.4" id="the-theory-behind-it-8">The theory behind
+it</h2>
+<h3 data-number="17.4.1" id="conways-law">Conway’s Law</h3>
+<p>In 1968, Melvin Conway argued that any organization that designs a
+system will produce a design whose structure copies the organization’s
+communication structure (Conway, 1968). His own example: five people
+built a COBOL compiler with five phases, and three built an ALGOL
+compiler with three.</p>
+<p>Researchers have tested this as the <strong>mirroring
+hypothesis</strong>. A study comparing pairs of similar software
+products found that products built by loosely coupled organizations,
+like distributed open-source communities, tended to be more modular than
+products built by tightly coupled commercial teams (MacCormack et al.,
+2012). A later review found support for mirroring in most of the studies
+it looked at, with some interesting exceptions (Colfer &amp; Baldwin,
+2016).</p>
+<p>For 9.2, here’s my extension, not Conway’s: <strong>teams tend to
+fight along the seams of the org chart.</strong> The friction
+concentrates exactly where one team’s work meets another’s. If you want
+to know where the next fight will be, look at where the handoffs
+are.</p>
+<h3 data-number="17.4.2" id="types-of-interdependence">Types of
+interdependence</h3>
+<p>James Thompson described three ways that units in an organization can
+depend on each other, each harder to coordinate than the last (Thompson,
+1967):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it means</th>
+<th>IT example</th>
+<th>Coordinates best by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pooled</td>
+<td>Units share a resource but don’t otherwise interact</td>
+<td>Two teams drawing from the same budget</td>
+<td>Standard rules (and that’s mostly 9.1)</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td>One unit’s output is the next unit’s input</td>
+<td>Systems builds the server, network connects it</td>
+<td>A plan and a clear handoff spec</td>
+</tr>
+<tr>
+<td>Reciprocal</td>
+<td>Work goes back and forth repeatedly</td>
+<td>Designing a new data center network with the systems team</td>
+<td>Mutual adjustment: people working it out together</td>
+</tr>
+</tbody>
+</table>
+<p>The useful insight is that each type needs a different kind of
+coordination, and conflict shows up when the coordination doesn’t match
+the dependency. A sequential dependency run by mutual adjustment (“just
+ping me when you need something”) ends up in endless back-and-forth. A
+reciprocal dependency run by tickets (“submit a request and we’ll get to
+it”) ends up with nobody able to design anything.</p>
+<h3 data-number="17.4.3" id="team-topologies">Team Topologies</h3>
+<p>Matthew Skelton and Manuel Pais built a practical vocabulary for this
+in <em>Team Topologies</em> (Skelton &amp; Pais, 2019). They describe
+four types of team (stream-aligned, enabling, complicated-subsystem, and
+platform) and three ways teams can interact:</p>
+<ul>
+<li><strong>Collaboration:</strong> two teams working closely together
+for a period, usually to discover something new. High bandwidth, high
+cost.</li>
+<li><strong>X-as-a-Service:</strong> one team provides something to
+another through a clear interface, with minimal back-and-forth.</li>
+<li><strong>Facilitating:</strong> one team helps another build a
+capability, then steps back.</li>
+</ul>
+<p>Two of their ideas are especially useful for conflict. First, the
+interaction mode should be <strong>explicit</strong>: both teams should
+know which mode they’re in. A lot of friction comes from one team
+thinking it’s in collaboration mode while the other thinks it’s
+providing a service. Second, collaboration is expensive and should
+usually be <strong>temporary</strong>. Two teams collaborating
+indefinitely is often a sign that the boundary is in the wrong
+place.</p>
+<p>They also talk about a team’s <strong>API</strong>: what the team
+offers, how to request it, and what the team needs from you. That’s the
+written MTU.</p>
+<h3 data-number="17.4.4" id="handoffs-lose-information">Handoffs lose
+information</h3>
+<p>Mary and Tom Poppendieck, writing about lean software development,
+described handoffs as a source of waste, because every handoff loses
+some of the knowledge that the sending team had and never wrote down
+(Poppendieck &amp; Poppendieck, 2003). The receiving team gets the
+request, not the context.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3, E4):</strong> Conway’s Law and the
+mirroring hypothesis have decent empirical support, with known
+exceptions, notably open-source projects. Reading it as a map of where
+conflict collects is my extension. Thompson’s interdependence types are
+a classic, widely used framework. Team Topologies is a practitioner
+framework: built from experience rather than controlled studies, widely
+adopted, and consistent with the research above.</p>
+</blockquote>
+<h2 data-number="17.5" id="in-the-packet-8">In the packet</h2>
+<p>At 9.2, a Directive picks up its <strong>Assignment</strong>: which
+team owns it, and what has to cross each boundary for the work to
+happen. In header terms, this writes <strong>Dst</strong>, who actually
+has to act. A Directive with the wrong Dst is like a frame sent to the
+wrong MAC address on a shared segment: everyone sees it, and nobody
+picks it up.</p>
+<p>The most common cross-layer failure that starts here is the answer
+that comes back by a different path. A request crosses the boundary one
+way, through a ticket, and the reply comes back another, through a
+manager or a hallway conversation, and lands with someone who never saw
+the request and has no state for it. Stateful devices drop traffic like
+that, and so do people. Chapter <a href="33-ch-33.html#ch-33">33</a>
+covers asymmetric routing across layers.</p>
+<h2 data-number="17.6" id="failure-symptoms-8">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tickets bounce between teams for “missing info”</td>
+<td>Different definitions of a complete handoff</td>
+<td>OSPF stuck in EXSTART on an MTU mismatch</td>
+</tr>
+<tr>
+<td>“We told everyone” and the other team never heard</td>
+<td>Information broadcast within one team only</td>
+<td>Broadcast that never crosses the VLAN boundary</td>
+</tr>
+<tr>
+<td>Work that nobody owns sits for weeks</td>
+<td>Unowned seam</td>
+<td>Traffic to a subnet with no route</td>
+</tr>
+<tr>
+<td>One person quietly fixes every incomplete request</td>
+<td>One team absorbing the mismatch</td>
+<td><code>ip ospf mtu-ignore</code></td>
+</tr>
+<tr>
+<td>Someone with two bosses is always in trouble with one of them</td>
+<td>Untagged work on a dual reporting line</td>
+<td>Native VLAN mismatch</td>
+</tr>
+<tr>
+<td>Two teams “collaborating” forever on routine work</td>
+<td>Wrong interaction mode</td>
+<td>Running a full mesh where a hub would do</td>
+</tr>
+<tr>
+<td>Fights always happen between the same two teams, whoever’s on
+them</td>
+<td>Seam in the org chart</td>
+<td>Conway’s Law</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="17.7" id="show-commands-12">Show commands</h2>
+<pre><code>layer9# show vlan brief
+! Who&#39;s actually on which team, as opposed to the org chart?
+! What does each team own? Is anything owned by no one?
+! What gets broadcast inside my team that the next team needs?</code></pre>
+<pre><code>layer9# show ip ospf neighbor
+! Which teams do we hand work to, and receive work from?
+! Which of those handoffs reliably complete, and which keep bouncing?
+! What mode are we supposed to be in with each team? Do they agree?</code></pre>
+<pre><code>layer9# diff handoff-spec &lt;team-a&gt; &lt;team-b&gt;
+! What does my team think a complete request looks like?
+! What does their team think? Has anyone ever written either down?
+! Who&#39;s quietly filling in the gaps?</code></pre>
+<h2 data-number="17.8" id="fixes-9">Fixes</h2>
+<h3 data-number="17.8.1" id="what-you-can-do-1">What you can do</h3>
+<p><strong>Write your team’s API.</strong> One page: what your team
+provides, how to ask for it, what information you need in a request, and
+how long it usually takes. You don’t need permission, and once it
+exists, point people to it. In my experience, it’s the most effective
+fix at this layer.</p>
+<p><strong>Agree on “ready” with each neighbor.</strong> For your
+busiest handoffs, sit down with the other team and agree on what a
+complete handoff contains. Then turn it into a ticket template with
+required fields. You’re matching the MTU.</p>
+<p><strong>Name the interaction mode.</strong> Ask the neighboring team
+directly: “Are we collaborating on this, or are you providing it to us
+as a service?” If it’s collaboration, agree on how long. If it’s a
+service, agree on the interface.</p>
+<p><strong>Route across the boundary on purpose.</strong> Decide who on
+your team is responsible for forwarding relevant updates to which
+neighboring teams. Changes, outages, decisions: if they affect the team
+next door, someone forwards them.</p>
+<p><strong>Stop running <code>mtu-ignore</code>.</strong> If someone on
+your team is silently fixing every incomplete request, thank them, and
+then make the mismatch visible. Their work is valuable, but it’s hiding
+a fault that will surface the day they’re out.</p>
+<p><strong>Tag dual-line work.</strong> If you have two bosses, ask each
+request which line it’s on. If you manage someone with two bosses, agree
+the defaults with the other manager directly, and tell the person in the
+middle what you agreed.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>Pull the last ten tickets your team kicked back to another team. How
+many were kicked back for information your team never asked for in
+writing?</p>
+</div>
+<h3 data-number="17.8.2" id="what-to-escalate-2">What to escalate</h3>
+<ul>
+<li><strong>Unowned seams.</strong> Work that consistently falls between
+teams needs someone with authority over both to assign it. Bring
+examples and the cost of the delays.</li>
+<li><strong>Dual reporting conflicts.</strong> If the two managers can’t
+agree on defaults, it goes to whoever they both report to, or to whoever
+designed the dual line.</li>
+<li><strong>Boundaries in the wrong place.</strong> If two teams are
+permanently in collaboration mode on routine work, or a reciprocal
+dependency is split across two teams with different managers and
+metrics, that’s a structural question for the director. Bring the
+evidence: the bounce rate, the delays, the incidents.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>Before the consolidation, the network and systems teams had separate
+managers, and the server build handoff bounced constantly. After it,
+with one manager over both, it still bounced. The Northway techs,
+brought in new, hit the same bounces within a week. Different people,
+same failure. The fault was a handoff spec that had never been written.
+Not the people, and not the reporting line.</p>
+</div>
+<h2 data-number="17.9" id="scenario-8">Scenario</h2>
+<p>When Linda consolidated network, systems, and helpdesk under Dana,
+part of the pitch was ending the server build fights. One manager, one
+team, no more “network vs systems.” Dana believed it.</p>
+<p>Six months later, server builds for the Northway integration are
+bouncing worse than ever. A typical ticket goes back and forth four
+times before anyone touches a switch. The sysadmins think the network
+team is hiding behind process. Marcus thinks the systems team sends
+half-finished requests and expects the network team to guess the
+rest.</p>
+<p><strong>The wrong first guess:</strong> Dana reads it as residual
+friction between Marcus and Grace, the old rivalry from before the
+consolidation. She’s planning a team-building session. More hellos.</p>
+<p><strong>Swap test:</strong> Priya points out that the two new
+Northway techs, who don’t know any of the history, are hitting the same
+bounces. And when she looks back at tickets from before the
+consolidation, the bounce rate was about the same. Different people,
+different reporting line, same fault.</p>
+<p><strong><code>diff handoff-spec</code>:</strong> Priya and Ana, a
+senior sysadmin on Grace’s team, sit down for half an hour and each
+write what their team considers a complete server connectivity
+request.</p>
+<p>The systems list: server name, location, VLAN, “needs network.”
+That’s what they’ve always sent, because in their heads, the network
+team knows which ports are free and how the racks are wired.</p>
+<p>The network list: server name, rack and U position, number of NICs,
+speed, bonded or not, LACP mode, VLANs per NIC, IP addressing, whether
+it needs anything at the firewall, and the target date.</p>
+<p>Neither list is unreasonable. They just don’t match: an MTU mismatch
+that’s been there for years. For most of that time, it was hidden by
+Derek, the network specialist who left in year one (his legacy turns up
+at 8.3, Chapter <a href="10-ch-10.html#ch-10">10</a>). He used to walk
+over to the server room and work out the missing details himself. He was
+running <code>mtu-ignore</code>, and when he left, the mismatch
+surfaced.</p>
+<p><strong>The fix:</strong> Priya and Ana turn the network list into a
+ticket template with required fields, and add a short “why we need this”
+note under each one, so the systems team understands what the fields are
+for. They agree a turnaround: network responds within two business days
+of a complete request.</p>
+<p>For the bigger builds, the ones where the design isn’t settled yet,
+they agree something different. Those are reciprocal work, not
+sequential, so they get a 20-minute joint design call before anyone
+opens a ticket. That’s collaboration mode, used on purpose and
+time-boxed.</p>
+<p><strong>What gets escalated:</strong> Dana makes the template
+mandatory, and gets the ticketing admin to enforce the required fields.
+Priya and Ana couldn’t do that themselves.</p>
+<p><strong>Verification:</strong> Over the next two months, Priya tracks
+the bounce rate. It drops from an average of four reassignments per
+server build to under one. Dana cancels the team-building session.
+Marcus and Grace never had the conversation she’d planned for them, and
+didn’t need it.</p>
+<h2 data-number="17.10" id="key-takeaways-13">Key takeaways</h2>
+<ul>
+<li>Teams are broadcast domains. What’s common knowledge inside one is
+unknown next door, unless someone deliberately routes it across.</li>
+<li>Handoffs that keep bouncing are usually an MTU mismatch: two teams
+with different definitions of “complete.” More meetings won’t fix it. A
+written spec will.</li>
+<li>Someone silently absorbing incomplete handoffs is running
+<code>mtu-ignore</code>. It hides the fault until they’re gone.</li>
+<li>Match the coordination to the dependency: specs for sequential work,
+working together for reciprocal work, and make the interaction mode
+explicit.</li>
+<li>Dual reporting lines leak untagged work. Tag the work, and get the
+two managers to agree on defaults.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=17.%209.2%20Data%20Link%3A%20The%20Thing%20in%20the%20Handoff&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=17.%209.2%20Data%20Link%3A%20The%20Thing%20in%20the%20Handoff&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/17-layer-9-2-data-link.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

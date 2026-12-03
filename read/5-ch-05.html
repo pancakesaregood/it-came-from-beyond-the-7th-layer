@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>The Payload Within</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="6-ch-06.html" accesskey="n" rel="next">Invasion of the Header Fields</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="4-ch-04.html" accesskey="p" rel="previous">It Lurks Above the Stack</a>
+</span>
+</div>
+</nav>
+<h1 data-number="5" id="ch-05">The Payload Within</h1>
+<div class="subtitle">
+<p>Rules, Directives, and Messages</p>
+</div>
+<p>Here’s a requirement that ends up as a sentence at 2 a.m.</p>
+<p>Somewhere above Halvorsen, there’s a rule that breaches of personal
+information have to be reported quickly. By the time it reaches Sam
+Ortiz on the overnight helpdesk shift, it’s a sticky note on his
+monitor: “Anything that looks like a data leak: call Nadia, any hour,
+don’t wait.” Sam has never read the rule. He doesn’t need to. But
+between the rule and the sticky note, a lot of people made a lot of
+decisions, and if any one of them had got it wrong, Sam’s sticky note
+would be wrong too.</p>
+<p>Chapter <a href="4-ch-04.html#ch-04">4</a> introduced the three units
+that travel between Layers 8, 9, and 10. This chapter opens them up:
+what each one is, how it’s delivered, and what it looks like at every
+one of the 21 sublayers on its way from the purpose of a rule to the
+words on Sam’s monitor.</p>
+<h2 data-number="5.1" id="three-pdus">Three PDUs</h2>
+<p>A protocol data unit is just the thing a layer handles. At Layer 2
+it’s a frame, at Layer 3 a packet, at Layer 4 a segment. Each layer
+takes the PDU from the layer above, treats it as an opaque payload, and
+wraps its own header around it. Layers 8 to 10 work the same way.</p>
+<p><strong>The Rule (Layer 10)</strong> is a requirement from outside
+the organization, as it applies to that organization: a statute, a
+regulation, a standard, a contract obligation, a regulator’s order, an
+industry norm. Rules tend to be big, slow, and long-lived, and they’re
+written by people who’ll never meet the tech who carries them out.</p>
+<p><strong>The Directive (Layer 9)</strong> is what the organization
+does with a Rule, or with its own priorities: a policy, a decision, a
+process, a ticket, a deadline. It carries the Rule (if there is one) as
+its payload, and adds org headers: who owns it, when it’s due, what
+budget it has, and how the org reads it.</p>
+<p><strong>The Message (Layer 8)</strong> is what one person actually
+says or does to another: a sentence in a meeting, a ticket comment, an
+email, a sigh. It carries a Directive (if there is one) as its payload,
+and adds personal headers: tone, relationship, mood, timing,
+history.</p>
+<p>Not every Message carries a Directive, and not every Directive
+carries a Rule. “Want to grab lunch?” is a Message with nothing deeper.
+A reorg announcement is a Directive with no Rule inside. That’s fine.
+Plenty of Ethernet frames carry ARP instead of IP. Most PDUs aren’t
+three layers deep, but when one is, you can find each layer.</p>
+<h3 data-number="5.1.1" id="content-and-relationship">Content and
+relationship</h3>
+<p>The research arrived at the same structure from a different
+direction. Paul Watzlawick, Janet Beavin, and Don Jackson argued in 1967
+that every communication has a <strong>content</strong> aspect and a
+<strong>relationship</strong> aspect, and that the relationship aspect
+classifies the content: it tells the receiver how to take what’s being
+said (Watzlawick et al., 1967). “Could you get this done by Friday?”
+means different things from your manager, your peer, and someone you
+argued with last week.</p>
+<p>In this book’s terms, the relationship aspect is the Layer 8 header
+and the content is the payload. Their point about classification becomes
+the header’s Type field, in Chapter <a
+href="6-ch-06.html#ch-06">6</a>.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> Watzlawick, Beavin, and
+Jackson’s book is a classic of communication theory, still widely cited.
+It’s a theoretical framework built from clinical observation rather than
+controlled experiments, so treat it as a strong way of seeing
+communication, not as measured fact.</p>
+</blockquote>
+<h2 data-number="5.2" id="delivery-modes">Delivery modes</h2>
+<p>PDUs are delivered three ways, and Rules show it best.</p>
+<p><strong>Broadcast.</strong> Statutes and regulations reach everyone
+in a jurisdiction that the law’s scope covers. You don’t subscribe, and
+you can’t unsubscribe. On a network, you leave a broadcast domain only
+by moving to a different one. For a Rule, it’s changing jurisdiction:
+moving data, operations, or legal entities, which is possible but rarely
+cheap.</p>
+<p><strong>Multicast.</strong> Standards and certifications reach the
+organizations that joined the group. Nobody makes you pursue ISO/IEC
+27001 certification or publish a SOC 2 report. You joined because
+customers wanted it. PCI DSS reaches you when you start taking cards. On
+a network, a host joins a multicast group with an IGMP membership
+report, and it can leave again. So can an org: drop the certification,
+stop taking cards. It just costs whatever you joined for.</p>
+<p><strong>Unicast.</strong> Contracts, data sharing agreements,
+regulator orders, and audit findings are addressed to your organization
+specifically. There’s a counterparty with a name and, usually, a phone
+number.</p>
+<p><strong>What this predicts:</strong> the delivery mode tells you your
+options before you’ve read a word of the payload.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Delivery</th>
+<th>Example</th>
+<th>Your options</th>
+<th>Who you talk to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broadcast</td>
+<td>A privacy statute</td>
+<td>Comply, or change jurisdiction</td>
+<td>Legal and compliance</td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td>A certification standard</td>
+<td>Comply, or leave the group at a cost</td>
+<td>Compliance, the certifier, the customers who asked</td>
+</tr>
+<tr>
+<td>Unicast</td>
+<td>A customer contract clause</td>
+<td>Comply, or renegotiate</td>
+<td>The counterparty</td>
+</tr>
+</tbody>
+</table>
+<p>Directives and Messages have delivery modes too. An all-staff email
+is a broadcast. A Directive to “all team leads” is multicast. A
+conversation in a one-on-one is unicast. In every case, the mode tells
+you who else got it and who you can talk to about it.</p>
+<h2 data-number="5.3" id="which-pdu-is-this">Which PDU is this?</h2>
+<p>It’s year three at Halvorsen. Grace Okafor, the systems lead, gets
+three things in one morning, and all three say roughly the same thing:
+old TLS versions have to go.</p>
+<p><strong>The first</strong> is a comment from Marcus in the team chat:
+“We should really kill TLS 1.0 on the old file servers, it’s
+embarrassing.” That’s a <strong>Message</strong> with nothing deeper.
+Marcus has an opinion, and a good one. Grace can agree, disagree, or put
+it on the backlog, and the only person she needs to talk to is
+Marcus.</p>
+<p><strong>The second</strong> is an email from Dana Kowalski: “Per
+Hélène, all servers must support only TLS 1.2 or higher by end of
+quarter. Please plan.” That’s a <strong>Message carrying a
+Directive</strong>. The outer header is Dana’s: short, a bit rushed,
+sent at 7:40 a.m. Inside is a Directive from the CISO, with an owner, a
+deadline, and a scope (all servers). Dana’s a hop. If Grace wants to
+discuss scope, she needs the Directive’s owner.</p>
+<p><strong>The third</strong> is a calendar invite from Nadia Rahman,
+the privacy and compliance lead, for a contract renewal review with
+Bramblewood Health. Clause 7 of the security schedule requires that “all
+connections carrying Customer PHI use TLS 1.2 or higher.” That’s a
+<strong>Rule</strong>: a unicast contract obligation. It’s probably the
+payload inside Hélène’s Directive, although Dana’s email didn’t say
+so.</p>
+<p>Now Grace can see something none of the three senders could. The
+Directive says <strong>all servers</strong>. The Rule says
+<strong>connections carrying customer PHI</strong>. Somewhere between
+them, the scope got wider. That might be deliberate (the org is allowed
+to be stricter than the contract) or accidental. Either way, Grace knows
+exactly who to ask, and it isn’t Marcus or Dana.</p>
+<pre><code>stack# show pdu &quot;Per Hélène, all servers must support only TLS 1.2&quot;
+! Message (Dana -&gt; Grace), carrying:
+!   Directive (Hélène -&gt; IT Ops: all servers, end of quarter), carrying:
+!     Rule? Probably Bramblewood contract clause 7 (PHI connections only).
+! Talk to: Hélène about scope; Nadia to confirm the source.</code></pre>
+<p>Grace asks Hélène one question by email: “Is the all-servers scope
+deliberate, or should it match the Bramblewood clause?” The answer comes
+back in an hour: deliberate. Tracking which servers ever carry PHI is
+harder than fixing all of them, so Halvorsen’s own standard is stricter
+on purpose. That’s a legitimate Layer 9 choice, and now Grace can plan
+it without wondering whether she’s being asked to do more than she needs
+to. Without the model, she’d have answered all three by arguing with
+whoever sent them.</p>
+<h2 data-number="5.4" id="sublayers-are-encapsulation-steps">Sublayers
+are encapsulation steps</h2>
+<p>Now open the PDUs up. When a host sends data, it passes down through
+every OSI layer, 7 to 1, and each adds a header. The receiver reverses
+it.</p>
+<p>The seven sublayers inside each of Layers 8 to 10 are the same thing:
+encapsulation steps. A Rule passes through 10.7 to 10.1 on its way to an
+organization. A Directive passes through 9.7 to 9.1 on its way to a
+person. A Message passes through 8.7 to 8.1 on its way out of someone’s
+mouth. And the layers chain together: <strong>the PDU leaving the bottom
+of one layer becomes the payload entering the top of the next.</strong>
+A Rule finished at 10.1 enters Layer 9 at 9.7. A Directive finished at
+9.1 enters Layer 8 at 8.7. So there’s one continuous path, from 10.7
+down to 8.1.</p>
+<p>At each step, the PDU has a different shape, and each shape has a
+name. None of them are frames, packets, or segments, because those words
+only ever mean the real thing.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sublayer</th>
+<th>Layer 10: the Rule</th>
+<th>Layer 9: the Directive</th>
+<th>Layer 8: the Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.7</td>
+<td><strong>Purpose:</strong> the harm to prevent, and who it
+protects</td>
+<td><strong>Objective:</strong> the org’s goal and its metric</td>
+<td><strong>Interest:</strong> what the sender actually needs</td>
+</tr>
+<tr>
+<td>.6</td>
+<td><strong>Prevailing reading:</strong> how this jurisdiction or
+profession reads it</td>
+<td><strong>House reading:</strong> how the org’s culture reads it</td>
+<td><strong>Reading:</strong> how one person encodes or decodes it</td>
+</tr>
+<tr>
+<td>.5</td>
+<td><strong>Criterion:</strong> how compliance will be checked</td>
+<td><strong>Decision:</strong> who approved it, under what
+authority</td>
+<td><strong>Conversation:</strong> the session it lives in</td>
+</tr>
+<tr>
+<td>.4</td>
+<td><strong>Instrument:</strong> the actual text, with dates</td>
+<td><strong>Notice:</strong> the channel, and whether delivery is
+confirmed</td>
+<td><strong>Utterance:</strong> what’s actually said or written</td>
+</tr>
+<tr>
+<td>.3</td>
+<td><strong>Claim:</strong> which institution asserts it</td>
+<td><strong>Mandate:</strong> whose weight is behind it</td>
+<td><strong>Bid:</strong> the relationship it travels through</td>
+</tr>
+<tr>
+<td>.2</td>
+<td><strong>Obligation:</strong> which role it lands on</td>
+<td><strong>Assignment:</strong> which team owns it</td>
+<td><strong>Affect:</strong> the emotional state around it</td>
+</tr>
+<tr>
+<td>.1</td>
+<td><strong>Applicability:</strong> whether it applies here at all</td>
+<td><strong>Allocation:</strong> the people, time, and budget
+committed</td>
+<td><strong>Signal:</strong> the voice, screen, or medium that carries
+it</td>
+</tr>
+</tbody>
+</table>
+<p>A few of these names come from research. <strong>Interest</strong> is
+Fisher and Ury’s term for what someone needs underneath the position
+they’re arguing (Fisher et al., 2011). <strong>Bid</strong> is John
+Gottman’s term for an attempt to connect, which the other person can
+turn toward or away from (Gottman &amp; DeClaire, 2001).</p>
+<p>Three of the mappings are weaker than the rest, and it’s better to
+say so:</p>
+<ul>
+<li><strong>10.5 Criterion is really a header field, not a
+step.</strong> Assurance runs alongside a Rule’s delivery rather than
+happening before it. Read it as “here’s how this will be checked,” which
+still matters, because what auditors test shapes what orgs actually
+do.</li>
+<li><strong>9.3 Mandate is really a routing attribute.</strong> It
+doesn’t change what a Directive says. It decides how far it can reach
+(Chapter <a href="18-ch-18.html#ch-18">18</a>).</li>
+<li><strong>8.2 Affect is the closest to a stretch.</strong> It wraps
+everything above it the way Data Link does, and it’s where errors get
+caught before forwarding. Just never call it a frame: “framing” means
+something else entirely in psychology.</li>
+</ul>
+<p>Two steps are worth flagging for the opposite reason. <strong>10.1 is
+a gate:</strong> if a Rule doesn’t apply here, nothing above it matters,
+the way nothing above Layer 1 matters without a carrier. And <strong>9.1
+is where unfunded Directives die.</strong> A Directive with no
+Allocation has an objective, a decision, an owner, and a channel, and
+nothing happens, because nothing physical was committed. It’s a frame
+with no carrier, and every log above it looks healthy.</p>
+<h2 data-number="5.5" id="one-requirement-21-steps">One requirement, 21
+steps</h2>
+<p>Back to Sam’s sticky note. Here’s how it got there.</p>
+<p><strong>The Rule.</strong> The <strong>Purpose</strong>: people whose
+personal information is exposed should find out in time to protect
+themselves. The <strong>Prevailing reading</strong> in Ontario health
+care treats “at the first reasonable opportunity” as fast. The
+<strong>Criterion</strong>: Kestrel Ridge’s privacy office will ask how
+quickly Halvorsen told them. The <strong>Instrument</strong> is
+Ontario’s health privacy statute, which requires the organization
+responsible for the information to notify affected individuals of theft,
+loss, or unauthorized use or disclosure at the first reasonable
+opportunity (PHIPA, s. 12(2)), plus Kestrel Ridge’s contract with
+Halvorsen. The <strong>Claim</strong> is asserted by the province and by
+Kestrel Ridge as the customer. The <strong>Obligation</strong>: the duty
+to notify patients sits with Kestrel Ridge, and Halvorsen, acting on its
+behalf, has to tell Kestrel Ridge at the first reasonable opportunity,
+under both the act (PHIPA, s. 17(4)(b)) and the contract.
+<strong>Applicability</strong>: Halvorsen holds Kestrel Ridge’s patient
+information in Ontario, so yes.</p>
+<p><strong>The Directive.</strong> The <strong>Objective</strong>:
+notify Kestrel Ridge of any suspected privacy incident within hours, not
+days. The <strong>House reading</strong>, after last year’s audit: when
+in doubt, report. The <strong>Decision</strong>: Hélène approved the
+incident procedure, and Nadia owns it. The <strong>Notice</strong>:
+published in the incident runbook and briefed at the helpdesk team
+meeting. The <strong>Mandate</strong>: the CISO’s name is on it, and the
+COO signed the contract. The <strong>Assignment</strong>: the helpdesk
+sees most incidents first, so it owns detection and escalation. The
+<strong>Allocation</strong>: Nadia carries an on-call phone, which is
+the commitment that makes the rest work.</p>
+<p><strong>The Message.</strong> Tomás Herrera, the helpdesk lead,
+passes it to Sam. His <strong>Interest</strong>: Sam escalates fast and
+doesn’t try to handle it himself. His <strong>Reading</strong>: Sam
+tends to worry about bothering people, so Tomás encodes it to remove
+that worry. The <strong>Conversation</strong>: a quiet one-on-one, not a
+team meeting. The <strong>Utterance</strong>: “Anything that looks like
+a data leak, call Nadia, any hour. Don’t wait.” The
+<strong>Bid</strong>: Tomás has backed Sam before, so the trust route is
+good. The <strong>Affect</strong>: calm, not alarming. The
+<strong>Signal</strong>: said in person, then written on a sticky
+note.</p>
+<p>Every step worked. That’s the point of the example: when every hop
+does its job, a statute ends up as a sticky note that’s exactly right.
+The rest of this book is mostly about what happens when one hop
+doesn’t.</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>The privacy example above shows how a requirement travels. It doesn’t
+describe what Ontario’s law requires of any particular organization,
+which depends on facts and roles that only your legal and privacy teams
+can assess.</p>
+</div>
+<h2 data-number="5.6" id="the-reading-family">The reading family</h2>
+<p>Look at the .6 row again. Reading, House reading, and Prevailing
+reading do the same job at three scales: decoding. One person decodes a
+Message (8.6, Chapter <a href="13-ch-13.html#ch-13">13</a>). An org’s
+culture decodes a Directive (9.6, Chapter <a
+href="21-ch-21.html#ch-21">21</a>). A jurisdiction, profession, or
+industry decodes a Rule (10.6, Chapter <a
+href="29-ch-29.html#ch-29">29</a>).</p>
+<p>Here’s a claim you can test against the cases in Part VII:
+<strong>most cross-layer conflicts are a mismatch between two of these
+three readings.</strong> The prevailing reading says one thing, the
+house reading widens it, and a person’s reading turns it into an
+accusation. Karl Weick’s work on sensemaking describes how organizations
+construct meaning from ambiguous signals, and how those constructions
+then shape what people do (Weick, 1995). The House reading is
+sensemaking, captured as a data type.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>OSI layers are defined precisely, and every implementation adds the
+same headers in the same order. These steps are real but fuzzy. Nobody
+consciously moves from Interest to Reading to Conversation. Several
+steps happen at once and some get skipped, and unlike a router, every
+hop rewrites part of the payload. Use the 21 steps to check a PDU after
+the fact, not as a description of how anyone thinks in the moment.</p>
+</div>
+<h2 data-number="5.7" id="show-commands-1">Show commands</h2>
+<pre><code>stack# show pdu &lt;thing&gt;
+! Is this a Message, a Directive, or a Rule?
+! Is there a Directive inside this Message? A Rule inside that Directive?
+! How was it delivered: broadcast, multicast, or unicast?</code></pre>
+<pre><code>stack# show pdu detail &lt;thing&gt;
+! What did this look like at each sublayer on the way down?
+! Which step added the header that&#39;s causing trouble?
+! Which of the three readings (8.6, 9.6, 10.6) disagree?</code></pre>
+<h2 data-number="5.8" id="key-takeaways-1">Key takeaways</h2>
+<ul>
+<li>Each layer has a PDU: the Rule (Layer 10), the Directive (Layer 9),
+and the Message (Layer 8). Not every PDU is three layers deep, but when
+one is, you can find each layer.</li>
+<li>The delivery mode (broadcast, multicast, unicast) tells you your
+options and who to talk to before you’ve read the payload.</li>
+<li>The 21 sublayers are encapsulation steps, each with its own data
+type, and each layer’s output is the next layer’s payload.</li>
+<li>A Directive with no Allocation looks perfect and does nothing.</li>
+<li>Reading, House reading, and Prevailing reading are one family at
+three scales, and many cross-layer conflicts look like mismatches
+between them (a claim to test, not a finding).</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=5.%20The%20Payload%20Within&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=5.%20The%20Payload%20Within&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/05-rules-directives-messages.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

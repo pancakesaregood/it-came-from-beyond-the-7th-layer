@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.6 Presentation: The Meaning That Mutated</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="14-ch-14.html" accesskey="n" rel="next">8.7 Application: The Secret Behind the Request</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="12-ch-12.html" accesskey="p" rel="previous">8.5 Session: The Conversation Nobody Dared to Open</a>
+</span>
+</div>
+</nav>
+<h1 data-number="13" id="ch-13">8.6 Presentation: The Meaning That
+Mutated</h1>
+<div class="subtitle">
+<p>Encoding, Decoding, and Bias</p>
+</div>
+<p>Your manager sends you a message at 4:45 p.m.: “Can you call me when
+you get a sec?”</p>
+<p>Seven words. No punctuation problems, no hostile phrasing. And yet,
+if you’re like most people, your stomach drops. You start reviewing
+everything you’ve done this week. Was it the change last Tuesday? The
+email to the vendor? By the time you dial, you’ve built a complete
+theory of what you did wrong.</p>
+<p>Then she answers and asks if you can cover a training session next
+month.</p>
+<p>The message didn’t change. The bytes were the same the whole time.
+What changed was the decoder: your history, your mood, the time of day,
+and the part of your brain that’s always running threat detection. You
+decoded seven neutral words as an incident.</p>
+<p>That’s 8.6. Same input, different output, depending on who’s reading
+it.</p>
+<h2 data-number="13.1" id="what-lives-at-this-layer-5">What lives at
+this layer</h2>
+<p>8.6 is where messages get interpreted. Everything below it is about
+getting a message to someone intact. This layer is about what they think
+it means once it arrives.</p>
+<ul>
+<li><strong>Encoding:</strong> how the sender packs meaning into words,
+tone, and timing.</li>
+<li><strong>Decoding:</strong> how the receiver unpacks it, using their
+own experience, assumptions, and mood.</li>
+<li><strong>Bias:</strong> the systematic ways decoding goes wrong,
+especially about other people’s motives.</li>
+<li><strong>Perspective:</strong> the deep belief that the way you see a
+situation is just how it is.</li>
+</ul>
+<p>The device profile matters a lot here. People higher in Openness tend
+to entertain more possible readings. Culture (Layer 10) sets a lot of
+the default character sets. And 8.1 and 8.2 tilt the decoder hard:
+tired, hungry, or stressed people decode more things as threats.</p>
+<h2 data-number="13.2" id="the-networking-analogy-5">The networking
+analogy</h2>
+<h3 data-number="13.2.1" id="character-set-mismatch">Character set
+mismatch</h3>
+<p>Take the word “café” encoded in UTF-8 and decode it as Windows-1252.
+You get “cafÃ©”. Every byte arrived perfectly. No packet loss, no
+corruption, checksums all pass. The receiver just used a different
+character set to interpret the bytes, and the result is garbage.</p>
+<p>This is the single most useful idea at this layer. <strong>A message
+can arrive perfectly intact and still be decoded wrong.</strong> And
+just like mojibake, the person who decoded it usually blames the sender:
+“Why did they send me this garbage?”</p>
+<p><strong>What this predicts:</strong> when a message looks hostile,
+garbled, or absurd, check the decoder before you blame the encoder. And
+when you’re sending something that could be read more than one way,
+declare your encoding, the way an HTTP response declares its charset in
+the Content-Type header. “Asking literally, no subtext: is the report
+done?” tells the receiver which character set to use.</p>
+<h3 data-number="13.2.2" id="four-header-fields">Four header fields</h3>
+<p>Friedemann Schulz von Thun, a German communication psychologist,
+described every message as carrying four things at once. His book isn’t
+readily available in English, but the model, sometimes called the “four
+ears,” is widely taught in German-speaking workplaces (Schulz von Thun,
+1981):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it carries</th>
+<th>Example: “The build server’s down again.”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factual content</td>
+<td>The information</td>
+<td>The server isn’t running.</td>
+</tr>
+<tr>
+<td>Self-revelation</td>
+<td>Something about the sender</td>
+<td>I’m frustrated.</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>What the sender thinks of the receiver</td>
+<td>You should have fixed this already.</td>
+</tr>
+<tr>
+<td>Appeal</td>
+<td>What the sender wants done</td>
+<td>Please look at it.</td>
+</tr>
+</tbody>
+</table>
+<p>Think of these as four header fields on every message. The sender may
+only mean to fill in one or two. The receiver decodes all four anyway,
+and different people listen hardest to different fields.</p>
+<p>Under stress, it’s easy to decode the <strong>relationship</strong>
+field loudest. “The build server’s down again” was meant as a fact, and
+it gets received as “you’re incompetent.”</p>
+<p><strong>What this predicts:</strong> when a message lands badly, ask
+which field you decoded. Often the sender filled in the factual field
+and you read a relationship field they left blank.</p>
+<h3 data-number="13.2.3" id="nat-translations">NAT translations</h3>
+<p>NAT rewrites addresses in transit. The packet leaves with one source
+address and arrives with another. It works, but the receiver never sees
+what the sender actually sent.</p>
+<p>Messages get NATed all the time. Grace says “I’m worried the design
+won’t scale past the second site.” By the time it’s reached you through
+two people, it’s “Grace says your design won’t work.” Every hop rewrote
+it slightly, and the version you got is much harsher than the
+original.</p>
+<p>You also NAT messages yourself, inside your own head. You hear the
+words and immediately translate them into what you think they mean, and
+then you remember the translation, not the original.</p>
+<p><strong>What this predicts:</strong> check the translation table.
+What was actually said, word for word, versus what you’ve translated it
+into?</p>
+<h3 data-number="13.2.4" id="ids-false-positives">IDS false
+positives</h3>
+<p>An intrusion detection system matches traffic against signatures.
+When the signatures are tuned too aggressively, it flags normal traffic
+as an attack. And after a real incident, the usual reaction is to
+tighten every signature, which floods the console with false
+positives.</p>
+<p>People’s threat detection works the same way. If you’ve been burned
+before, by a manager who used “can you call me” as the opening for bad
+news, your signature for that phrase is now very sensitive. Everything
+that pattern-matches gets flagged as hostile, including all the times
+it’s completely benign.</p>
+<p><strong>What this predicts:</strong> a strong reaction doesn’t prove
+a real threat. It proves a signature matched. Verify before you
+block.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Character sets are documented. There’s an RFC for UTF-8, and you can
+look up exactly how every byte should be decoded. There’s no RFC for
+meaning. Two people can both be “decoding correctly” by their own
+standards and still disagree. And unlike a decoder, you can’t easily
+swap yours out. You can only notice that it’s yours, not the
+standard.</p>
+</div>
+<h2 data-number="13.3" id="the-theory-behind-it-5">The theory behind
+it</h2>
+<h3 data-number="13.3.1" id="the-fundamental-attribution-error">The
+fundamental attribution error</h3>
+<p>The most important bias at this layer has a grand name. The
+<strong>fundamental attribution error</strong> is our tendency to
+explain other people’s behavior by their character while underweighting
+the situation they’re in (Ross, 1977).</p>
+<p>When someone else misses a deadline, it’s easy to think “they’re
+unreliable” and forget whatever week they’re having.</p>
+<p>In conflict, this does enormous damage. It turns every fault into a
+character flaw. “He didn’t reply” becomes “he doesn’t respect me,” when
+the situation (he’s in back-to-back meetings, his kid is sick, he didn’t
+see it) would explain it just as well.</p>
+<blockquote>
+<p><strong>Evidence check (E1, E5):</strong> The fundamental attribution
+error is one of the best-known findings in social psychology. A related
+idea, that people explain <em>their own</em> behavior situationally and
+<em>others’</em> dispositionally (the “actor-observer asymmetry”),
+turned out to be much weaker than once believed when it was tested
+across many studies (Malle, 2006). The safest version of the claim is
+the core one: when you explain someone else’s behavior, you probably
+underweight their situation.</p>
+</blockquote>
+<h3 data-number="13.3.2"
+id="naive-realism-my-decoder-is-the-reference-implementation">Naive
+realism: my decoder is the reference implementation</h3>
+<p>Lee Ross and Andrew Ward described <strong>naive realism</strong>:
+the belief that we see the world as it actually is, objectively (Ross
+&amp; Ward, 1996). The catch is what follows from that belief. If I see
+things as they are, then anyone who sees them differently must be
+uninformed, irrational, or biased.</p>
+<p>It’s like believing your own decoder is the reference implementation
+and everyone else’s is buggy. And everyone believes that about their own
+decoder.</p>
+<p>A classic study shows how deep this runs. After a rough 1951 football
+game between Princeton and Dartmouth, researchers showed students from
+both schools the same film. They saw different games. Princeton students
+counted far more Dartmouth infractions than Dartmouth students did
+(Hastorf &amp; Cantril, 1954). Same film. Different decoders.</p>
+<h3 data-number="13.3.3" id="more-decoder-bugs">More decoder bugs</h3>
+<p>A few more biases show up constantly in IT conflict:</p>
+<ul>
+<li><strong>False consensus:</strong> overestimating how many people
+share your views or would make your choices (Ross et al., 1977).
+“Everyone knows you don’t make changes on Fridays.” Not everyone
+does.</li>
+<li><strong>Bias blind spot:</strong> seeing bias in others much more
+readily than in yourself (Pronin et al., 2002). You’ve probably already
+thought of several coworkers who do the things in this chapter.</li>
+<li><strong>Fast and slow thinking:</strong> Daniel Kahneman’s work
+describes a fast, automatic mode of thinking that does most of our
+interpretation, and a slower, effortful mode we use less than we think
+(Kahneman, 2011). Decoding happens in the fast mode. Catching your own
+decoding errors takes the slow one, and the slow mode is exactly what
+stress and fatigue knock out.</li>
+</ul>
+<h3 data-number="13.3.4" id="noise">Noise</h3>
+<p>Shannon and Weaver’s model of communication included a
+<strong>noise</strong> source between sender and receiver (Shannon &amp;
+Weaver, 1949). In Shannon’s math, noise is physical interference, though
+Weaver already suggested a second kind, semantic noise. At 8.6, the
+noise is mostly inside the receiver: assumptions, history, mood. And
+unlike line noise, it doesn’t look like noise from the inside. It looks
+like what the message obviously meant.</p>
+<h2 data-number="13.4" id="in-the-packet-5">In the packet</h2>
+<p>At 8.6, a Message picks up a <strong>Reading</strong>: how the sender
+encodes it and how the receiver decodes it. In header terms, this is the
+<strong>Type</strong> field, and it’s where implicit coercion happens: a
+neutral fact silently cast to “criticism” on the way in (Chapter <a
+href="6-ch-06.html#ch-06">6</a>).</p>
+<p>Reading has two relatives higher up the stack. An organization
+decodes things through its culture, the <strong>House reading</strong>
+at 9.6 (Chapter <a href="21-ch-21.html#ch-21">21</a>). A profession,
+industry, or country decodes rules through its <strong>Prevailing
+reading</strong> at 10.6 (Chapter <a href="29-ch-29.html#ch-29">29</a>).
+The most common cross-layer failure that starts here is a mismatch
+between them. A Rule gets a cautious prevailing reading, the org’s house
+reading widens it, and by the time it reaches you, your own reading
+turns the widened version into an accusation. Chapter <a
+href="31-ch-31.html#ch-31">31</a> follows a PDU down the stack and shows
+where each reading gets added.</p>
+<h2 data-number="13.5" id="failure-symptoms-5">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A neutral message triggers a strong reaction</td>
+<td>Sensitive threat signature</td>
+<td>IDS false positive</td>
+</tr>
+<tr>
+<td>“What’s that supposed to mean?”</td>
+<td>Decoding the relationship field</td>
+<td>Reading a header the sender left blank</td>
+</tr>
+<tr>
+<td>Someone else’s mistake explained by their character</td>
+<td>Fundamental attribution error</td>
+<td>Blaming the far end without checking the path</td>
+</tr>
+<tr>
+<td>The secondhand version is much worse than the original</td>
+<td>Translation across hops</td>
+<td>NAT rewriting the source</td>
+</tr>
+<tr>
+<td>“Anyone reasonable would see it my way”</td>
+<td>Naive realism</td>
+<td>Treating your decoder as the reference</td>
+</tr>
+<tr>
+<td>Both sides sure the other is being unreasonable</td>
+<td>Two decoders, both “correct”</td>
+<td>Charset mismatch on both ends</td>
+</tr>
+<tr>
+<td>“Everyone knows that”</td>
+<td>False consensus</td>
+<td>Assuming the far end shares your config</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="13.6" id="show-commands-9">Show commands</h2>
+<pre><code>layer8# show ip nat translations
+! What were the exact words? Not my summary, the words.
+! What did I translate them into?
+! Did this reach me directly, or through someone else?</code></pre>
+<pre><code>layer8# debug decode &lt;message&gt;
+! Which of the four fields did I react to: fact, self-revelation, relationship, or appeal?
+! What are three other things this message could mean?
+! If I&#39;d sent this exact message, what would I have meant?</code></pre>
+<pre><code>layer8# show alerts false-positive
+! Does this match a signature from a past bad experience?
+! What situation might the sender be in that would explain this?
+! Am I explaining their behavior with their character and skipping their situation?</code></pre>
+<h2 data-number="13.7" id="fixes-6">Fixes</h2>
+<h3 data-number="13.7.1"
+id="check-the-decoder-before-blaming-the-encoder">Check the decoder
+before blaming the encoder</h3>
+<p>When a message lands badly, pause and ask: is this what they sent, or
+what I decoded? Most of the time you won’t know yet, which is exactly
+the point. Not knowing is the honest starting position.</p>
+<h3 data-number="13.7.2" id="generate-alternatives">Generate
+alternatives</h3>
+<p>Make yourself come up with three possible meanings before you react.
+“Can you call me when you get a sec?” could mean trouble. It could also
+mean a quick question, a new project, or that typing is annoying her.
+Just producing alternatives loosens the grip of the first decode.</p>
+<h3 data-number="13.7.3" id="ask-about-the-encoding">Ask about the
+encoding</h3>
+<p>The most direct fix is to ask the sender what they meant, without
+accusation. “When you said it won’t work, did you mean the approach, or
+something specific I can fix?” That’s a request for the charset. Most
+people answer it gladly, because most people didn’t mean the worst
+version.</p>
+<h3 data-number="13.7.4" id="declare-your-own-encoding">Declare your own
+encoding</h3>
+<p>When you send something that could be read more than one way, add the
+Content-Type header. A few words do it:</p>
+<ul>
+<li>“Genuine question, not a criticism: why are we using the old
+VLAN?”</li>
+<li>“No rush on this.”</li>
+<li>“Factual note: the license expires Friday.”</li>
+</ul>
+<p>It feels unnecessary when you write it, because you already know what
+you mean. That’s the illusion of transparency from 8.4. The receiver
+doesn’t.</p>
+<h3 data-number="13.7.5" id="flip-the-attribution">Flip the
+attribution</h3>
+<p>When you catch yourself explaining someone’s behavior with their
+character, ask what situation would make you do the same thing. “What
+would have to be going on for me to send a one-line reply like that?”
+Usually the answer comes quickly: busy, rushed, on a phone, between
+meetings.</p>
+<h3 data-number="13.7.6" id="go-to-the-source">Go to the source</h3>
+<p>If you heard it secondhand, go get the original. Ask the person
+directly, or read the actual message. NAT is lossy.</p>
+<h3 data-number="13.7.7" id="if-it-doesnt-work-5">If it doesn’t
+work</h3>
+<p>You’ve explained what you meant, and they still read it the bad way.
+Or you’ve tried to generate alternatives, and you still read them the
+bad way.</p>
+<ul>
+<li><strong>Restate once, and own the encoding.</strong> “That’s not
+what I meant, and I can see how it read that way. What I meant was
+this.” Then stop. Arguing about the decoding sends more traffic through
+the same broken decoder.</li>
+<li><strong>Let the pattern do the work.</strong> Once a reading is
+stored at 8.3, one explanation won’t overwrite it. A run of messages
+that decode cleanly will (Chapter <a
+href="10-ch-10.html#ch-10">10</a>).</li>
+<li><strong>If it’s your decoder that won’t budge,</strong> get a second
+parser: ask someone with no stake to read the message cold and tell you
+what it says.</li>
+<li><strong>If the gap follows a team, profession, or country,</strong>
+it’s a house reading, not a personal flaw (9.6, Chapter <a
+href="21-ch-21.html#ch-21">21</a>). Name the difference out loud, then
+agree on one written definition for the words that keep misfiring.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>Who on your team do you most often decode badly? Pick one recent
+message from them and run <code>debug decode</code> on it. Write down
+three alternative readings. If you couldn’t come up with any, your
+signature for that person may be tuned too tight.</p>
+</div>
+<h2 data-number="13.8" id="scenario-5">Scenario</h2>
+<p>Sam Ortiz has been at Halvorsen for six months, and he’s proud of
+something. He’s written a PowerShell script that automates the password
+expiry reminder emails the helpdesk used to send by hand. It’ll save the
+team a couple of hours a week. Tomás encourages him to submit it to the
+systems team for review, so it can run on a scheduled task server.</p>
+<p>Grace Okafor reviews it the next morning. Her entire comment is:</p>
+<blockquote>
+<p>“This won’t work.”</p>
+</blockquote>
+<p>Sam reads it four times and decodes it as: <em>You’re a helpdesk
+tech, you shouldn’t be writing scripts, and this was a waste of my
+time.</em> He closes the ticket himself, deletes the script from the
+shared drive, and tells Tomás it “wasn’t really needed anyway.”</p>
+<p><strong>The wrong first guess:</strong> If Sam tells the story to the
+rest of the helpdesk, they’ll hear that Grace is dismissive and cold to
+junior people (a character judgment). If someone tells Grace that Sam
+got upset, she might conclude he’s too sensitive for IT (another one).
+Both are fundamental attribution errors, and both would get written into
+the 8.3 routing tables on each side.</p>
+<p><strong>The actual fault:</strong> Tomás notices the deleted script
+and asks Sam what happened. Sam shows him the comment. Tomás has worked
+with Grace for five years and decodes her very differently, so he walks
+Sam through it.</p>
+<ul>
+<li><strong><code>show ip nat translations</code>:</strong> The words
+were “This won’t work.” That’s it. Sam had translated them into a
+statement about his competence, his role, and his worth. None of that
+was in the message.</li>
+<li><strong><code>debug decode</code>:</strong> Which field did Sam
+react to? Relationship, entirely. Which field did Grace probably fill
+in? Factual. Tomás asks for three alternative readings. Sam manages two:
+“Maybe something specific is broken” and “Maybe she was in a
+hurry.”</li>
+<li><strong><code>show alerts false-positive</code>:</strong> Sam admits
+he’s been nervous since starting that the “real” IT people think the
+helpdesk is beneath them. That’s a sensitive signature, and Grace’s
+message matched it.</li>
+<li><strong>The other end:</strong> Grace reviews about 30 change
+requests a day. Her encoding is literal and short, and her team is used
+to it. She isn’t being warm or cold. She’s describing the code.</li>
+</ul>
+<p><strong>The fix:</strong> Tomás suggests Sam ask about the encoding.
+Sam reopens the ticket and writes:</p>
+<blockquote>
+<p>“Thanks for looking at this. When you say it won’t work, is it
+something in the script I can fix?”</p>
+</blockquote>
+<p>Grace replies within the hour:</p>
+<blockquote>
+<p>“Yes. It uses the ActiveDirectory module, which isn’t installed on
+the task server. Either we install RSAT there or you rewrite it to use
+the API. Honestly the API is better. Nice idea, by the way. We’ve wanted
+this for ages.”</p>
+</blockquote>
+<p>Sam rewrites it to use the API. It runs in production two weeks
+later.</p>
+<p>There’s a second fix, on Grace’s end. When Tomás mentions (with Sam’s
+permission) how close the script came to being deleted, Grace is
+surprised, and starts adding one line of context to reviews for people
+from other teams: what’s wrong, and whether it’s fixable. It’s a
+Content-Type header, and it costs her ten seconds a review.</p>
+<p><strong>Verification:</strong> Sam submits two more scripts that
+year. Neither one gets deleted.</p>
+<h2 data-number="13.9" id="key-takeaways-9">Key takeaways</h2>
+<ul>
+<li>A message can arrive intact and still be decoded wrong. Check the
+decoder before you blame the encoder.</li>
+<li>Every message carries four fields: fact, self-revelation,
+relationship, and appeal. Under stress, the relationship field tends to
+get decoded loudest, even when the sender left it blank.</li>
+<li>We explain other people’s behavior with their character and
+underweight their situation. Flip the attribution: what situation would
+make you do the same thing?</li>
+<li>Everyone thinks their own decoder is the reference implementation.
+It isn’t, and neither is theirs.</li>
+<li>When it matters, declare your encoding, and when you’re unsure, ask
+about theirs.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=13.%208.6%20Presentation%3A%20The%20Meaning%20That%20Mutated&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=13.%208.6%20Presentation%3A%20The%20Meaning%20That%20Mutated&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/13-layer-8-6-presentation.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

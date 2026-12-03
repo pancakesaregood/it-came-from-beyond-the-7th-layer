@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.1 Physical: The Incredible Shrinking Headcount</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="17-ch-17.html" accesskey="n" rel="next">9.2 Data Link: The Thing in the Handoff</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="15-ch-15.html" accesskey="p" rel="previous">The Org That Wore a Human Face</a>
+</span>
+</div>
+</nav>
+<h1 data-number="16" id="ch-16">9.1 Physical: The Incredible Shrinking
+Headcount</h1>
+<div class="subtitle">
+<p>Capacity and Placement</p>
+</div>
+<p>Two managers are in your director’s office, and it’s getting tense.
+One needs the team’s two contractors for a migration that’s due in four
+weeks. The other needs the same two contractors for a refresh that’s
+already slipped once. Each one has a good case. Each one is starting to
+sound a little sharp. Afterwards, both of them will tell their teams the
+other one is impossible to work with.</p>
+<p>Here’s what nobody in that room said out loud: there are two
+contractors and three contractors’ worth of work. Somebody was always
+going to lose. The only open question was whether that got decided on
+purpose, or got decided by whoever argued harder.</p>
+<p>That’s 9.1. Before anything else in the org can work, there has to be
+enough power on the wire.</p>
+<h2 data-number="16.1" id="what-lives-at-this-layer-7">What lives at
+this layer</h2>
+<p>9.1 is the physical substrate of the org: the stuff that gets counted
+and budgeted.</p>
+<ul>
+<li><strong>Headcount.</strong> How many people, with which skills, on
+which teams.</li>
+<li><strong>Budget.</strong> Money for staff, contractors, tools, and
+hardware.</li>
+<li><strong>Time.</strong> Calendars, change windows, on-call rotations,
+and the hours in a week.</li>
+<li><strong>Tools.</strong> The platforms and access people need to do
+the work.</li>
+<li><strong>Placement.</strong> Where people sit: on-site, remote,
+hybrid, and which site.</li>
+<li><strong>Load.</strong> How much work is being pushed through all of
+the above.</li>
+</ul>
+<p>The common thread is that everything here is finite. Every conflict
+at 9.1 comes back to the same thing: more demand than supply, and no
+clear rule for who gets what.</p>
+<h2 data-number="16.2" id="who-owns-this-layer">Who owns this layer</h2>
+<ul>
+<li><strong>Finance and senior leadership</strong> own the totals:
+headcount approvals, budgets, and the capital plan.</li>
+<li><strong>Directors</strong> usually decide how those totals get split
+between teams.</li>
+<li><strong>Team leads and managers</strong> own how their slice gets
+spent, and they’re the ones who can see when it’s running out.</li>
+</ul>
+<p>The usual gap: the people who can see the shortage aren’t the people
+who can fix it, and the people who can fix it often can’t see it. Much
+of the work in this chapter is making capacity visible to the people who
+own the totals.</p>
+<h2 data-number="16.3" id="the-networking-analogy-7">The networking
+analogy</h2>
+<h3 data-number="16.3.1" id="the-poe-budget">The PoE budget</h3>
+<p>A PoE switch has a power budget, a fixed number of watts it can
+deliver across all its ports. Plug in phones, access points, and
+cameras, and each one draws its share. As long as the total stays under
+the budget, everything works and nobody notices.</p>
+<p>When demand exceeds the budget, the switch has to choose. Many
+platforms let you set a priority for each port, so that when power runs
+short, the lowest-priority devices get shed first. If nobody configured
+priorities, the switch falls back to a default, often first come, first
+served, or port order, which means the device that loses out is the one
+that plugged in last or into the wrong port.</p>
+<p>Orgs run power budgets constantly. Headcount and money get allocated
+across projects, and everything works until the total demand exceeds the
+budget. Then something gets shed. If leadership has set priorities, the
+shedding is predictable and people can plan around it. If they haven’t,
+it’s decided by the org’s default, which is usually some mix of who
+escalated first, who argued hardest, and whose sponsor is more
+senior.</p>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>Two teams fighting over the same resource are often a PoE
+budget with no priorities set.</strong> It feels personal because the
+default shedding rule is “whoever pushes harder wins,” which makes
+everyone push harder.</li>
+<li><strong>The fix is a priority decision,</strong> made by whoever
+owns the budget, before the power runs out. A better argument won’t do
+it.</li>
+<li><strong>The decision will disappoint someone.</strong> That’s not a
+sign it was the wrong decision. It’s a sign the budget was
+oversubscribed.</li>
+</ol>
+<h3 data-number="16.3.2" id="oversubscription">Oversubscription</h3>
+<p>Access switches are almost always oversubscribed. Forty-eight 1 Gbps
+ports feeding two 10 Gbps uplinks is 48 Gbps of possible demand on 20
+Gbps of uplink, a 2.4:1 ratio. That’s fine, because not everyone
+transmits at full rate at the same time.</p>
+<p>Shared IT teams run oversubscribed too. The network team, the
+helpdesk, and the security reviewer are each serving many more people
+than they could serve simultaneously, on the assumption that demand will
+spread out. Usually it does.</p>
+<p>Then something causes <strong>correlated demand</strong>: month-end,
+a merger, a major outage, an audit, the start of a school year. Everyone
+transmits at once. The uplink saturates, queues build, and suddenly
+every team is fighting for the same shared people.</p>
+<p><strong>What this predicts:</strong> conflict at 9.1 spikes at
+predictable times. If your org has a month-end crunch, a fiscal
+year-end, or a big integration coming, you can predict the fights. Plan
+capacity, or at least priorities, for the peak, not the average.</p>
+<h3 data-number="16.3.3" id="utilization-and-the-queue">Utilization and
+the queue</h3>
+<p>Every network person knows that a link at 95% utilization isn’t
+“efficiently used.” It’s a link with deep queues, high latency, and
+drops. Latency doesn’t climb steadily with load. It stays low for a long
+time and then goes vertical.</p>
+<p>Queueing theory explains why. In a simple queue, the expected wait
+time grows roughly in proportion to utilization divided by idle capacity
+(Kingman, 1961). The practitioner version, popularized for IT in <em>The
+Phoenix Project</em>, is that wait time is roughly the percentage busy
+divided by the percentage idle (Kim et al., 2013). At 50% busy, that
+ratio is 1. At 80%, it’s 4. At 90%, it’s 9. At 95%, it’s 19.</p>
+<p>So a team running at 95% utilization doesn’t take a little longer
+than a team at 80%. Requests wait about five times as long. And in an
+org, long waits turn into escalations, escalations turn into pressure,
+and pressure turns into conflict.</p>
+<p><strong>What this predicts:</strong> a team that’s “fully utilized”
+has a queue that’s about to become everyone’s problem. Slack isn’t
+waste. It’s the headroom that keeps latency down.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>People aren’t watts, and an overloaded team doesn’t just drop
+packets. People get exhausted (8.1, Chapter <a
+href="8-ch-08.html#ch-08">8</a>), make mistakes, and eventually leave,
+which cuts the budget further. Shedding work is also messier than
+shedding a PoE port: half-finished projects leave debris. And slack is
+much harder to defend in an org than on a link, because on a
+spreadsheet, idle capacity looks exactly like waste.</p>
+</div>
+<h2 data-number="16.4" id="the-theory-behind-it-7">The theory behind
+it</h2>
+<h3 data-number="16.4.1" id="queueing-and-slack">Queueing and slack</h3>
+<p>The queueing result above is math, and it applies to any system where
+work arrives at variable times and takes variable time to serve:
+routers, call centers, hospital emergency rooms, and IT teams (Kingman,
+1961). The more variable the work, the worse the effect at high
+utilization. IT work is very variable.</p>
+<p>Tom DeMarco made the management case in a book called <em>Slack</em>:
+organizations that drive everyone to full utilization lose the ability
+to respond to change, because nobody has time to do anything that wasn’t
+already planned (DeMarco, 2001). For IT, “anything that wasn’t already
+planned” includes incidents, which is to say a large part of the
+job.</p>
+<h3 data-number="16.4.2" id="adding-people-takes-time">Adding people
+takes time</h3>
+<p>Fred Brooks observed that adding people to a late software project
+makes it later (Brooks, 1975). New people need to be trained by the
+people who are already overloaded, and every new person adds
+communication paths. With <em>n</em> people, there are <em>n(n-1)/2</em>
+possible pairs. Five people have 10 paths. Ten have 45.</p>
+<p>Brooks was talking about late software projects, but the lesson
+carries: headcount relief has latency. Approving a new hire doesn’t add
+capacity this month. It usually reduces it for a while. Conflicts that
+need relief now can’t wait for hiring.</p>
+<h3 data-number="16.4.3"
+id="distance-changes-who-talks-to-whom">Distance changes who talks to
+whom</h3>
+<p>Thomas Allen studied R&amp;D organizations in the 1970s and found
+that how often people communicated dropped off sharply with physical
+distance, even across short distances within a building (Allen, 1977).
+People on the same floor talked. People two buildings away mostly
+didn’t.</p>
+<p>Remote work changes the shape of that rather than removing it. A
+large study of Microsoft employees during the shift to firm-wide remote
+work found that collaboration networks became more static and more
+siloed, with fewer connections across groups, and that communication
+shifted toward asynchronous channels (Yang et al., 2022).</p>
+<p>For conflict, the important part is the cross-group ties. Those weak
+ties are the backdoor links that smooth over friction between teams
+(8.3, Chapter <a href="10-ch-10.html#ch-10">10</a>, covers how much
+informal links carry). When placement changes, they’re the first thing
+to go, and seams that used to be fine start to grind.</p>
+<blockquote>
+<p><strong>Evidence check (E1, E2, E3):</strong> The queueing math is
+solid; how closely real teams follow it varies, but the shape of the
+curve holds. Brooks’s law is a rule of thumb from experience, widely
+accepted in software, not a measured result. Allen’s work is old but
+well replicated in spirit, and the Yang et al. study is large and
+recent, though it covers one company during an unusual period.</p>
+</blockquote>
+<h2 data-number="16.5" id="in-the-packet-7">In the packet</h2>
+<p>At 9.1, the last step before a Directive reaches a person, it picks
+up its <strong>Allocation</strong>: the people, hours, budget, and tools
+actually committed. In header terms, this is where <strong>DSCP</strong>
+gets settled. Every header above 9.1 can mark a Directive as critical,
+and 9.1 decides what’s actually resourced. When the two don’t match, the
+stated priority is a marking nobody honors.</p>
+<p>The most common cross-layer failure that starts here is the unfunded
+Directive. It has an Objective, a Decision, an owner, and a channel. It
+looks complete in every log. And it arrives at Layer 8 with no
+Allocation, so a person has to carry it out of time they don’t have,
+which is how a Layer 9 fault turns into an 8.1 one: exhaustion, dropped
+balls, and eventually a Layer 8 conflict about who’s not pulling their
+weight. Chapter <a href="31-ch-31.html#ch-31">31</a> follows a Directive
+down the stack and shows where this happens.</p>
+<h2 data-number="16.6" id="failure-symptoms-7">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two managers fighting over the same people</td>
+<td>Oversubscribed budget, no priorities</td>
+<td>PoE budget exceeded, no port priority</td>
+</tr>
+<tr>
+<td>Conflict spikes at month-end, year-end, or during a project</td>
+<td>Correlated demand</td>
+<td>Everyone transmitting at once on an oversubscribed uplink</td>
+</tr>
+<tr>
+<td>Requests wait weeks for “a quick five-minute job”</td>
+<td>Team near full utilization</td>
+<td>Deep queues at 95%</td>
+</tr>
+<tr>
+<td>Everything’s urgent, nothing gets planned</td>
+<td>No slack</td>
+<td>No headroom for bursts</td>
+</tr>
+<tr>
+<td>Cross-team friction got worse after a move to remote or a new
+site</td>
+<td>Lost weak ties</td>
+<td>Backdoor links removed</td>
+</tr>
+<tr>
+<td>New hires made things slower for a while</td>
+<td>Onboarding load</td>
+<td>Adding links that need configuring before they carry traffic</td>
+</tr>
+<tr>
+<td>People are quietly burning out</td>
+<td>Chronic overload</td>
+<td>Thermal throttling</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="16.7" id="show-commands-11">Show commands</h2>
+<pre><code>layer9# show power inline
+! What&#39;s the budget for this team, in people, money, and hours?
+! Who&#39;s drawing more than they were allocated?
+! When it runs out, who gets shed first? Has anyone actually decided?</code></pre>
+<pre><code>layer9# show interface utilization &lt;team&gt;
+! Roughly how busy is this team? Is there any slack at all?
+! How long do requests wait before anyone starts them?
+! When are the predictable peaks?</code></pre>
+<pre><code>layer9# show inventory
+! What tools, access, and skills does the work actually need?
+! What&#39;s missing, and who&#39;s working around it?
+! Where do people sit, and which cross-team links does that cut?</code></pre>
+<h2 data-number="16.8" id="fixes-8">Fixes</h2>
+<h3 data-number="16.8.1" id="what-you-can-do">What you can do</h3>
+<p><strong>Make the queue visible.</strong> Most capacity conflicts are
+invisible to the people who could fix them. A list of what your team is
+working on, what’s waiting, and for how long does more than any
+complaint. A board, a shared list, a ticket report: anything that turns
+“we’re swamped” into a number.</p>
+<p><strong>Say no with options.</strong> “We can’t do that” starts a
+fight. “We can do A or B by the 15th, not both. Which one matters more?”
+moves the decision to the person who should make it. It also moves the
+conversation from your willingness to the org’s capacity.</p>
+<p><strong>Push the priority decision up, not sideways.</strong> When
+two teams compete for the same resource, don’t fight it out. Go together
+to the person who owns both budgets, with the demand, the capacity, and
+the options. That’s setting PoE priorities: you can’t set them yourself,
+but you can make sure the person who can doesn’t get to skip it.</p>
+<p><strong>Plan for the peaks.</strong> If you know month-end or the
+merger is coming, say so early, and agree priorities before the crunch.
+It’s far easier to decide who gets shed before the budget runs out than
+during.</p>
+<p><strong>Protect some slack.</strong> Team leads can often hold back a
+little capacity for unplanned work and incidents without asking anyone.
+Call it what it is: incident headroom. A team planned at 85% will
+usually finish more of its planned work on time than a team planned at
+100%, because the unplanned work happens either way.</p>
+<p><strong>Rebuild cross-team links on purpose.</strong> If your team
+went remote or moved sites, the informal links to neighboring teams
+won’t rebuild themselves. Set up a regular short sync with the teams you
+hand work to, before you need it.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>Is your team the oversubscribed uplink for someone else? If other
+teams keep escalating to you, run
+<code>show interface utilization</code> on yourselves before you decide
+they’re pushy.</p>
+</div>
+<h3 data-number="16.8.2" id="what-to-escalate-1">What to escalate</h3>
+<ul>
+<li><strong>Unresolved priority conflicts.</strong> Go to the lowest
+manager who owns both sides. Bring a one-page summary: the demands, the
+capacity, the options, and what each option costs.</li>
+<li><strong>Chronic understaffing.</strong> One bad month is a peak. Six
+bad months is a budget problem. Escalate it with data on wait times and
+utilization over time, and with the business impact (what isn’t getting
+done, what risk that carries), not just “we’re tired.”</li>
+<li><strong>Unsafe workloads.</strong> On-call rotations that break
+labor rules or fatigue limits, or staffing levels that put safety or
+critical services at risk, aren’t a capacity tradeoff. They go to your
+manager and HR, in writing.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>In the scenario below, would any two managers with these two projects
+have clashed over the same contractors? Yes. The contractor budget was
+fixed, both projects were legitimate, and nobody had set a priority.
+Swap Dana and Darren for anyone else, and you get the same fight.</p>
+</div>
+<h2 data-number="16.9" id="scenario-7">Scenario</h2>
+<p>It’s the first month of the Northway integration, and Halvorsen IT
+has two big pieces of work landing at once.</p>
+<p>Darren Liu, the applications manager, has to get the dispatch
+application live at the Northway site. Victor has promised the board
+it’ll happen this quarter. Darren needs network and infrastructure work
+done to make it happen, and he’s counting on Halvorsen’s two
+infrastructure contractors from Corvid.</p>
+<p>Dana Kowalski, the IT operations manager, has her own priority: phase
+two of the network refresh, which has already slipped once and carries
+end-of-support risk. Her plan depends on the same two contractors.</p>
+<p>Neither of them knew about the other’s plan until both put in
+contractor requests the same week.</p>
+<p>The conversation in Linda’s office goes badly. Darren says the merger
+is the company’s top priority. Dana says she’s been planning the refresh
+for a year and the end-of-support dates aren’t optional. Afterward,
+Darren tells his team that infrastructure always protects its own
+projects. Dana tells hers that apps thinks it can commandeer anyone it
+wants.</p>
+<p><strong>The wrong first guess:</strong> Linda reads it as a
+personality clash. Darren’s pushy, Dana’s territorial. She considers
+telling them to work it out between themselves.</p>
+<p><strong>Swap test:</strong> Linda runs it in her head and doesn’t
+like the answer. Any two managers with these two projects would have
+collided, because there are two contractors and about three contractors’
+worth of work over the next eight weeks, and no one, including her, has
+said which project comes first. It’s a PoE budget with no port
+priorities. The default shedding rule is “whoever argues harder,” and
+both of them are arguing as hard as they can.</p>
+<p><strong>The fix:</strong> Linda asks Dana and Darren to come back the
+next day with one page, together: both projects, the contractor hours
+each needs, the hours available, and three options. They’re both annoyed
+at doing it jointly, and then surprised how quickly the page comes
+together once they’re filling in the same table.</p>
+<p>The options:</p>
+<ol type="1">
+<li>Northway first, and the refresh slips six weeks.</li>
+<li>Refresh first, and the Northway go-live slips past the quarter.</li>
+<li>Both on schedule, with a third contractor for two months.</li>
+</ol>
+<p>Linda takes it to Farah, who asks what each slip costs. Darren’s
+answer: dispatch at the new site on manual workarounds. Dana’s: three
+more months on unsupported switches, with a quote for extended support.
+Farah finds enough budget for a third contractor for one month, not
+two.</p>
+<p>Linda makes the call: Northway gets priority, the third contractor
+covers part of the gap, and the refresh slips four weeks instead of six.
+She tells both teams why, in the same message.</p>
+<p><strong>Verification:</strong> The Northway VLAN request gets a named
+owner and a date within a week. Dana isn’t thrilled about the slip, but
+her irritation is with the budget, not with Darren, and when the refresh
+restarts, the two of them coordinate contractor schedules without anyone
+asking. The next time two projects compete for people, Linda asks for
+the one-page comparison before anyone’s in her office.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Capacity tradeoffs are normal. Unsafe ones aren’t. If staffing levels
+or on-call rotations are breaking employment rules, causing dangerous
+fatigue, or putting critical services or people at risk, that’s not a
+priority call to argue about. Put it in writing to your manager and HR,
+and if you’re unionized, involve your representative. See Chapter <a
+href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="16.10" id="key-takeaways-12">Key takeaways</h2>
+<ul>
+<li>Everything at 9.1 is finite. Most conflict here is more demand than
+supply with no clear rule for who gets what.</li>
+<li>Two teams fighting over the same resource are often a PoE budget
+with no priorities set. The fix is a priority decision by whoever owns
+the budget, not a better argument.</li>
+<li>Shared teams are oversubscribed by design. Conflict spikes when
+demand correlates, and those peaks are predictable.</li>
+<li>Wait times explode as utilization approaches 100%. A fully utilized
+team is a team whose queue is about to become everyone’s problem. Slack
+is headroom.</li>
+<li>Placement changes cut the informal cross-team links first. Rebuild
+them on purpose.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=16.%209.1%20Physical%3A%20The%20Incredible%20Shrinking%20Headcount&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=16.%209.1%20Physical%3A%20The%20Incredible%20Shrinking%20Headcount&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/16-layer-9-1-physical.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

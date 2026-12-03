@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>The Org That Wore a Human Face</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="16-ch-16.html" accesskey="n" rel="next">9.1 Physical: The Incredible Shrinking Headcount</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-part-iii-it-came-from-the-org-chart.html" accesskey="p" rel="previous">Part III: It Came From the Org Chart</a>
+</span>
+</div>
+</nav>
+<h1 data-number="15" id="ch-15">The Org That Wore a Human Face</h1>
+<div class="subtitle">
+<p>show version org: Layer 8 or Layer 9?</p>
+</div>
+<p>Every troubleshooting effort starts with the same question: where’s
+the fault? Once you’re above Layer 8, there’s a question before that
+one: is it in the people, or in the structure they’re working
+inside?</p>
+<p>Get it wrong in one direction, and you spend months coaching,
+mediating, and eventually replacing people, while the structure keeps
+producing the same conflict with whoever’s next. Get it wrong in the
+other, and you build a new process around a problem that was really one
+person’s behavior, and everybody pays for it.</p>
+<p>This chapter opens Part III, because the first question at Layer 9 is
+whether you’re at Layer 9 at all. It gives you three tests for that, and
+then the organization’s equivalent of <code>show version</code>: the org
+profile, which sets the defaults for everything in this part of the
+book.</p>
+<h2 data-number="15.1" id="why-we-guess-wrong">Why we guess wrong</h2>
+<p>We have a strong, well-documented habit: when we explain someone
+else’s behavior, we overrate their character and underrate their
+situation (Ross, 1977). That’s the fundamental attribution error from
+8.6 (Chapter <a href="13-ch-13.html#ch-13">13</a>). He’s lazy, she’s
+territorial, that team doesn’t care.</p>
+<p>At Layer 9, the situation is even harder to see than usual. You can
+see the person across the table. You can’t see the scorecard they’re
+working to, the approval loop they’re stuck in, the budget that was cut,
+or the reporting line pulling them two ways. So the people explanation
+wins by default.</p>
+<p>Safety researchers have names for both sides of this. James Reason
+contrasted the <strong>person approach</strong> to error, which looks
+for the careless or incompetent individual, with the <strong>system
+approach</strong>, which asks what conditions made the error likely
+(Reason, 2000). The person approach assigns blame neatly and misses most
+of what can actually be fixed. Sidney Dekker calls it the “bad apple”
+theory: the belief that the system is fine and the problems come from a
+few unreliable people in it (Dekker, 2014).</p>
+<p>The cost runs both ways. <strong>Treat a structural fault as
+personal</strong>, and two good people get coached, mediated, and
+eventually moved, and their replacements end up in the same fight. It’s
+the RMA loop: replacing hardware that was never faulty while the design
+keeps killing it. <strong>Treat a personal fault as structural</strong>,
+and you get the policy written for one person: a rule that makes no
+sense for 40 people because it was written to contain one of them.
+Everyone pays the overhead, and the one person often finds a way around
+it anyway.</p>
+<h2 data-number="15.2" id="the-three-tests">The three tests</h2>
+<h3 data-number="15.2.1" id="the-swap-test">1. The swap test</h3>
+<blockquote>
+<p>If you swapped the people involved for other reasonably competent
+people, would the conflict carry on?</p>
+</blockquote>
+<p>You met this in Chapter <a href="4-ch-04.html#ch-04">4</a>. You
+usually can’t actually swap anyone, so run it as an honest thought
+experiment. Picture someone you respect in each role, with the same
+goals, constraints, scorecard, and boss. Would they be in the same
+fight?</p>
+<pre><code>layer9# test swap &lt;person&gt;
+! If this person left and someone equally good replaced them,
+!   would this conflict stop?
+! What would the replacement inherit: the goals, the scorecard,
+!   the approval loop, the boss?
+! Would I be in this same fight if I were in their seat?</code></pre>
+<p>The last question is the most useful one. If you’d be fighting the
+same fight from their seat, it isn’t about them.</p>
+<h3 data-number="15.2.2" id="the-recurrence-test">2. The recurrence
+test</h3>
+<blockquote>
+<p>Has this conflict happened before, with different people?</p>
+</blockquote>
+<p>Ask the people who’ve been around longest. “Was this the same fight
+before Grace joined?” A conflict with a history that predates the
+current people is very likely structural. In ITIL terms, it’s the
+difference between incident management, which restores service, and
+problem management, which looks for the cause of incidents that keep
+coming back (AXELOS, 2019). One recurrence might be coincidence. Three
+is a problem record.</p>
+<pre><code>layer9# show history &lt;conflict&gt;
+! When did this first come up? Who was involved then?
+! Has it come back after people changed?
+! What did we fix last time, and why didn&#39;t it hold?</code></pre>
+<h3 data-number="15.2.3" id="the-spread-test">3. The spread test</h3>
+<blockquote>
+<p>Does the same conflict show up in other places that are set up the
+same way?</p>
+</blockquote>
+<p>If the network and systems teams fight about change windows, do the
+apps and database teams fight about release windows? When the same fight
+shows up wherever the same structure exists, the structure is producing
+it.</p>
+<h3 data-number="15.2.4" id="reading-the-results">Reading the
+results</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Swap</th>
+<th>Recurrence</th>
+<th>Spread</th>
+<th>Likely layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Would carry on</td>
+<td>Has happened before</td>
+<td>Happens elsewhere</td>
+<td>Layer 9. Troubleshoot the structure</td>
+</tr>
+<tr>
+<td>Would carry on</td>
+<td>New</td>
+<td>Isolated</td>
+<td>Probably Layer 9, recently introduced. Look for what changed: a
+reorg, a new metric, a new process</td>
+</tr>
+<tr>
+<td>Would stop</td>
+<td>New</td>
+<td>Isolated</td>
+<td>Probably Layer 8. Part II is the right tool</td>
+</tr>
+<tr>
+<td>Would stop</td>
+<td>Always with this one person</td>
+<td>Isolated</td>
+<td>Layer 8, a pattern. Handle the behavior directly, and check whether
+it’s above your pay grade</td>
+</tr>
+<tr>
+<td>Mixed</td>
+<td></td>
+<td></td>
+<td>Probably both. Split it</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Evidence check (E1, E5):</strong> The tendency to
+over-explain others’ behavior by character is well established. A
+related idea, that we explain our own behavior by situation and other
+people’s by character, turned out to be much weaker than people assumed
+when it was tested across many studies (Malle, 2006). So don’t assume
+you’d be more generous to yourself. Just assume your first explanation
+of someone else is too much about them and not enough about their
+circumstances.</p>
+</blockquote>
+<h3 data-number="15.2.5" id="when-its-both">When it’s both</h3>
+<p>Most real conflicts have a structural part and a personal part. The
+structure creates the pressure, someone under pressure says something
+that hurts, and now there are two faults. Split them and fix each at its
+own layer: name the structural part and fix or escalate it at Layer 9,
+then repair the personal part at Layer 8. And don’t let one excuse the
+other. “The process was broken” doesn’t excuse a cutting remark in front
+of the team, and “she was rude” doesn’t mean the process wasn’t
+broken.</p>
+<h2 data-number="15.3" id="show-version-org">show version org</h2>
+<p>Before you troubleshoot any device, you check what it is. Half of
+“why won’t this work” turns out to be “this platform doesn’t do that.”
+Orgs are the same. A hospital, a startup, a city government, and a
+freight company can all have a change advisory board, and they’ll run it
+differently for good reasons. The <strong>org profile</strong> is the
+organization’s device profile: not one sublayer, but the defaults for
+all of them.</p>
+<pre><code>layer9# show version org
+! Sector: public, private, nonprofit, regulated?
+! Size: how many people, how many layers of management?
+! How is IT funded: cost center, profit center, chargeback?
+! Lifecycle: growing, steady, cutting, merging?
+! Structure: which of Mintzberg&#39;s configurations does this look like?</code></pre>
+<p><strong>Sector.</strong> Public organizations answer to more
+stakeholders, have goals that are harder to measure, and work under more
+external constraints on how managers can act (Rainey, 2014). Healthcare
+adds patient safety and clinical hours. Banks add regulators. Unionized
+workplaces add collective agreements. None of these is a dysfunction.
+They’re Layer 10 constraints baked into the profile. Public bodies also
+decide in the public trust (Chapter <a
+href="30-ch-30.html#ch-30">30</a>): access-to-information laws, auditors
+general, open procurement, and public comment let the people they serve,
+or someone independent on their behalf, look at their decisions. Some of
+their slowness is that accountability at work, not a defect.</p>
+<p><strong>Size.</strong> At 50 people, decisions happen in a hallway.
+At 2,000, they can’t. More teams means more seams, more seams means more
+handoffs, and more handoffs means more process.</p>
+<p><strong>Funding model.</strong> If IT is a <strong>cost
+center</strong>, every request is a cost, and the default question is
+“can we avoid spending this?” If IT <strong>charges back</strong> to
+business units, the units that pay get a louder voice. A lot of IT
+people take cost-center treatment personally. It’s usually just the
+funding model.</p>
+<p><strong>Lifecycle.</strong> Larry Greiner described organizations
+growing through long steady stretches broken by crises, each caused by
+the solution to the previous one (Greiner, 1972). A company grows on
+creativity until it needs real management, grows under central direction
+until people need autonomy, delegates until it loses control, and then
+adds coordination (processes, reviews, central planning) until that
+becomes what Greiner called a “crisis of red tape.” That pattern
+explains a lot of IT conflict. The change process that feels like
+pointless paperwork was usually the fix for a real crisis, often an
+outage nobody wants to repeat. The people who were there remember why it
+exists. People who arrived later just see the paperwork.</p>
+<p><strong>Structure.</strong> Henry Mintzberg described common
+configurations, each built around a different way of coordinating work
+(Mintzberg, 1979, 1983). Four show up constantly in IT:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Coordinates by</th>
+<th>In IT</th>
+<th>Typical conflict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple structure</td>
+<td>The boss, directly</td>
+<td>Small shop, one IT manager knows everything</td>
+<td>Everything depends on one person</td>
+</tr>
+<tr>
+<td>Machine bureaucracy</td>
+<td>Standard processes</td>
+<td>ITIL, CAB, strict change windows</td>
+<td>Process vs speed</td>
+</tr>
+<tr>
+<td>Professional bureaucracy</td>
+<td>Standard skills</td>
+<td>Hospitals, universities: the professionals hold the power</td>
+<td>IT standards vs professional autonomy</td>
+</tr>
+<tr>
+<td>Adhocracy</td>
+<td>Mutual adjustment</td>
+<td>Startups, DevOps teams</td>
+<td>Speed vs stability, unclear ownership</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Evidence check (E3):</strong> Greiner’s phases are a
+descriptive model, not a law, and Mintzberg’s configurations are ideal
+types. Real orgs are mixtures, and different parts of one org can look
+like different types. Use them as vocabulary, not boxes.</p>
+</blockquote>
+<h3 data-number="15.3.1"
+id="platforms-ship-with-different-defaults">Platforms ship with
+different defaults</h3>
+<p>Different switch platforms ship with different spanning-tree
+defaults. Plug two vendors’ switches together without configuring them,
+and the topology can converge oddly. Neither switch is broken. Each is
+running its own defaults, and nobody reconciled them.</p>
+<p><strong>What this predicts:</strong> when two groups keep clashing
+over “how things should be done,” check their profiles before their
+personalities. The fix is reconciling the defaults explicitly, not
+proving one side wrong. And some changes just aren’t available on some
+platforms: a public agency can’t hire in two weeks, and a unionized
+workplace can’t reassign on-call by email. If the platform doesn’t
+support it, you’re not fighting a person. You’re fighting a profile, and
+the conversation should be about the best option within its limits.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Switches don’t change platforms. Orgs do, slowly and sometimes
+suddenly: an acquisition, a new CEO, or a regulation can shift the
+profile within a year. And the profile isn’t uniform. Your
+infrastructure team might run like a machine bureaucracy while the
+developers down the hall run like an adhocracy.</p>
+</div>
+<h3 data-number="15.3.2" id="halvorsens-profile-in-year-two">Halvorsen’s
+profile, in year two</h3>
+<ul>
+<li><strong>Sector:</strong> private, but dependent on regulated
+customers and carriers, with a recent audit that created a CISO role
+reporting to the CFO.</li>
+<li><strong>Size:</strong> about 2,000 people, an IT department of about
+40, several layers of management.</li>
+<li><strong>Funding:</strong> IT is a cost center reporting into
+operations. That’s why the COO, Victor Lindqvist, is Linda’s boss, and
+why every budget conversation starts with “what does this cost?”</li>
+<li><strong>Lifecycle:</strong> steady growth, now merging. Greiner
+would say well into the coordination phase, with process weight starting
+to show.</li>
+<li><strong>Structure:</strong> mostly a machine bureaucracy in IT.</li>
+</ul>
+<p>Northway Transport, the company Halvorsen is buying, is about as
+different as it gets: under 300 people, six in IT, and a simple
+structure in which Joe Tremblay knows where everything is and approves
+everything himself. Two platforms with different defaults, about to be
+plugged together. Chapter <a href="45-ch-45.html#ch-45">45</a> shows how
+that goes.</p>
+<h2 data-number="15.4" id="a-worked-example">A worked example</h2>
+<p>Darren Liu’s applications team and Grace Okafor’s systems team are
+fighting about patching. Darren says Grace’s team schedules OS patches
+during business hours with almost no notice and breaks his applications.
+Grace says Darren’s team never tests against new patches and then blames
+systems. In the last meeting, Darren said, “Maybe if systems spent less
+time on paperwork and more time testing, we wouldn’t be here.” Grace’s
+team heard about it within the hour.</p>
+<p><strong>Swap test:</strong> Grace pictures someone she respects in
+Darren’s seat: measured on application availability during business
+hours, with a release calendar full of Northway work and no test
+environment that matches production. Would they push back on patch
+windows? Yes. Darren pictures a good systems lead in Grace’s seat:
+measured on patch compliance, with an audit finding about overdue
+patches. Would they push patches through? Yes.</p>
+<p><strong>Recurrence test:</strong> Tomás, who’s been at Halvorsen
+longest, says this exact fight happened with the previous systems lead
+three years ago, and stopped only when a test environment got built.
+That environment has since drifted from production.</p>
+<p><strong>Spread test:</strong> the network and apps teams have the
+same argument about switch firmware.</p>
+<p><strong>Result:</strong> Layer 9, mostly. Conflicting scorecards
+(9.7: patch compliance vs business-hours availability), no agreed
+maintenance window policy (9.5), and a test environment nobody owns
+anymore (9.1 and 9.2). That goes to Dana and Linda as a structural
+problem, with all three findings.</p>
+<p><strong>And the personal part:</strong> Darren’s comment about
+paperwork was a remark made in front of people about another team, and
+it landed. No org chart made him say it. No maintenance window policy
+will repair it. Darren calls Grace, says the comment was out of line and
+that he knows her team is under real pressure from the audit, and asks
+whether they can take the patching problem to Dana together. They
+do.</p>
+<h2 data-number="15.5" id="key-takeaways-11">Key takeaways</h2>
+<ul>
+<li>Before you troubleshoot a conflict, decide whether it’s in the
+people or the structure. The default is to blame people, so test
+deliberately.</li>
+<li>Three tests: would it carry on if you swapped the people, has it
+happened before with others, and does it happen elsewhere in similar
+setups?</li>
+<li>Treating structure as personal burns good people and keeps the fault
+alive. Treating personal behavior as structural produces policies
+written for one person. Most conflicts are both, so split them.</li>
+<li>The org profile (sector, size, funding, lifecycle, and structure)
+sets the defaults for every Layer 9 sublayer. Don’t judge one profile by
+another’s defaults.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=15.%20The%20Org%20That%20Wore%20a%20Human%20Face&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=15.%20The%20Org%20That%20Wore%20a%20Human%20Face&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/15-layer-8-or-layer-9.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

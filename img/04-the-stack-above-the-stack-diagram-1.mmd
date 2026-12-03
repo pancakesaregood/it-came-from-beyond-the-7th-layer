@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph MSG["Message (Layer 8, on the wire)"]
+        direction LR
+        H8["Layer 8 header:<br>tone, timing,<br>relationship, mood"]
+        subgraph DIR["Directive (Layer 9)"]
+            direction LR
+            H9["Layer 9 header:<br>owner, deadline,<br>channel, metric"]
+            subgraph RULE["Rule (Layer 10)"]
+                direction LR
+                H10["Layer 10 header:<br>jurisdiction,<br>role, source"]
+                P["Payload:<br>the purpose"]
+            end
+        end
+    end
+    H8 ~~~ DIR
+    H9 ~~~ RULE
+    H10 ~~~ P

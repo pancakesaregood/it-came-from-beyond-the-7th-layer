@@ -1,0 +1,14 @@
+%%{init: {"themeVariables": {"fontSize": "26px"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 20, "rankSpacing": 22, "padding": 6}}}%%
+flowchart TD
+    A[1. Capture the PDU] --> B[2. Identify: Message, Directive, Rule?]
+    B --> C[3. Read the headers]
+    C --> D[4. Follow the path]
+    D --> E{{5. Where did it change?}}
+    E --> F{{6. Payload or header?}}
+    F -- Payload --> G[Real disagreement: solve where the payload lives]
+    F -- Header --> H[Fix the header]
+    F -- Neither --> I[Look for a tunnel]
+    G --> J[7. Fix so it reaches each layer that broke]
+    H --> J
+    I --> J
+    J --> K([8. Verify end to end])

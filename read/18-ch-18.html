@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.3 Network: The Invisible Org Chart</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="19-ch-19.html" accesskey="n" rel="next">9.4 Transport: Escalation From Beyond</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="17-ch-17.html" accesskey="p" rel="previous">9.2 Data Link: The Thing in the Handoff</a>
+</span>
+</div>
+</nav>
+<h1 data-number="18" id="ch-18">9.3 Network: The Invisible Org
+Chart</h1>
+<div class="subtitle">
+<p>Power and Influence</p>
+</div>
+<p>Your proposal went well. Your manager liked it. The meeting nodded
+along. Someone said, “This makes a lot of sense.” You walked out feeling
+like it was done.</p>
+<p>Three weeks later, it’s not done. It’s not rejected either. It’s just
+not happening. When you ask, you get “it’s still being looked at” or
+“timing isn’t right.” Nobody said no. Nobody seems to know who
+would.</p>
+<p>A month after that, you find out by accident that the real decision
+was made in a five-minute hallway conversation between two people who
+weren’t in your meeting. One of them isn’t even in your reporting
+chain.</p>
+<p>The org chart told you where the decision lived. The org chart was
+wrong. Or, more precisely, the org chart was one routing table, and the
+org was running another.</p>
+<p>That’s 9.3.</p>
+<h2 data-number="18.1" id="what-lives-at-this-layer-9">What lives at
+this layer</h2>
+<p>9.3 is about how influence and decisions actually travel through the
+organization. It answers one question: when something needs deciding,
+where does it go, and whose answer wins?</p>
+<ul>
+<li><strong>Formal authority:</strong> titles, reporting lines, and
+approval limits. The documented routes.</li>
+<li><strong>Informal influence:</strong> expertise, relationships,
+reputation, and control of information. The learned routes.</li>
+<li><strong>Sponsors, blockers, and connectors:</strong> the people who
+carry a proposal, the people who can stop it, and the people everything
+passes through.</li>
+<li><strong>Decision paths:</strong> the actual route a decision takes,
+hop by hop.</li>
+</ul>
+<p>You’ve met a routing table already, at 8.3 (Chapter <a
+href="10-ch-10.html#ch-10">10</a>). There, it lived in one person’s
+head: their record of you, deciding what happens to your requests. At
+Layer 9, the routing table is <strong>distributed</strong>. Every
+manager, lead, and long-tenured tech holds a piece of it, nobody holds
+the whole thing, and a decision has to route through several pieces to
+get made.</p>
+<h2 data-number="18.2" id="who-owns-this-layer-2">Who owns this
+layer</h2>
+<p>Nobody fully, and that’s most of the problem. Senior leadership owns
+formal authority: reporting lines, approval limits, budgets. Informal
+influence is earned by individuals and owned by no one. You own your own
+advertisements: who knows what you’re working on. So most fixes in this
+chapter are things you do yourself, and the escalations are about
+getting formal authority to match reality where the gap is causing
+harm.</p>
+<h2 data-number="18.3" id="the-networking-analogy-9">The networking
+analogy</h2>
+<h3 data-number="18.3.1"
+id="the-org-chart-is-a-floating-static-route">The org chart is a
+floating static route</h3>
+<p>Most networks learn their paths dynamically, from neighbors, and
+adjust as things change. Sometimes you also configure a <strong>floating
+static route</strong>: a static route with a deliberately high
+administrative distance, so it loses to anything the dynamic protocol
+learns. It sits in the config doing nothing until the dynamic routes
+disappear. Then it gets installed and carries traffic until they come
+back.</p>
+<p>In a lot of organizations, the org chart works exactly like that. Day
+to day, decisions route dynamically, through expertise, relationships,
+and who people trust. The formal hierarchy sits underneath as a backup,
+and it only gets installed when the dynamic routes fail, usually because
+people disagree and can’t settle it themselves. That’s when someone
+says, “Let’s take this to the director.”</p>
+<p>And when several sources advertise a route to the same decision, the
+org installs the one with the lowest administrative distance. At 8.3,
+administrative distance was about where you learned something about a
+person. Here, it’s about <strong>which source of authority
+wins</strong>. Say you want to replace the monitoring platform. Your
+manager is for it, the senior architect thinks the current one is fine,
+and finance’s cost model says it isn’t a priority. Three routes to one
+decision. The catch is that the ranking is <strong>local config, not the
+org chart</strong>, and it usually differs by kind of decision: money
+routes one way, technical design another, security risk a third.</p>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>If you’re invoking formal authority, your dynamic routes are
+probably down.</strong> Escalating through the hierarchy works, but it’s
+slower and cruder, and it tells everyone the relationship routes
+failed.</li>
+<li><strong>The org chart matters most in a crisis.</strong> Conflicts,
+outages, and reorgs are exactly when the floating static route gets
+installed.</li>
+<li><strong>Before you pitch anything, find the lowest-AD source for
+this kind of decision.</strong> A great proposal advertised by a high-AD
+source usually loses to a mediocre one advertised by a low-AD source.
+(In some orgs, like a military unit, the static route wins every time.
+That’s part of the org profile, Chapter <a
+href="15-ch-15.html#ch-15">15</a>.)</li>
+</ol>
+<h3 data-number="18.3.2" id="null-routes-where-proposals-go-to-die">Null
+routes: where proposals go to die</h3>
+<p>A static route pointing at <code>Null0</code> sends matching traffic
+into a black hole. If the interface has <code>no ip unreachables</code>
+configured, the router doesn’t even send an ICMP message back. The
+sender never hears anything, and from their side, it looks exactly like
+a slow network.</p>
+<p>Some proposals hit null routes. Nobody rejects them, because
+rejecting would mean someone owning the “no.” They vanish into “still
+being looked at.” Often it isn’t deliberate. The proposal reached a hop
+that didn’t have the authority to approve it and didn’t want to be the
+one to kill it, so it sat there.</p>
+<p><strong>What this predicts:</strong> a proposal that disappears
+without a no isn’t slow. It’s blackholed. Resending it louder doesn’t
+help, any more than retransmitting into a null route does. You have to
+find the hop where it’s being dropped, which means tracing the path
+(Chapter <a href="37-ch-37.html#ch-37">37</a>).</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Routing tables don’t hold grudges, and they don’t decide whether they
+like you. People do both. And you can view a router’s whole table with
+one command. In an org, the people with the most influence often don’t
+fully know they have it, and the people who think they have it are
+sometimes wrong. You’re always working from a partial, out-of-date copy
+of the table.</p>
+</div>
+<h2 data-number="18.4" id="the-theory-behind-it-9">The theory behind
+it</h2>
+<h3 data-number="18.4.1" id="where-power-comes-from">Where power comes
+from</h3>
+<p>The classic framework comes from John French and Bertram Raven, who
+described five bases of social power (French &amp; Raven, 1959). Raven
+later added a sixth (Raven, 1965). Each base is a different reason
+someone’s opinion counts.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Base</th>
+<th>What it is</th>
+<th>IT example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legitimate</td>
+<td>Authority from a role or title</td>
+<td>The director who can approve the budget</td>
+</tr>
+<tr>
+<td>Reward</td>
+<td>Control over things people want</td>
+<td>The manager who decides training budgets and on-call swaps</td>
+</tr>
+<tr>
+<td>Coercive</td>
+<td>The ability to impose costs</td>
+<td>The CAB chair who can push your change to next week</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Knowledge others depend on</td>
+<td>The only person who understands the storage platform</td>
+</tr>
+<tr>
+<td>Referent</td>
+<td>Respect people want to be associated with</td>
+<td>The senior tech everyone listens to because they’ve earned it</td>
+</tr>
+<tr>
+<td>Informational</td>
+<td>A reason or evidence that changes minds on its own merits</td>
+<td>The tech whose packet capture settles the argument</td>
+</tr>
+</tbody>
+</table>
+<p>The useful insight for most IT people is that <strong>legitimate
+power is only one of six.</strong> Individual contributors often hold a
+lot of expert and informational power, and some build referent power
+over years. That’s why a senior tech with no direct reports can
+effectively veto a director’s technical decision.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> French and Raven’s framework is
+one of the most widely cited in organizational behavior, and it holds up
+well as a way to think about where influence comes from. Measuring the
+bases precisely has been harder, and early field studies had real
+methodological problems (Podsakoff &amp; Schriesheim, 1985). Use it as a
+lens, not a measurement tool. The informal network research below is on
+firmer ground.</p>
+</blockquote>
+<h3 data-number="18.4.2" id="powerlessness-corrupts-too">Powerlessness
+corrupts too</h3>
+<p>Rosabeth Moss Kanter made an argument in 1979 that’s especially
+useful for techs who are frustrated with their managers. She described
+power as the ability to get things done, and argued, from her research
+inside large companies, that managers without real power often become
+controlling and rules-bound, focused on small details, because the small
+details are the only things they can control (Kanter, 1979). She called
+it a power failure in management circuits, which is a phrase any network
+person can appreciate.</p>
+<p>That changes how you read a lot of manager behavior. The manager who
+scrutinizes every change request may not distrust you. They may have no
+upstream route: no budget authority, no seat in the meeting where
+priorities get set, no real way to deliver what their team needs. So
+they filter locally, because it’s the only lever they have.</p>
+<p><strong>What this predicts:</strong> when a manager seems
+obstructive, check their routing table before you judge them. Sometimes
+the most useful thing you can do is help them get an upstream route, by
+giving them the data and the write-up they need to make the case above
+them (Chapter <a href="40-ch-40.html#ch-40">40</a>).</p>
+<h3 data-number="18.4.3" id="the-networks-behind-the-chart">The networks
+behind the chart</h3>
+<p>David Krackhardt and Jeffrey Hanson showed that mapping who people
+actually turn to reveals a structure very different from the org chart.
+They distinguished an <strong>advice network</strong> (who people go to
+for help), a <strong>trust network</strong> (who they confide in), and a
+<strong>communication network</strong> (who talks to whom about work)
+(Krackhardt &amp; Hanson, 1993). For 9.3, the advice network matters
+most: when a decision needs expertise, it routes through the advice
+network, and the person at its center often has more say than anyone
+with a title.</p>
+<p>Rob Cross and Andrew Parker found that a small number of central
+connectors carry a large share of an organization’s information flow,
+and they’re often not senior: a long-tenured tech, an executive
+assistant, a lead who’s worked in three departments (Cross &amp; Parker,
+2004). If a connector doesn’t know what you’re working on, much of the
+org won’t either.</p>
+<h2 data-number="18.5" id="in-the-packet-9">In the packet</h2>
+<p>At 9.3, a Directive picks up its <strong>Mandate</strong>: whose
+weight is behind it. Strictly, a Mandate doesn’t change what the
+Directive says. It works more like a route attribute, deciding how far
+the Directive can reach. A security policy with the CISO’s name on it
+routes easily through the security team and may stall at the edge of a
+budget she doesn’t control.</p>
+<p>The header field that shows it is <strong>Via</strong>: who the
+Directive really came from, and who it passed through on the way.
+Sponsors work like policy-based routing. A Directive that matches a
+senior leader’s policy skips the normal lookup, the normal queue, and
+sometimes the normal review. That’s not corruption. It’s how most
+significant things get done in most orgs. But it means that when a
+decision ignores the usual process, the first thing to look for is the
+policy match: whose name is in the Via field?</p>
+<p>The most common cross-layer failure that starts here is the Via field
+getting stripped. “Leadership decided” and “the business wants this” are
+what a Directive looks like after many sources have been hidden behind
+one address, the way PAT hides many hosts behind one IP. You can’t reply
+to a source you can’t see. Chapter <a href="33-ch-33.html#ch-33">33</a>
+covers how that breaks things, and how to restore the field.</p>
+<h2 data-number="18.6" id="failure-symptoms-9">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved in the meeting, never happens</td>
+<td>The real decision point is somewhere else</td>
+<td>Route installed on one router, never propagated</td>
+</tr>
+<tr>
+<td>Nobody says no, nothing moves</td>
+<td>The proposal reached a hop that won’t own the decision</td>
+<td>Null route with unreachables off</td>
+</tr>
+<tr>
+<td>Your manager’s yes doesn’t mean anything</td>
+<td>Formal authority is the backup path here</td>
+<td>Floating static route</td>
+</tr>
+<tr>
+<td>Decisions stall when one person is out</td>
+<td>Too much routes through one connector</td>
+<td>Single point of failure on the path</td>
+</tr>
+<tr>
+<td>Someone’s pet project jumps the queue</td>
+<td>A sponsor’s Mandate</td>
+<td>Policy-based routing</td>
+</tr>
+<tr>
+<td>The same idea succeeds or fails depending on who suggests it</td>
+<td>Different administrative distance by source</td>
+<td>Lowest AD wins</td>
+</tr>
+<tr>
+<td>A manager controls tiny details and won’t delegate</td>
+<td>Possible powerlessness</td>
+<td>A router with no upstream route, filtering locally</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="18.7" id="show-commands-13">Show commands</h2>
+<pre><code>layer9# show ip route decision &lt;topic&gt;
+! Who actually decides this kind of thing? Not who&#39;s supposed to. Who does?
+! When two people disagree about it, whose view wins: title, expertise,
+!   budget, or relationships?
+! How did the last decision like this actually get made?</code></pre>
+<pre><code>layer9# diff org-chart actual-paths
+! Who do people go to for advice on this, regardless of title?
+! Who has to be &quot;okay with it&quot; without being on any approval list?
+! Who&#39;s in every important conversation but nowhere on the chart?</code></pre>
+<pre><code>layer9# show ip route | include Null0
+! Which proposals in the last year disappeared without a no?
+! What did they have in common? Same budget line? No sponsor?
+!   Same team&#39;s sign-off?</code></pre>
+<h2 data-number="18.8" id="fixes-10">Fixes</h2>
+<h3 data-number="18.8.1" id="what-you-can-do-2">What you can do</h3>
+<p><strong>Map before you pitch.</strong> One of the most useful
+questions in this chapter is one you can ask your manager: “Who else
+should I talk to before this goes forward?” Most managers know the
+answer. Most people never ask.</p>
+<p><strong>Pre-wire the decision.</strong> Talk to the low-AD sources
+one on one, before the meeting. People rarely support a proposal they
+first see in front of an audience, especially one that affects their
+team. A meeting where everyone has already seen the proposal and been
+heard confirms a decision. A meeting where it’s a surprise defers
+one.</p>
+<p><strong>Use the power you actually have.</strong> Most readers have
+more expert and informational power than they use. Share what you know,
+keep the connectors current, and be the person whose data is always
+right. Referent power comes later, from a long run of being reliable:
+8.3’s route dampening, scaled up.</p>
+<p><strong>Find a sponsor for things that matter.</strong> If your work
+keeps losing in the normal queue, someone with legitimate or reward
+power needs to carry it. Ask directly, and be open with everyone about
+who’s backing what. A sponsor isn’t a backdoor. It’s a policy route
+everyone can see.</p>
+<p><strong>Treat blockers as people with interests.</strong> A blocker
+is usually protecting something: their team’s workload, a past bad
+experience, an audit finding, a budget. Find out what (8.7, Chapter <a
+href="14-ch-14.html#ch-14">14</a>, covers interests and positions). A
+blocker whose interest you address often becomes your strongest
+supporter.</p>
+<p><strong>Don’t build shadow routes.</strong> Going around a decision’s
+owners creates exactly the conflict this book is trying to fix, even
+when it works. Use the informal paths to understand and to pre-wire.
+Don’t use them to bypass owners.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>Run <code>show ip route | include Null0</code> on the requests that
+come <em>to</em> your team. Requests your team never formally rejects,
+but never quite gets to, are someone else’s black hole.</p>
+</div>
+<h3 data-number="18.8.2" id="what-to-escalate-3">What to escalate</h3>
+<ul>
+<li><strong>Informal vetoes that should be formal.</strong> If one
+person or team has to bless every decision of a certain kind but isn’t
+on any approval list, that’s a missing decision right (9.5, Chapter <a
+href="20-ch-20.html#ch-20">20</a>). Escalate to make it formal. It’s
+fairer to them, too: they get a predictable seat instead of an
+exhausting, invisible one.</li>
+<li><strong>Managers without upstream routes.</strong> If your manager
+can’t deliver because they’ve no real authority over what they’re
+accountable for, that’s a structural fault. Help them write it up.</li>
+<li><strong>Decisions routing around required controls.</strong> If the
+real decision path skips an approval that exists for a reason, like a
+security review or a financial control, that’s not a political quirk.
+It’s a risk, and it goes to whoever owns the control.</li>
+</ul>
+<p>Frame these structurally, never personally. “Decisions about
+monitoring tools keep stalling because the systems team has to approve
+them informally but isn’t in the formal review” will get a hearing.
+“Grace has too much influence” won’t, and it shouldn’t.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>In the scenario below, imagine Grace left and someone equally good
+replaced her. Would network proposals that touch the servers still need
+the systems team’s informal blessing? Almost certainly. Her team carries
+the impact, and after past incidents, it has earned the right to be
+asked. So Grace’s influence is a symptom. The fault is a decision right
+that exists in practice and nowhere on paper. Informal power usually
+fills a gap in formal power.</p>
+</div>
+<h2 data-number="18.9" id="scenario-9">Scenario</h2>
+<p>It’s year two at Halvorsen. Priya Nair has wanted a proper network
+monitoring platform for two years. The current setup is SNMP polling and
+a few scripts, and in the last major outage, it took 40 minutes to work
+out which link had failed. She writes it up: a platform at about $40,000
+a year, with better visibility, faster troubleshooting, and fewer blind
+spots.</p>
+<p>Dana Kowalski, her manager, likes it. “Put it in for the budget
+review.” Priya does. It doesn’t make the cut: “deferred to next cycle.”
+The next cycle, she submits it again with more detail: “not this year.”
+Nobody ever says no, and nobody explains why.</p>
+<p><strong>The wrong first guess:</strong> Priya’s first read is Layer
+8: maybe Dana isn’t really backing her. She considers going around Dana
+to Linda Park, the director, which would damage the one route she
+definitely has.</p>
+<p><strong>The swap test:</strong> Priya asks around and finds she isn’t
+alone. Two other techs’ tool requests died the same quiet death over the
+last two years, while the applications team’s tool requests get approved
+regularly. Different people, same pattern. That’s Layer 9.</p>
+<p><strong>Tracing the path:</strong> Instead of resubmitting, Priya
+asks Dana the question she should have asked first: “How does the budget
+review actually work, and who else should I talk to?”</p>
+<p>Dana explains. She submits a ranked list to Linda. Linda builds the
+IT capital plan with Farah Siddiqui, the finance business partner. Dana
+doesn’t attend that meeting. Her yes was real, but it was one line on a
+list in a room she isn’t in. (Kanter would recognize it: Dana is
+accountable for her team’s tools and has very little say over whether
+they get funded.)</p>
+<p>Priya books 20 minutes with Farah, framed as “I’d like to understand
+how you evaluate requests so I can submit better ones.” Farah is glad to
+explain. Her model ranks requests by what they reduce, whether cost,
+risk, or downtime, with a number attached. “Better visibility” scores
+close to zero. She isn’t against monitoring. She has nothing to put in
+the column. That’s the null route.</p>
+<p>Then Tomás Herrera, who’s been at Halvorsen longer than almost anyone
+and talks to every team, mentions something in passing. Whenever a
+request touches the servers, Linda asks Grace Okafor, the systems lead,
+“Is this going to cause us problems?” Grace isn’t on any approval list.
+But after some bad experiences with network changes, her answer is
+effectively a veto. Priya’s platform would put agents on every server,
+and Grace has never heard of it.</p>
+<p><strong>The fix:</strong> Priya pre-wires, starting with the
+lowest-AD source for anything that touches servers.</p>
+<p>She meets Grace first and asks what would make a monitoring platform
+useful or dangerous for the systems team. Grace’s interest is specific:
+during outages, her team gets blamed while they wait for the network
+team to rule things out, and they have no visibility of their own. Priya
+makes the design agentless where possible, with shared dashboards for
+the systems team, and Grace goes from unaware to interested.</p>
+<p>Then Priya rewrites the proposal in Farah’s currency: outage hours
+from two years of postmortems, the average time spent identifying the
+failed component, and what that cost in dispatch downtime and
+after-hours staffing. Every number comes from Halvorsen’s own records,
+with her working shown, and a phased rollout cuts the first year’s
+cost.</p>
+<p>Dana submits it, noting that the systems team supports it. Linda asks
+Grace the usual question, and this time Grace says, “We want this.”</p>
+<p><strong>What Priya escalates:</strong> She and Dana take one
+structural point to Linda. Any tool that touches the servers needs the
+systems team’s approval in practice, but they aren’t part of the review,
+so they get asked at the last minute and everyone else gets an
+unpredictable veto. Linda adds the systems team as a formal “consulted”
+party for infrastructure tool reviews. An informal veto becomes a
+predictable step.</p>
+<p><strong>Verification:</strong> Phase one is approved in the next
+cycle. Farah asks Priya to walk her through the next infrastructure
+request before it’s submitted, a route Priya never had before.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Reading and working with power is normal. Abuse of power isn’t. If
+you’re being pressured to bypass a control, threatened for raising a
+concern, offered something in exchange for a decision, or retaliated
+against for disagreeing with someone senior, that’s not a routing
+problem. Write down what happened, when, and who was involved, and take
+it to HR, your ethics or compliance hotline, or another formal reporting
+channel. If your org has a union, your representative can help too.
+Chapter <a href="2-ch-02.html#ch-02">2</a> has the full list.</p>
+</div>
+<h2 data-number="18.10" id="key-takeaways-14">Key takeaways</h2>
+<ul>
+<li>The org chart is one routing table, and the org runs another. In
+many orgs, formal authority is a floating static route that only takes
+over when the dynamic routes fail.</li>
+<li>Sources of authority have different administrative distances, and
+the ranking changes by kind of decision. Find out who wins for
+<em>this</em> kind before you pitch.</li>
+<li>Proposals that vanish without a no are blackholed, not slow. Trace
+the path instead of resending.</li>
+<li>A Directive’s Mandate decides how far it can reach. When something
+skips the normal process, look at the Via field for the sponsor.</li>
+<li>Informal power usually fills a gap in formal decision rights. When
+it’s causing harm, escalate to make it formal, and frame it
+structurally, never personally.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=18.%209.3%20Network%3A%20The%20Invisible%20Org%20Chart&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=18.%209.3%20Network%3A%20The%20Invisible%20Org%20Chart&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/18-layer-9-3-network.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

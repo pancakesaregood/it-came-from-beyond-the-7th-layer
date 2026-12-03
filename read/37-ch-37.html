@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Trace It to Its Lair</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="38-ch-38.html" accesskey="n" rel="next">Caught on Capture</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="36-ch-36.html" accesskey="p" rel="previous">Choose Your Weapon</a>
+</span>
+</div>
+</nav>
+<h1 data-number="37" id="ch-37">Trace It to Its Lair</h1>
+<div class="subtitle">
+<p>Traceroute: People, Decisions, and Rules</p>
+</div>
+<p>When a packet doesn’t arrive, you don’t stare at the source and
+guess. You run traceroute. It shows you every hop between you and a
+destination, the round trip from you to each one, and where the path
+went somewhere you didn’t expect.</p>
+<p>Step 4 of the method is the same move, pointed at things that travel
+between people: a message, a decision, a requirement. Each one took a
+path. It reached some people and not others, waited somewhere, got
+rewritten somewhere, and sometimes stopped. This chapter covers how to
+trace all three, and how to map the topology they travel over.</p>
+<h2 data-number="37.1" id="reading-a-traceroute-and-its-traps">Reading a
+traceroute, and its traps</h2>
+<p>Before porting it, remember what experienced techs know about reading
+traceroute output, because every lesson carries over.</p>
+<ul>
+<li><strong>Asterisks don’t always mean the path is broken.</strong> A
+hop showing <code>* * *</code> may just be rate-limiting or filtering
+its replies, and traffic passes through it fine. A silent hop isn’t
+necessarily a blocking hop.</li>
+<li><strong>One slow hop isn’t proof.</strong> Each time is a round trip
+from you, not that hop’s share of the delay. Routers are often slow to
+answer probes and fast to forward traffic. Worry when the delay carries
+through to every hop after it.</li>
+<li><strong>The return path may be different.</strong> Traceroute shows
+the forward path. The reply can come back another way (Chapter <a
+href="33-ch-33.html#ch-33">33</a>).</li>
+<li><strong>The path can change between runs.</strong> Trace again
+tomorrow and you might see different hops.</li>
+</ul>
+<h2 data-number="37.2" id="tracing-a-message">Tracing a message</h2>
+<p>Messages travel through hops, and most of the damage happens in
+transit. Forwarded emails lose the thread that gave them context.
+Hallway retellings compress a nuanced concern into a one-line complaint.
+Managers paraphrasing for their own managers turn “I’m worried about X”
+into “they’re blocking X.” Meeting summaries keep the decision and drop
+the reasoning. Every hop is a NAT device (8.6, Chapter <a
+href="13-ch-13.html#ch-13">13</a>).</p>
+<p>When you hear something secondhand that upsets you, trace it before
+you react. Where did I hear it? Where did they hear it? What did the
+original actually say, word for word? Which hop changed it? And who
+should have received it and didn’t? That last question matters as much
+as the others, because paths have <strong>dropped hops</strong>, and a
+lot of conflict comes from one person acting on information another
+never received.</p>
+<p>Here’s what Tomás found when he traced his problem with Dana. He
+started with a low-stakes ping in their next one-on-one, as an
+observation, not an accusation: “I noticed a few urgent tickets from
+finance and dispatch going straight to the techs with a four-hour
+target. Is something going on that I should know about?” Dana looked
+surprised. “The new SLA. You know about the new SLA.”</p>
+<p>He didn’t. Here’s the path, once they traced it together:</p>
+<ol type="1">
+<li><strong>Two months ago,</strong> the CFO complained to Linda about
+slow IT response during month-end close. (That’s Beverly’s month-end,
+the story Chapter <a href="41-ch-41.html#ch-41">41</a> tells.)</li>
+<li><strong>Linda,</strong> in a hallway conversation, told Dana that
+response times for business-critical tickets were a problem, and
+mentioned a four-hour target.</li>
+<li><strong>Dana</strong> announced the target at the next IT staff
+meeting.</li>
+<li><strong>Tomás was on vacation that week,</strong> and nobody
+followed up. That’s the dropped hop.</li>
+<li><strong>Dana,</strong> under pressure and assuming Tomás knew,
+started routing urgent tickets to whoever was free, to help the helpdesk
+hit a target it knew about.</li>
+</ol>
+<p>The trace found no sign of disrespect. The main fault was a Directive
+with one dropped hop, and Tomás’s layer hypothesis from Chapter <a
+href="36-ch-36.html#ch-36">36</a> held up.</p>
+<pre><code>stack# traceroute &lt;message&gt;
+! Who did this pass through before it reached me?
+! What did the original say, word for word? Which hop changed it?
+! Who should have received it and didn&#39;t?</code></pre>
+<h2 data-number="37.3" id="tracing-a-decision">Tracing a decision</h2>
+<p>Decisions take paths through orgs too, and a decision that went
+wrong, or never happened, can be traced the same way.</p>
+<p><strong>Pick one decision.</strong> Not “why nothing ever gets
+approved here,” but one specific request: the monitoring platform,
+extending helpdesk hours to cover the Northway depots.</p>
+<p><strong>Walk it hop by hop,</strong> asking the person at each hop
+rather than relying on what the previous hop thought happened. Capture
+five things per hop:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reached</td>
+<td>Who or what it reached: a person, a meeting, a list, a queue</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>How long it sat there</td>
+</tr>
+<tr>
+<td>Became</td>
+<td>What it was turned into for the next audience</td>
+</tr>
+<tr>
+<td>Could decide?</td>
+<td>Whether that hop had the authority to say yes</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>What came back, if anything</td>
+</tr>
+</tbody>
+</table>
+<p>The “became” column matters more than it looks. A two-page proposal
+becomes a paragraph, becomes a line in a spreadsheet, becomes “Priya’s
+tool thing” in a meeting.</p>
+<p><strong>Handle the silent hops.</strong> When someone neither says
+yes nor no, don’t assume they’re blocking you. They may not have the
+authority and not want to say so, they may be one of 40 requests in a
+queue, or they may be waiting on something you can’t see. Change the
+probe. Instead of “any update?”, ask “Is this something you can decide,
+or should it go to someone else?” or “What would you need to be able to
+say yes?”</p>
+<p><strong>Watch the hop limit.</strong> Budget cycles close, sponsors
+move on, quotes expire. A request with too many hops can die before it
+reaches anyone who can decide, so when you see a long path and a short
+deadline, shorten the path.</p>
+<p><strong>Find the real decision point:</strong> the first hop with the
+authority to decide. That’s where the decision actually sits, whatever
+the org chart says, which Paul Rogers and Marcia Blenko call finding out
+who has the “D” (Rogers &amp; Blenko, 2006).</p>
+<p>In year two, Northway’s depots start their shifts at 5 a.m., and
+Halvorsen’s helpdesk opens at 7. For three months, depot staff have had
+no IT support for two hours. Joe asked Dana, Dana asked Linda, Linda
+sent it to HR, and HR went silent. So Dana changed the probe and asked
+the HR partner directly, “What would you need from us to make a
+decision?” The answer came back the same day. HR had replied nine weeks
+earlier, asking for a formal proposal, to a general IT inbox that nobody
+watched. There was also a deadline: shift changes for the next fiscal
+year had to be approved within three weeks. Tomás wrote the proposal,
+one early tech on a rotating 5 a.m. shift with the premium costed, and
+Dana sent it straight to HR. It was approved in time.</p>
+<pre><code>layer9# traceroute &lt;decision&gt;
+! Who has this reached? Where did it wait, and what did it turn into?
+! Which hop has gone quiet, and what probe would get an answer?
+! Who actually has the authority to decide?</code></pre>
+<h2 data-number="37.4" id="mapping-the-real-topology">Mapping the real
+topology</h2>
+<p>You can’t trace a decision through an org you can’t see, and the org
+chart is a network diagram about as current as most network diagrams. So
+run discovery.</p>
+<p>LLDP and CDP work because every device announces itself to whatever’s
+plugged into it and keeps a table of who it heard. Walk those tables and
+the map builds itself one hop at a time. People will read you their
+neighbor tables, if you ask the right questions. David Krackhardt and
+Jeffrey Hanson showed that an org’s informal structure is several
+networks, not one: who people go to for <strong>advice</strong>, who
+they <strong>trust</strong>, and who they <strong>talk to</strong> about
+work, and the three can look very different (Krackhardt &amp; Hanson,
+1993). For IT, the advice network matters most: “Who do you go to when
+this breaks?” “Who would you ask before changing this?”</p>
+<p>One of the most revealing questions is one people answer without
+thinking: <strong>“Who else should I talk to about this?”</strong> Every
+answer is a neighbor advertisement, and when the same name comes up from
+three directions, you’ve found a central connector (9.3, Chapter <a
+href="18-ch-18.html#ch-18">18</a>).</p>
+<p>Then draw two diagrams, the documented one and the one you
+discovered, and diff them. The diff is where the findings are: people
+who matter but aren’t on the chart, links that depend on one person, and
+stub networks nobody has a route to.</p>
+<p>When Priya planned the network cutover for Northway’s first two
+depots, she spent her first visit asking one question: “If something
+IT-related breaks here at 6 a.m., who fixes it?” At one depot, almost
+everyone named Lucie, a senior dispatcher who wasn’t in IT and wasn’t on
+any list. The cutover plan didn’t mention her. Priya added her, with
+Joe’s agreement, and Lucie walked her through four undocumented
+dependencies in an afternoon. Two would have broken dispatch on Monday
+morning.</p>
+<p><strong>Map the work, not the people.</strong> Who people go to for
+advice about firewall changes is fair to understand. Who they’re friends
+with outside work isn’t your business. Use the map to understand and to
+include people, never to bypass owners. If you’d be uncomfortable with
+someone seeing what you wrote about them, rewrite it.</p>
+<pre><code>layer9# diff org-chart actual-paths
+! Who do people actually go to about this, regardless of title?
+! Who&#39;s in every important conversation and nowhere on the chart?
+! Which links depend on one person?</code></pre>
+<h2 data-number="37.5" id="tracing-a-requirement">Tracing a
+requirement</h2>
+<p>Requirements take the longest paths of all. Early in year three,
+before the PCI finding in Chapter <a href="31-ch-31.html#ch-31">31</a>,
+Grace’s storage budget is on fire: log volume has tripled since the
+clinical division launched, and an old line in Halvorsen’s logging
+standard, older than the 12-month policy Hélène approved the year
+before, says to keep all system and security logs for seven years. Kenji
+inherited the standard and isn’t sure where the seven years came from.
+HIPAA, maybe, or the Bramblewood contract, or something financial.</p>
+<p>Tracing a requirement is traceroute run from the inside out:</p>
+<ol type="1">
+<li><strong>Start at the closest hop:</strong> what’s actually
+configured, which isn’t always what any document says.</li>
+<li><strong>Probe outward, one hop at a time:</strong> procedure,
+internal standard, policy, control framework, contract, external
+standard, guidance, regulation, statute. At each hop, ask what the
+document says (quote it) and what it points to.</li>
+<li><strong>Read control mappings carefully.</strong> Frameworks that
+map one internal control to several external requirements are pre-built
+routes, but a mapping says a control is <em>related to</em> a
+requirement, not that it’s equivalent to it.</li>
+<li><strong>Check external hops against a looking glass.</strong> When
+you need to know how the internet sees a prefix, you use another
+network’s public looking glass, not your own router’s view. For rules,
+the looking glasses are the official sources: legislation databases, the
+regulator’s own site, the standard’s published text. Not an internal
+summary, a vendor blog, or a training slide.</li>
+<li><strong>Mark where it changed shape,</strong> and <strong>handle
+silent hops</strong> by working inward from the candidate sources. A hop
+with no owner is a Layer 9 problem worth escalating on its own.</li>
+</ol>
+<p>Priya traced the seven years. The standard cited “regulatory
+requirements” and nothing else, a silent hop, so she worked from
+candidate sources. HIPAA’s Security Rule requires certain documentation,
+like policies and records of required actions, to be retained for six
+years (45 C.F.R. § 164.316(b)(2)), which is about documentation, not all
+system logs. PCI DSS requires 12 months of audit log history for
+in-scope systems (Chapter <a href="31-ch-31.html#ch-31">31</a>). The
+Bramblewood agreement pointed back to HIPAA. And some financial records
+really do have multi-year retention periods. Someone, years ago, had
+taken the longest period anyone mentioned, applied it to every log, and
+rounded up. Kenji revised the standard with Nadia’s help so that
+retention is set by class, and storage growth flattened.</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>Retention periods depend on your jurisdictions, data, contracts, and
+legal obligations, including litigation holds. The figures above
+illustrate a trace, not a retention schedule. Those decisions belong
+with legal and compliance.</p>
+</div>
+<pre><code>layer10# traceroute &lt;requirement&gt;
+! What&#39;s actually configured? What does each document say, and point to?
+! Have I checked the external hop against the official source?
+! At which hop did it change shape, and who owns that hop?</code></pre>
+<h2 data-number="37.6" id="publish-the-trace">Publish the trace</h2>
+<p>Whatever you traced, write it up as a table, hop by hop, with quotes
+and sources, and give it to the owner of every hop that needs to change.
+Then put it where the next person will find it. A trace that lives in
+your notes gets run again from scratch next year.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Traceroute shows the path packets actually took. A trace through
+people, decisions, or documents shows a path reconstructed from memory
+and paperwork, and two people tracing the same thing can come back with
+different routes. Be honest about which hops you confirmed directly and
+which you inferred. And unlike a router, a person you probe knows
+they’re being traced, so ask as someone trying to understand, not
+someone building a case.</p>
+</div>
+<h2 data-number="37.7" id="key-takeaways-33">Key takeaways</h2>
+<ul>
+<li>Messages, decisions, and requirements all travel hop by hop, and
+most damage happens in transit. Trace before you react.</li>
+<li>Look for dropped hops: people who should have received something and
+didn’t.</li>
+<li>When tracing a decision, capture latency, what it became, and
+whether each hop could decide. Change the probe when a hop goes
+silent.</li>
+<li>Map the real topology by asking “who else should I talk to?”, and
+map the work, never people’s private lives.</li>
+<li>Trace requirements from the inside out, check external hops against
+official sources, and publish the trace.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=37.%20Trace%20It%20to%20Its%20Lair&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=37.%20Trace%20It%20to%20Its%20Lair&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/37-traceroute.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

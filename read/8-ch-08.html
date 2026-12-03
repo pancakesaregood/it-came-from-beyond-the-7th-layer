@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.1 Physical: Night of the Living On-Call</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="9-ch-09.html" accesskey="n" rel="next">8.2 Data Link: Attack of the Broadcast Storm</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="7-ch-07.html" accesskey="p" rel="previous">I Was a Teenage Default Config</a>
+</span>
+</div>
+</nav>
+<h1 data-number="8" id="ch-08">8.1 Physical: Night of the Living
+On-Call</h1>
+<div class="subtitle">
+<p>Power, Cabling, and Media</p>
+</div>
+<p>Go find a message you sent at 2 a.m. during an outage. Read it now,
+rested, with coffee.</p>
+<p>It’s probably fine. Mostly. But there’s a good chance it’s shorter
+than you’d normally write, a little sharper, missing the “thanks” you’d
+usually add, and carrying a tone you didn’t intend and couldn’t hear at
+the time. If you were lucky, whoever got it was also up at 2 a.m. and
+decoded it generously. If you weren’t, they read it the next morning,
+rested, and wondered what they’d done to annoy you.</p>
+<p>Nothing about the content of that message was wrong. The fault was
+underneath it: a tired body sending text over a link that strips out
+tone. That’s 8.1. If the cable’s bad, it doesn’t matter how good the
+packet is.</p>
+<h2 data-number="8.1" id="what-lives-at-this-layer">What lives at this
+layer</h2>
+<p>Two things live at 8.1, and they map onto the two halves of the real
+Physical layer: the hardware, and the medium the signal travels
+over.</p>
+<p><strong>The body.</strong> Sleep, hunger, physical stress, illness,
+and the long-term wear we call burnout. This is the power and
+environmentals of the human device. When it’s degraded, everything above
+it gets less reliable.</p>
+<p><strong>The medium.</strong> The channel the conversation actually
+travels over: face to face, video, phone, chat, email, ticket comments.
+At the real Physical layer, the cable <em>is</em> the medium. Choosing
+between Slack and a phone call is a Physical layer decision, and it
+affects everything above it.</p>
+<p>These two halves interact. A tired person on a lean medium is the
+worst combination there is, and it’s also the default state of most
+incident communication.</p>
+<h2 data-number="8.2" id="the-networking-analogy">The networking
+analogy</h2>
+<h3 data-number="8.2.1" id="power-and-environmentals">Power and
+environmentals</h3>
+<p>When a power supply starts failing, it rarely just dies. It browns
+out. Voltages sag under load, and you get weird, intermittent faults at
+every layer: interfaces flapping, processes crashing, CRC errors,
+routing adjacencies dropping. If you didn’t know the PSU was bad, you’d
+chase symptoms all over the stack.</p>
+<p>Sleep loss and hunger work the same way. They don’t show up as “I’m
+tired.” They show up as a short temper (8.2), a dropped commitment
+(8.3), a misheard instruction (8.4), a conversation opened badly (8.5),
+and an innocent message read as an attack (8.6).</p>
+<p><strong>What this predicts:</strong> when you see faults scattered
+across several layers at once, check power first. One cause at 8.1 can
+explain a whole page of symptoms above it.</p>
+<h3 data-number="8.2.2" id="thermal-throttling">Thermal throttling</h3>
+<p>Run a CPU hot for long enough and it protects itself by throttling:
+it drops its clock speed to stay alive. Performance falls, but the
+device is still up, so nobody notices until everything’s slow.</p>
+<p>That’s <strong>burnout</strong>. It comes from months of running hot,
+not one bad night, and the result is a person who’s still showing up and
+still answering tickets, but running at a fraction of their capacity,
+with less patience and less margin for anything else.</p>
+<p><strong>What this predicts:</strong> you can’t fix thermal throttling
+by commanding the CPU to go faster. You fix the cooling. If someone’s
+burned out, pushing harder or “having a conversation about their
+attitude” is a command to go faster. The fix is in the job: usually the
+load, but also control and fairness.</p>
+<h3 data-number="8.2.3" id="text-is-a-lossy-low-bandwidth-link">Text is
+a lossy, low-bandwidth link</h3>
+<p>Face to face, you’re getting a lot of channels at once: words, tone
+of voice, facial expression, posture, timing, and the ability to
+interrupt and correct in real time. Text strips almost all of that out
+and sends just the words.</p>
+<p>Here’s the catch. The receiver doesn’t experience the missing
+information as missing. Their brain fills in the gaps with its own error
+correction, and under stress, it often fills in a worse reading than the
+sender meant. “Ok.” becomes annoyed. “Per my last email” becomes
+hostile. No emoji becomes cold.</p>
+<p><strong>What this predicts:</strong> the more emotionally loaded the
+message, the more the medium matters. When a text thread’s error rate
+starts climbing, upgrade the link.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>You can swap a failing PSU in five minutes, and the switch comes back
+at full strength. People can’t be hot-swapped. Recovering from serious
+sleep debt takes days, and recovering from burnout can take months.
+There’s a sneakier problem too: people are bad at reading their own
+environmentals. A tired brain is like a failing temperature sensor that
+keeps reporting normal.</p>
+</div>
+<h2 data-number="8.3" id="the-theory-behind-it">The theory behind
+it</h2>
+<h3 data-number="8.3.1"
+id="sleep-the-cheapest-performance-fix-there-is">Sleep: the cheapest
+performance fix there is</h3>
+<p>The research here is about as clear as psychology gets. Sleep loss
+degrades attention, working memory, and judgment (Killgore, 2010). It
+also hits emotional control specifically. In one brain imaging study,
+people kept awake for about 35 hours showed much stronger amygdala
+responses to negative images and weaker connections between the amygdala
+and the prefrontal regions that normally help regulate it (Yoo et al.,
+2007). In plain terms: tired brains react harder and have less ability
+to put the brakes on.</p>
+<p>At work, that shows up in behavior. Lab and field studies have linked
+short sleep with more unethical behavior, including conduct rated by
+supervisors at work (Barnes et al., 2011).</p>
+<p>The finding that matters most for troubleshooting is the one about
+self-assessment. In a sleep restriction study, people limited to six
+hours a night for two weeks kept getting worse on performance tests, but
+their own sense of how sleepy they were leveled off after a few days
+(Van Dongen et al., 2003). They felt about the same while their
+performance kept sliding. That’s the failing sensor. <strong>You cannot
+trust your own read on how tired you are.</strong> Count the hours
+instead.</p>
+<h3 data-number="8.3.2" id="hunger">Hunger</h3>
+<p>“Hangry” is a real thing, but it’s subtler than the memes. In lab
+studies, hunger seems to make people more likely to interpret ambiguous
+situations negatively, especially when they’re not paying attention to
+their own body state (MacCormack &amp; Lindquist, 2019). That’s 8.1
+bleeding into 8.6: the hunger doesn’t create anger out of nothing, it
+tilts the decoder.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E5):</strong> You’ve probably heard about
+the “hungry judges” study, which found that parole judges granted far
+fewer favorable rulings right before meal breaks (Danziger et al.,
+2011). It’s a great story and it gets cited constantly. It’s also been
+seriously challenged. Critics pointed out that the order of cases wasn’t
+random, and that harder cases may have been scheduled later in each
+session (Weinshall-Margel &amp; Shapard, 2011). Use it as a conversation
+starter, not as evidence. The lab research on hunger and interpretation
+is more modest and more trustworthy.</p>
+</blockquote>
+<h3 data-number="8.3.3" id="halt">HALT</h3>
+<p>HALT stands for Hungry, Angry, Lonely, Tired. It comes from addiction
+recovery communities, where it’s used as a quick self-check: before you
+make a decision you might regret, check whether you’re any of those four
+things. It’s a useful checklist, and it maps cleanly onto 8.1 and 8.2.
+But it’s a practical tool, not a research finding. Use it like a
+pre-flight checklist, not a diagnosis.</p>
+<h3 data-number="8.3.4" id="burnout">Burnout</h3>
+<p>Burnout is the most researched form of long-term workplace wear.
+Christina Maslach’s work describes it with three dimensions:
+<strong>exhaustion</strong>, <strong>cynicism</strong> (a distant,
+negative attitude toward the job and the people in it), and a reduced
+sense of <strong>effectiveness</strong> (Maslach &amp; Leiter, 2016).
+The World Health Organization classifies burnout as an occupational
+phenomenon resulting from chronic workplace stress that hasn’t been
+successfully managed, not as a medical condition (World Health
+Organization, 2019).</p>
+<p>The cynicism dimension is the one that matters most for conflict. A
+burned-out person isn’t just tired. They’ve often started decoding
+everything through a negative filter: every request is an imposition,
+every question is a criticism. That looks like an 8.6 problem, and it is
+one, but the root cause sits at 8.1.</p>
+<h3 data-number="8.3.5" id="media-richness">Media richness</h3>
+<p>Back in the 1980s, Richard Daft and Robert Lengel proposed
+<strong>media richness theory</strong>: communication channels vary in
+how much information they can carry (feedback speed, multiple cues,
+tone, personal focus), and the best channel depends on the message (Daft
+&amp; Lengel, 1986). Tests of the theory have been mixed, but as a rule
+of thumb, simple, clear messages do fine over lean media, and ambiguous,
+emotional, or high-stakes ones need rich media.</p>
+<p>Later research showed just how lossy text is for tone. In a set of
+experiments on email, senders consistently overestimated how well their
+tone (like sarcasm or seriousness) would come across, and receivers were
+much less accurate than senders expected (Kruger et al., 2005). The
+senders could hear their own tone in their heads. The receivers
+couldn’t.</p>
+<p>Think of it as QoS. You don’t send voice over a best-effort,
+high-loss link and expect it to sound good. Match the traffic class to
+the link.</p>
+<h2 data-number="8.4" id="in-the-packet">In the packet</h2>
+<p>At 8.1, a Message becomes a <strong>Signal</strong>: the voice, face,
+screen, or medium that actually carries it. This is the last step before
+the wire, and it’s where the medium decides which header fields survive.
+Text strips most of the Type field (tone, the thing that tells the
+receiver whether this is a joke, a complaint, or an order), so the
+receiver fills it in. That’s why a lean medium is so dangerous for
+anything with a Directive or a Rule inside it.</p>
+<p>The most common cross-layer failure that starts here is a big payload
+sent over a small link. A Directive with a Rule inside, with all its
+context, scope, and purpose, gets delivered as a one-line chat at 4:50
+on a Friday to someone who’s been up since six. It’s a large packet
+hitting the smallest MTU on the path, which is usually one tired person.
+Chapter <a href="33-ch-33.html#ch-33">33</a> covers what happens next:
+it either gets fragmented into something that loses its meaning, or it
+silently fails to land.</p>
+<h2 data-number="8.5" id="failure-symptoms">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faults scattered across many layers at once</td>
+<td>Sleep loss, hunger, illness</td>
+<td>Power supply browning out</td>
+</tr>
+<tr>
+<td>Short, clipped messages from someone who’s usually warm</td>
+<td>Fatigue</td>
+<td>Reduced voltage, lower signal</td>
+</tr>
+<tr>
+<td>Cynicism about everything, not just one issue</td>
+<td>Burnout</td>
+<td>Thermal throttling</td>
+</tr>
+<tr>
+<td>“I’m fine” from someone who’s clearly not</td>
+<td>Bad self-assessment</td>
+<td>Failing sensor reporting normal</td>
+</tr>
+<tr>
+<td>A text thread where each reply is longer and hotter</td>
+<td>Lean medium, rising error rate</td>
+<td>CRC errors climbing on a bad link</td>
+</tr>
+<tr>
+<td>A message read as hostile when it wasn’t meant that way</td>
+<td>Missing tone</td>
+<td>Lossy link plus aggressive error correction</td>
+</tr>
+<tr>
+<td>Hard conversations always happening at the worst times</td>
+<td>No attention to timing</td>
+<td>Maintenance at peak hours</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="8.6" id="show-commands-4">Show commands</h2>
+<pre><code>layer8# show environment self
+! How many hours did I sleep last night? The last three nights?
+! When did I last eat something real?
+! How long have I been running hot: today, this week, this quarter?
+! Am I hungry, angry, lonely, or tired right now?</code></pre>
+<pre><code>layer8# show environment peer
+! What time is it for them, and how long have they been up?
+! Have they been on this incident as long as I have?
+! Is this person running hot for weeks, not just today?</code></pre>
+<pre><code>layer8# show media-type
+! What channel is this conversation on?
+! Is the message simple, or is it loaded?
+! Is the error rate climbing with each reply?
+! Would this go better as a call?</code></pre>
+<h2 data-number="8.7" id="fixes-1">Fixes</h2>
+<h3 data-number="8.7.1" id="fix-power-first">Fix power first</h3>
+<ul>
+<li><strong>Count the hours, don’t trust the feeling.</strong> After 17
+or 18 hours awake, performance drops to about what a couple of drinks
+would do, whether you feel it or not (Dawson &amp; Reid, 1997).</li>
+<li><strong>Don’t make relationship decisions on a brown-out.</strong>
+No hard conversations, no “let’s talk about how you handled that,” no
+strongly worded emails when you or the other person is running on fumes.
+Note the issue and pick it up when everyone has slept.</li>
+<li><strong>Eat.</strong> It sounds stupid in a technical book. It
+isn’t. Incident bridges are full of people who haven’t eaten since
+breakfast and are decoding every message at their worst.</li>
+<li><strong>Rotate people off long incidents.</strong> A fresh tech will
+make better calls than an exhausted one, even if the exhausted one knows
+more. (Building that into on-call practice is a Layer 9 fix.)</li>
+</ul>
+<h3 data-number="8.7.2" id="fix-the-cooling-not-the-clock-speed">Fix the
+cooling, not the clock speed</h3>
+<p>If burnout’s the issue, the answer is usually reducing load, not
+demanding more. For yourself, that might mean saying no, taking real
+time off, or talking to your manager about workload. For someone on your
+team, it means taking something off their plate before having any
+conversation about performance or attitude.</p>
+<h3 data-number="8.7.3" id="upgrade-the-link">Upgrade the link</h3>
+<p>A simple rule: <strong>when a text thread gets two exchanges deep and
+the replies are getting longer or sharper, stop typing and
+call.</strong> You’ll resolve in five minutes what would have taken a
+dozen messages and a week of residue.</p>
+<p>A few more:</p>
+<ul>
+<li><strong>Loaded messages go on rich media.</strong> Feedback, bad
+news, disagreements, and anything you’d be nervous to say out loud
+belong on a call or face to face.</li>
+<li><strong>Lean media is fine for simple traffic.</strong> Status
+updates, facts, links, confirmations.</li>
+<li><strong>Use a call for meaning and text for the record.</strong>
+After a hard call, send a short written summary. That gives you the
+richness of voice and the durability of text.</li>
+<li><strong>Sometimes downgrade on purpose.</strong> Some people process
+better in writing, especially those who need time to think before they
+respond. If a live conversation keeps going badly, offering to continue
+in writing can help. The point is to choose the medium
+deliberately.</li>
+</ul>
+<h3 data-number="8.7.4" id="watch-timing">Watch timing</h3>
+<p>Physical layer problems include <em>when</em> a message arrives. A
+message at 9:40 p.m. reads differently than the same message at 10 a.m.
+If something can wait, schedule it to send in the morning.</p>
+<h3 data-number="8.7.5" id="if-it-doesnt-work">If it doesn’t work</h3>
+<p>Sometimes you can’t fix the power. It’s your on-call week, the baby
+is three weeks old, and the meeting can’t move. Then the fix is to
+change what the session is allowed to do.</p>
+<ul>
+<li><strong>Downgrade the session, not the decision.</strong> “I’m
+running on four hours of sleep. I can listen now and decide tomorrow.”
+Hold anything hard to reverse until you’re back on clean power (one-way
+doors, 9.5, Chapter <a href="20-ch-20.html#ch-20">20</a>).</li>
+<li><strong>If the other person won’t upgrade the link,</strong> add a
+second one. “Text is losing too much here. Two minutes on a call?” If
+they still want it in chat, write the risky part slowly, and say which
+parts you’re unsure of.</li>
+<li><strong>If it keeps happening to the same person or team,</strong>
+you’re looking at a capacity problem. Nobody’s character caused it. Take
+it to whoever owns staffing and on-call load (9.1, Chapter <a
+href="16-ch-16.html#ch-16">16</a>).</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>Before you decide someone is being difficult, run
+<code>show environment self</code>. A lot of “they’re being impossible”
+turns out to be “I haven’t eaten since six.”</p>
+</div>
+<h2 data-number="8.8" id="scenario">Scenario</h2>
+<p>It’s hour 19 of a storage outage at Halvorsen Freight. Dispatch is
+limping along on a workaround, and Marcus Webb has been on the bridge
+since 3 p.m. yesterday. The fix is ready, and the team is about to fail
+back to the primary array.</p>
+<p>Grace Okafor, the systems team lead, joined the incident that morning
+after a full night’s sleep. She posts in the incident channel, where 30
+people can see it:</p>
+<blockquote>
+<p>“Before we fail back, can someone confirm the rollback plan was
+tested?”</p>
+</blockquote>
+<p>Marcus replies in about four seconds:</p>
+<blockquote>
+<p>“It was tested. Like I said at 2 a.m.”</p>
+</blockquote>
+<p>Grace reads it twice. Rested and on her first coffee, she sees a
+public put-down in front of both teams. She replies formally,
+“Understood. Please attach the test results to the change record,” and
+from that moment on, everything between them is formal. For the next
+week, every change request Marcus sends gets detailed written questions.
+Marcus decides she’s obstructing him on purpose.</p>
+<p><strong>The wrong first guess:</strong> Both of them think this is
+about the other person. Marcus thinks Grace is a process obsessive who
+doesn’t trust him (8.3, 8.7). Grace thinks Marcus is arrogant and
+dismissive (8.6). If their manager fixed it as a values clash about
+change control, they’d get a long, painful meeting that solves
+nothing.</p>
+<p><strong>The actual fault:</strong> Start at the bottom.</p>
+<ul>
+<li><strong>Marcus’s environment:</strong> 19 hours awake, two vending
+machine snacks, and in cut-through mode. His message came from a tired
+brain forwarding before the check ran.</li>
+<li><strong>Grace’s environment:</strong> rested, and that matters too.
+She read it in fresh-morning clarity, without the night that produced
+it.</li>
+<li><strong>The medium:</strong> a public text channel. No tone. A big
+audience, which made the sting worse. And the “like I said at 2 a.m.”
+referred to a message Grace had never seen.</li>
+</ul>
+<p>Grace’s question was exactly what a systems lead should ask. Marcus’s
+answer was true. Neither message’s content was the fault. The fault was
+at 8.1.</p>
+<p><strong>The fix:</strong> Priya Nair notices the chill a few days
+later and asks Marcus, privately, what happened. When he explains, she
+asks one question: “How long had you been up?” He does the math and
+winces.</p>
+<p>Marcus calls Grace. Not a message, a call. It takes three
+minutes:</p>
+<p>“Hey. That message I sent during the fail-back, the ‘like I said at 2
+a.m.’ one. I’d been up for 19 hours and it came out a lot sharper than I
+meant. Your question was the right question to ask. Sorry it landed like
+that.”</p>
+<p>Grace is quiet for a second, then says she’d assumed he was annoyed
+with her specifically, and that she’d never seen the 2 a.m. message at
+all.</p>
+<p><strong>Verification:</strong> Marcus’s next change request gets the
+normal review, one question long. The following month, Grace suggests
+adding a “people on the bridge more than 12 hours rotate off” line to
+the incident process. That’s a Layer 9 fix, and it came out of an 8.1
+fault.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Fatigue and hunger are things you can fix with a nap and a sandwich.
+Some 8.1 problems aren’t. Persistent exhaustion that doesn’t improve
+with rest, ongoing sleep problems, health issues, and burnout that’s
+lasted weeks or months belong with a doctor or your Employee Assistance
+Program. If you’re a manager and someone on your team seems to be
+running on empty for a long time, your job is to reduce their load and
+point them toward support, not to diagnose what’s wrong. See Chapter <a
+href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="8.9" id="key-takeaways-4">Key takeaways</h2>
+<ul>
+<li>8.1 covers two things: the body (sleep, hunger, stress, burnout) and
+the medium (the channel the conversation travels over).</li>
+<li>Body state problems look like faults at every layer at once. When
+symptoms are scattered, check power first.</li>
+<li>You can’t trust your own read on how tired you are. Count the
+hours.</li>
+<li>Burnout is thermal throttling. The fix is reducing load, not
+demanding more speed.</li>
+<li>Text is a lossy link that strips tone, and receivers fill the gaps
+with the worst reading. When the error rate climbs, upgrade the link to
+a call.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=8.%208.1%20Physical%3A%20Night%20of%20the%20Living%20On-Call&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=8.%208.1%20Physical%3A%20Night%20of%20the%20Living%20On-Call&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/08-layer-8-1-physical.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

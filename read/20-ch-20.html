@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.5 Session: The Committee That Would Not Decide</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="21-ch-21.html" accesskey="n" rel="next">9.6 Presentation: Invasion of the Culture Snatchers</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="19-ch-19.html" accesskey="p" rel="previous">9.4 Transport: Escalation From Beyond</a>
+</span>
+</div>
+</nav>
+<h1 data-number="20" id="ch-20">9.5 Session: The Committee That Would
+Not Decide</h1>
+<div class="subtitle">
+<p>Governance and Decision Rights</p>
+</div>
+<p>Two people walk out of the same meeting. One of them is sure a
+decision was made. The other is sure it’s still under discussion. A week
+later, one has started the work, the other finds out, and the
+conversation that follows is the angriest either of them has had all
+year.</p>
+<p>Neither of them was lying. Neither of them misheard. The meeting just
+never established who had the authority to decide, so one person heard a
+decision and the other heard a recommendation. The session was never
+properly set up, so it couldn’t be properly closed.</p>
+<p>That’s 9.5. It’s where work gets authorized, where decisions get
+made, and where many of the most bitter conflicts in IT start, because
+two people both believe the final call is theirs.</p>
+<h2 data-number="20.1" id="what-lives-at-this-layer-11">What lives at
+this layer</h2>
+<ul>
+<li><strong>Governance.</strong> CAB, steering committees, architecture
+review boards, security reviews: the formal bodies that approve
+things.</li>
+<li><strong>Approvals.</strong> Who has to sign off on what, in what
+order.</li>
+<li><strong>Decision rights.</strong> Who actually gets the final say on
+a given kind of decision. Often unwritten.</li>
+<li><strong>Process lifecycle.</strong> How work gets opened, tracked,
+and closed, including how projects get killed.</li>
+<li><strong>Change types.</strong> Which changes need full review, which
+are pre-approved, and what happens in an emergency.</li>
+</ul>
+<h2 data-number="20.2" id="who-owns-this-layer-4">Who owns this
+layer</h2>
+<ul>
+<li><strong>Process owners</strong> own specific processes, like change
+management or project intake.</li>
+<li><strong>The CAB chair</strong> or equivalent owns how change
+approval actually runs.</li>
+<li><strong>Leadership</strong> owns decision rights: who gets to decide
+what. When decision rights are unclear, it’s usually because nobody
+above the people in conflict has said.</li>
+</ul>
+<p>A lot of 9.5 problems sit in the gap between process owners, who own
+<em>how</em> things get approved, and leadership, who own <em>who</em>
+approves them.</p>
+<h2 data-number="20.3" id="the-networking-analogy-11">The networking
+analogy</h2>
+<h3 data-number="20.3.1" id="half-open-sessions">Half-open sessions</h3>
+<p>A TCP connection starts with a three-way handshake: SYN, SYN-ACK,
+ACK. Between the second and third step, the server holds the connection
+in a half-open state, using memory in its connection table while it
+waits. Normally that lasts milliseconds. In a SYN flood, an attacker
+sends a huge number of SYNs and never completes them. The server’s table
+fills up with half-open connections, and legitimate connections start
+getting refused.</p>
+<p>Orgs get SYN-flooded by their own undecided requests. Every proposal,
+change request, or question that’s been raised but not answered is a
+half-open session sitting in someone’s table. It takes up attention,
+gets brought up in meetings, generates follow-ups, and blocks the work
+that depends on it. When enough of them pile up, approvers stop being
+able to process anything new. The queue is full of requests nobody ever
+closed, and most of them were fine.</p>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>Every request needs a timeout.</strong> Servers time out
+half-open connections. Org requests should have a decision date.</li>
+<li><strong>Silence needs a defined meaning.</strong> In some orgs, no
+answer means no. In others, it means proceed. Both can work, but only if
+everyone knows which one applies. “If there are no objections by Friday,
+this goes ahead” turns silence into a decision.</li>
+<li><strong>Closing is a decision too.</strong> “No,” “not now, revisit
+in Q3,” and “yes” all close the session. “Still being looked at”
+doesn’t.</li>
+</ol>
+<h3 data-number="20.3.2" id="control-plane-and-data-plane">Control plane
+and data plane</h3>
+<p>A router’s control plane runs the routing protocols and makes
+decisions. The data plane forwards packets. If too much traffic gets
+punted to the control plane, the CPU saturates, routing protocols start
+to flap, and forwarding suffers even for traffic that never needed the
+CPU. That’s why routers use <strong>control plane policing</strong>: it
+rate-limits what can reach the CPU, class by class, so routing protocols
+always get room and the excess is dropped. Transit traffic stays in
+hardware and never notices.</p>
+<p>Governance is the org’s control plane. It’s essential, and it’s also
+expensive and slow. If every change, however routine, gets punted to
+CAB, the CAB saturates, meetings run long, approvals take weeks, and the
+work that actually needs careful review gets the same rushed five
+minutes as a routine patch.</p>
+<p><strong>What this predicts:</strong> keep routine decisions off the
+control plane. <strong>Standard changes</strong>, ones that are
+low-risk, well understood, and done the same way every time, should be
+pre-approved and handled in the fast path. Full review is for changes
+that are new, risky, or unusual. A CAB that reviews fewer things can
+review them better.</p>
+<h3 data-number="20.3.3"
+id="close_wait-the-project-that-never-ended">CLOSE_WAIT: the project
+that never ended</h3>
+<p>When the remote end of a TCP connection closes, the local side goes
+into CLOSE_WAIT, and it stays there until the local application calls
+close. If the application never does, the socket just sits in
+CLOSE_WAIT, holding resources forever. A server with thousands of them
+is leaking, and nobody notices until something runs out.</p>
+<p>Orgs are full of projects in CLOSE_WAIT. The business stopped caring
+months ago. The sponsor moved on. But nobody formally closed the
+project, so it still has people assigned, still shows up in status
+reports, and still has a meeting every other week. It’s holding
+resources that other work needs, and because nobody ever made the
+decision to end it, nobody feels able to.</p>
+<p><strong>What this predicts:</strong> projects need explicit endings.
+Killing a project is a decision someone with authority has to make and
+announce. Until they do, it’ll keep holding its share of the PoE budget
+(9.1).</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>TCP has a spec. Everyone agrees what SYN, ACK, and FIN mean. Orgs
+don’t, which is exactly the problem: the same meeting can be a decision
+to one person and a discussion to another. Governance also exists partly
+for reasons a router never has, like accountability, auditability, and
+making sure the right people were asked. A process can look inefficient
+and still be doing its real job, which is often to make sure someone can
+show later that the decision was made properly.</p>
+</div>
+<h2 data-number="20.4" id="the-theory-behind-it-11">The theory behind
+it</h2>
+<h3 data-number="20.4.1" id="who-has-the-d">Who has the D?</h3>
+<p>Paul Rogers and Marcia Blenko at Bain studied decision-making in
+large companies and found that a lot of organizational dysfunction came
+from unclear decision roles (Rogers &amp; Blenko, 2006). Their
+framework, RAPID, separates who <strong>recommends</strong> a decision,
+who has to <strong>agree</strong> (a veto, usually for legal or
+regulatory reasons), who <strong>performs</strong> it, who gives
+<strong>input</strong>, and, most importantly, who
+<strong>decides</strong>. Their central point is in the title of their
+article: before you argue about a decision, find out who has the D.</p>
+<p>Most IT orgs use RACI instead (responsible, accountable, consulted,
+informed). It’s a useful conversation tool, with one rule that matters
+more than the rest: <strong>exactly one person is accountable.</strong>
+A RACI with two A’s on the same row is a decision rights conflict
+written down in advance.</p>
+<h3 data-number="20.4.2" id="change-approval-and-performance">Change
+approval and performance</h3>
+<p>ITIL treats change management, which it now calls change enablement,
+as balancing risk against speed. It distinguishes <strong>standard
+changes</strong> (pre-authorized, low-risk, repeatable), <strong>normal
+changes</strong> (assessed and authorized case by case), and
+<strong>emergency changes</strong> (authorized quickly when there’s
+urgent need), and it lets orgs assign different change authorities for
+different types (AXELOS, 2019).</p>
+<p>The DORA research program, summarized in <em>Accelerate</em>, looked
+at this from the outside. In large-scale surveys of technology teams,
+approval by an external body like a CAB was associated with worse
+software delivery performance (longer lead times, less frequent
+deployment, slower recovery) and wasn’t associated with a lower change
+failure rate (Forsgren et al., 2018). Peer review and lightweight
+approval within the team did better.</p>
+<p>That doesn’t mean “get rid of CAB.” It means heavyweight approval of
+every change isn’t buying the stability it’s supposed to, and that
+keeping routine changes on the fast path is supported by the
+evidence.</p>
+<h3 data-number="20.4.3" id="two-kinds-of-decision">Two kinds of
+decision</h3>
+<p>Jeff Bezos, in a letter to Amazon shareholders, described two kinds
+of decision. Some are <strong>one-way doors</strong>: consequential and
+hard to reverse, so they deserve slow, careful process. Most are
+<strong>two-way doors</strong>: if you get them wrong, you can walk back
+through. Those should be made quickly, by individuals or small groups,
+and his warning was that big organizations tend to apply the heavy
+one-way-door process to everything (Bezos, 2016).</p>
+<p>It’s a corporate letter, not research, but it’s a useful sorting
+question for governance. A core switch replacement is a one-way door. A
+new VLAN on an access switch usually isn’t.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3):</strong> DORA’s findings come from
+large-scale survey research. The pattern has held across years of the
+same survey program, but it’s correlational, self-reported, and from
+self-selected samples, so treat it as good evidence of a pattern, not
+proof of cause. RAPID and RACI are practitioner tools. ITIL is a
+practitioner framework. The one-way and two-way door idea is a heuristic
+from one executive.</p>
+</blockquote>
+<h2 data-number="20.5" id="in-the-packet-11">In the packet</h2>
+<p>At 9.5, a Directive picks up its <strong>Decision</strong>: who
+approved it, and under what authority. In header terms, this writes
+<strong>Src</strong>. It’s the field people most need when they want to
+question a Directive, and the one most often stripped on the way down
+(“it’s been decided”).</p>
+<p>Decisions also carry a <strong>Cache TTL</strong>: how long receivers
+keep acting on a PDU. Network people know this mechanism from DNS
+records and ARP entries, which have lifetimes in seconds. A resolver
+keeps using a cached answer until it expires, whether or not the source
+has changed. A Rule’s Cache TTL might be its review date. A Directive’s
+is however long the decision stays valid. A Message’s is how long the
+receiver remembers it, which can be a very long time when the Message
+was a bad one.</p>
+<p>Don’t confuse it with IP’s TTL field, which despite the name is a hop
+count. That one has its own field here, Hop limit, in Chapter <a
+href="33-ch-33.html#ch-33">33</a>. This book never uses bare “TTL.”</p>
+<p>The most common cross-layer failure that starts here is a decision
+that outlives the conditions that justified it. An emergency approval
+rule written after a bad outage stays in force for years after the risk
+has changed. Because it’s Layer 9 policy, people treat it as permanent,
+and because it was written in a crisis, it often encodes a grudge.
+Chapter <a href="34-ch-34.html#ch-34">34</a> covers stale caches at
+every layer, and how to expire them.</p>
+<h2 data-number="20.6" id="failure-symptoms-11">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two people both sure they had the final say</td>
+<td>Undefined decision rights</td>
+<td>HSRP split-brain: both routers active</td>
+</tr>
+<tr>
+<td>Requests “still being looked at” for months</td>
+<td>No timeout, no close</td>
+<td>Half-open sessions filling the table</td>
+</tr>
+<tr>
+<td>CAB meetings run long and approve everything anyway</td>
+<td>Routine changes on the control plane</td>
+<td>Everything punted to the CPU</td>
+</tr>
+<tr>
+<td>Approvers waiting on each other</td>
+<td>Circular approval dependency</td>
+<td>A deadlock</td>
+</tr>
+<tr>
+<td>A project nobody believes in still has a weekly meeting</td>
+<td>No explicit ending</td>
+<td>Socket stuck in CLOSE_WAIT</td>
+</tr>
+<tr>
+<td>Same change type takes three days one month, three weeks the
+next</td>
+<td>No standard change path</td>
+<td>No fast path</td>
+</tr>
+<tr>
+<td>A RACI with two A’s on one row</td>
+<td>Disputed accountability</td>
+<td>Duplicate router IDs</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="20.7" id="show-commands-15">Show commands</h2>
+<pre><code>layer9# show decision-rights &lt;topic&gt;
+! Who gets the final say on this? Is that written down anywhere?
+! Who has to agree, who gives input, who just needs to know?
+! Is this a one-way door or a two-way door?</code></pre>
+<pre><code>layer9# show sessions half-open
+! What decisions are we waiting on right now?
+! How long has each one been open? Does it have a decision date?
+! What does silence mean here: no, or go ahead?</code></pre>
+<pre><code>layer9# show change-approvals pending
+! What&#39;s waiting for approval, and from whom?
+! Which of these changes are routine enough to be standard changes?
+! Is any approval waiting on another approval that&#39;s waiting on this one?</code></pre>
+<h2 data-number="20.8" id="fixes-12">Fixes</h2>
+<h3 data-number="20.8.1" id="what-you-can-do-4">What you can do</h3>
+<p><strong>Ask “who decides?” first.</strong> At the start of any
+meeting where something needs deciding, ask who’s making the call. It
+feels awkward the first time and saves enormous pain later. If nobody
+knows, you’ve found a missing decision before it caused a fight.</p>
+<p><strong>Close sessions explicitly.</strong> End decision meetings by
+stating the decision, who made it, and what happens next, and send it in
+writing. For your own requests, set a decision date: “I’d like a
+decision by the 20th. If I don’t hear objections by then, I’ll go
+ahead.”</p>
+<p><strong>Keep a decision log.</strong> A simple running record of
+decisions, who made them, when, and why. When the “I thought we decided”
+argument starts, you have the record.</p>
+<p><strong>Propose standard changes.</strong> If your team keeps taking
+the same low-risk change to CAB, gather the evidence (how many times
+you’ve done it, how many failed) and propose it as a standard change.
+You’re moving it to the fast path with data, which is how CAB members
+want to be asked.</p>
+<p><strong>Sort one-way from two-way doors.</strong> When you propose
+something, say which kind it is. “This is easy to reverse, so I’d
+suggest we just try it” is a different request from “this will be hard
+to undo, so let’s get it right.”</p>
+<p><strong>Close your own dead projects.</strong> If something on your
+team’s list is in CLOSE_WAIT, say so to whoever can end it. Bring a
+recommendation: “Nobody’s asked about this in four months. I suggest we
+close it and free up Priya’s time.”</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>How many half-open sessions are sitting with your team, waiting on
+you? Your team’s undecided items are someone else’s blocked work.</p>
+</div>
+<h3 data-number="20.8.2" id="what-to-escalate-5">What to escalate</h3>
+<ul>
+<li><strong>Overlapping approval authorities.</strong> When two bodies
+both have to approve something and their processes don’t fit together,
+only someone above both can fix the sequence.</li>
+<li><strong>Missing decision rights.</strong> When the same “who
+decides” fight keeps happening, leadership needs to assign the D. Bring
+the examples, and suggest who should have it.</li>
+<li><strong>Governance as the bottleneck.</strong> If approval times are
+causing real harm, escalate with data: lead times, how many changes are
+routine, what’s waiting. Frame it as protecting governance for the
+changes that need it.</li>
+<li><strong>Zombie projects.</strong> Projects can usually only be
+killed by whoever sponsored them.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>In the scenario below, if Kenji left and someone else took his role,
+would the change still have sat for three weeks? Yes. The delay came
+from two approval processes that each waited for the other, and anyone
+in Kenji’s seat would have been stuck in the middle of them.</p>
+</div>
+<h2 data-number="20.9" id="scenario-11">Scenario</h2>
+<p>Halvorsen needs a site-to-site connection to Northway’s main office,
+which means new firewall rules on Halvorsen’s edge. Marcus writes the
+change request and submits it to CAB.</p>
+<p>Since the audit, any change to firewall rules also needs a security
+review from Hélène Gagnon’s team. Kenji Sato, the security analyst, sits
+in both worlds: he reports to Dana, with a dotted line to Hélène. He’s
+the one who’d do the review.</p>
+<p>The change sits for three weeks.</p>
+<p>Marcus’s view: Kenji’s stalling. It’s always “in the queue,” and
+Marcus has started saying in meetings that security is where changes go
+to die.</p>
+<p>Kenji’s view: he can’t start the review, because Hélène’s process
+says security reviews <strong>scheduled</strong> changes, and it isn’t
+scheduled. Meanwhile, the CAB won’t schedule it, because CAB’s rule
+since the audit is that firewall changes need security sign-off before
+they get a slot. Kenji’s caught between two bosses’ processes, and he’s
+tired of being the face of the delay.</p>
+<p><strong>The wrong first guess:</strong> Marcus thinks Kenji is the
+bottleneck. Dana, who manages them both, is starting to wonder whether
+Kenji is overloaded or disengaged.</p>
+<p><strong>Swap test:</strong> Kenji pulls the last five firewall
+changes since the audit. Every one of them sat for two to four weeks,
+and the delays didn’t depend on who submitted the change or who reviewed
+it. Different people, same wait. Something structural is holding the
+session half-open.</p>
+<p><strong>Tracing the path:</strong> Kenji and Marcus sit down with
+both processes side by side.</p>
+<ul>
+<li>CAB: firewall changes need security sign-off before CAB will
+schedule them.</li>
+<li>Security: reviews start once a change is scheduled.</li>
+</ul>
+<p>Each process is waiting on the other. It’s a deadlock, broken each
+time only when someone frustrated enough calls someone senior, who
+quietly clears that one change. Nobody ever fixed the loop.</p>
+<p><strong>What they can do:</strong> Marcus apologizes to Kenji for the
+“where changes go to die” comment, which is a Layer 8 repair (8.3,
+Chapter <a href="10-ch-10.html#ch-10">10</a>, covers trust repair after
+an unfair accusation). Then the two of them write up the deadlock on one
+page, with the last five changes, how long each one waited, and a
+proposed fix.</p>
+<p><strong>What gets escalated:</strong> Kenji brings it to Dana and
+Hélène together, which matters, because they own the two halves of the
+loop. The fix they agree on:</p>
+<ul>
+<li>Security review happens <strong>first</strong>, as soon as a
+firewall change is submitted, with a target of three business days.</li>
+<li>CAB treats the security sign-off as an input, and schedules as soon
+as it arrives.</li>
+<li>Kenji and Marcus draft a short list of routine rule types (like
+opening a standard port between two known internal application tiers)
+that can be pre-approved as standard changes. Hélène signs off on the
+list.</li>
+</ul>
+<p>Who’s ultimately accountable for firewall rules in general, Marcus’s
+team, Kenji, or Hélène, is a bigger question, and it stays unsettled for
+now.</p>
+<p><strong>Verification:</strong> The next three firewall changes clear
+security and CAB in under a week. Two of the following month’s rule
+requests go through as standard changes without touching CAB at all.
+Marcus stops the security jokes, and Kenji notices.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Some governance exists because a law, a regulator, an auditor, or a
+contract requires it. Those controls are Layer 10 constraints, and the
+fix is never to route around them, however slow they are. If you’re
+being pressured to skip a required control, or you see others doing it,
+raise it with your manager or with compliance. You can push to make a
+required process faster. You can’t make it optional.</p>
+</div>
+<h2 data-number="20.10" id="key-takeaways-16">Key takeaways</h2>
+<ul>
+<li>Many bitter IT conflicts are decision rights faults: two people who
+both believe the final call is theirs. Ask “who decides?” before you
+argue about what to decide.</li>
+<li>Undecided requests are half-open sessions. Give them decision dates,
+define what silence means, and close them explicitly.</li>
+<li>Governance is the control plane. Keep routine, low-risk changes on a
+pre-approved fast path so review time goes where it matters.</li>
+<li>The research suggests heavyweight external approval of every change
+doesn’t buy stability.</li>
+<li>Projects need explicit endings. A project nobody’s closed keeps
+holding people.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=20.%209.5%20Session%3A%20The%20Committee%20That%20Would%20Not%20Decide&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=20.%209.5%20Session%3A%20The%20Committee%20That%20Would%20Not%20Decide&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/20-layer-9-5-session.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

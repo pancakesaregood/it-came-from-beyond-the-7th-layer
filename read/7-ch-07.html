@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>I Was a Teenage Default Config</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="8-ch-08.html" accesskey="n" rel="next">8.1 Physical: Night of the Living On-Call</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-part-ii-strange-signals-from-layer-8.html" accesskey="p" rel="previous">Part II: Strange Signals From Layer 8</a>
+</span>
+</div>
+</nav>
+<h1 data-number="7" id="ch-07">I Was a Teenage Default Config</h1>
+<div class="subtitle">
+<p>show version: Personality as Default Config</p>
+</div>
+<p>The core switch at the main distribution center goes down at 10:15 on
+a Wednesday morning. Within a minute, Marcus Webb has his laptop open,
+is on the bridge, and is already talking: what he thinks it is, what
+he’s checking, what he wants everyone else to check. Priya Nair, sitting
+across the room, goes quiet. She doesn’t join the bridge for six
+minutes. When she does, she has the syslog from the last hour, sorted,
+and a timeline.</p>
+<p>Same outage. Same skills. Almost opposite reactions.</p>
+<p>Neither of them chose that in the moment. It’s just what they do. If
+you’ve worked with them for a while, you could have predicted it. And if
+you’re Marcus, Priya’s six minutes of silence looks like checking out.
+If you’re Priya, Marcus’s instant narration looks like guessing out
+loud.</p>
+<p>That’s the device profile. It’s not a layer. It’s the platform the
+whole stack runs on.</p>
+<h2 data-number="7.1" id="show-version">show version</h2>
+<p>When you walk up to an unfamiliar switch, one of the first things you
+run is <code>show version</code>. It tells you the platform, the
+software, and the uptime: what this box is, what it’s capable of, and
+what it’ll do if nobody’s changed the defaults.</p>
+<p>People have something similar. Psychologists call it
+<strong>personality</strong>: relatively stable patterns in how someone
+tends to think, feel, and act across situations. It’s not the whole
+story of what a person will do in a given moment (we’ll get to that),
+but it’s a decent prediction of their defaults.</p>
+<p>The reason it’s not one of the sublayers is that it shows up at every
+sublayer. Someone’s default emotional reactivity affects 8.2. Their
+default warmth and willingness to yield affects 8.5. Their default
+curiosity affects 8.6. Putting personality at any one layer would hide
+the most useful thing about it: it’s the reason the same conflict plays
+out differently with different people. Each layer in this book has a
+tool like this. The org profile does the same job for organizations
+(Chapter <a href="15-ch-15.html#ch-15">15</a>), and the rule-source
+table does it for rules (Chapter <a
+href="23-ch-23.html#ch-23">23</a>).</p>
+<h2 data-number="7.2" id="the-big-five-in-plain-language">The Big Five
+in plain language</h2>
+<p>There are a lot of personality models. The one with by far the
+strongest research behind it is the <strong>Big Five</strong>, also
+called the five-factor model.</p>
+<p>It came from an unusual place. Researchers started from the idea that
+if a personality difference matters, people will have invented words for
+it. So they collected thousands of trait adjectives from the dictionary
+and used statistics to find out which ones clustered together. In
+English, and in many other languages, five broad clusters kept showing
+up (Goldberg, 1990), although some languages yield a sixth (Ashton et
+al., 2004). Later work built standardized measures around those five
+(Costa &amp; McCrae, 1992).</p>
+<p>Here they are, in network terms.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Trait</th>
+<th>High end</th>
+<th>Low end</th>
+<th>Think of it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Openness</strong></td>
+<td>Curious, likes new ideas, comfortable with ambiguity</td>
+<td>Practical, prefers the proven, likes things concrete</td>
+<td>Appetite for new features vs preference for the stable train</td>
+</tr>
+<tr>
+<td><strong>Conscientiousness</strong></td>
+<td>Organized, plans ahead, follows through</td>
+<td>Flexible, spontaneous, less bound by plans</td>
+<td>How strictly change management is enforced</td>
+</tr>
+<tr>
+<td><strong>Extraversion</strong></td>
+<td>Energized by people, talks to think, quick to engage</td>
+<td>Energized by solitude, thinks before talking, slower to engage</td>
+<td>Chatty protocol vs one that only speaks when it has something to
+say</td>
+</tr>
+<tr>
+<td><strong>Agreeableness</strong></td>
+<td>Warm, cooperative, avoids friction</td>
+<td>Direct, skeptical, comfortable with friction</td>
+<td>Default trust posture: permit-by-default or deny-by-default</td>
+</tr>
+<tr>
+<td><strong>Neuroticism</strong></td>
+<td>Reacts strongly to stress, worries, feels negative emotion
+intensely</td>
+<td>Steady under pressure, recovers quickly</td>
+<td>Storm control threshold: low and sensitive, or high and
+tolerant</td>
+</tr>
+</tbody>
+</table>
+<p>The low end of Neuroticism is often called <strong>Emotional
+Stability</strong>. It’s the same dimension seen from the other side,
+and in a workplace book it’s often the friendlier way to say it.</p>
+<p>Three things to get right about these traits:</p>
+<ol type="1">
+<li><strong>They’re dials, not switches.</strong> Every trait is a
+continuum, and most people land somewhere in the middle. “Introvert” and
+“extravert” are shorthand for the ends of a range, not two kinds of
+people.</li>
+<li><strong>Neither end is better.</strong> Low Agreeableness is a
+liability in a customer-facing role and an asset when someone needs to
+tell a vendor their design won’t work. High Openness is great for
+architecture and can be exhausting during a freeze window. Every setting
+has tradeoffs.</li>
+<li><strong>They’re about tendencies, not certainties.</strong> Someone
+high in Extraversion will usually talk first. Not always.</li>
+</ol>
+<blockquote>
+<p><strong>Evidence check (E1):</strong> The Big Five is the
+best-supported model of personality we have. The traits show up across
+cultures, they’re reasonably stable over time, and they predict real
+outcomes. Conscientiousness, for example, predicts job performance
+modestly but consistently across a wide range of occupations (Barrick
+&amp; Mount, 1991). A large replication effort found that most published
+links between Big Five traits and life outcomes replicated, though often
+with somewhat smaller effects than originally reported (Soto, 2019).
+That’s a lot better than most of psychology manages.</p>
+</blockquote>
+<h2 data-number="7.3" id="where-each-trait-shows-up-in-the-stack">Where
+each trait shows up in the stack</h2>
+<p>This is where the device profile earns its place in the model. Each
+trait sets a default that matters most at one or two sublayers. The
+placements are this book’s, not the research’s.</p>
+<p><strong>Neuroticism shows up at 8.2.</strong> People higher in
+Neuroticism tend to react more strongly to everyday stressors and take
+longer to come back down (Suls &amp; Martin, 2005). In network terms,
+their storm control threshold is set lower. That’s not a defect. It
+often comes with being the first to notice that something’s wrong. But
+it means the same sharp comment on a bridge call costs them more.</p>
+<p><strong>Agreeableness shows up at 8.5.</strong> It shapes someone’s
+default conflict mode. In one study of students and managers, people
+higher in Agreeableness leaned toward avoiding, and also toward
+collaborative problem-solving, while people lower in it were more
+comfortable with a dominating, competing style (Antonioni, 1998).
+Neither is wrong, but a high-Agreeableness tech and a low-Agreeableness
+one will often misread each other: one sees bluntness as aggression, the
+other sees diplomacy as evasion.</p>
+<p><strong>Openness shows up at 8.6.</strong> It affects how someone
+takes in an unfamiliar idea or an unexpected message. Higher Openness
+tends to mean more willingness to consider another interpretation. Lower
+Openness tends to mean a stronger pull toward the familiar reading. This
+matters a lot when a conflict hinges on how someone decoded
+something.</p>
+<p><strong>Conscientiousness shows up at 8.7 and Layer 9.</strong> It
+shapes what people value at work: process, reliability, follow-through.
+A lot of IT conflict is two people with different Conscientiousness
+settings fighting about change control. One sees a skipped step as
+recklessness. The other sees the step as bureaucracy.</p>
+<p><strong>Extraversion shows up at 8.4 and 8.5.</strong> It shapes how
+someone processes in real time. High Extraversion often means thinking
+out loud: the first thing said is a draft, not a position. Lower
+Extraversion often means thinking first and talking when there’s
+something worth saying. Put Marcus and Priya on the same bridge and you
+get exactly the opening of this chapter. Marcus’s drafts sound like
+conclusions to Priya. Priya’s silence sounds like absence to Marcus.</p>
+<h2 data-number="7.4" id="defaults-not-destiny">Defaults, not
+destiny</h2>
+<p>Here’s where the analogy gets useful, and where people tend to misuse
+the model.</p>
+<h3 data-number="7.4.1" id="default-config-vs-running-config">Default
+config vs running config</h3>
+<p>The device profile is the <strong>startup config</strong>: what
+someone does when nothing in the situation pushes them otherwise. But
+people constantly adjust their running config. The quiet tech can run a
+meeting. The blunt one can be gentle with a new hire. The worrier can be
+calm for a customer.</p>
+<p>One useful finding: when researchers track people’s behavior many
+times a day, they find that most people show a wide range of behavior
+over a week. A trait describes where someone’s behavior usually centers,
+not every moment (Fleeson, 2001). Your quiet coworker is extraverted
+some of the time. Your blunt coworker is agreeable some of the time.</p>
+<p>Think of a trait as the five-minute utilization average on an
+interface. It tells you a lot about the link. It doesn’t tell you what’s
+happening in this exact second.</p>
+<h3 data-number="7.4.2"
+id="changing-the-running-config-costs-cpu">Changing the running config
+costs CPU</h3>
+<p>People can act against their defaults, but there’s a cost. Brian
+Little’s free trait theory suggests that people regularly act “out of
+character” for things they care about, like an introverted tech giving a
+great presentation because the project matters, and that doing it for
+long stretches may be tiring and need recovery time afterward (Little,
+2008). That cost hasn’t been tested much, but it’s a reasonable bet.</p>
+<p>That predicts something useful. When someone has been running against
+their defaults all day (the introvert who’s been on calls since 8 a.m.,
+the blunt tech who’s been diplomatic with a vendor for three hours),
+their reserves are low. That’s a good time to expect them to fall back
+to defaults, and a bad time to start a hard conversation. Stress makes
+it worse, as we’ll see at 8.2.</p>
+<h3 data-number="7.4.3"
+id="defaults-change-slowly-over-a-lifetime">Defaults change slowly over
+a lifetime</h3>
+<p>Personality is stable, but not frozen. On average, people tend to
+become more conscientious, more emotionally stable, and more agreeable
+as they move through adulthood (Roberts et al., 2006). The person you
+clashed with ten years ago might not be running the same config now.
+Neither are you.</p>
+<h2 data-number="7.5"
+id="vendor-datasheets-mbti-disc-and-enneagram">Vendor datasheets: MBTI,
+DISC, and Enneagram</h2>
+<p>Your team has probably done at least one of these. Maybe there’s a
+laminated DISC chart on someone’s cubicle wall, or a team offsite where
+everyone found out their four-letter type. Let’s talk about them
+honestly.</p>
+<p>Think of them as <strong>vendor datasheets</strong>. A datasheet is
+genuinely useful. It gives you a shared vocabulary, a rough idea of what
+the product’s for, and a starting point for a conversation. But nobody
+serious makes a purchasing decision on the datasheet alone. You want
+independent benchmarks. These tools are datasheets without much in the
+way of benchmarks.</p>
+<p><strong>MBTI (Myers-Briggs Type Indicator).</strong> Sorts people
+into 16 types across four either-or splits. The problems are well
+documented. Many people get a different type when they retake it, even
+weeks later (Pittenger, 2005), because the underlying scores aren’t
+split into two groups. Most people score near the middle, and a small
+shift in answers flips the letter. When researchers compared MBTI to the
+Big Five, four of its scales lined up reasonably with four of the Big
+Five traits, and the model has no equivalent for the fifth, Neuroticism
+(McCrae &amp; Costa, 1989). So MBTI is roughly four Big Five dials,
+forced into switches, with emotional reactivity left out.</p>
+<p><strong>DISC.</strong> Sorts people into four styles (Dominance,
+Influence, Steadiness, Conscientiousness), loosely based on ideas from
+William Marston (1928). Modern DISC assessments are mostly commercial
+products from different vendors, with limited independent, peer-reviewed
+validation.</p>
+<p><strong>Enneagram.</strong> Nine types, with roots in spiritual
+traditions rather than empirical research. It’s popular and people often
+find it meaningful, but peer-reviewed evidence for its validity is
+limited.</p>
+<h3 data-number="7.5.1" id="using-them-anyway">Using them anyway</h3>
+<p>None of this means you should roll your eyes when someone mentions
+their type. These tools can still help, as long as you use them the way
+you’d use a datasheet.</p>
+<ul>
+<li><strong>As a vocabulary.</strong> “I’m an introvert, I need to think
+before I answer” is useful information, whatever test it came from. The
+words matter more than the score.</li>
+<li><strong>As a conversation starter.</strong> “My type says I hate
+surprises. Is that true for you too?” opens a real conversation about
+working styles.</li>
+<li><strong>Not as a measurement.</strong> Don’t make decisions based on
+someone’s type. Don’t assign work by type. Don’t assume a type tells you
+what someone will do.</li>
+<li><strong>Never as a weapon.</strong> “That’s such a D thing to say”
+isn’t insight. It’s a label, and it stops troubleshooting.</li>
+</ul>
+<blockquote>
+<p><strong>Evidence check (E1, E3, E5):</strong> Big Five: strong. MBTI:
+the four letters often flip on retest, and the either-or types don’t
+match how the traits are actually distributed. DISC and Enneagram:
+limited independent evidence. All three: fine as conversation tools, not
+as measurements.</p>
+</blockquote>
+<h2 data-number="7.6"
+id="how-to-use-profiles-without-weaponizing-them">How to use profiles
+without weaponizing them</h2>
+<p>The device profile is the part of this model that’s easiest to
+misuse, because personality labels feel like explanations. “She’s just
+negative.” “He’s an extravert, he can’t help it.” Those sentences end
+the troubleshooting. They take a temporary state and turn it into a
+permanent label, which is exactly what Rule 6 warns against.</p>
+<p>So here’s how to use it properly.</p>
+<p><strong>Use it to predict, not to judge.</strong> If you know someone
+tends to go quiet under stress, you can plan for it: send the agenda
+ahead, ask them directly instead of waiting for them to jump in. That’s
+using the profile. Deciding they don’t care is misusing it.</p>
+<p><strong>Use it to explain mismatches, not faults.</strong> A lot of
+conflict is two people with different defaults each assuming the other
+is running theirs. Marcus isn’t reckless and Priya isn’t disengaged.
+Their defaults don’t interoperate well under pressure, and once both of
+them know that, it’s a solvable problem.</p>
+<p><strong>Start with your own.</strong> What are your defaults? When do
+they help you and when do they hurt you? You don’t need a test. Ask a
+few people who’ve worked with you through a bad outage.</p>
+<p><strong>Don’t guess other people’s scores.</strong> You can notice
+behavior. You can’t see someone’s personality, and you’re probably wrong
+more often than you think.</p>
+<h2 data-number="7.7" id="show-commands-3">Show commands</h2>
+<pre><code>layer8# show version self
+! Under stress, do I tend to talk first or go quiet first?
+! Do I lean toward keeping the peace or saying the hard thing?
+! How fast do I recover after a bad call: minutes, hours, days?
+! What do I value most in how work gets done?</code></pre>
+<pre><code>layer8# show running-config defaults
+! Am I running my defaults right now, or working against them?
+! How long have I been running against them today?
+! Is the other person&#39;s behavior a choice, or just their default under load?</code></pre>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A switch is one model number running one image. People are not.
+Behavior depends heavily on the situation, the relationship, and the
+day, and a single person can look very different at work and at home, or
+with one manager and another. Personality also isn’t fully “shipped.”
+It’s shaped by experience and keeps changing. And unlike a datasheet,
+nobody’s personality is printed on the box. You’re always inferring it,
+and inference is where bias creeps in.</p>
+</div>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Don’t give your coworkers personality tests, and don’t use profiles
+to make decisions about people’s jobs. Using assessments in hiring,
+promotion, or team assignments raises fairness and legal questions that
+belong with HR. And personality traits aren’t mental health conditions.
+If you’re starting to think a coworker’s behavior goes beyond
+“personality,” that’s not yours to diagnose. See the escalation guidance
+in Chapter <a href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="7.8" id="key-takeaways-3">Key takeaways</h2>
+<ul>
+<li>Personality is the device profile: the default config a person ships
+with. It shapes every sublayer, which is why it isn’t one of them.</li>
+<li>The Big Five (Openness, Conscientiousness, Extraversion,
+Agreeableness, Neuroticism) is the best-supported model. Each trait is a
+dial, and neither end is better.</li>
+<li>Traits are averages, not certainties. People adjust their running
+config constantly, but running against your defaults costs energy, and
+stress pushes everyone back to startup config.</li>
+<li>MBTI, DISC, and Enneagram are vendor datasheets: useful shared
+vocabulary, weak measurement.</li>
+<li>Use profiles to predict and explain mismatches. Never use them as
+labels.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=7.%20I%20Was%20a%20Teenage%20Default%20Config&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=7.%20I%20Was%20a%20Teenage%20Default%20Config&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/07-device-profile.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

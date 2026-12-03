@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Appendix D: The Full Stack, Exposed</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="54-appendix-e.html" accesskey="n" rel="next">Appendix E: The Field Kit</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="52-appendix-c.html" accesskey="p" rel="previous">Appendix C: The Command Codex</a>
+</span>
+</div>
+</nav>
+<h1 data-number="53" id="appendix-d">Appendix D: The Full Stack,
+Exposed</h1>
+<div class="subtitle">
+<p>The Full Stack</p>
+</div>
+<p>The whole model on one page: the seven OSI layers you already know,
+and the 21 sublayers above them, with the data type a PDU takes at each
+step on its way down.</p>
+<h2 data-number="53.1" id="sublayers-and-data-types">Sublayers and data
+types</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Row</th>
+<th>Layer 8: the person</th>
+<th>Layer 9: the organization</th>
+<th>Layer 10: the environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.7 Application</td>
+<td>Needs, interests, values. Data type: <strong>Interest</strong></td>
+<td>Strategy, metrics, incentives. <strong>Objective</strong></td>
+<td>Intent and public interest. <strong>Purpose</strong> (the harm, and
+who it protects)</td>
+</tr>
+<tr>
+<td>.6 Presentation</td>
+<td>Encoding, decoding, bias. <strong>Reading</strong></td>
+<td>Culture and interpretation. <strong>House reading</strong></td>
+<td>Interpretation and culture. <strong>Prevailing reading</strong></td>
+</tr>
+<tr>
+<td>.5 Session</td>
+<td>Hard conversations. <strong>Conversation</strong></td>
+<td>Governance and decision rights. <strong>Decision</strong></td>
+<td>The assurance lifecycle. <strong>Criterion</strong> (a header
+field)</td>
+</tr>
+<tr>
+<td>.4 Transport</td>
+<td>Reliable delivery of meaning. <strong>Utterance</strong></td>
+<td>Channels and escalation paths. <strong>Notice</strong></td>
+<td>How rules are made and delivered. <strong>Instrument</strong></td>
+</tr>
+<tr>
+<td>.3 Network</td>
+<td>Trust, reputation, routing. <strong>Bid</strong></td>
+<td>Power and influence. <strong>Mandate</strong> (a routing
+attribute)</td>
+<td>Institutions and stakeholders. <strong>Claim</strong></td>
+</tr>
+<tr>
+<td>.2 Data Link</td>
+<td>Emotional regulation. <strong>Affect</strong></td>
+<td>Boundaries and handoffs. <strong>Assignment</strong></td>
+<td>Legal roles and boundaries. <strong>Obligation</strong></td>
+</tr>
+<tr>
+<td>.1 Physical</td>
+<td>Body state and medium. <strong>Signal</strong></td>
+<td>Capacity and placement. <strong>Allocation</strong></td>
+<td>Location and jurisdiction. <strong>Applicability</strong> (a
+gate)</td>
+</tr>
+<tr>
+<td>Cross-cutting</td>
+<td>Device profile (Ch. <a href="7-ch-07.html#ch-07">7</a>)</td>
+<td>Org profile (Ch. <a href="15-ch-15.html#ch-15">15</a>)</td>
+<td>Rule-source table (Ch. <a href="23-ch-23.html#ch-23">23</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Below all of it sit OSI’s seven layers: Physical, Data Link, Network,
+Transport, Session, Presentation, Application. The Message leaving 8.1
+is the only part of the whole stack that touches them.</p>
+<h2 data-number="53.2" id="reading-across-the-rows">Reading across the
+rows</h2>
+<p>Each row does the same job at a different scale, which is why the
+same instinct works at every layer (Chapter <a
+href="4-ch-04.html#ch-04">4</a>).</p>
+<ul>
+<li><strong>.1</strong> is what physically exists: a body and a medium,
+people and money, a jurisdiction.</li>
+<li><strong>.2</strong> is the boundary and what checks traffic crossing
+it.</li>
+<li><strong>.3</strong> is routing: whose input actually gets
+through.</li>
+<li><strong>.4</strong> is delivery: did it arrive intact?</li>
+<li><strong>.5</strong> is the managed exchange with a beginning and an
+end.</li>
+<li><strong>.6</strong> is interpretation: the reading family.</li>
+<li><strong>.7</strong> is purpose.</li>
+</ul>
+<h2 data-number="53.3" id="the-nesting">The nesting</h2>
+<p>Encapsulation runs top-down inside each layer (x.7 to x.1), and the
+PDU leaving one layer’s .1 becomes the payload entering the next layer’s
+.7: a Rule finished at 10.1 enters the org at 9.7, and a Directive
+finished at 9.1 reaches a person at 8.7.</p>
+<p><img src="../img/53-appendix-d-full-stack-diagram-1.png"
+style="width:100.0%"
+alt="Nested boxes: the Message (Layer 8) wraps a Directive (Layer 9), which wraps a Rule (Layer 10), with each layer’s header in front of the payload, the purpose." /></p>
+<h2 data-number="53.4" id="the-full-header">The full header</h2>
+<p>Every PDU carries the same header. Chapter <a
+href="6-ch-06.html#ch-06">6</a> introduces the six core fields; the rest
+arrive where they’re first needed.</p>
+<pre><code>+-------------------------------+-------------------------------+
+|  Src (who it&#39;s really from)   |  Dst (who it&#39;s really for)    |
++-------------------------------+-------------------------------+
+|  Via (every hop it passed through, original source first)     |
++---------------+---------------+---------------+---------------+
+|  Type         |  DSCP         |  Hop limit    |  Flags        |
+|               |  (stated)     |               |  URG DF CONF  |
+|               |               |               |  POL          |
++---------------+---------------+---------------+---------------+
+|  Cache TTL (how long receivers keep it)  |  Seq | Trace ID    |
++-------------------------------------------------+-------------+
+|  Checksum (meant vs received; end to end, not hop by hop)     |
++---------------------------------------------------------------+
+|  Payload (usually the smallest part)                          |
++---------------------------------------------------------------+</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it asks</th>
+<th>Introduced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Src, Dst, Via</td>
+<td>Who it’s really from, who has to act on it, and every hop
+between</td>
+<td>Chapter <a href="6-ch-06.html#ch-06">6</a></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>What kind of thing it is, so the receiver knows how to parse it</td>
+<td>Chapter <a href="6-ch-06.html#ch-06">6</a></td>
+</tr>
+<tr>
+<td>DSCP</td>
+<td>Stated priority, always compared with resourced priority</td>
+<td>Chapter <a href="6-ch-06.html#ch-06">6</a></td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Whether what arrived matches what was meant, end to end</td>
+<td>Chapter <a href="6-ch-06.html#ch-06">6</a></td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>The actual content</td>
+<td>Chapter <a href="6-ch-06.html#ch-06">6</a></td>
+</tr>
+<tr>
+<td>Seq, Flags</td>
+<td>Order of arrival; URG, DF, CONF, POL</td>
+<td>9.4, Chapter <a href="19-ch-19.html#ch-19">19</a></td>
+</tr>
+<tr>
+<td>Cache TTL</td>
+<td>How long receivers keep acting on it</td>
+<td>9.5, Chapter <a href="20-ch-20.html#ch-20">20</a></td>
+</tr>
+<tr>
+<td>Hop limit, Trace ID</td>
+<td>How many retellings; the ID that ties a ticket back to its Rule</td>
+<td>Chapter <a href="33-ch-33.html#ch-33">33</a></td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="53.5" id="three-directions-of-traffic">Three directions
+of traffic</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Direction</th>
+<th>What happens</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Down (encapsulation)</td>
+<td>A Rule is wrapped into a Directive, which is wrapped into a
+Message</td>
+<td>5, 31</td>
+</tr>
+<tr>
+<td>In (decapsulation)</td>
+<td>The receiver strips headers, outermost first, to reach the payload
+and its purpose</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Up (control plane)</td>
+<td>Punts and telemetry from people to the org; route advertisements
+from the org to Layer 10</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=Appendix%20D%3A%20The%20Full%20Stack%2C%20Exposed&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=Appendix%20D%3A%20The%20Full%20Stack%2C%20Exposed&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/53-appendix-d-full-stack.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

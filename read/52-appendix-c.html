@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Appendix C: The Command Codex</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="53-appendix-d.html" accesskey="n" rel="next">Appendix D: The Full Stack, Exposed</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="51-appendix-b.html" accesskey="p" rel="previous">Appendix B: Escape Routes</a>
+</span>
+</div>
+</nav>
+<h1 data-number="52" id="appendix-c">Appendix C: The Command Codex</h1>
+<div class="subtitle">
+<p>Show Commands</p>
+</div>
+<p>Every show command in the book, in the order it first appears,
+grouped by part. The prompt tells you the layer: <code>layer8#</code>
+for the person, <code>layer9#</code> for the organization,
+<code>layer10#</code> for the environment, and <code>stack#</code> for
+commands that cross layers. Most of the questions are ones you ask
+yourself first.</p>
+<h2 data-number="52.1" id="part-i-the-experiment-begins-the-model">Part
+I: The Experiment Begins (the model)</h2>
+<h3 data-number="52.1.1" id="chapter-1-they-live-above-layer-7">Chapter
+1: They Live Above Layer 7</h3>
+<pre><code>stack# show layer
+! Where did this conflict surface, and where might it actually live?
+! Would this carry on if I swapped the people? (Chapter 15)
+! Has it happened before with others? Does it happen elsewhere?
+! Is there a Directive inside this Message? A Rule inside the Directive?
+! What&#39;s the lowest sublayer I haven&#39;t checked yet?</code></pre>
+<h3 data-number="52.1.2" id="chapter-5-the-payload-within">Chapter 5:
+The Payload Within</h3>
+<pre><code>stack# show pdu &lt;thing&gt;
+! Is this a Message, a Directive, or a Rule?
+! Is there a Directive inside this Message? A Rule inside that Directive?
+! How was it delivered: broadcast, multicast, or unicast?</code></pre>
+<pre><code>stack# show pdu detail &lt;thing&gt;
+! What did this look like at each sublayer on the way down?
+! Which step added the header that&#39;s causing trouble?
+! Which of the three readings (8.6, 9.6, 10.6) disagree?</code></pre>
+<h3 data-number="52.1.3"
+id="chapter-6-invasion-of-the-header-fields">Chapter 6: Invasion of the
+Header Fields</h3>
+<pre><code>stack# show header &lt;pdu&gt;
+! Src and Dst: who&#39;s it really from, and who&#39;s it really for?
+! Type: fact, feeling, request, decision? Statute or contract?
+! Via: who did it pass through, starting from the original source?
+! DSCP: what priority does it claim, and what&#39;s actually resourced?
+! Checksum: does what arrived match what the source meant?</code></pre>
+<pre><code>stack# decode-as &lt;type&gt; &lt;pdu&gt;
+! Re-read this as a different type. What if it was a fact, not criticism?
+! What if it was an FYI, not a request? Does the conflict survive?</code></pre>
+<h2 data-number="52.2"
+id="part-ii-strange-signals-from-layer-8-the-person">Part II: Strange
+Signals From Layer 8 (the person)</h2>
+<h3 data-number="52.2.1"
+id="chapter-7-i-was-a-teenage-default-config">Chapter 7: I Was a Teenage
+Default Config</h3>
+<pre><code>layer8# show version self
+! Under stress, do I tend to talk first or go quiet first?
+! Do I lean toward keeping the peace or saying the hard thing?
+! How fast do I recover after a bad call: minutes, hours, days?
+! What do I value most in how work gets done?</code></pre>
+<pre><code>layer8# show running-config defaults
+! Am I running my defaults right now, or working against them?
+! How long have I been running against them today?
+! Is the other person&#39;s behavior a choice, or just their default under load?</code></pre>
+<h3 data-number="52.2.2"
+id="chapter-8-8.1-physical-night-of-the-living-on-call">Chapter 8: 8.1
+Physical: Night of the Living On-Call</h3>
+<pre><code>layer8# show environment self
+! How many hours did I sleep last night? The last three nights?
+! When did I last eat something real?
+! How long have I been running hot: today, this week, this quarter?
+! Am I hungry, angry, lonely, or tired right now?</code></pre>
+<pre><code>layer8# show environment peer
+! What time is it for them, and how long have they been up?
+! Have they been on this incident as long as I have?
+! Is this person running hot for weeks, not just today?</code></pre>
+<pre><code>layer8# show media-type
+! What channel is this conversation on?
+! Is the message simple, or is it loaded?
+! Is the error rate climbing with each reply?
+! Would this go better as a call?</code></pre>
+<h3 data-number="52.2.3"
+id="chapter-9-8.2-data-link-attack-of-the-broadcast-storm">Chapter 9:
+8.2 Data Link: Attack of the Broadcast Storm</h3>
+<pre><code>layer8# show interface status
+! Am I up, down, or err-disabled right now?
+! Could I take in new information if someone handed it to me?
+! Am I reading to understand, or reading to reply?</code></pre>
+<pre><code>layer8# show logging
+! What exactly triggered this? The actual words, not my summary.
+! When did my reaction start, and what happened right before?
+! If I had to name the feeling with one specific word, what is it?</code></pre>
+<pre><code>layer8# show storm-control
+! What usually pushes me over? (Being interrupted? Being blamed? Being ignored?)
+! How close am I to that threshold right now?
+! What&#39;s my plan when I hit it, and how will I come back?</code></pre>
+<h3 data-number="52.2.4"
+id="chapter-10-8.3-network-revenge-of-the-routing-table">Chapter 10: 8.3
+Network: Revenge of the Routing Table</h3>
+<pre><code>layer8# show ip route &lt;person&gt;
+! What&#39;s my entry for this person? Good route, bad route, or none?
+! Where did I learn it? Direct experience, or something I heard?
+! How old is it? Has anything changed since?</code></pre>
+<pre><code>layer8# show bgp neighbors
+! What&#39;s the state of my key working relationships? Established, idle, or flapping?
+! Have I dropped anything with this person recently?
+! Am I relying on a relationship I haven&#39;t maintained?</code></pre>
+<pre><code>layer8# traceroute &lt;message&gt;
+! Who did this message, opinion, or complaint pass through before it reached me?
+! Did it change along the way?
+! Who might have a route to me that I don&#39;t know about?</code></pre>
+<h3 data-number="52.2.5"
+id="chapter-11-8.4-transport-the-message-that-never-arrived">Chapter 11:
+8.4 Transport: The Message That Never Arrived</h3>
+<pre><code>layer8# ping &lt;person&gt;
+! A quick, low-stakes check: did my last message land?
+! &quot;Hey, did that make sense, or should I explain it differently?&quot;</code></pre>
+<pre><code>layer8# show tcp window &lt;person&gt;
+! How much can they take in right now?
+! Are they in the middle of something else?
+! How many points am I about to send? Can I cut it to three?</code></pre>
+<pre><code>layer8# show retransmits
+! Have I said this more than twice?
+! Did I change how I said it, or just say it louder?
+! Did I ever confirm what they actually heard?</code></pre>
+<h3 data-number="52.2.6"
+id="chapter-12-8.5-session-the-conversation-nobody-dared-to-open">Chapter
+12: 8.5 Session: The Conversation Nobody Dared to Open</h3>
+<pre><code>layer8# show session mode self
+! What mode am I in right now? Competing, collaborating, compromising, avoiding, accommodating?
+! Is that the right mode for this situation, or just my default?
+! What mode is the other person in?</code></pre>
+<pre><code>layer8# show session state
+! Did we both agree to have this conversation, or did one of us start it?
+! Is the session still up, or has one of us mentally checked out?
+! Have I sent any keepalives, or has it all been content?</code></pre>
+<pre><code>layer8# debug session negotiation
+! What does each of us want out of this conversation: a decision, a brainstorm, to vent?
+! Have we said that out loud?
+! Are we disagreeing about the work, or has it become about us?</code></pre>
+<h3 data-number="52.2.7"
+id="chapter-13-8.6-presentation-the-meaning-that-mutated">Chapter 13:
+8.6 Presentation: The Meaning That Mutated</h3>
+<pre><code>layer8# show ip nat translations
+! What were the exact words? Not my summary, the words.
+! What did I translate them into?
+! Did this reach me directly, or through someone else?</code></pre>
+<pre><code>layer8# debug decode &lt;message&gt;
+! Which of the four fields did I react to: fact, self-revelation, relationship, or appeal?
+! What are three other things this message could mean?
+! If I&#39;d sent this exact message, what would I have meant?</code></pre>
+<pre><code>layer8# show alerts false-positive
+! Does this match a signature from a past bad experience?
+! What situation might the sender be in that would explain this?
+! Am I explaining their behavior with their character and skipping their situation?</code></pre>
+<h3 data-number="52.2.8"
+id="chapter-14-8.7-application-the-secret-behind-the-request">Chapter
+14: 8.7 Application: The Secret Behind the Request</h3>
+<pre><code>layer8# show positions
+! What exactly is each side asking for?
+! Is that a goal, or someone&#39;s idea of how to reach a goal?</code></pre>
+<pre><code>layer8# show interests
+! Why do they want that? What would it let them do?
+! What are they worried will happen if they don&#39;t get it?
+! What do I actually need, underneath what I&#39;m asking for?
+! Which core need might be under threat: autonomy, competence, or relatedness?</code></pre>
+<pre><code>layer8# show policy-map
+! What does each side value most here: security, speed, control, fairness?
+! Is this a values tension that needs a policy decision instead of a negotiation?
+! What&#39;s my BATNA? What&#39;s theirs?</code></pre>
+<h2 data-number="52.3"
+id="part-iii-it-came-from-the-org-chart-layer-9-the-organization">Part
+III: It Came From the Org Chart (Layer 9, the organization)</h2>
+<h3 data-number="52.3.1"
+id="chapter-15-the-org-that-wore-a-human-face">Chapter 15: The Org That
+Wore a Human Face</h3>
+<pre><code>layer9# test swap &lt;person&gt;
+! If this person left and someone equally good replaced them,
+!   would this conflict stop?
+! What would the replacement inherit: the goals, the scorecard,
+!   the approval loop, the boss?
+! Would I be in this same fight if I were in their seat?</code></pre>
+<pre><code>layer9# show history &lt;conflict&gt;
+! When did this first come up? Who was involved then?
+! Has it come back after people changed?
+! What did we fix last time, and why didn&#39;t it hold?</code></pre>
+<pre><code>layer9# show version org
+! Sector: public, private, nonprofit, regulated?
+! Size: how many people, how many layers of management?
+! How is IT funded: cost center, profit center, chargeback?
+! Lifecycle: growing, steady, cutting, merging?
+! Structure: which of Mintzberg&#39;s configurations does this look like?</code></pre>
+<h3 data-number="52.3.2"
+id="chapter-16-9.1-physical-the-incredible-shrinking-headcount">Chapter
+16: 9.1 Physical: The Incredible Shrinking Headcount</h3>
+<pre><code>layer9# show power inline
+! What&#39;s the budget for this team, in people, money, and hours?
+! Who&#39;s drawing more than they were allocated?
+! When it runs out, who gets shed first? Has anyone actually decided?</code></pre>
+<pre><code>layer9# show interface utilization &lt;team&gt;
+! Roughly how busy is this team? Is there any slack at all?
+! How long do requests wait before anyone starts them?
+! When are the predictable peaks?</code></pre>
+<pre><code>layer9# show inventory
+! What tools, access, and skills does the work actually need?
+! What&#39;s missing, and who&#39;s working around it?
+! Where do people sit, and which cross-team links does that cut?</code></pre>
+<h3 data-number="52.3.3"
+id="chapter-17-9.2-data-link-the-thing-in-the-handoff">Chapter 17: 9.2
+Data Link: The Thing in the Handoff</h3>
+<pre><code>layer9# show vlan brief
+! Who&#39;s actually on which team, as opposed to the org chart?
+! What does each team own? Is anything owned by no one?
+! What gets broadcast inside my team that the next team needs?</code></pre>
+<pre><code>layer9# show ip ospf neighbor
+! Which teams do we hand work to, and receive work from?
+! Which of those handoffs reliably complete, and which keep bouncing?
+! What mode are we supposed to be in with each team? Do they agree?</code></pre>
+<pre><code>layer9# diff handoff-spec &lt;team-a&gt; &lt;team-b&gt;
+! What does my team think a complete request looks like?
+! What does their team think? Has anyone ever written either down?
+! Who&#39;s quietly filling in the gaps?</code></pre>
+<h3 data-number="52.3.4"
+id="chapter-18-9.3-network-the-invisible-org-chart">Chapter 18: 9.3
+Network: The Invisible Org Chart</h3>
+<pre><code>layer9# show ip route decision &lt;topic&gt;
+! Who actually decides this kind of thing? Not who&#39;s supposed to. Who does?
+! When two people disagree about it, whose view wins: title, expertise,
+!   budget, or relationships?
+! How did the last decision like this actually get made?</code></pre>
+<pre><code>layer9# diff org-chart actual-paths
+! Who do people go to for advice on this, regardless of title?
+! Who has to be &quot;okay with it&quot; without being on any approval list?
+! Who&#39;s in every important conversation but nowhere on the chart?</code></pre>
+<pre><code>layer9# show ip route | include Null0
+! Which proposals in the last year disappeared without a no?
+! What did they have in common? Same budget line? No sponsor?
+!   Same team&#39;s sign-off?</code></pre>
+<h3 data-number="52.3.5"
+id="chapter-19-9.4-transport-escalation-from-beyond">Chapter 19: 9.4
+Transport: Escalation From Beyond</h3>
+<pre><code>layer9# show authoritative-source &lt;topic&gt;
+! Where&#39;s the single source of truth for this? Ticket, calendar, document?
+! If the channels disagree, which one wins? Does everyone know that?
+! When something changes in chat, who updates the source?</code></pre>
+<pre><code>layer9# show qos markings
+! How many of the requests in our queue are marked urgent right now?
+! Who sets priority: the requester, or us?
+! Is there a written definition of each priority level?</code></pre>
+<pre><code>layer9# show escalation-path &lt;issue&gt;
+! If the normal process fails for this at 2 a.m., who gets called?
+! Are the names and numbers current?
+! Does the person at each step know they&#39;re on the path, and what they&#39;re allowed to decide?</code></pre>
+<pre><code>layer9# test failover escalation
+! When did we last walk through this path for real?
+! What broke when we did?</code></pre>
+<h3 data-number="52.3.6"
+id="chapter-20-9.5-session-the-committee-that-would-not-decide">Chapter
+20: 9.5 Session: The Committee That Would Not Decide</h3>
+<pre><code>layer9# show decision-rights &lt;topic&gt;
+! Who gets the final say on this? Is that written down anywhere?
+! Who has to agree, who gives input, who just needs to know?
+! Is this a one-way door or a two-way door?</code></pre>
+<pre><code>layer9# show sessions half-open
+! What decisions are we waiting on right now?
+! How long has each one been open? Does it have a decision date?
+! What does silence mean here: no, or go ahead?</code></pre>
+<pre><code>layer9# show change-approvals pending
+! What&#39;s waiting for approval, and from whom?
+! Which of these changes are routine enough to be standard changes?
+! Is any approval waiting on another approval that&#39;s waiting on this one?</code></pre>
+<h3 data-number="52.3.7"
+id="chapter-21-9.6-presentation-invasion-of-the-culture-snatchers">Chapter
+21: 9.6 Presentation: Invasion of the Culture Snatchers</h3>
+<pre><code>layer9# show alert-handling
+! What happened to the last person who reported bad news?
+! What happened to the last person who admitted a mistake?
+! Would I report my own mistake here, quickly, to everyone?</code></pre>
+<pre><code>layer9# diff espoused-values actual-behavior
+! What does this org say it values?
+! What does it reward, tolerate, and punish in practice?
+! Where those don&#39;t match, what&#39;s the real assumption?</code></pre>
+<pre><code>layer9# show logging postmortem &lt;incident&gt;
+! What was the first question asked after the last incident?
+! Did the review find a system cause, or a person?
+! Would the people involved describe it the same way leadership would?</code></pre>
+<h3 data-number="52.3.8"
+id="chapter-22-9.7-application-the-metric-that-ate-the-mission">Chapter
+22: 9.7 Application: The Metric That Ate the Mission</h3>
+<pre><code>layer9# show policy-map
+! What won the last time two priorities competed for the same people or money?
+! What got cut first in the last budget squeeze?
+! Does that match what leadership says matters most?</code></pre>
+<pre><code>layer9# diff metrics outcomes
+! What is each team in this conflict measured on?
+! If every team hits its targets, does the thing the business needs actually happen?
+! Who owns the end-to-end result?</code></pre>
+<pre><code>layer9# debug incentives &lt;team&gt;
+! What gets this team praised, promoted, or paid?
+! What would someone do to hit this number without doing the work it&#39;s meant to measure?
+! Is that already happening?</code></pre>
+<h2 data-number="52.4"
+id="part-iv-the-rules-from-outer-space-layer-10-the-environment">Part
+IV: The Rules From Outer Space (Layer 10, the environment)</h2>
+<h3 data-number="52.4.1" id="chapter-23-the-rule-from-nowhere">Chapter
+23: The Rule From Nowhere</h3>
+<pre><code>layer10# show rule-source
+! Where does this requirement actually come from?
+! Statute, regulation, guidance, contract, standard, policy, procedure, or habit?
+! Can I see the actual text? Does it say what we&#39;ve been told it says?</code></pre>
+<pre><code>layer10# show rule-source detail
+! Who wrote it, and who owns it now?
+! When was it last reviewed? Which version, which audit, which system?
+! Who can grant an exception?
+! Is it stricter than the source it implements? If so, was that deliberate?</code></pre>
+<h3 data-number="52.4.2"
+id="chapter-24-10.1-physical-the-data-that-crossed-the-border">Chapter
+24: 10.1 Physical: The Data That Crossed the Border</h3>
+<pre><code>layer10# show regulatory-domain
+! Which jurisdictions do we operate in? Where are our offices, staff, and customers?
+! Whose data is this? Where are those people?
+! Which organization controls this data, and where is it established?</code></pre>
+<pre><code>layer10# show data-location
+! Where is this data stored? Primary, replicas, backups, archives?
+! Where is it processed? Where are the people who can access it?
+! Which vendors and sub-processors touch it, and where are they?</code></pre>
+<pre><code>layer10# traceroute &lt;dataset&gt;
+! Follow the underlay: logs, monitoring, support tickets, analytics, exports, sync jobs.
+! Where does a copy of this data go that isn&#39;t on the diagram?
+! Who added that path, and does privacy know it exists?</code></pre>
+<h3 data-number="52.4.3"
+id="chapter-25-10.2-data-link-who-goes-there">Chapter 25: 10.2 Data
+Link: Who Goes There?</h3>
+<pre><code>layer10# show demarc
+! For this system or data, where does our responsibility end?
+! Where does the vendor&#39;s begin? Where&#39;s that written down?
+! What does the provider&#39;s shared responsibility model actually say?</code></pre>
+<pre><code>layer10# show legal-role &lt;party&gt;
+! What role does this party play for this data: controller, processor,
+!   custodian, agent, covered entity, business associate, something else?
+! What role do we play? Is it the same for every dataset in the system?
+! Who confirmed this, and when?</code></pre>
+<pre><code>layer10# show flow-down
+! What did our customer contracts require of us for this system?
+! Did those requirements make it into our vendor contracts?
+! Which attributes got dropped in the redistribution?</code></pre>
+<h3 data-number="52.4.4"
+id="chapter-26-10.3-network-they-came-from-the-regulator">Chapter 26:
+10.3 Network: They Came From the Regulator</h3>
+<pre><code>layer10# show bgp neighbors
+! Which institutions can place requirements on us?
+! Which ones do we hear from directly, and which only through intermediaries?
+! Who&#39;s our transit provider for each one?</code></pre>
+<pre><code>layer10# show route-origin &lt;requirement&gt;
+! Which institution originated this requirement?
+! What&#39;s the AS path: who did it pass through on the way to us?
+! Did any hop add, remove, or change something?
+! Which tags got stripped: required vs recommended, example vs only option?</code></pre>
+<pre><code>layer10# show stakeholder salience
+! Does this institution have power over us here? Legitimacy? Urgency?
+! Is this requirement coercive, mimetic, or normative?
+! If it&#39;s important but stalled, what&#39;s missing?</code></pre>
+<h3 data-number="52.4.5"
+id="chapter-27-10.4-transport-the-law-that-took-years-to-land">Chapter
+27: 10.4 Transport: The Law That Took Years to Land</h3>
+<pre><code>layer10# traceroute &lt;requirement&gt;
+! What&#39;s the exact text of the requirement as it reached me?
+! Which document did it come from, and what does that document point to?
+! Keep going: policy, contract, standard, guidance, regulation, statute.
+! At which hop did it change shape? Who owns that hop?</code></pre>
+<pre><code>layer10# show rule-clock
+! Has this rule been adopted, or is it in force? When?
+! Is there a transition period or future-dated requirement?
+! If it&#39;s an EU directive, has the national law arrived where we operate?
+! What&#39;s our org&#39;s own deadline, and who set it?</code></pre>
+<pre><code>layer10# show translation-loss
+! What did the source say, and what does our version say?
+! What&#39;s in scope at the source? What&#39;s in scope in our version?
+! Did anything get added (scope, strictness) or dropped (exceptions, purpose)?
+! Is the difference a deliberate choice, and is it written down?</code></pre>
+<h3 data-number="52.4.6"
+id="chapter-28-10.5-session-night-of-the-living-audit">Chapter 28: 10.5
+Session: Night of the Living Audit</h3>
+<pre><code>layer10# show assurance-sessions
+! Which certifications, attestations, and assessments do we hold or need?
+! Who are the relying parties for each?
+! What&#39;s in scope, and does that match what customers actually buy?</code></pre>
+<pre><code>layer10# show certificate expiry
+! When does each certificate expire, or each report period end?
+! How long does renewal take, end to end?
+! What have we promised relying parties, and when?</code></pre>
+<pre><code>layer10# debug procurement-requirements
+! Is this a public tender? Which procurement rules govern it?
+! What&#39;s mandatory, and what&#39;s rated?
+! What can the buyer still clarify, and what&#39;s locked?</code></pre>
+<h3 data-number="52.4.7"
+id="chapter-29-10.6-presentation-same-rule-different-planet">Chapter 29:
+10.6 Presentation: Same Rule, Different Planet</h3>
+<pre><code>layer10# show parser-mode
+! Is this rule written as a principle or a prescription?
+! Are we reading it strictly or liberally? Is the other party?
+! What gaps have we been filling with &quot;everyone knows&quot;?</code></pre>
+<pre><code>layer10# debug decode &lt;rule&gt;
+! What does each party think this rule requires, in specific terms?
+! Which words are carrying the disagreement?
+! Is there a documented interpretation? Who owns it?</code></pre>
+<pre><code>layer10# show culture-profile
+! What professional or regional cultures are involved here?
+! What does &quot;risk,&quot; &quot;urgent,&quot; or &quot;required&quot; mean to each of them?
+! (A conversation tool, not a measurement. Never apply it to one person.)</code></pre>
+<h3 data-number="52.4.8"
+id="chapter-30-10.7-application-what-the-rule-was-trying-to-save">Chapter
+30: 10.7 Application: What the Rule Was Trying to Save</h3>
+<pre><code>layer10# show intent &lt;rule&gt;
+! What does this rule say it&#39;s for? Purpose clause, recitals, guidance, objective?
+! Which harm is it trying to prevent?
+! Who does it protect, and could they see or check what we do with it?</code></pre>
+<pre><code>layer10# show protected-interest
+! In this specific situation, what could go wrong for the people the rule protects?
+! Does our design prevent that? Could another design prevent it better?
+! Who entrusted us with this, and who carries the cost if we&#39;re wrong?
+! Could we justify it to the people affected, or to whoever speaks for them?
+! Is it lawful, necessary, and proportionate to the harm it prevents?
+! Can they challenge it, and who independently checks that we acted properly?</code></pre>
+<pre><code>layer10# show positions
+! What is each side asking for?
+layer10# show interests
+! Why? What does each side actually need?
+! Is there a design that meets both needs and the rule&#39;s intent?</code></pre>
+<h2 data-number="52.5" id="part-v-it-spreads-across-the-stack">Part V:
+It Spreads (across the stack)</h2>
+<h3 data-number="52.5.1" id="chapter-31-it-came-down-the-stack">Chapter
+31: It Came Down the Stack</h3>
+<pre><code>layer9# show directive build &lt;rule&gt;
+! For each sublayer, 9.7 to 9.1: what header got added, and by whom?
+! Objective: is it measuring the condition, or the appearance?
+! House reading: stricter than the Rule? Was that costed?
+! Allocation: what&#39;s actually committed, and for how long?</code></pre>
+<pre><code>stack# show overhead &lt;pdu&gt;
+! How big is the payload? How much header did it pick up at each layer?
+! For each header: what job is it doing for THIS payload?
+! Which headers are load-bearing for a Rule, and which are ceremonial?</code></pre>
+<h3 data-number="52.5.2" id="chapter-32-the-signal-from-below">Chapter
+32: The Signal From Below</h3>
+<pre><code>layer9# show punt-path &lt;issue&gt;
+! When someone on my team raises this, where does it go?
+! What class does it land in? How many like it were dropped last quarter?</code></pre>
+<pre><code>layer9# show telemetry &lt;team&gt;
+! What does leadership actually see about this team?
+! What&#39;s lagging? What&#39;s missing? Where are the nulls?
+! Which metric would have shown this problem three months earlier?</code></pre>
+<pre><code>layer10# show advertisements
+! What has our org told Layer 10 recently: reports, questionnaires, comments?
+! Which are backed by independent evidence?
+! Is there anything we&#39;re advertising that we can&#39;t actually deliver?</code></pre>
+<h3 data-number="52.5.3" id="chapter-33-vanished-in-transit">Chapter 33:
+Vanished in Transit</h3>
+<pre><code>stack# show ip nat translations
+! Which shared addresses am I seeing: &quot;leadership,&quot; &quot;compliance,&quot; &quot;the business&quot;?
+! For each one: what real source is behind it, and can I reach it?</code></pre>
+<pre><code>stack# show path-mtu &lt;change&gt;
+! What&#39;s the smallest interface on the path: which person or team?
+! Is DF set? Can a &quot;too big&quot; message get back to the sender?</code></pre>
+<pre><code>stack# show seq &lt;topic&gt;
+! What did people hear first, and from whom?
+! Who&#39;s not on the channel at all?</code></pre>
+<pre><code>stack# show conn &lt;request&gt;
+! Who&#39;s holding state for this request?
+! Did the answer pass through them, and does it reference the request?</code></pre>
+<h3 data-number="52.5.4" id="chapter-34-the-conflict-that-grew">Chapter
+34: The Conflict That Grew</h3>
+<pre><code>stack# show tunnel endpoints &lt;conflict&gt;
+! If the stated issue were solved tomorrow, would this be over?
+! What&#39;s the inner payload, and at which layer?</code></pre>
+<pre><code>stack# show cache &lt;pdu&gt;
+! When was this cached, and has the source changed since?
+! Is it a negative cache entry: a rule or belief written after one failure?
+! Does it have a review date? What positive record could I publish?</code></pre>
+<pre><code>stack# show qos remarking &lt;pdu&gt;
+! What marking did this leave the source with?
+! What was it re-marked to at each trust boundary, and was that deliberate?</code></pre>
+<pre><code>stack# show storm-control &lt;channel&gt;
+! Who can broadcast here? Do replies re-flood?
+! Is there a designated root? Was the last emergency Directive written inside a storm?</code></pre>
+<h2 data-number="52.6" id="part-vi-how-to-stop-it-one-method">Part VI:
+How to Stop It (one method)</h2>
+<h3 data-number="52.6.1" id="chapter-35-dont-touch-it-yet">Chapter 35:
+Don’t Touch It Yet!</h3>
+<pre><code>layer9# show running-config my-team
+layer10# show rule-source
+! Is my team&#39;s config part of this? Our metrics, our handoffs, our habits?
+! Is the &quot;rule&quot; I&#39;m defending one my own org wrote?</code></pre>
+<pre><code>layer8# show baseline &lt;relationship&gt;
+! What does this connection normally look like?
+! Is this a change, or just how this person or team usually operates?
+! When did it change? What else changed around the same time?</code></pre>
+<pre><code>stack# show diagnosis detail &lt;problem&gt;
+! What did I observe, and what am I only inferring?
+! Which hypotheses are still standing? What fits each, and what doesn&#39;t?
+! Which is my working hypothesis, and how sure am I: low, medium, or high?
+! What&#39;s contributing, even if it isn&#39;t the main fault?
+! Where will I intervene? Is that the layer of the fault, or just one I can reach?
+! What result would tell me I&#39;m wrong, and when will I check?
+! At what point does this stop being mine, and who gets it then?</code></pre>
+<h3 data-number="52.6.2" id="chapter-36-choose-your-weapon">Chapter 36:
+Choose Your Weapon</h3>
+<pre><code>stack# decap &lt;pdu&gt;
+! Strip the outer header. What&#39;s the Directive inside?
+! Strip that. Is there a Rule inside, or several payloads with different sources?
+! What&#39;s the innermost purpose, and does everyone actually agree with it?</code></pre>
+<h3 data-number="52.6.3" id="chapter-37-trace-it-to-its-lair">Chapter
+37: Trace It to Its Lair</h3>
+<pre><code>stack# traceroute &lt;message&gt;
+! Who did this pass through before it reached me?
+! What did the original say, word for word? Which hop changed it?
+! Who should have received it and didn&#39;t?</code></pre>
+<pre><code>layer9# traceroute &lt;decision&gt;
+! Who has this reached? Where did it wait, and what did it turn into?
+! Which hop has gone quiet, and what probe would get an answer?
+! Who actually has the authority to decide?</code></pre>
+<h3 data-number="52.6.4" id="chapter-38-caught-on-capture">Chapter 38:
+Caught on Capture</h3>
+<pre><code>stack# monitor capture start
+! What exactly happened? Words, times, who was there, who else got it.
+! What did I do and say?
+! What do I think it means, and what else could it mean?
+! What happened that doesn&#39;t fit my theory?</code></pre>
+<h3 data-number="52.6.5" id="chapter-39-make-sure-it-stays-dead">Chapter
+39: Make Sure It Stays Dead</h3>
+<pre><code>layer8# copy running-config startup-config
+! What did we agree to? Who&#39;s doing what, by when?
+! How will we know it&#39;s working, and what do we do if it isn&#39;t?</code></pre>
+<pre><code>layer10# show exceptions
+! Which requirements aren&#39;t being met as written, and why?
+! Is each one a compensating control or an exception? Who accepted the risk?
+! When does each one expire, and who&#39;s watching the date?</code></pre>
+<h3 data-number="52.6.6" id="chapter-40-call-in-the-authorities">Chapter
+40: Call In the Authorities</h3>
+<pre><code>layer9# show ip bgp neighbors &lt;stakeholder&gt; advertised-routes
+! Who knows about my work, and what I need?
+! What does the other team get from working with mine?
+! Am I paying in my currency or theirs?</code></pre>
+<pre><code>stack# show tech-support
+! Problem statement, impact, evidence, what I&#39;ve tried, severity, the ask.
+! Who owns the layer this belongs to?
+! Absorb (with a date), escalate (to the owner), or exit? Which, and why?</code></pre>
+<h2 data-number="52.7" id="index">Index</h2>
+<p>Every command, alphabetically by what follows the prompt, with the
+chapter where it’s explained.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layer8# copy running-config startup-config</code></td>
+<td>39</td>
+</tr>
+<tr>
+<td><code>layer8# debug decode &lt;message&gt;</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>layer10# debug decode &lt;rule&gt;</code></td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>layer9# debug incentives &lt;team&gt;</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>layer10# debug procurement-requirements</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>layer8# debug session negotiation</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>stack# decap &lt;pdu&gt;</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>stack# decode-as &lt;type&gt; &lt;pdu&gt;</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>layer9# diff espoused-values actual-behavior</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>layer9# diff handoff-spec &lt;team-a&gt; &lt;team-b&gt;</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>layer9# diff metrics outcomes</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>layer9# diff org-chart actual-paths</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>stack# monitor capture start</code></td>
+<td>38</td>
+</tr>
+<tr>
+<td><code>layer8# ping &lt;person&gt;</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>layer10# show advertisements</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>layer9# show alert-handling</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>layer8# show alerts false-positive</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>layer10# show assurance-sessions</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>layer9# show authoritative-source &lt;topic&gt;</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>layer8# show baseline &lt;relationship&gt;</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>layer10# show bgp neighbors</code></td>
+<td>26</td>
+</tr>
+<tr>
+<td><code>layer8# show bgp neighbors</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>stack# show cache &lt;pdu&gt;</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><code>layer10# show certificate expiry</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>layer9# show change-approvals pending</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>stack# show conn &lt;request&gt;</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>layer10# show culture-profile</code></td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>layer10# show data-location</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>layer9# show decision-rights &lt;topic&gt;</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>layer10# show demarc</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>stack# show diagnosis detail &lt;problem&gt;</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>layer9# show directive build &lt;rule&gt;</code></td>
+<td>31</td>
+</tr>
+<tr>
+<td><code>layer8# show environment peer</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>layer8# show environment self</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>layer9# show escalation-path &lt;issue&gt;</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>layer10# show exceptions</code></td>
+<td>39</td>
+</tr>
+<tr>
+<td><code>layer10# show flow-down</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>stack# show header &lt;pdu&gt;</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>layer9# show history &lt;conflict&gt;</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>layer10# show intent &lt;rule&gt;</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>layer10# show interests</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>layer8# show interests</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>layer8# show interface status</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>layer9# show interface utilization &lt;team&gt;</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>layer9# show inventory</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>layer9# show ip bgp neighbors &lt;stakeholder&gt; advertised-routes</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>layer8# show ip nat translations</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>stack# show ip nat translations</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>layer9# show ip ospf neighbor</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>layer8# show ip route &lt;person&gt;</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>layer9# show ip route decision &lt;topic&gt;</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>layer9# show ip route</code> | <code>include Null0</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>stack# show layer</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>layer10# show legal-role &lt;party&gt;</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>layer8# show logging</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>layer9# show logging postmortem &lt;incident&gt;</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>layer8# show media-type</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>stack# show overhead &lt;pdu&gt;</code></td>
+<td>31</td>
+</tr>
+<tr>
+<td><code>layer10# show parser-mode</code></td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>stack# show path-mtu &lt;change&gt;</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>stack# show pdu &lt;thing&gt;</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>stack# show pdu detail &lt;thing&gt;</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>layer8# show policy-map</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>layer9# show policy-map</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>layer10# show positions</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>layer8# show positions</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>layer9# show power inline</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>layer10# show protected-interest</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>layer9# show punt-path &lt;issue&gt;</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>layer9# show qos markings</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>stack# show qos remarking &lt;pdu&gt;</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><code>layer10# show regulatory-domain</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>layer8# show retransmits</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>layer10# show route-origin &lt;requirement&gt;</code></td>
+<td>26</td>
+</tr>
+<tr>
+<td><code>layer10# show rule-clock</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>layer10# show rule-source</code></td>
+<td>23, 35</td>
+</tr>
+<tr>
+<td><code>layer10# show rule-source detail</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>layer8# show running-config defaults</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>layer9# show running-config my-team</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>stack# show seq &lt;topic&gt;</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>layer8# show session mode self</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>layer8# show session state</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>layer9# show sessions half-open</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>layer10# show stakeholder salience</code></td>
+<td>26</td>
+</tr>
+<tr>
+<td><code>layer8# show storm-control</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>stack# show storm-control &lt;channel&gt;</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><code>layer8# show tcp window &lt;person&gt;</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>stack# show tech-support</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>layer9# show telemetry &lt;team&gt;</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>layer10# show translation-loss</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>stack# show tunnel endpoints &lt;conflict&gt;</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><code>layer9# show version org</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>layer8# show version self</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>layer9# show vlan brief</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>layer9# test failover escalation</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>layer9# test swap &lt;person&gt;</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>layer10# traceroute &lt;dataset&gt;</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>layer9# traceroute &lt;decision&gt;</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>layer8# traceroute &lt;message&gt;</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>stack# traceroute &lt;message&gt;</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>layer10# traceroute &lt;requirement&gt;</code></td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=Appendix%20C%3A%20The%20Command%20Codex&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=Appendix%20C%3A%20The%20Command%20Codex&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/52-appendix-c-show-commands.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

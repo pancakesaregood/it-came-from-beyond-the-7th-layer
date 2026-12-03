@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: Two Worlds, One Ward</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="47-ch-47.html" accesskey="n" rel="next">Case File: The Privacy Rule That Attacked the Firewall</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="45-ch-45.html" accesskey="p" rel="previous">Case File: When Two Networks Collide</a>
+</span>
+</div>
+</nav>
+<h1 data-number="46" id="ch-46">Case File: Two Worlds, One Ward</h1>
+<div class="subtitle">
+<p>Clinical vs IT</p>
+</div>
+<div class="case-meta">
+<p>Year three. Method: compensating controls. Direction: two Rules
+colliding at one workstation.</p>
+</div>
+<p>Kestrel Ridge’s main lab receives specimens around the clock.
+Halvorsen’s drivers bring them to the accessioning area, where lab staff
+scan each one into the lab information system, check it against the
+requisition, and route it to the right bench. Some of them are stat: a
+physician is waiting on the result to decide on treatment.</p>
+<p>Kestrel Ridge’s IT security policy requires individual logins on
+clinical workstations, and an automatic lock after five minutes of
+inactivity. On the accessioning workstations, nobody follows it. Staff
+log in once at the start of a shift with a shared account and leave it
+running. Owen Tremblay’s team finds out during an internal privacy
+audit: the lab system’s access logs show hundreds of patient record
+lookups a day from the shared account, with no way to tell who made
+them.</p>
+<p>Owen’s team schedules a change: individual logins and five-minute
+locks, enforced, in two weeks. Dr. Elena Marsh, director of laboratory
+medicine, refuses. In writing, to the hospital’s chief medical officer,
+copied to Owen’s director.</p>
+<h2 data-number="46.1" id="the-wrong-first-guess-5">The wrong first
+guess</h2>
+<p>Owen’s read is that the lab doesn’t take privacy seriously.
+Dr. Marsh’s is that IT doesn’t understand that people’s lives depend on
+these specimens. Each side brings in more senior people, and within a
+week it’s a standoff between the medical and IT leadership. Marcus Webb,
+on site integrating Halvorsen’s scanners with the lab system, gets
+pulled in because his integration touches the accessioning stations.
+He’s the one person in the dispute who’s spent hours standing at
+them.</p>
+<h2 data-number="46.2" id="capture-summary-5">Capture summary</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Standing</td>
+<td>10</td>
+<td>PHIPA, s. 12(1)</td>
+<td>Kestrel Ridge</td>
+<td>Statute</td>
+<td>Reasonable steps to protect personal health information</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Standing</td>
+<td>10</td>
+<td>Lab accreditation, clinical standards</td>
+<td>Lab</td>
+<td>Standard</td>
+<td>Specimen handling and integrity</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Standing</td>
+<td>9</td>
+<td>Owen’s director</td>
+<td>Clinical staff</td>
+<td>Policy</td>
+<td>Individual logins, five-minute lock</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Audit</td>
+<td>9</td>
+<td>Privacy audit</td>
+<td>Owen</td>
+<td>Finding</td>
+<td>Shared-account lookups, no individual accountability</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Week 1</td>
+<td>9</td>
+<td>Owen’s team</td>
+<td>Lab</td>
+<td>Change</td>
+<td>Enforce the policy in two weeks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Week 1</td>
+<td>8</td>
+<td>Dr. Marsh</td>
+<td>CMO, cc Owen’s director</td>
+<td>Memo</td>
+<td>Refusal, with a patient story</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Week 1</td>
+<td>8</td>
+<td>Owen</td>
+<td>Dr. Marsh’s leadership</td>
+<td>Memo</td>
+<td>Reply, with a different patient story</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Frame 6: Memo, Dr. Marsh -&gt; CMO
+    Type: Refusal [decoded by IT as: lab doesn&#39;t care about privacy]
+    Payload: &quot;Last winter a stat specimen sat on the bench for six minutes
+              because a new hire couldn&#39;t remember her password and the
+              workstation had locked. I will not accept a change that makes
+              that more likely.&quot;</code></pre>
+<pre><code>Frame 7: Memo, Owen -&gt; leadership
+    Type: Rebuttal [decoded by the lab as: IT doesn&#39;t care about patients]
+    Payload: &quot;In the last quarter, the shared account looked up the records
+              of 14 patients who had no specimens in the lab that day. If one
+              of those was a staff member looking up a neighbor, we&#39;d have no
+              way to know.&quot;</code></pre>
+<h2 data-number="46.3" id="expert-info-5">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>6, 7</td>
+<td>Each side has a specific story about a patient, and neither has read
+the other’s. Both memos went up the chain instead of across it
+(8.4)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>1, 2</td>
+<td>Two real Rules, not a rule against a habit.
+<code>show rule-source</code> (Chapter <a
+href="23-ch-23.html#ch-23">23</a>) confirms both are legitimate and
+external</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>6, 7</td>
+<td>Two professional cultures decoding the same words differently
+(10.6)</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>1, 2</td>
+<td>The Purpose is the same on both sides: patients. One side is
+protecting them from clinical harm, the other from privacy harm
+(10.7)</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="46.4" id="follow-stream-3">Follow stream</h2>
+<p>Marcus suggests something simple: each side explains, specifically,
+what it means by the words it keeps using. When Dr. Marsh says “urgent,”
+she means seconds: a tech scanning a critical specimen with a tray in
+one hand can’t spend 20 seconds typing a password. When Owen says
+“secure,” he means individual accountability: every lookup tied to a
+person. Both are right. They’re decoding the same situation with
+different character sets, and each side had assumed the other didn’t
+care about patients.</p>
+<p>Then Marcus takes a capture. He spends an hour in the accessioning
+area with a stopwatch and a notepad. Staff move between three
+workstations constantly, often with gloved hands, and a typical login
+with a password takes about 25 seconds. A five-minute lock would trigger
+dozens of times a shift. He also notices something nobody in the dispute
+had mentioned: the accessioning area is behind a badge-controlled door,
+and every tech carries a proximity badge and taps it a dozen times a
+shift just to move between rooms. The building already knows who’s in
+the room. The workstations don’t.</p>
+<p>At the next meeting, Marcus asks Owen and Dr. Marsh to read each
+other’s memos out loud. It’s a slightly awkward request, and it works
+anyway. Owen hears about the stat specimen for the first time. Dr. Marsh
+hears about the 14 lookups for the first time. The tone of the meeting
+changes within ten minutes, and the question changes from “whose rule
+wins?” to “what protects patients from both harms?”</p>
+<h2 data-number="46.5" id="diagnosis-and-fix-5">Diagnosis and fix</h2>
+<p>Kestrel Ridge’s policy, as written, couldn’t coexist with the lab’s
+workflow, and neither external Rule required that exact policy. A
+compensating control (Chapter <a href="39-ch-39.html#ch-39">39</a>) that
+met both intents could. The first move was separating two problems that
+had been fused: individual accountability (who did what) and session
+security (an unattended screen) need different controls. With both Owen
+and Dr. Marsh in the room, they designed:</p>
+<ul>
+<li><strong>Badge-tap login.</strong> Kestrel Ridge already uses
+proximity badges for doors. Tap-to-login on the accessioning stations
+lets staff switch users in about two seconds, with a PIN once per shift,
+and every lookup is tied to an individual.</li>
+<li><strong>Lock on walk-away, not on a timer.</strong> The session ends
+when the next person taps in, or after a longer inactivity period inside
+the physically secured area, instead of five minutes.</li>
+<li><strong>Retiring the shared account</strong> for patient record
+access.</li>
+<li><strong>Privacy monitoring</strong> on the access logs, once they
+show individuals.</li>
+</ul>
+<p>The design was the easy part, and none of it was Marcus’s to approve
+or pay for. The policy, the budget, and the decision all belonged to
+Kestrel Ridge. Owen’s director and Dr. Marsh backed it, the privacy
+office confirmed it met its accountability needs, and lab techs tested a
+demo unit, which moved the reader on two stations. Then the funding
+request for badge readers missed the capital cycle by three weeks. The
+full design went into next year’s plan, with the chief medical officer
+as sponsor, and Kestrel Ridge put interim controls in place:</p>
+<ul>
+<li>The shared account was restricted to accessioning lookups, so it
+can’t open a full chart.</li>
+<li>The privacy office reviews the shared account’s access log
+daily.</li>
+<li>Inside the badge-controlled room, the lock moved to 15 minutes,
+under a documented exception with an owner and an expiry date tied to
+the badge rollout.</li>
+</ul>
+<p>Marcus’s job was to hand over a clean write-up, not to win. It went
+to Owen and Dr. Marsh together, with the stopwatch numbers attached. In
+Chapter 40’s terms, Kestrel Ridge chose to absorb, with a date and a
+boundary.</p>
+<h2 data-number="46.6" id="verification-5">Verification</h2>
+<p>Verification measures the interim, not the end state. After a month,
+the daily review had flagged two lookups worth asking about, both
+explained, and no stat specimen had waited on a locked screen. That
+isn’t the result anyone wanted. It’s a smaller risk, owned, with a date
+on the rest. At the last joint meeting before the budget cycle,
+Dr. Marsh said she’d assumed IT would never accept anything other than
+the five-minute rule. Owen said he’d assumed the lab would never accept
+anything at all. They’d both been decoding the other with the wrong
+character set.</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>Whether a particular control satisfies a privacy statute or an
+accreditation standard is for the organization’s privacy, compliance,
+and clinical quality teams to decide. This case shows how two
+obligations can be met together, not what either one requires.</p>
+</div>
+<h2 data-number="46.7" id="stack-trace-5">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>Rule source</td>
+<td>Type</td>
+<td>Two real obligations treated as one side ignoring rules</td>
+<td>Both traced and accepted as legitimate</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td>8.4</td>
+<td>Utterance</td>
+<td>Memos sent up the chain, never across it</td>
+<td>Each side read the other’s memo aloud</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td>10.6</td>
+<td>Prevailing reading</td>
+<td>“Urgent” and “secure” decoded with different professional character
+sets</td>
+<td>Each side defined its words</td>
+</tr>
+<tr>
+<td>1, 2</td>
+<td>10.7</td>
+<td>Purpose</td>
+<td>Shared purpose never stated</td>
+<td>“Protect patients from both harms”</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>9.1, 10.5</td>
+<td>Allocation, Criterion</td>
+<td>A control that couldn’t work at the workstation</td>
+<td>Badge-tap design agreed; interim controls and a dated exception
+until it’s funded</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=46.%20Case%20File%3A%20Two%20Worlds%2C%20One%20Ward&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=46.%20Case%20File%3A%20Two%20Worlds%2C%20One%20Ward&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/46-case-clinical-vs-it.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

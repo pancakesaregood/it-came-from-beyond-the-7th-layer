@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: The Grudge That Would Not Die</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-the-end.html" accesskey="n" rel="next">The End?</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="47-ch-47.html" accesskey="p" rel="previous">Case File: The Privacy Rule That Attacked the Firewall</a>
+</span>
+</div>
+</nav>
+<h1 data-number="48" id="ch-48">Case File: The Grudge That Would Not
+Die</h1>
+<div class="subtitle">
+<p>The Grudge That Outlived the Fix</p>
+</div>
+<div class="case-meta">
+<p>Year three, with roots in year one. Method: the full method, with a
+cache-clearing strategy at each layer. Direction: all three layers.</p>
+</div>
+<p>Two years ago, before Halvorsen acquired it, Northway Transport had a
+malware infection. A driver plugged a USB stick into a depot
+workstation, and the malware spread to two dispatch PCs before
+Northway’s small IT team caught it. Nobody’s data was stolen, and
+Northway cleaned it up in a week. It’s also why Halvorsen’s hardened
+server image blocks USB storage (Chapter <a
+href="36-ch-36.html#ch-36">36</a>), because Kenji was reading the due
+diligence reports during the acquisition.</p>
+<p>Since then, Northway’s network has been rebuilt: segmented,
+monitored, and brought onto Halvorsen’s endpoint protection. Joe
+Tremblay’s team did most of the work, carefully, over a year.</p>
+<p>And yet every change Joe’s team proposes still takes twice as long as
+anyone else’s. It’s not one thing. It’s three negative cache entries, at
+three layers, all written after the same incident, all still being
+served long after the cause was fixed.</p>
+<p><strong>Direction:</strong> all three layers, in parallel.
+<strong>Where it broke:</strong> nowhere in the transit path. The PDUs
+were delivered fine. The problem is stale cached values at each layer’s
+receivers.</p>
+<h2 data-number="48.1" id="capture-summary-7">Capture summary</h2>
+<p>This capture follows one change request from Joe’s team (a firewall
+rule for a new depot scanner integration) and the three cached values it
+hit.</p>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Year 1</td>
+<td>L8</td>
+<td>Incident</td>
+<td>Kenji</td>
+<td>Event</td>
+<td>Northway USB malware</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Year 2</td>
+<td>L10.3</td>
+<td>Halvorsen</td>
+<td>Insurer</td>
+<td>Disclosure</td>
+<td>Acquisition target had a malware incident</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Year 2</td>
+<td>L10.3</td>
+<td>Insurer</td>
+<td>Halvorsen</td>
+<td>Condition</td>
+<td>Acquired networks segmented and separately reviewed</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Year 2</td>
+<td>L9.5</td>
+<td>Hélène</td>
+<td>Change process</td>
+<td>Policy</td>
+<td>All Northway-site changes need extra security review</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Week 0</td>
+<td>L9.4</td>
+<td>Joe</td>
+<td>CAB</td>
+<td>Change request</td>
+<td>Firewall rule for depot scanner integration</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Week 1</td>
+<td>L8.6</td>
+<td>Kenji</td>
+<td>Joe</td>
+<td>Review</td>
+<td>Asks for full packet captures and a test plan</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Week 3</td>
+<td>L8.4</td>
+<td>Joe</td>
+<td>Tomás</td>
+<td>Utterance</td>
+<td>“Security will never trust us. Why bother?”</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Week 4</td>
+<td>L9.4</td>
+<td>Tomás</td>
+<td>Priya</td>
+<td>Request</td>
+<td>Can you look at why Northway changes stall?</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Week 5</td>
+<td>L10.5</td>
+<td>Priya</td>
+<td>Nadia</td>
+<td>Query</td>
+<td>Is the insurer condition still current?</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Week 8</td>
+<td>L9.5</td>
+<td>Hélène</td>
+<td>Change process</td>
+<td>Policy</td>
+<td>Extra review retired for remediated sites</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="48.2" id="frame-details-4">Frame details</h2>
+<h3 data-number="48.2.1" id="frame-3-the-layer-10-cache-entry">Frame 3:
+the Layer 10 cache entry</h3>
+<pre><code>Frame 3: Rule, 10.3 (insurer -&gt; Halvorsen, unicast condition)
+    Src: Cyber insurer
+    Type: Contract condition
+    Cache TTL: [none set; renewed annually without review]
+    Payload: &quot;Networks of acquired entities to be segmented from
+              the corporate network and subject to separate
+              security review until remediation is verified.&quot;
+    [Expert: condition contains its own expiry (&quot;until
+             remediation is verified&quot;); nobody ever sent the
+             verification]</code></pre>
+<p>The insurer’s condition had a perfectly good expiry built into it:
+“until remediation is verified.” But nobody ever sent the verification.
+Each year at renewal, Halvorsen’s answer repeated the existing controls,
+and the condition stayed on the policy. It’s a negative cache entry at
+Layer 10, waiting for a positive record that nobody published (Chapter
+<a href="34-ch-34.html#ch-34">34</a>).</p>
+<h3 data-number="48.2.2" id="frame-4-the-layer-9-cache-entry">Frame 4:
+the Layer 9 cache entry</h3>
+<pre><code>Frame 4: Directive, 9.5 (Hélène -&gt; change process)
+    Src: Hélène Gagnon
+    Via: insurer condition (frame 3) &lt;- incident (frame 1)
+    Type: Policy
+    Cache TTL: [none set]
+    Payload: &quot;All changes affecting Northway sites require
+              additional security review.&quot;</code></pre>
+<p>Hélène’s policy implemented the insurer’s condition, sensibly, at the
+time. It had no TTL of its own, and it was tied to “Northway sites,” not
+to “sites pending remediation.” So when remediation finished, nothing
+about the policy changed.</p>
+<h3 data-number="48.2.3" id="frame-6-the-layer-8-cache-entry">Frame 6:
+the Layer 8 cache entry</h3>
+<pre><code>Frame 6: Message, 8.6 (Kenji -&gt; Joe, change review)
+    Src: Kenji Sato
+    Cache: &quot;Northway network = compromised&quot; (written in year two, during due diligence)
+    Type: Review request
+    Payload: &quot;Please provide full packet captures of the scanner
+              traffic and a detailed test plan before approval.&quot;
+    [Expert: review depth exceeds what the same change gets at
+             other sites; driven by cached value, not current
+             state]</code></pre>
+<p>Kenji’s request wasn’t hostile. He genuinely believed the Northway
+network was higher risk, because the last thing he’d learned about it in
+detail was the malware incident. His cached value was two years old.
+Joe’s team had rebuilt the network since, but Kenji had never been shown
+the result as a whole. So he applied review depth that matched the
+cache, not the network.</p>
+<h3 data-number="48.2.4" id="frame-7-joes-cache-entry">Frame 7: Joe’s
+cache entry</h3>
+<pre><code>Frame 7: Message, 8.4 (Joe -&gt; Tomás)
+    Src: Joe Tremblay
+    Cache: &quot;Halvorsen security = will never trust Northway&quot;
+    Type: Feeling
+    Payload: &quot;Security will never trust us. Why bother?&quot;</code></pre>
+<p>And there’s a fourth cache entry, at Layer 8 on Joe’s side: a
+negative cache about Halvorsen’s security team, written over a year of
+slow approvals. Grudges are usually mutual. Each side’s cached value
+makes the other side’s look justified.</p>
+<h2 data-number="48.3" id="expert-info-7">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 10%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>3</td>
+<td>Layer 10 condition contains an expiry trigger; the verification was
+never sent</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>4</td>
+<td>Layer 9 policy has no Cache TTL; scoped by site name, not by
+remediation status</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>6</td>
+<td>Layer 8 review depth driven by a two-year-old cached value</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>7</td>
+<td>Mutual negative cache: Northway’s team caching distrust of
+security</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>1</td>
+<td>Original incident handled well</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>8</td>
+<td>Correct punt from Tomás</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="48.4" id="follow-stream-5">Follow stream</h2>
+<p>A malware incident at a company that hadn’t yet been acquired led to
+three reasonable responses: an insurer’s condition, a security policy,
+and a security analyst’s careful memory. The incident was cleaned up and
+the network rebuilt. But the condition was waiting for a verification
+nobody sent, the policy had no end date, and the analyst’s last detailed
+look at the network was two years old. Meanwhile, the team that did the
+rebuilding learned, one slow approval at a time, that their work didn’t
+seem to count. When their lead finally said “why bother?”, the helpdesk
+lead asked someone to look at it.</p>
+<h2 data-number="48.5" id="diagnosis-and-fix-7">Diagnosis and fix</h2>
+<p><strong>Where it broke:</strong> In the caches. Three negative cache
+entries (Layer 10, Layer 9, Layer 8), all written in response to one
+incident, none with a working expiry, plus a mutual one forming on the
+other side.</p>
+<p>You can’t flush someone else’s cache. So the fix was three positive
+records, one per layer, each delivered to the cache owner.</p>
+<ol type="1">
+<li><strong>Layer 10: send the verification.</strong> Priya asked Nadia
+whether the insurer’s condition was still current (frame 9). Nadia found
+the “until remediation is verified” language and assembled the evidence:
+the segmentation design, a year of monitoring data, endpoint protection
+coverage, and an assessment the network team had commissioned during the
+rebuild. At the next renewal, the insurer declined. It wanted a fresh
+assessment that nobody at Halvorsen had commissioned, and the next
+assessment window fell after renewal. Nadia escalated through the broker
+with the evidence and a date: the assessment is booked for spring, and
+the condition comes up for review then.</li>
+<li><strong>Layer 9: give the policy a TTL and the right scope.</strong>
+Hélène retired the Northway-specific review (frame 10) and replaced it
+with a general rule: sites with security remediation still open on
+Halvorsen’s own evidence get extra review until it’s verified closed.
+That’s scoped to the condition, not the name, and it expires by design.
+Northway’s remediation is closed on that evidence, so until the insurer
+lifts its condition, Northway sites keep only one light, documented
+check to honor it. The rest of the extra review is gone.</li>
+<li><strong>Layer 8: publish the positive record to the person holding
+the cache.</strong> Priya set up an hour for Joe’s team to walk Kenji
+through the rebuilt Northway network. Kenji hadn’t seen most of it. By
+the end, he was asking how they’d done the segmentation, because it was
+cleaner than some of Halvorsen’s own sites. He approved the scanner
+change that week, with the same review depth as any other site.</li>
+<li><strong>And on Joe’s side:</strong> the walkthrough was a positive
+record too. It was the first time Joe’s team had heard security say
+their work was good. Joe’s “why bother?” didn’t disappear overnight, but
+the next two change requests went through in normal time, and that did
+more than any conversation.</li>
+</ol>
+<p><strong>Verified, in part:</strong> Over the next quarter,
+Northway-site changes took about the same median time as the rest of
+Halvorsen’s. The Layer 10 entry is still cached, with a date on it, and
+what it costs now is a premium line and a review clause. You can publish
+a positive record, but the cache owner decides when the entry
+expires.</p>
+<h2 data-number="48.6" id="stack-trace-7">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>10.3</td>
+<td>Cache TTL</td>
+<td>Expiry trigger never sent</td>
+<td>Evidence sent; insurer wants a fresh assessment; escalated through
+the broker, review booked for spring</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9.5</td>
+<td>Cache TTL, scope</td>
+<td>No TTL; scoped by name</td>
+<td>Rescoped to remediation status</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.6</td>
+<td>Cache</td>
+<td>Two-year-old negative cache</td>
+<td>Walkthrough of the rebuilt network</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8.4</td>
+<td>Cache</td>
+<td>Mutual negative cache</td>
+<td>Recognition, then normal approvals</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=48.%20Case%20File%3A%20The%20Grudge%20That%20Would%20Not%20Die&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=48.%20Case%20File%3A%20The%20Grudge%20That%20Would%20Not%20Die&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/48-case-grudge.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

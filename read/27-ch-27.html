@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>10.4 Transport: The Law That Took Years to Land</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="28-ch-28.html" accesskey="n" rel="next">10.5 Session: Night of the Living Audit</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="26-ch-26.html" accesskey="p" rel="previous">10.3 Network: They Came From the Regulator</a>
+</span>
+</div>
+</nav>
+<h1 data-number="27" id="ch-27">10.4 Transport: The Law That Took Years
+to Land</h1>
+<div class="subtitle">
+<p>How Rules Are Made and Delivered</p>
+</div>
+<p>The email arrives on a Monday morning, forwarded three times. At the
+top, your manager has written one line: “Can we get this done by
+Friday?”</p>
+<p>Below that, a director’s note: “Per the new regulatory requirements,
+please ensure all legacy protocols are disabled across the
+environment.”</p>
+<p>Below that, a message from someone in security: “Heads up, the new
+standard requires us to retire weak protocols. Details to follow.”</p>
+<p>Below that, nothing. The details never followed.</p>
+<p>So you start asking. Which regulation? Nobody’s sure. One person
+thinks it’s a privacy rule, another thinks it’s the card payment
+standard. Which protocols count as legacy? Telnet, obviously. But
+SNMPv2c on the management network? The cleartext syslog feed the SIEM
+depends on? And “across the environment” includes the out-of-band
+network that only exists so you can fix things when everything else is
+broken?</p>
+<p>That’s a transport problem. Somewhere upstream, someone sent a
+requirement, and by the time it reached you it had been forwarded,
+summarized, and stripped of its headers. Your job is to work out what
+the original said.</p>
+<h2 data-number="27.1" id="what-lives-at-this-layer-17">What lives at
+this layer</h2>
+<p>10.4 is about how rules travel: how they get made, and how they get
+delivered from the place they’re written to the place they’re
+configured.</p>
+<p>Every requirement reached you through a chain of hops. The full chain
+usually looks like this:</p>
+<ol type="1">
+<li><strong>Statute.</strong> A legislature passes an act.</li>
+<li><strong>Regulation.</strong> A government or agency makes detailed
+rules under the act’s authority.</li>
+<li><strong>Regulator guidance.</strong> The regulator explains how it
+reads the rules.</li>
+<li><strong>Standard or contract.</strong> An industry standard, a
+certification framework, or a customer contract turns the requirement
+into something more specific (and sometimes adds requirements of its
+own).</li>
+<li><strong>Internal policy.</strong> Your org writes a high-level
+policy that commits to meeting it.</li>
+<li><strong>Internal standard.</strong> Someone writes the specific
+technical rules: which protocols, which key lengths, which systems.</li>
+<li><strong>Procedure.</strong> Someone writes the runbook.</li>
+<li><strong>Configuration.</strong> Someone types the commands.</li>
+</ol>
+<p>Not every requirement passes through every hop, but every hop
+translates. Two things live at this layer: <strong>translation
+loss</strong>, what happens to a requirement’s meaning from hop to hop,
+and <strong>latency</strong>, the gap between a rule being written and
+being configured.</p>
+<h2 data-number="27.2" id="the-networking-analogy-18">The networking
+analogy</h2>
+<h3 data-number="27.2.1" id="every-hop-rewrites-the-packet">Every hop
+rewrites the packet</h3>
+<p>In a well-behaved network, routers forward packets without changing
+the payload. They decrement TTL, rewrite the Layer 2 header, and send it
+on.</p>
+<p>Rules don’t travel like that. Every hop in the chain rewrites the
+payload. The closest network equivalent is a path where <strong>every
+router runs NAT with an application-layer gateway</strong>: each hop
+reads the requirement, reinterprets it, and rewrites it in its own terms
+before sending it on. A statute says “reasonable safeguards.” The
+regulator’s guidance describes what it looks for. The customer contract
+says “encrypt in transit.” The internal policy says “all data shall be
+protected using approved cryptography.” The internal standard lists
+approved ciphers and banned protocols. The procedure says “disable all
+unencrypted protocols.” By the last hop, the payload has been rewritten
+six times, and each rewrite was reasonable on its own.</p>
+<p><strong>What this predicts:</strong> when a requirement seems
+strange, don’t argue with the version that reached you. Traceroute it.
+Find the hop where it changed shape, because that’s the hop whose owner
+can fix it.</p>
+<h3 data-number="27.2.2"
+id="fragmentation-pieces-that-lose-their-headers">Fragmentation: pieces
+that lose their headers</h3>
+<p>When an IPv4 packet is too big for a link’s MTU, it can get
+fragmented. The detail that matters: <strong>only the first fragment
+carries the transport header.</strong> The later fragments have the IP
+header but no TCP or UDP port numbers. A firewall looking at fragment
+three has no idea which application it belongs to, which is why
+fragments trouble ACLs and stateful inspection.</p>
+<p>Big rules get fragmented the same way. A regulation with a scope
+section, definitions, exceptions, and a purpose clause gets broken into
+pieces as it moves down the chain. The procedure that reaches your team
+is fragment seven. It has a requirement in it (“disable unencrypted
+protocols”) but not the header that said which data it applied to, which
+systems were in scope, or what risk it was meant to address.</p>
+<p><strong>What this predicts:</strong> when a requirement arrives
+without its scope, it isn’t safe to assume it covers everything.
+Reassemble it. Go back to the first fragment, which is where the scope,
+definitions, and purpose live, before you decide what’s covered.</p>
+<p>Two more network behaviors show up here.
+<strong>Convergence:</strong> after a topology change, routers briefly
+disagree, and orgs converge on a new rule the same way, with some teams
+enforcing last year’s version for months. That’s normal, not proof of
+carelessness, so plan for it. <strong>Silent drops:</strong> the
+guidance that clarified scope was published but never forwarded, or the
+exception a customer agreed to lives in the inbox of someone who left.
+If a requirement seems to have no context, assume some was dropped, and
+deliver rule changes like TCP, to named owners who acknowledge them, not
+like UDP to a distribution list (8.4, Chapter <a
+href="11-ch-11.html#ch-11">11</a>).</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Routers don’t have opinions about packets. Every hop in a rule’s
+delivery chain does: a lawyer’s caution, an auditor’s past experience, a
+tech’s preference for a simple rule. Some of those rewrites add real
+value, like turning “reasonable” into something you can configure. The
+goal is translation you can trace. Also, packets don’t change in flight.
+Rules do: regulations get amended and standards get new versions while
+your org is still converging on the last one.</p>
+</div>
+<h2 data-number="27.3" id="the-framework-behind-it-4">The framework
+behind it</h2>
+<h3 data-number="27.3.1" id="how-rules-get-made">How rules get made</h3>
+<p>The mechanisms differ by jurisdiction, but the pattern is similar: an
+act, then detailed rules under it, usually with public comment.</p>
+<ul>
+<li><strong>United States (federal).</strong> Agencies make regulations
+through notice-and-comment rulemaking: a proposed rule in the Federal
+Register, public comment, then a final rule, generally at least 30 days
+before it takes effect (5 U.S.C. § 553). HIPAA’s Privacy and Security
+Rules were made this way.</li>
+<li><strong>Canada.</strong> Proposed federal regulations are usually
+published in Part I of the <em>Canada Gazette</em> for comment before
+final regulations appear in Part II. Provinces have their own processes;
+Ontario’s PHIPA is a provincial statute with its own regulations.</li>
+<li><strong>European Union.</strong> Most EU law is adopted through the
+ordinary legislative procedure (TFEU, art. 294). A
+<strong>regulation</strong> applies directly in every member state. A
+<strong>directive</strong> sets a result each member state achieves
+through its own national law (TFEU, art. 288). The GDPR is a regulation.
+NIS2 is a directive.</li>
+</ul>
+<p>That’s a transport detail worth remembering: a directive adds a hop.
+Between the EU text and your config sits a national law in each member
+state, and they aren’t identical, so one directive can reach a
+multi-country org as several slightly different requirements.</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>These are simplified descriptions of how rules get made, meant to
+help you read where a requirement came from. Whether a particular law or
+regulation applies to your organization, and what it requires, is a
+question for your legal and compliance teams.</p>
+</div>
+<h3 data-number="27.3.2" id="two-clocks">Two clocks</h3>
+<p>Every rule has two clocks running.</p>
+<p>The first is the <strong>rule’s clock</strong>: when it was adopted,
+when it takes effect, and any transition periods along the way. The
+second is <strong>your org’s clock</strong>: when your org changes what
+it does. The gap between them is where most Layer 10 pain lives, and
+much of it is designed in, because nobody can change overnight.</p>
+<div class="callout callout-snapshot">
+<div class="callout-label">
+<p>Regulatory snapshot (as of 2026)</p>
+</div>
+<p> - The <strong>GDPR</strong> was adopted in 2016 and applied from 25
+May 2018 (GDPR, art. 99). That’s a two-year transition built into the
+rule. - <strong>NIS2</strong> is a directive. Member states had to
+transpose it into national law by 17 October 2024 (NIS2, art. 41). Many
+didn’t meet that date, and national laws arrived on different timelines.
+The Netherlands’ law, for example, took effect on 15 August 2026. By
+late 2026, most member states had national laws in force, a few still
+didn’t, and the Commission had opened infringement proceedings against
+the late states back in November 2024. Check the current status for any
+country you operate in. - <strong>PCI DSS v4.0</strong> was published in
+2022, with a set of new requirements treated as best practice until 31
+March 2025, after which they became mandatory for assessments. The
+previous version, v3.2.1, was retired on 31 March 2024. A minor
+revision, v4.0.1, followed in 2024 and replaced v4.0 at the end of that
+year.</p>
+<p>Check the current status of anything here against the primary source
+before relying on it.</p>
+</div>
+<p>The practical lesson: whenever someone says “the new rule requires,”
+ask which clock they mean. Has it been adopted, or is it in force? Is
+there a transition period? If it’s a directive, has your member state’s
+law arrived yet? A requirement that’s real but not yet in force needs a
+plan. A requirement that’s in force needs action. Treating one like the
+other causes either panic or neglect.</p>
+<h3 data-number="27.3.3"
+id="why-rules-change-shape-implementation-research">Why rules change
+shape: implementation research</h3>
+<p>Jeffrey Pressman and Aaron Wildavsky’s <em>Implementation</em> (1973)
+followed a federal program from Washington to the city where it was
+supposed to happen, and showed how it stalled. Their key point works
+like path availability: when something has to pass through many decision
+points, high odds at each multiply into poor odds overall.
+Illustratively, eight hops at 95% each gives about 66% end to end.
+Michael Lipsky’s <em>Street-Level Bureaucracy</em> (1980) added that the
+people at the last hop make many small judgment calls that effectively
+become the policy. The tech who decides whether “all unencrypted
+protocols” includes the out-of-band network is making policy too, so
+make those calls deliberately and write them down.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> Both books are widely cited
+classics about government programs, not IT departments. They describe
+tendencies, not laws. The 95% figure is hypothetical, not from either
+book.</p>
+</blockquote>
+<h3 data-number="27.3.4"
+id="the-internal-hops-policy-standard-procedure">The internal hops:
+policy, standard, procedure</h3>
+<p>The last few hops happen inside your org, where translation loss is
+most common and easiest to fix. Most orgs end up with a policy (what we
+commit to, owned by leadership), standards (the specific rules, often
+owned by security), and procedures (how to do it, owned by the team
+doing the work), and each should point upward to the one it implements
+(Chapter <a href="23-ch-23.html#ch-23">23</a>). When they don’t, you
+can’t traceroute a requirement, and the hop that added “on all networks”
+becomes impossible to find.</p>
+<p>One more detail trips people up constantly: <strong>requirement
+keywords</strong>. RFC 2119 gave network people MUST, SHOULD, and MAY.
+Rules have their own versions, and they don’t always mean what you’d
+guess. The HIPAA Security Rule is a good example. It splits
+implementation specifications into “required” and “addressable” (45
+C.F.R. § 164.306(d)). Addressable doesn’t mean optional. It means the
+organization has to assess whether the specification is reasonable and
+appropriate, and if it decides not to implement it, it has to document
+why and implement an equivalent alternative where that’s reasonable.
+Encryption of data in transmission is one of the addressable
+specifications (45 C.F.R. § 164.312(e)(2)(ii)). It’s easy for
+“addressable” to turn into “optional” or “mandatory everywhere” a couple
+of hops later, and both are translation errors.</p>
+<div class="callout callout-snapshot">
+<div class="callout-label">
+<p>Regulatory snapshot (as of 2026)</p>
+</div>
+<p>HHS proposed changes to the HIPAA Security Rule in early 2025,
+including removing the required and addressable distinction. As of late
+2026, it hadn’t been published as a final rule. Check the Federal
+Register for its current status.</p>
+</div>
+<h2 data-number="27.4" id="in-the-packet-17">In the packet</h2>
+<p>At 10.4, a Rule picks up its <strong>Instrument</strong>: the actual
+text, with its effective dates. In header terms, this sets the Rule’s
+<strong>Cache TTL</strong> (when it takes effect, when it’s reviewed,
+when transition periods end) and its <strong>Checksum</strong>, the one
+copy every later version can be compared against end to end.</p>
+<p>The most common cross-layer failure that starts here is a cached
+Directive that outlives its Instrument. The Rule changes, but the
+internal policy written from the old version stays cached at Layer 9,
+and the people trained on the old policy keep acting on it at Layer 8.
+Every hop checks itself against the one before, every check passes, and
+the whole chain enforces a text that no longer exists. Chapter <a
+href="34-ch-34.html#ch-34">34</a> covers stale caches at every
+layer.</p>
+<h2 data-number="27.5" id="failure-symptoms-18">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What’s probably happening</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Per the new regulation” with no name, number, or section</td>
+<td>The header got stripped somewhere along the path</td>
+<td>Fragment without the transport header</td>
+</tr>
+<tr>
+<td>A requirement much broader than any outside source would plausibly
+require</td>
+<td>A hop added scope</td>
+<td>NAT rewriting the payload</td>
+</tr>
+<tr>
+<td>Two teams enforcing different versions of the same rule</td>
+<td>The org hasn’t converged</td>
+<td>Inconsistent routing tables during convergence</td>
+</tr>
+<tr>
+<td>Panic about a rule that isn’t in force yet, or calm about one that
+is</td>
+<td>Mixing up the two clocks</td>
+<td>Acting on a route that hasn’t been installed, or ignoring one that
+has</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="27.6" id="show-commands-22">Show commands</h2>
+<pre><code>layer10# traceroute &lt;requirement&gt;
+! What&#39;s the exact text of the requirement as it reached me?
+! Which document did it come from, and what does that document point to?
+! Keep going: policy, contract, standard, guidance, regulation, statute.
+! At which hop did it change shape? Who owns that hop?</code></pre>
+<pre><code>layer10# show rule-clock
+! Has this rule been adopted, or is it in force? When?
+! Is there a transition period or future-dated requirement?
+! If it&#39;s an EU directive, has the national law arrived where we operate?
+! What&#39;s our org&#39;s own deadline, and who set it?</code></pre>
+<pre><code>layer10# show translation-loss
+! What did the source say, and what does our version say?
+! What&#39;s in scope at the source? What&#39;s in scope in our version?
+! Did anything get added (scope, strictness) or dropped (exceptions, purpose)?
+! Is the difference a deliberate choice, and is it written down?</code></pre>
+<h2 data-number="27.7" id="fixes-19">Fixes</h2>
+<h3 data-number="27.7.1" id="what-you-control-5">What you control</h3>
+<ul>
+<li><strong>Ask for the source, every time.</strong> “Which document
+does this come from?” is a normal professional question. Ask it
+neutrally, without implying anyone made a mistake.</li>
+<li><strong>Reassemble before you implement.</strong> Get the first
+fragment, the scope and definitions, before you configure anything. If a
+requirement arrives without scope, write down the scope you’re assuming
+and send it upstream to be confirmed.</li>
+<li><strong>Make your own hop traceable.</strong> Link each procedure to
+the standard it implements. When you make a judgment call, write it down
+with the reasoning. You’re a hop too. Be a good one.</li>
+<li><strong>Deliver changes with ACKs.</strong> Send rule changes to
+named owners and get confirmation.</li>
+</ul>
+<h3 data-number="27.7.2" id="what-to-escalate-12">What to escalate</h3>
+<ul>
+<li><strong>Scope added at an internal hop.</strong> If an internal
+standard is broader than its source, raise it with the standard’s owner.
+Bring the source text and your traceroute, and keep it about the
+scope.</li>
+<li><strong>Conflicting versions.</strong> If two teams are enforcing
+different readings, escalate to whoever owns the rule so there’s one
+answer. Don’t settle it between the two teams.</li>
+<li><strong>Unrealistic deadlines.</strong> If an internal deadline is
+tighter than the rule’s own clock, ask who set it and why. Sometimes
+there’s a good reason (an audit date, a contract renewal). Sometimes the
+deadline got compressed in forwarding.</li>
+</ul>
+<h3 data-number="27.7.3" id="who-to-bring-in-4">Who to bring in</h3>
+<ul>
+<li><strong>Your compliance or privacy team</strong> to confirm what the
+external source requires, and whether a stricter internal reading was
+deliberate.</li>
+<li><strong>Legal</strong> when the question is about what a law or
+contract means, or whether it applies to you at all.</li>
+<li><strong>The policy or standard owner</strong> for anything added at
+an internal hop.</li>
+<li><strong>The customer’s security or compliance contact</strong> when
+a requirement came in through a contract, because they can tell you what
+they meant.</li>
+</ul>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>If a rule change has a legal deadline and nobody can tell you whether
+your org is in scope, don’t settle it yourself, and don’t let it sit.
+Escalate to legal or compliance in writing, with the date, and ask who
+owns the answer.</p>
+</div>
+<h2 data-number="27.8" id="scenario-18">Scenario</h2>
+<p>Halvorsen Clinical Logistics has signed its anchor contract with
+Kestrel Ridge Health. Halvorsen will move lab specimens between Kestrel
+Ridge’s sites, and to do that, its tracking system will hold some
+personal health information: patient identifiers tied to specimen
+barcodes.</p>
+<p>The contract’s security schedule includes this sentence: “The Vendor
+shall encrypt all Personal Health Information in transit.”</p>
+<p>Kenji Sato, Halvorsen’s security analyst, owns the control framework.
+He turns the contract schedule into an update to Halvorsen’s network
+security standard. To keep it simple and auditable, he writes:
+“Unencrypted protocols are prohibited on Halvorsen networks.” It’s
+clean, it’s easy to test, and it’s a fair security goal in general.</p>
+<p>The standard goes out by email. Marcus Webb’s team writes a procedure
+from it and starts working through the environment. Telnet goes. HTTP
+management interfaces go. Then, on a Thursday night change window, the
+team blocks cleartext traffic on the out-of-band management network,
+which is where the cold-storage temperature sensors talk Modbus TCP to
+their controllers.</p>
+<p>The sensors lose contact with their controllers. The controllers stop
+sending temperature data to the dispatch monitoring dashboard. For four
+hours overnight, nobody can see the temperature of the freezers holding
+specimens. Nothing warms up, and no specimens are lost, but it was
+close.</p>
+<p><strong>The wrong first guess:</strong> By 9 a.m. the hallway story
+is “compliance broke the freezers.” Marcus blames Kenji, Kenji blames
+Marcus’s team for not asking about edge cases, and Dana wants to roll
+back the whole standard. All three treat it as a fight between people or
+a bad rule. Neither is the fault.</p>
+<p><strong><code>traceroute &lt;requirement&gt;</code>:</strong> Priya
+Nair takes the incident review. Instead of asking who’s to blame, she
+traces the requirement hop by hop:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hop</th>
+<th>What it says</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration</td>
+<td>Cleartext blocked on all segments, including out-of-band</td>
+<td>Network team</td>
+</tr>
+<tr>
+<td>Procedure</td>
+<td>“Disable all unencrypted protocols on all networks”</td>
+<td>Marcus’s team</td>
+</tr>
+<tr>
+<td>Internal standard</td>
+<td>“Unencrypted protocols are prohibited on Halvorsen networks”</td>
+<td>Kenji</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>“The Vendor shall encrypt all Personal Health Information in
+transit”</td>
+<td>Kestrel Ridge and Halvorsen</td>
+</tr>
+<tr>
+<td>Kestrel Ridge’s obligations</td>
+<td>As a health information custodian, Kestrel Ridge has to take
+reasonable steps to protect personal health information, and it pushes
+requirements down to vendors through contracts</td>
+<td>Kestrel Ridge (PHIPA, ss. 12(1) and 17)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>show translation-loss</code>:</strong> Put next to each
+other, the hops tell the story. The contract was about <strong>personal
+health information</strong>. The standard was about <strong>all
+protocols on all networks</strong>. The scope got widened at one hop,
+the internal standard, and it was widened for a good reason: a simple
+rule is easier to apply and audit. But the temperature telemetry
+contains no personal health information at all. It’s unit IDs and
+temperatures. The header that said “this is about PHI” was in the first
+fragment, and it didn’t make it to the procedure.</p>
+<p>There’s a second fault, too. The standard went out by email to a
+distribution list. Nobody asked the team that owns the sensor network to
+confirm what it would affect. That’s UDP delivery for a change that
+needed TCP.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li><strong>What Marcus’s team controls:</strong> They restore the
+Modbus traffic on the out-of-band segment that night, document exactly
+what they changed and why, and add a check to their procedure: before
+blocking a protocol, confirm with the owner of each affected
+segment.</li>
+<li><strong>What gets escalated:</strong> Priya brings the traceroute to
+Kenji, not to Dana, because Kenji owns the hop where the scope changed.
+Kenji doesn’t drop the standard. He revises it: unencrypted protocols
+are prohibited on any segment carrying personal health information or
+customer data, and any other segment that uses cleartext protocols needs
+a documented exception and isolation controls. He links the standard
+back to the contract clause it implements, so the next person can trace
+it.</li>
+<li><strong>Who they bring in:</strong> Nadia Rahman, the privacy and
+compliance lead, confirms with Kestrel Ridge’s IT security manager, Owen
+Tremblay, that the contract clause is about PHI. Owen’s answer is short:
+yes, that’s what it’s for, and he’d rather the freezer monitoring stayed
+up. Nadia files the confirmation with the contract so the context
+doesn’t get dropped again.</li>
+</ul>
+<p><strong>Verification:</strong> The next change under the revised
+standard goes out as a tracked change with named owners for each
+affected segment, and every owner acknowledges it before the window. The
+sensor network gets an exception record with an owner, a reason, the
+isolation controls, and a review date.</p>
+<p>The rule didn’t break the freezers. A translation did.</p>
+<h2 data-number="27.9" id="key-takeaways-23">Key takeaways</h2>
+<ul>
+<li>Rules travel a long path, from statute to regulation, guidance,
+contract or standard, policy, procedure, and config. Every hop rewrites
+the payload.</li>
+<li>Requirements get fragmented, and the scope, definitions, and purpose
+usually stay with the first fragment. Reassemble before you
+implement.</li>
+<li>Every rule has two clocks: when it takes effect, and when your org
+actually changes. Always ask which one someone means.</li>
+<li>The last hops are inside your org, and that’s where most translation
+loss happens and where it’s easiest to fix. Your team is a hop too.</li>
+<li>When a requirement seems wrong, traceroute it and take it to the
+owner of the hop where it changed shape.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=27.%2010.4%20Transport%3A%20The%20Law%20That%20Took%20Years%20to%20Land&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=27.%2010.4%20Transport%3A%20The%20Law%20That%20Took%20Years%20to%20Land&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/27-layer-10-4-transport.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

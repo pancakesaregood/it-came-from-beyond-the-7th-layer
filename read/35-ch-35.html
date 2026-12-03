@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Don’t Touch It Yet!</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="36-ch-36.html" accesskey="n" rel="next">Choose Your Weapon</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-part-vi-how-to-stop-it.html" accesskey="p" rel="previous">Part VI: How to Stop It</a>
+</span>
+</div>
+</nav>
+<h1 data-number="35" id="ch-35">Don’t Touch It Yet!</h1>
+<div class="subtitle">
+<p>Before You Touch Anything</p>
+</div>
+<p>Parts I to V gave you a map. Part VI is about how to use it.</p>
+<p>If you’ve been through any formal network troubleshooting training,
+you know some version of the structured process: define the problem,
+gather information, analyze it, eliminate possibilities, form a
+hypothesis, test it, fix it, and document what you did (Wallace, 2010).
+You also know that, under pressure, almost nobody follows it. We jump
+straight from “something’s wrong” to “I bet it’s the firewall” and start
+changing things.</p>
+<p>People problems get the same treatment, only worse. “Something’s
+wrong” jumps straight to “she’s being difficult,” and the first change
+is usually a sharp email. Organizational and regulatory problems get it
+too: “the process is broken,” “compliance is blocking us.”</p>
+<p>This chapter covers what comes before any method: the opening moves
+that keep you from making things worse. Then it lays out the method
+itself, in eight steps, which the rest of Part VI fills in.</p>
+<h2 data-number="35.1" id="move-1-make-it-safe">Move 1: Make it
+safe</h2>
+<p>Electricians use <strong>lockout/tagout</strong> before working on
+equipment: isolate the energy, lock it, tag it, and confirm it’s dead
+before anyone puts their hands inside. It’s not a sign that you don’t
+trust your skills. It’s what professionals do first.</p>
+<p>The people version is a quick check before you start troubleshooting
+anything:</p>
+<ul>
+<li><strong>Is anyone at risk?</strong> Threats, harassment, or someone
+who seems to be in crisis are escalation problems. You don’t
+troubleshoot them.</li>
+<li><strong>Is this above my pay grade?</strong> A possible breach or
+reportable incident, a legal question, a request from a regulator,
+discrimination, or a pattern involving someone with power over you:
+don’t troubleshoot those on your own. Chapter <a
+href="2-ch-02.html#ch-02">2</a> has the full list.</li>
+<li><strong>Am I the right person?</strong> Sometimes you’re too close
+to it, or part of it in a way that’ll make your involvement worse.</li>
+</ul>
+<p>Most of the time the answer is “no risk, not above my pay grade, I’m
+fine to work on this.” Ask anyway, every time, because the cases where
+the answer is yes are exactly the ones where well-meaning
+troubleshooting does damage.</p>
+<h2 data-number="35.2" id="move-2-check-your-own-hop">Move 2: Check your
+own hop</h2>
+<p>You’ve seen this rule in every part of the book. It’s here again
+because it’s the move people skip most often. Before you investigate
+anyone else’s stack, run the quick checks on your own:</p>
+<pre><code>layer8# show environment self
+layer8# show interface status
+! Am I tired, hungry, or running hot?
+! Am I regulated right now, or still in the storm?</code></pre>
+<pre><code>layer9# show running-config my-team
+layer10# show rule-source
+! Is my team&#39;s config part of this? Our metrics, our handoffs, our habits?
+! Is the &quot;rule&quot; I&#39;m defending one my own org wrote?</code></pre>
+<p>Either your hop is fine, and you can troubleshoot with a clear head,
+or it isn’t, and you’ve just found the first thing to fix.</p>
+<h2 data-number="35.3" id="move-3-write-a-problem-statement">Move 3:
+Write a problem statement</h2>
+<p>A bad ticket says “the internet is down.” A good one says “users on
+VLAN 30 at the north distribution center can’t reach the ERP application
+since about 9:15. Other VLANs and other applications are fine.” The
+second has done half the troubleshooting already.</p>
+<p>Conflict needs the same discipline, and the statement should describe
+the <strong>connection</strong>, not the person:</p>
+<ul>
+<li><strong>What’s happening?</strong> Observable behavior, not
+interpretation.</li>
+<li><strong>Between whom?</strong> Two people, two teams, your org and a
+customer?</li>
+<li><strong>Since when, and how often?</strong> Was it always like this,
+or did something change?</li>
+<li><strong>What’s the impact?</strong> What’s actually going wrong
+because of this?</li>
+<li><strong>What’s working?</strong> Where does the connection seem
+fine?</li>
+</ul>
+<p>Here’s the example we’ll follow through Part VI. Tomás Herrera, the
+helpdesk lead, is frustrated with Dana Kowalski, the operations manager
+he reports to. His first-draft problem statement is “Dana doesn’t
+respect me.” After the questions, it becomes:</p>
+<blockquote>
+<p>“For about the last two months, Dana has been assigning urgent work
+directly to my helpdesk techs without going through me, maybe twice a
+week. My techs end up with conflicting priorities, and I find out after
+the fact. Our one-on-ones are still fine, and she backs me up in front
+of other teams.”</p>
+</blockquote>
+<p>That second version is something you can troubleshoot, and it already
+has a clue in it: “for about the last two months.” Something
+changed.</p>
+<h2 data-number="35.4" id="move-4-know-the-baseline">Move 4: Know the
+baseline</h2>
+<p>You can’t spot abnormal without knowing normal. That’s why every
+serious monitoring setup collects weeks of utilization and error rates
+before anyone trusts an alert. People, teams, and orgs have baselines
+too, and they’re different for each. A quiet tech being quiet isn’t a
+symptom. A chatty one going quiet might be. A team that’s always been
+formal isn’t damaged because it’s formal. A lot of misdiagnosis comes
+from comparing someone to <em>your</em> baseline instead of theirs.</p>
+<pre><code>layer8# show baseline &lt;relationship&gt;
+! What does this connection normally look like?
+! Is this a change, or just how this person or team usually operates?
+! When did it change? What else changed around the same time?</code></pre>
+<p>For Tomás and Dana, the baseline is a good working relationship. Dana
+has always been direct and quick. Assigning work around him is new, so
+it’s a real anomaly, and its timing is worth looking into.</p>
+<h2 data-number="35.5"
+id="move-5-decide-whether-to-troubleshoot-at-all">Move 5: Decide whether
+to troubleshoot at all</h2>
+<p>A busy syslog server fills with messages that don’t need action, and
+part of being a good tech is knowing which ones to ignore. Some friction
+is just friction. Before you invest real effort, ask: is this a pattern
+or a one-off, is it causing real impact, and will it get worse if I
+leave it? If it’s a one-off with no impact, letting it go isn’t
+avoiding. It’s triage. Tomás’s situation passes: it’s a pattern, it’s
+causing conflicting priorities, and it’s getting worse.</p>
+<h2 data-number="35.6" id="move-6-ask-which-layer-roughly">Move 6: Ask
+which layer, roughly</h2>
+<p>You don’t need the answer yet. You need a first guess, so you know
+which tools to pick up.</p>
+<pre><code>stack# show layer
+! Where did this conflict surface, and where might it actually live?
+! Would this carry on if I swapped the people? (Chapter 15)
+! Has it happened before with others? Does it happen elsewhere?
+! Is there a Directive inside this Message? A Rule inside the Directive?
+! What&#39;s the lowest sublayer I haven&#39;t checked yet?</code></pre>
+<p>Then ask why it’s broken: by accident, by structure, by incentive, or
+on purpose. Test them in that order, on evidence.</p>
+<p>Tomás’s first instinct is Layer 8: Dana’s attitude. But the timing
+(two months) and the behavior (routing work around a lead) could just as
+easily be a Layer 9 change he hasn’t heard about. He holds both
+possibilities open.</p>
+<h2 data-number="35.7" id="the-method-in-eight-steps">The method, in
+eight steps</h2>
+<p>Every part of this book has used the same discipline, and it fits in
+eight steps. You already know all of them from networking. The only new
+part is running them across Layers 8 to 10.</p>
+<ol type="1">
+<li><strong>Capture first.</strong> Before you react, write down the
+exact PDU: the words, the document, the time, who sent it, who else got
+it. Not your summary (Chapter <a
+href="38-ch-38.html#ch-38">38</a>).</li>
+<li><strong>Identify the PDU.</strong> Is it a Message, a Directive, or
+a Rule? What Type is it: a fact, a request, a decision, a statute, a
+contract (Chapters <a href="5-ch-05.html#ch-05">5</a> and <a
+href="6-ch-06.html#ch-06">6</a>)?</li>
+<li><strong>Read the headers.</strong> Src, Dst, Via, Type, DSCP, Hop
+limit, Flags, Seq, Cache TTL, Trace ID, Checksum. The fields you can’t
+fill in are your next questions (Chapter <a
+href="6-ch-06.html#ch-06">6</a>).</li>
+<li><strong>Follow the path.</strong> Trace it back through Via, hop by
+hop, toward its source (Chapter <a
+href="37-ch-37.html#ch-37">37</a>).</li>
+<li><strong>Find the corrupted layers.</strong> Where did it change
+shape? Keep two or three hypotheses alive until a test rules one out.
+Usually a reading mismatch, a stripped or rewritten header, a missing
+lower layer, or a stale cache (Chapter <a
+href="36-ch-36.html#ch-36">36</a>).</li>
+<li><strong>Check headers against payload.</strong> Is this conflict
+about the payload, or about a header? If people agree once they see the
+payload, fixing the header ends it. If they don’t, it’s a real
+disagreement (Chapter <a href="36-ch-36.html#ch-36">36</a>).</li>
+<li><strong>Fix so it reaches every layer that broke,</strong> acting
+from wherever you can (Chapters <a href="39-ch-39.html#ch-39">39</a> and
+<a href="40-ch-40.html#ch-40">40</a>).</li>
+<li><strong>Verify end to end</strong> with the original source, not the
+last hop (Chapter <a href="39-ch-39.html#ch-39">39</a>).</li>
+</ol>
+<p><img src="../img/35-before-you-touch-anything-diagram-1.png"
+style="height:7in"
+alt="Flowchart of the checks before any method: safety first, then your own state, then whether this is worth troubleshooting at all, then which direction the problem is traveling." /></p>
+<p>Nobody runs all eight steps on every annoying email, and you
+shouldn’t. Most PDUs arrive intact, and most friction is small. The
+steps are for the ones that matter.</p>
+<h3 data-number="35.7.1" id="hypotheses-are-layer-hypotheses">Hypotheses
+are layer hypotheses</h3>
+<p>The most important discipline in the whole method is in step 5. When
+you form a hypothesis about a person, your first one will usually be a
+character judgment: “she doesn’t respect me,” “he’s lazy,” “that team is
+territorial,” “compliance just says no.” That’s the fundamental
+attribution error (8.6, Chapter <a href="13-ch-13.html#ch-13">13</a>),
+and it makes a terrible hypothesis, because there’s no good way to test
+it and no clear fix.</p>
+<p>Replace it with a <strong>layer hypothesis</strong>. Instead of “Dana
+doesn’t respect me,” try:</p>
+<ul>
+<li>“Dana’s under new pressure from above and is grabbing control when
+anxious.” (8.2, with a Layer 9 cause.)</li>
+<li>“Dana doesn’t know her direct assignments are causing conflicts.”
+(8.4: the message never got delivered.)</li>
+<li>“Something changed at Layer 9 two months ago that I never heard
+about.” (A Directive that skipped a hop.)</li>
+<li>“Dana and I want different things about how the helpdesk is run.”
+(8.7.)</li>
+<li>“Someone benefits from this staying the way it is.” (A 9.7
+incentive, maybe deliberate. Test it last, on behavior, never on
+motive.)</li>
+<li>“This is right for us and wrong for the people we serve.” (9.7
+against 10.7. Test it on the record with
+<code>show protected-interest</code>: could we justify it to the people
+it affects, and is it proportionate? Chapter <a
+href="30-ch-30.html#ch-30">30</a>.)</li>
+</ul>
+<p>Each is testable, and each points to a different fix. That’s the
+whole point of the model. Rank them, say how sure you are, and name the
+result that would prove each one wrong.</p>
+<pre><code>stack# show diagnosis detail &lt;problem&gt;
+! What did I observe, and what am I only inferring?
+! Which hypotheses are still standing? What fits each, and what doesn&#39;t?
+! Which is my working hypothesis, and how sure am I: low, medium, or high?
+! What&#39;s contributing, even if it isn&#39;t the main fault?
+! Where will I intervene? Is that the layer of the fault, or just one I can reach?
+! What result would tell me I&#39;m wrong, and when will I check?
+! At what point does this stop being mine, and who gets it then?</code></pre>
+<p>Confidence is a word, not a number. “Medium” is honest. “73%” is a
+guess in a lab coat.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A network doesn’t notice you troubleshooting it. People do, and so do
+teams. Asking questions changes the situation, and a badly handled
+“investigation” can make someone feel watched or accused. Keep your
+gathering and testing light, and remember that the other end is running
+its own stack the whole time, possibly troubleshooting you.</p>
+</div>
+<h2 data-number="35.8" id="key-takeaways-31">Key takeaways</h2>
+<ul>
+<li>Before any method, make it safe, and check your own hop: your state,
+your team’s config, and your own org’s readings.</li>
+<li>Write a problem statement about the connection, not the person, and
+compare it with the connection’s own baseline.</li>
+<li>Not every friction needs troubleshooting. Decide on purpose.</li>
+<li>The method is eight steps: capture, identify, read the headers,
+follow the path, find the corrupted layer, check headers against
+payload, fix so it reaches the layer that broke, and verify end to
+end.</li>
+<li>Replace character hypotheses with layer hypotheses. They’re
+testable, and they point to fixes.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=35.%20Don%27t%20Touch%20It%20Yet%21&amp;version=0.12.1">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=35.%20Don%27t%20Touch%20It%20Yet%21&amp;version=0.12.1">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/35-before-you-touch-anything.md">Edit this chapter</a></p><p class="suggest-small">Version 0.12.1. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>
