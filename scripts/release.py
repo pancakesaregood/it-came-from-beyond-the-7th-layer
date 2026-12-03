@@ -120,6 +120,7 @@ def main():
     shutil.rmtree(REL, ignore_errors=True)
     os.makedirs(REL)
     for src, name in [(os.path.join(DIST, STEM + ".pdf"), STEM + ".pdf"),
+                      (os.path.join(DIST, STEM + "-dyslexia-friendly.pdf"), STEM + "-dyslexia-friendly.pdf"),
                       (os.path.join(DIST, STEM + ".epub"), STEM + ".epub"),
                       (m4b, STEM + ".m4b")]:
         shutil.copy(src, os.path.join(REL, name))
@@ -148,7 +149,8 @@ def main():
     notes_file = os.path.join(REL, "NOTES.md")
     with open(notes_file, "w", encoding="utf-8") as fh:
         fh.write(notes + "\n\n**Downloads** below. Licensed CC BY-NC-SA 4.0: free to share, please don't sell it.\n")
-    assets = [os.path.join(REL, f) for f in (STEM + ".pdf", STEM + ".epub", STEM + ".m4b", STEM + "-mp3.zip")]
+    assets = [os.path.join(REL, f) for f in (STEM + ".pdf", STEM + "-dyslexia-friendly.pdf", STEM + ".epub",
+                                              STEM + ".m4b", STEM + "-mp3.zip")]
     sh(["gh", "release", "create", tag, "--title", f"{tag}" + (" (public preview)" if version.startswith("0.") else ""),
         "--notes-file", notes_file, "--latest"] + assets)
 

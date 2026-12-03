@@ -93,3 +93,58 @@ tr.ra-on td, tr.ra-on th { background: #fff1b8; }
   tr.ra-on td, tr.ra-on th { background: #3b3416; }
 }
 @media (prefers-reduced-motion: reduce) { .ra-on { transition: none; } }
+
+/* Reading settings (read-settings.js). Fonts are bundled under read/fonts with their
+   SIL Open Font License files. Nothing changes until a reader picks a setting. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible/AtkinsonHyperlegible-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/OpenDyslexic-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+html[data-rs-font="atkinson"] body, html[data-rs-font="atkinson"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif; }
+html[data-rs-font="opendyslexic"] body, html[data-rs-font="opendyslexic"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "OpenDyslexic", "Segoe UI", Arial, sans-serif; }
+html[data-rs-font="sans"] body, html[data-rs-font="sans"] body :is(h1, h2, h3, h4, p, li, td, th, .subtitle, .callout-label) { font-family: "Segoe UI", system-ui, -apple-system, Arial, Verdana, sans-serif; }
+html[data-rs-size="115"] body { font-size: 1.23rem; }
+html[data-rs-size="130"] body { font-size: 1.39rem; }
+html[data-rs-size="115"] body, html[data-rs-size="130"] body { max-width: 48em; }
+html[data-rs-spacing="wide"] body :is(p, li, td, th, blockquote) {
+  letter-spacing: 0.025em; word-spacing: 0.1em; line-height: 1.75;
+  -webkit-hyphens: none; hyphens: none;
+}
+html[data-rs-spacing="wide"] body p { margin-bottom: 1.1em; }
+/* OpenDyslexic is already wide; extra tracking on top makes words fall apart. */
+html[data-rs-font="opendyslexic"][data-rs-spacing="wide"] body :is(p, li, td, th, blockquote) { letter-spacing: 0.005em; word-spacing: 0.06em; }
+html[data-rs-font="opendyslexic"] body { font-size: 0.97rem; }
+html[data-rs-font="opendyslexic"][data-rs-size="115"] body { font-size: 1.12rem; }
+html[data-rs-font="opendyslexic"][data-rs-size="130"] body { font-size: 1.27rem; }
+html[data-rs-emphasis="bold"] body em, html[data-rs-emphasis="bold"] body i { font-style: normal; font-weight: 700; }
+html[data-rs-emphasis="bold"] body em em { font-weight: 700; }
+html[data-rs-emphasis="bold"] body :is(.subtitle, .case-meta, blockquote) { font-style: normal; }
+
+p.back-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.rs-open {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.82rem;
+  padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.5); background: transparent; color: inherit;
+}
+.rs-open span { font-weight: 700; margin-right: 2px; }
+.rs-panel {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.9rem;
+  margin: 0 0 1.5em; padding: 12px 16px; border: 1px solid rgba(128, 128, 128, 0.45); border-radius: 10px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 10px 20px;
+  letter-spacing: normal; word-spacing: normal;
+}
+.rs-panel[hidden] { display: none; }
+.rs-panel fieldset { border: none; margin: 0; padding: 0; }
+.rs-panel legend { font-weight: 700; margin-bottom: 4px; padding: 0; }
+.rs-panel label { display: block; padding: 3px 0; cursor: pointer; }
+.rs-panel .rs-note { grid-column: 1 / -1; margin: 0; font-size: 0.82rem; opacity: 0.85; }
+.rs-panel .rs-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+.rs-panel .rs-actions button {
+  font: inherit; padding: 4px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.6); background: transparent; color: inherit;
+}

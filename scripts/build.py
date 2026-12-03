@@ -259,6 +259,34 @@ def build_epub(pandoc, files, cover=None):
         print("EPUBCheck: skipped (put epubcheck in .tools/ and install Java to enable)")
 
 
+# A second PDF for readers with dyslexia, following the British Dyslexia Association's
+# style guidance: a clear sans-serif (Atkinson Hyperlegible, bundled in fonts/), larger
+# text, extra letter, word, and line spacing, ragged-right text, and emphasis in bold
+# rather than italics. Same content and cover as the main PDF.
+DYSLEXIA_OVERRIDES = """
+#set text(font: "Atkinson Hyperlegible", size: 12.5pt, tracking: 0.02em, spacing: 125%)
+#set par(justify: false, leading: 1.05em, spacing: 1.7em)
+#show emph: it => text(weight: "bold", style: "normal", it.body)
+#show raw: set text(size: 10pt)
+"""
+
+
+def build_dyslexia_pdf(engine, typ_text):
+    marker = "\n  doc,\n)\n"  # the end of pandoc's conf(...) call; overrides go right after it
+    end = typ_text.find(marker, typ_text.find("#show: doc => conf("))
+    if end < 0:
+        print("Dyslexia-friendly PDF: skipped (pandoc template changed)")
+        return
+    end += len(marker)
+    text = typ_text[:end] + DYSLEXIA_OVERRIDES + typ_text[end:]
+    typ = os.path.join(SRC, "book-dyslexia.typ")
+    with open(typ, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    out = os.path.join(DIST, "it-came-from-beyond-the-7th-layer-dyslexia-friendly.pdf")
+    run([engine, "compile", "--root", ROOT, "--font-path", os.path.join(ROOT, "fonts"), typ, out], cwd=SRC)
+    print(f"PDF (dyslexia-friendly): {out}")
+
+
 def build_pdf(pandoc, files, cover=None):
     out = os.path.join(DIST, "it-came-from-beyond-the-7th-layer.pdf")
     engine = which("typst", "xelatex", "lualatex", "wkhtmltopdf")
@@ -283,6 +311,7 @@ def build_pdf(pandoc, files, cover=None):
             fh.write(page + body)
         run([engine, "compile", "--root", ROOT, typ, out], cwd=SRC)
         print(f"PDF (typst, with cover): {out}")
+        build_dyslexia_pdf(engine, page + body)
         return True
     cmd = pandoc_base(pandoc) + files + [f"--pdf-engine={name}", "-o", out]
     if name in ("xelatex", "lualatex"):
@@ -412,6 +441,9 @@ def build_site(pandoc, files, cover=None):
         fh.write(open(os.path.join(ROOT, "site", "read.css"), encoding="utf-8").read())
     # chunkedhtml keeps image paths as written; copy the diagrams next to the pages
     shutil.copytree(IMG, os.path.join(out, "img"), dirs_exist_ok=True)
+    # reading-settings fonts (Atkinson Hyperlegible, OpenDyslexic), with their licences
+    shutil.copytree(os.path.join(ROOT, "site", "fonts"), os.path.join(read, "fonts"), dirs_exist_ok=True)
+    shutil.copy(os.path.join(ROOT, "site", "read-settings.js"), os.path.join(read, "read-settings.js"))
     # the landing page and its assets, with the version and download sizes filled in
     def size(path):
         if not os.path.exists(path):
@@ -422,13 +454,14 @@ def build_site(pandoc, files, cover=None):
     fills = {
         "{{VERSION}}": version(),
         "{{SIZE_PDF}}": size(os.path.join(DIST, stem + ".pdf")),
+        "{{SIZE_PDF_DYSLEXIA}}": size(os.path.join(DIST, stem + "-dyslexia-friendly.pdf")),
         "{{SIZE_EPUB}}": size(os.path.join(DIST, stem + ".epub")),
         "{{SIZE_M4B}}": size(os.path.join(DIST, "audiobook", stem + ".m4b")),
         "{{SIZE_MP3ZIP}}": size(os.path.join(DIST, "release", stem + "-mp3.zip")),
     }
     for name in os.listdir(os.path.join(ROOT, "site")):
         src = os.path.join(ROOT, "site", name)
-        if name in ("read.css", "read-header.html", "read-along.js") or os.path.isdir(src):
+        if name in ("read.css", "read-header.html", "read-along.js", "read-settings.js") or os.path.isdir(src):
             continue
         if name.endswith((".html", ".css", ".txt", ".xml")):
             text = open(src, encoding="utf-8").read()
