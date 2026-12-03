@@ -2,7 +2,7 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
-## 0.12.0 (unreleased)
+## 0.12.0 (2026-12-02)
 
 - **Decisions held in trust.** A Rule's Purpose now names who it protects as well as the harm it prevents, and `show intent` asks whether those people could see or check what you do. Chapter 30 adds a section on decisions made for people who can't see, check, or walk away from them, with a trust test: would they accept it if they could see it?
 - **When the public interest and your org's part ways** (Chapter 40): the method's order still applies, then the routes and their limits: the EU whistleblower directive, Canada's federal *Public Servants Disclosure Protection Act*, and Ontario's PHIPA s. 70, all read on primary sources. Not legal advice.
