@@ -4,6 +4,9 @@ Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **mi
 
 ## 0.12.0 (2026-12-02)
 
+- **Read-along (web edition).** An optional "Listen along" button on each chapter page opens the narration and highlights the paragraph being read, follows it down the page, and lets you click a paragraph to jump there. Off until you ask for it.
+- **Reading settings (web edition).** An optional "Aa Reading settings" panel: Atkinson Hyperlegible, OpenDyslexic, or a plain sans-serif; larger text; wider spacing without hyphenation; bold instead of italics. Saved on your device.
+- **Dyslexia-friendly PDF.** The same book in Atkinson Hyperlegible with larger text, wider spacing, ragged-right lines, and bold emphasis, following the British Dyslexia Association's style guidance.
 - **Decisions held in trust.** A Rule's Purpose now names who it protects as well as the harm it prevents, and `show intent` asks whether those people could see or check what you do. Chapter 30 adds a section on decisions made for people who can't see, check, or walk away from them, with a trust test: would they accept it if they could see it?
 - **When the public interest and your org's part ways** (Chapter 40): the method's order still applies, then the routes and their limits: the EU whistleblower directive, Canada's federal *Public Servants Disclosure Protection Act*, and Ontario's PHIPA s. 70, all read on primary sources. Not legal advice.
 - Public bodies decide in the public trust (Chapter 15); a sixth hypothesis in Chapter 35; glossary and cheat-sheet entries.
