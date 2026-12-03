@@ -2,7 +2,7 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
-## 0.12.1 (unreleased)
+## 0.12.1 (2026-12-03)
 
 A verification release: no new chapters or features, and every correction checked through the whole publishing stack.
 
