@@ -57,3 +57,30 @@ aside.suggest {
 }
 aside.suggest p { margin: 0 0 0.3em; }
 aside.suggest .suggest-small { font-size: 0.8rem; opacity: 0.7; margin: 0; }
+
+/* Read-along player (read-along.js): a sticky bar under the chapter title, and a
+   highlight on whatever the narration is reading. Colors pass 4.5:1 for the text. */
+.readalong {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0.6em 0 1.4em; padding: 8px 12px;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 0.85rem;
+  background: #fbfaf7; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px;
+}
+.readalong button, .readalong select {
+  font: inherit; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.6); background: transparent; color: inherit; cursor: pointer;
+}
+.readalong .ra-play { font-weight: 600; min-width: 6.5em; }
+.readalong .ra-seek { flex: 1 1 140px; min-width: 100px; }
+.readalong .ra-time { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.readalong .ra-follow { white-space: nowrap; }
+.ra-on { background: #fff1b8; box-shadow: -6px 0 0 #fff1b8, 6px 0 0 #fff1b8; border-radius: 3px; transition: background 0.3s; }
+tr.ra-on td, tr.ra-on th { background: #fff1b8; }
+.ra-live .ra-seekable { cursor: pointer; }
+@media (prefers-color-scheme: dark) {
+  .readalong { background: #121a20; }
+  .ra-on { background: #3b3416; box-shadow: -6px 0 0 #3b3416, 6px 0 0 #3b3416; }
+  tr.ra-on td, tr.ra-on th { background: #3b3416; }
+}
+@media (prefers-reduced-motion: reduce) { .ra-on { transition: none; } }

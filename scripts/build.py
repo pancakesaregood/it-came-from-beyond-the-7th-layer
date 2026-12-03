@@ -342,6 +342,56 @@ def add_suggest_links(read):
             fh.write(html)
 
 
+def add_read_along(read):
+    """Ship each chapter's narration to the web edition, with the segment times the
+    renderer recorded, so read-along.js can highlight the text as it plays.
+
+    Audio goes on the site as small web copies (48 kbps mono) made from the audiobook
+    MP3s and cached in build/audio/web. A chapter is skipped unless its timings match
+    the current narration script, so stale audio never highlights the wrong text."""
+    import json
+    timing_dir = os.path.join(BUILD, "audio", "timing")
+    script_dir = os.path.join(BUILD, "audio", "script")
+    mp3_dir = os.path.join(DIST, "audiobook", "mp3")
+    cache = os.path.join(BUILD, "audio", "web")
+    ff = which("ffmpeg")
+    if not ff:
+        print("Read-along: skipped (no ffmpeg)")
+        return
+    os.makedirs(cache, exist_ok=True)
+    out = os.path.join(read, "audio")
+    os.makedirs(out, exist_ok=True)
+    done, stale = 0, []
+    for tpath in sorted(glob.glob(os.path.join(timing_dir, "[0-4][0-9]-*.json"))):
+        stem = os.path.basename(tpath)[:-5]
+        num = int(stem[:2])
+        if not 1 <= num <= 49:
+            continue
+        src = os.path.join(mp3_dir, stem + ".mp3")
+        timing = json.load(open(tpath, encoding="utf-8"))
+        spath = os.path.join(script_dir, stem + ".json")
+        if not os.path.exists(src):
+            continue
+        if os.path.exists(spath):
+            script = json.load(open(spath, encoding="utf-8"))
+            if [[k, s] for k, s in script] != [[k, s] for k, s, _a, _b in timing["segments"]]:
+                stale.append(stem)
+                continue
+        web = os.path.join(cache, stem + ".mp3")
+        if not os.path.exists(web) or os.path.getmtime(web) < os.path.getmtime(src):
+            subprocess.run([ff, "-y", "-loglevel", "error", "-i", src, "-map_metadata", "-1",
+                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", web], check=True)
+        shutil.copy(web, os.path.join(out, f"{num:02d}.mp3"))
+        with open(os.path.join(out, f"{num:02d}.json"), "w", encoding="utf-8") as fh:
+            json.dump({"duration": timing["duration"], "segments": timing["segments"]}, fh, ensure_ascii=False)
+        done += 1
+    shutil.copy(os.path.join(ROOT, "site", "read-along.js"), os.path.join(read, "read-along.js"))
+    msg = f"Read-along: {done} chapters"
+    if stale:
+        msg += f"; skipped {len(stale)} whose audio is older than the text ({', '.join(s[:2] for s in stale)})"
+    print(msg)
+
+
 def build_site(pandoc, files, cover=None):
     """The web page (site/ templates) plus the whole book as read-online HTML, into build/site."""
     out = os.path.join(BUILD, "site")
@@ -356,6 +406,7 @@ def build_site(pandoc, files, cover=None):
         "-M", f"version={version()}", "-o", read]
     run(cmd, cwd=SRC)
     add_suggest_links(read)
+    add_read_along(read)
     shutil.copy(os.path.join(ROOT, "styles", "epub.css"), os.path.join(read, "epub.css"))
     with open(os.path.join(read, "read.css"), "w", encoding="utf-8") as fh:
         fh.write(open(os.path.join(ROOT, "site", "read.css"), encoding="utf-8").read())
@@ -377,7 +428,7 @@ def build_site(pandoc, files, cover=None):
     }
     for name in os.listdir(os.path.join(ROOT, "site")):
         src = os.path.join(ROOT, "site", name)
-        if name in ("read.css", "read-header.html") or os.path.isdir(src):
+        if name in ("read.css", "read-header.html", "read-along.js") or os.path.isdir(src):
             continue
         if name.endswith((".html", ".css", ".txt", ".xml")):
             text = open(src, encoding="utf-8").read()

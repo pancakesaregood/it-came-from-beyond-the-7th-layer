@@ -5,7 +5,8 @@ Run with the TTS venv:
   ... render.py --voices am_michael,af_heart,bm_george   (short voice audition)
   ... render.py --package                                 (M4B with chapters, from the rendered MP3s)
 
-Per chapter: build/audio/wav/STEM.wav (raw, 24 kHz) -> dist/audiobook/mp3/STEM.mp3
+Per chapter: build/audio/wav/STEM.wav (raw, 24 kHz) -> dist/audiobook/mp3/STEM.mp3,
+plus build/audio/timing/STEM.json (when each segment is spoken, for the web read-along).
 Mastering targets audiobook-store specs: 44.1 kHz mono MP3, 192 kbps CBR,
 loudness about -20 LUFS (RMS inside -23 to -18 dB), true peak below -3 dBFS,
 room tone at the head (0.75 s) and tail (2.5 s).
@@ -27,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SCRIPT = os.path.join(ROOT, "build", "audio", "script")
 WAV = os.path.join(ROOT, "build", "audio", "wav")
 DIST = os.path.join(ROOT, "dist", "audiobook")
+TIMING = os.path.join(ROOT, "build", "audio", "timing")  # per-chapter segment times for the read-along
 SR = 24000
 
 # Keep the Kokoro model in the project (the user-level Hugging Face cache may point at a missing drive).
@@ -64,14 +66,23 @@ def synth(pipe, text, voice, speed):
 
 
 def render_segments(pipe, segs, voice, speed):
+    """Return the chapter audio and, for each segment, when its speech starts and ends (seconds).
+    The read-along player on the web edition uses those times to highlight the text."""
     out = [silence(HEAD)]
+    pos = len(out[0])
+    times = []
     for kind, text in segs:
         if kind in BEFORE:
             out.append(silence(BEFORE[kind]))
-        out.append(synth(pipe, text, voice, speed))
+            pos += len(out[-1])
+        speech = synth(pipe, text, voice, speed)
+        times.append([round(pos / SR, 3), round((pos + len(speech)) / SR, 3)])
+        out.append(speech)
+        pos += len(speech)
         out.append(silence(AFTER.get(kind, 0.5)))
+        pos += len(out[-1])
     out.append(silence(TAIL))
-    return np.concatenate(out)
+    return np.concatenate(out), times
 
 
 def master(src_wav, dst_mp3, title, track, album, author):
@@ -190,12 +201,18 @@ def main():
         wav = os.path.join(WAV, f"{stem}.wav")
         stamp = wav + ".key"
         mp3 = os.path.join(DIST, "mp3", f"{stem}.mp3")
-        if not args.force and os.path.exists(mp3) and os.path.exists(stamp) and open(stamp).read() == key:
+        timing = os.path.join(TIMING, f"{stem}.json")
+        if (not args.force and os.path.exists(mp3) and os.path.exists(stamp) and open(stamp).read() == key
+                and os.path.exists(timing)):
             print(f"skip {stem} (unchanged)")
             continue
-        audio = render_segments(pipe, segs, args.voice, args.speed)
+        audio, times = render_segments(pipe, segs, args.voice, args.speed)
         sf.write(wav, audio, SR)
         open(stamp, "w").write(key)
+        os.makedirs(TIMING, exist_ok=True)
+        with open(timing, "w", encoding="utf-8") as fh:
+            json.dump({"key": key, "duration": round(len(audio) / SR, 3),
+                       "segments": [[k, s, a, b] for (k, s), (a, b) in zip(segs, times)]}, fh, ensure_ascii=False)
         master(wav, mp3, chapter_title(segs, stem), n, album, author)
         print(f"{stem}: {len(audio) / SR / 60:.1f} min")
 
