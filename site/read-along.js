@@ -66,7 +66,8 @@
 
   function words(s) {
     var out = {}, n = 0;
-    (s || "").toLowerCase().replace(/[’']/g, "'").split(/[^a-z']+/).forEach(function (w) {
+    // The narrator spells acronyms out ("D S C P"); join them back up before comparing.
+    (s || "").replace(/(?:[A-Z] )+[A-Z]/g, function (x) { return x.replace(/ /g, ""); }).toLowerCase().replace(/[’']/g, "'").split(/[^a-z']+/).forEach(function (w) {
       w = w.replace(/^'+|'+$/g, "");
       if (w.length > 2 && !STOP[w] && !out[w]) { out[w] = 1; n++; }
     });
@@ -94,9 +95,11 @@
     });
   }
 
+  function letters(s) { return (s || "").toLowerCase().replace(/[^a-z]/g, ""); }
+
   function align(segs, blocks) {
     var bw = blocks.map(function (b) { return words(b.textContent); });
-    var cur = 0, map = [];
+    var cur = 0, map = [], misses = 0;
     for (var i = 0; i < segs.length; i++) {
       var kind = segs[i][0], sw = words(segs[i][1]);
       if (kind === "title" || kind === "subtitle") {                  // chapter title lines go on the h1
@@ -108,8 +111,29 @@
         var s = overlap(sw, bw[j]);
         if (s > score + 0.05) { score = s; best = j; }
       }
-      if (best >= 0 && score >= 0.45) { map.push(best); cur = best; }
-      else map.push(-1);
+      // Lost the place (a run of misses usually means an earlier false match jumped ahead):
+      // look further, backward too, but demand a stronger match.
+      if (!(best >= 0 && score >= 0.45) && misses >= 3) {
+        for (var r = Math.max(0, cur - 40); r < Math.min(blocks.length, cur + 40); r++) {
+          var rs = overlap(sw, bw[r]);
+          if (rs >= 0.6 && rs > score + 0.05) { score = rs; best = r; }
+        }
+      }
+      if (best >= 0 && score >= 0.45) { map.push(best); cur = best; misses = 0; continue; }
+      misses++;
+      // A heading made only of common words ("What you can do"): match it by its exact text.
+      if (kind === "heading") {
+        var want = letters(segs[i][1]), hit = -1;
+        for (var h = cur; h < Math.min(blocks.length, cur + 14) && hit < 0; h++) {
+          if (/^H[1-4]$/.test(blocks[h].tagName) && letters(blocks[h].textContent) === want) hit = h;
+        }
+        if (hit >= 0) { map.push(hit); cur = hit; continue; }
+      }
+      // Command and capture-frame lines are read one at a time: once a line has matched a
+      // code block, the short lines after it stay on that block.
+      var prev = map.length ? map[map.length - 1] : -1;
+      if ((kind === "cmdline" || kind === "cmd") && prev >= 0 && blocks[prev].tagName === "PRE") { map.push(prev); continue; }
+      map.push(-1);
     }
     return map;
   }
@@ -192,8 +216,10 @@
         highlight(-1);
       }
     });
+    function showPaused() { play.innerHTML = "&#9654; Listen"; play.setAttribute("aria-label", "Play narration"); }
     audio.addEventListener("error", function () {
       stopLoop();
+      showPaused();
       say("The narration couldn't be loaded. The text is all here; you can try again.", true);
     });
     audio.addEventListener("waiting", function () { if (!audio.paused) say("Loading the narration…"); });
@@ -212,6 +238,8 @@
       document.body.classList.add("ra-live");
       var p = audio.play();
       if (p && p.catch) p.catch(function (err) {
+        showPaused();
+        if (audio.error) return;                        // the load error already explained it
         if (err && err.name === "NotAllowedError") say("Press play to start the narration.");
         else if (err && err.name !== "AbortError") say("The narration couldn't start. You can try again.", true);
       });
