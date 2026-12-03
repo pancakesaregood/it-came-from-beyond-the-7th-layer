@@ -8,7 +8,7 @@
 
 You've heard both sides of this argument, probably in the same week. And the frustrating part is that both people are usually telling the truth. The message was sent. It was in the email, or the channel, or the meeting. It just never arrived, or it arrived in pieces, or it arrived and got read as something else.
 
-Network engineers have a word for "I sent it" that doesn't care whether it arrived. We call it UDP. It's the right tool when speed beats confirmation, like voice or DNS, and the wrong one for anything you need to know arrived.
+Network people have a word for "I sent it" that doesn't care whether it arrived. We call it UDP. It's the right tool when speed beats confirmation, like voice or DNS, and the wrong one for anything you need to know arrived.
 
 Most "communication problems" are transport problems. The message left the sender. Nobody confirmed it arrived intact. That's 8.4.
 
@@ -184,11 +184,11 @@ You paraphrased, they said "yes, exactly," and they still built something else. 
 
 ## Scenario
 
-Dana Kowalski has spent two weeks redesigning Halvorsen's on-call rotation. The new one adds a secondary engineer to share the load, and she's proud of it.
+Dana Kowalski has spent two weeks redesigning Halvorsen's on-call rotation. The new one adds a secondary on-call person to share the load, and she's proud of it.
 
 At 4:30 on a Friday, she posts the details in the team channel: a single message with 14 bullet points covering primary and secondary duties, response times, swap rules, escalation paths, and compensation. It starts Monday. She gets six thumbs-up reactions and heads home.
 
-The first weekend, a storage alert fires at 2:10 a.m. on Saturday. The primary, a newer engineer, is on a flight with no Wi-Fi. The page escalates to Marcus Webb, the secondary. Marcus sees it, figures the primary will handle it (in his last job, the secondary was only a backup for escalations), and goes back to sleep. Nobody responds for 40 minutes. Dispatch is degraded the whole time.
+The first weekend, a storage alert fires at 2:10 a.m. on Saturday. The primary, a newer tech, is on a flight with no Wi-Fi. The page escalates to Marcus Webb, the secondary. Marcus sees it, figures the primary will handle it (in his last job, the secondary was only a backup for escalations), and goes back to sleep. Nobody responds for 40 minutes. Dispatch is degraded the whole time.
 
 Monday morning, Dana is furious. Marcus is defensive. "I was the secondary. Nobody said I had to take the first page if the primary didn't answer."
 
@@ -213,7 +213,7 @@ She runs a 15-minute walkthrough on a call. She cuts the 14 bullets down to the 
 2. If primary doesn't acknowledge in 15 minutes, secondary owns it, fully.
 3. Swaps go in the calendar, not in chat.
 
-Then she runs a checksum, framed as testing the rules rather than the people: "Let's try it. Marcus, it's 2 a.m., you're secondary, and the page escalates to you. What do you do?" Marcus answers. Two other engineers answer different scenarios. One answer reveals a second ambiguity (what if the primary acknowledges but then goes silent?), and they fix that rule too.
+Then she runs a checksum, framed as testing the rules rather than the people: "Let's try it. Marcus, it's 2 a.m., you're secondary, and the page escalates to you. What do you do?" Marcus answers. Two other techs answer different scenarios. One answer reveals a second ambiguity (what if the primary acknowledges but then goes silent?), and they fix that rule too.
 
 The result becomes a one-page runbook, and everyone confirms individually that they've read it.
 

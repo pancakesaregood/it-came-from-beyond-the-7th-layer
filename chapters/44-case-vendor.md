@@ -8,11 +8,11 @@ Corvid Managed Services shows up in this book a lot, and this case is why Halvor
 
 ## Round one: "supports" became "will configure"
 
-In year one, Corvid is rolling out SD-WAN across Halvorsen's three distribution centers, and the second site has slipped three times. When Halvorsen asks about local internet breakout at site 2, Ray Dufresne, Corvid's account engineer, replies: "Local breakout configuration is outside the scope defined in section 4.2 of the SOW." Everyone remembers Corvid saying breakout was included, and the team channel fills with "Ray's hiding behind the contract again." Someone forwards the thread to Linda, who emails Corvid's account manager asking why her team is getting the runaround. Ray hears about it from his own manager, and his replies get even more formal.
+In year one, Corvid is rolling out SD-WAN across Halvorsen's three distribution centers, and the second site has slipped three times. When Halvorsen asks about local internet breakout at site 2, Ray Dufresne, Corvid's account tech, replies: "Local breakout configuration is outside the scope defined in section 4.2 of the SOW." Everyone remembers Corvid saying breakout was included, and the team channel fills with "Ray's hiding behind the contract again." Someone forwards the thread to Linda, who emails Corvid's account manager asking why her team is getting the runaround. Ray hears about it from his own manager, and his replies get even more formal.
 
-Priya Nair, the day-to-day contact, follows the path. Three teammates say breakout was promised at the project kickoff. The kickoff notes, written by a Halvorsen coordinator, say "Corvid will configure local breakout at each site." The coordinator wrote that after a pre-sales call with a Corvid sales engineer, not Ray, whose follow-up email said: "Our platform supports local breakout at each site, and we can scope it into the engagement if needed." **"Supports" became "will configure" in one hop**, and nobody downstream ever saw the original. Ray joined the account after the sale and had never seen either document. The slipped dates traced too: Ray had given each one verbally, before Corvid's engineering scheduling confirmed it.
+Priya Nair, the day-to-day contact, follows the path. Three teammates say breakout was promised at the project kickoff. The kickoff notes, written by a Halvorsen coordinator, say "Corvid will configure local breakout at each site." The coordinator wrote that after a pre-sales call with a Corvid presales tech, not Ray, whose follow-up email said: "Our platform supports local breakout at each site, and we can scope it into the engagement if needed." **"Supports" became "will configure" in one hop**, and nobody downstream ever saw the original. Ray joined the account after the sale and had never seen either document. The slipped dates traced too: Ray had given each one verbally, before Corvid's technical scheduling confirmed it.
 
-Priya called Ray, apologized for the secondhand escalation, and walked him through the path. Breakout became a change order, which Linda approved with a note acknowledging the confusion started on Halvorsen's side. Dates went in writing only once engineering confirmed them, in a shared action log. Site 2 cut over on the first written date.
+Priya called Ray, apologized for the secondhand escalation, and walked him through the path. Breakout became a change order, which Linda approved with a note acknowledging the confusion started on Halvorsen's side. Dates went in writing only once Corvid's technical team confirmed them, in a shared action log. Site 2 cut over on the first written date.
 
 That's the route this case runs on.
 
@@ -20,11 +20,11 @@ That's the route this case runs on.
 
 Three years earlier, Victor Lindqvist, the COO, had moved Halvorsen's after-hours network monitoring to Corvid. It was his initiative, it saved money, and he'd presented it to the board as a success. In year two, after the Northway integration adds six sites, Corvid's after-hours response starts slipping. Twice in two months, a depot WAN link is down overnight for more than three hours before anyone from Corvid engages, and the depot managers end up calling Dana's team at 4 a.m.
 
-Everybody in IT knows Corvid is struggling. Nobody says so where it counts. Linda's monthly report to Victor describes vendor performance as "broadly on track, with some challenges at new sites." The engineers complain about Ray in team meetings, but not to Ray.
+Everybody in IT knows Corvid is struggling. Nobody says so where it counts. Linda's monthly report to Victor describes vendor performance as "broadly on track, with some challenges at new sites." The techs complain about Ray in team meetings, but not to Ray.
 
 ### The wrong first guess
 
-The engineers' read is Layer 8: Ray hides behind the contract, and Linda is too political to tell Victor the truth. Ray's read is that Halvorsen keeps asking for things that aren't in the contract.
+The techs' read is Layer 8: Ray hides behind the contract, and Linda is too political to tell Victor the truth. Ray's read is that Halvorsen keeps asking for things that aren't in the contract.
 
 ### Capture summary
 
@@ -34,7 +34,7 @@ The engineers' read is Layer 8: Ray hides behind the contract, and Linda is too 
 | 2 | Year two | 9 | Integration | Corvid | Notice | Six Northway sites added to monitoring by email |
 | 3 | Overnight, twice | 10 | Corvid | Depots | SLA event | Alert acknowledged in under a minute; no human for 3+ hours |
 | 4 | Monthly | 9 | Linda | Victor | Report | "Broadly on track, some challenges at new sites" |
-| 5 | Ongoing | 8 | Engineers | Each other | Complaint | About Ray, not to Ray |
+| 5 | Ongoing | 8 | Techs | Each other | Complaint | About Ray, not to Ray |
 
 ```
 Frame 4: Report, Linda -> Victor
@@ -57,7 +57,7 @@ Frame 4: Report, Linda -> Victor
 
 ### Diagnosis and fix
 
-The swap test suggested structure: most account engineers in Ray's seat would lean on the SOW, and any director in Linda's seat would hesitate to tell a COO his signature project was failing. When Priya finally read the contract properly, it covered the original 22 sites by name, and the six new ones had never been added. Asked privately, Ray told her what he couldn't say on a call: Corvid's night team was sized for 22 sites. He needed a contract change to get more people.
+The swap test suggested structure: most account techs in Ray's seat would lean on the SOW, and any director in Linda's seat would hesitate to tell a COO his signature project was failing. When Priya finally read the contract properly, it covered the original 22 sites by name, and the six new ones had never been added. Asked privately, Ray told her what he couldn't say on a call: Corvid's night team was sized for 22 sites. He needed a contract change to get more people.
 
 On this point, Ray's interest and Halvorsen's lined up. A bigger contract was also Corvid's interest, so Priya checked his numbers against Halvorsen's own monitoring before she put her name next to his. Then she treated him as an ally, which is the first step of influence without authority (Chapter 40), and they reviewed every after-hours incident at the six sites over two months: alert, acknowledgement, first human engagement, resolution. Acknowledgement averaged under a minute. First human engagement averaged over two hours.
 

@@ -90,7 +90,7 @@ The DORA research program offers a useful pattern for IT. It measures software d
 
 At 9.7, a Rule arriving from outside the org becomes an **Objective**: the org's goal for it, and the metric it'll be judged on. This is the handoff point between Layer 10 and Layer 9. In header terms, 9.7 sets the org's stated **DSCP**, and every trust boundary below it gets to re-mark it.
 
-The most common cross-layer failure that starts here is re-marking. A regulator marks a Rule as critical. The org's risk appetite re-marks it at 9.7. Each manager with a queue to protect re-marks it again. By the time it reaches an engineer, the stated priority says "critical" and the resourced priority says "whenever you get to it." Goodhart's Law adds a twist: when the Objective is a metric, the org starts optimizing the number instead of the Rule's purpose. Chapter 34 covers re-marking across trust boundaries.
+The most common cross-layer failure that starts here is re-marking. A regulator marks a Rule as critical. The org's risk appetite re-marks it at 9.7. Each manager with a queue to protect re-marks it again. By the time it reaches a tech, the stated priority says "critical" and the resourced priority says "whenever you get to it." Goodhart's Law adds a twist: when the Objective is a metric, the org starts optimizing the number instead of the Rule's purpose. Chapter 34 covers re-marking across trust boundaries.
 
 ## Failure symptoms
 

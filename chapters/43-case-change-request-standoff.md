@@ -6,7 +6,7 @@
 
 Halvorsen is moving its warehouse management system to a vendor's hosted platform. The vendor contract has a firm cutover date, with penalties if Halvorsen misses it, and Marcus Webb owns the network side. The hosted application needs to reach an on-premises database that holds order and billing data, so Marcus submits a firewall change allowing the vendor's address ranges into that database segment.
 
-Kenji Sato, the security engineer, rejects it at the change advisory board: "Scope is too broad." Marcus narrows it to the vendor's application servers and resubmits. Rejected again: "Doesn't meet requirements for third-party access to this segment." Marcus asks which requirements. Kenji says the access needs to meet the standard for that segment, and the proposal doesn't.
+Kenji Sato, the security analyst, rejects it at the change advisory board: "Scope is too broad." Marcus narrows it to the vendor's application servers and resubmits. Rejected again: "Doesn't meet requirements for third-party access to this segment." Marcus asks which requirements. Kenji says the access needs to meet the standard for that segment, and the proposal doesn't.
 
 At the third CAB, four weeks before cutover, Marcus says in front of the whole board, "Security just says no to everything. Nobody can actually tell me what would get a yes." Kenji says, flatly, "It's not my job to design your network." Dana Kowalski, chairing that week, ends the item and books a meeting with both of them.
 
@@ -55,7 +55,7 @@ Frame 6: Message, Marcus -> CAB
 | Error | 3, 5 | Marcus retransmitted variations of the same change into a path that kept dropping it, without changing the encoding |
 | Warning | 4 to 6 | Every exchange happened at CAB: a public, time-boxed venue that's bad for design work and pushes both sides into defending positions (8.5) |
 | Warning | 6 | Routes degrading on both sides: "security says no to everything," and "network tries to get around controls" (8.3) |
-| Note | 1 | The real constraint was at Layer 10, an ACL neither engineer controls |
+| Note | 1 | The real constraint was at Layer 10, an ACL neither tech controls |
 
 ## Follow stream
 

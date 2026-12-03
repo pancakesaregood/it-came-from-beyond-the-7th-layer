@@ -131,12 +131,12 @@ Frame 8 is where Layer 8 takes over. Marcus's frame 6 was a fact: storing patien
 | Warning | 7 | Hop-by-hop checksum only; no end-to-end verification |
 | Warning | 8 | Implicit type coercion: objection (frame 6) received as obstruction |
 | Warning | 8 | Tunnel: unresolved prior dispute carried inside the current one |
-| Note | 9 | Upstream punt with NAT: two engineers' disagreement reported as "network team blocking compliance" |
+| Note | 9 | Upstream punt with NAT: two techs' disagreement reported as "network team blocking compliance" |
 | Note | 6 | Correct payload objection, correctly typed, decoded wrong downstream |
 
 ## Follow stream
 
-A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The engineer who'd build it said it would create the privacy risk it was meant to prevent. The security engineer, holding what he believed was a regulation, heard resistance, and the network engineer, dismissed again, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
+A hospital asked its vendor, in a contract, for access logs so it could tell patients who'd viewed their records. Halvorsen's privacy lead summarized that accurately. Between her summary and the CISO's policy, the source became "regulatory requirements," the scope grew to match a culture still smarting from last year's audit, and nobody funded the result. The tech who'd build it said it would create the privacy risk it was meant to prevent. The security analyst, holding what he believed was a regulation, heard resistance, and the network specialist, dismissed again, said something sharp. And "the network team is blocking compliance" went back up the stack with one more translation on it.
 
 ## Diagnosis and fix
 

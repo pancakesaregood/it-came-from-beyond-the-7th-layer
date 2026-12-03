@@ -12,7 +12,7 @@ Chapter 4 introduced the three units that travel between Layers 8, 9, and 10. Th
 
 A protocol data unit is just the thing a layer handles. At Layer 2 it's a frame, at Layer 3 a packet, at Layer 4 a segment. Each layer takes the PDU from the layer above, treats it as an opaque payload, and wraps its own header around it. Layers 8 to 10 work the same way.
 
-**The Rule (Layer 10)** is a requirement from outside the organization, as it applies to that organization: a statute, a regulation, a standard, a contract obligation, a regulator's order, an industry norm. Rules tend to be big, slow, and long-lived, and they're written by people who'll never meet the engineer who carries them out.
+**The Rule (Layer 10)** is a requirement from outside the organization, as it applies to that organization: a statute, a regulation, a standard, a contract obligation, a regulator's order, an industry norm. Rules tend to be big, slow, and long-lived, and they're written by people who'll never meet the tech who carries them out.
 
 **The Directive (Layer 9)** is what the organization does with a Rule, or with its own priorities: a policy, a decision, a process, a ticket, a deadline. It carries the Rule (if there is one) as its payload, and adds org headers: who owns it, when it's due, what budget it has, and how the org reads it.
 

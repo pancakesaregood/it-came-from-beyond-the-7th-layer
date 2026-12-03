@@ -10,9 +10,9 @@ The OSI reference model came out of an international standards effort in the lat
 
 You know how that went. The OSI protocol suite mostly lost to TCP/IP, which was already running, already free, and already good enough. Today, almost nobody runs OSI protocols outside a few corners of the industry. IS-IS is the famous survivor.
 
-And yet every network engineer on the planet still talks in OSI layers. "Is it Layer 1?" "That's a Layer 7 problem." The protocols died and the model won.
+And yet every network person on the planet still talks in OSI layers. "Is it Layer 1?" "That's a Layer 7 problem." The protocols died and the model won.
 
-Why? Because the model was never really about the protocols. It was a **way of thinking** about communication: break it into layers, give each layer one job, and you can reason about each job separately. That turned out to be far more durable than any specific implementation. TCP/IP has its own layer model, a four-layer one (Braden, 1989), but when engineers troubleshoot, they still reach for the seven layers, because seven layers give you more places to put a problem.
+Why? Because the model was never really about the protocols. It was a **way of thinking** about communication: break it into layers, give each layer one job, and you can reason about each job separately. That turned out to be far more durable than any specific implementation. TCP/IP has its own layer model, a four-layer one (Braden, 1989), but when people troubleshoot networks, they still reach for the seven layers, because seven layers give you more places to put a problem.
 
 That's the first lesson for this book. A model doesn't have to be a perfect description of reality to be useful. It has to help you think.
 

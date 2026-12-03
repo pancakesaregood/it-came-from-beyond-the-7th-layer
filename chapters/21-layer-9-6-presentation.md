@@ -50,7 +50,7 @@ That maps neatly onto a network device:
 
 ### What happens to the alert sender?
 
-Every network engineer has lived with an alerting system that pages people at 3 a.m. for things that don't matter. The predictable result is alert fatigue: people mute alerts, raise thresholds, or start ignoring pages. The monitoring system trained its own operators to stop listening.
+Every network person has lived with an alerting system that pages people at 3 a.m. for things that don't matter. The predictable result is alert fatigue: people mute alerts, raise thresholds, or start ignoring pages. The monitoring system trained its own operators to stop listening.
 
 Now flip it around. In an org, people are the alert senders. When someone reports a problem (a risk, a mistake, a missed deadline, an outage they caused), the org's reaction trains everyone watching. If the sender gets thanked and the problem gets fixed, people send more alerts. If the sender gets blamed, questioned in a hostile way, or quietly sidelined, everyone learns to stop sending. Problems don't stop happening. They stop being reported, until they're too big to hide.
 
@@ -68,9 +68,9 @@ At 8.6 (Chapter 13), each person decoded messages with their own character set, 
 
 ### Three subcultures in every IT org
 
-Schein also described three subcultures that show up in almost every organization: **operators**, who run the day-to-day and value teamwork and practical know-how; **engineers**, who design systems and value elegant, reliable solutions with as little human error as possible; and **executives**, who focus on financial survival and see the org from a distance (Schein, 1996). Each group has a different idea of what a good outcome looks like.
+Schein also described three subcultures that show up in almost every organization: **operators**, who run the day-to-day and value teamwork and practical know-how; **designers**, who build systems and value elegant, reliable solutions with as little human error as possible; and **executives**, who focus on financial survival and see the org from a distance (Schein, 1996). Each group has a different idea of what a good outcome looks like.
 
-IT people will recognize all three. The ops team that knows the workarounds, the engineers who want to automate the humans out, and the executives looking at a cost line. A lot of cross-team conflict is these subcultures decoding the same event with different code pages.
+IT people will recognize all three. The ops team that knows the workarounds, the designers who want to automate the humans out, and the executives looking at a cost line. A lot of cross-team conflict is these subcultures decoding the same event with different code pages.
 
 ### Westrum: culture is information flow
 
@@ -86,7 +86,7 @@ Ron Westrum studied safety in organizations and described three types of culture
 | Failure leads to | Scapegoating | Justice | Inquiry |
 | New ideas | Get crushed | Lead to problems | Get implemented |
 
-The DORA research found that teams in more generative cultures had better software delivery and organizational performance (Forsgren et al., 2018). That's what makes Westrum useful for IT: it's not just a nice idea about culture, it's connected to outcomes engineers care about.
+The DORA research found that teams in more generative cultures had better software delivery and organizational performance (Forsgren et al., 2018). That's what makes Westrum useful for IT: it's not just a nice idea about culture, it's connected to outcomes techs care about.
 
 ### Psychological safety
 
@@ -118,7 +118,7 @@ The most common cross-layer failure that starts here is a house reading that wid
 | Postmortems are quiet, short, and suspiciously blame-free | People hiding their part | Logging suppressed |
 | "Who made the change?" is the first question after any incident | Blame orientation | Pathological culture |
 | New ideas get "that won't work here" | Assumptions protecting the status quo | Firmware that rejects new config |
-| Ops, engineering, and leadership each describe the same incident differently | Subculture gap | Three code pages |
+| Ops, design, and leadership each describe the same incident differently | Subculture gap | Three code pages |
 
 ## Show commands
 
@@ -179,7 +179,7 @@ She means it as routine hygiene: the auditors asked for better change records, a
 
 Three teams decode it three ways.
 
-**The network team** reads it as an accusation. The Northway outage was a network change, made by one of Northway's engineers under time pressure, and it wasn't in a ticket. When the postmortem reached leadership, the first question was who made the change. So the network team decodes Linda's message as "this is about you." Marcus says so, loudly, in the team chat.
+**The network team** reads it as an accusation. The Northway outage was a network change, made by one of Northway's techs under time pressure, and it wasn't in a ticket. When the postmortem reached leadership, the first question was who made the change. So the network team decodes Linda's message as "this is about you." Marcus says so, loudly, in the team chat.
 
 **The helpdesk** reads it as more paperwork. They make very few changes and aren't sure it applies to them, so they start documenting password resets as "changes" just in case.
 
@@ -189,17 +189,17 @@ Three teams decode it three ways.
 
 **Swap test:** Dana runs it. If a different network team had been through that outage and that postmortem, would they have read the message the same way? Yes. The reading came from the team's code page, and the code page was written in the postmortem. Joe's team would read anything from Halvorsen this way at this point in the merger. The helpdesk's confusion came from a message that didn't say who it applied to.
 
-Then Dana runs `show alert-handling` and doesn't love the result. During the outage, the Northway engineer who made the change admitted it within minutes, before anyone had worked it out. When the postmortem summary reached leadership, the first question was from Victor, asking for his name, and the name went into the report to the board. Nobody on Joe's team has volunteered anything in a meeting since.
+Then Dana runs `show alert-handling` and doesn't love the result. During the outage, the Northway tech who made the change admitted it within minutes, before anyone had worked it out. When the postmortem summary reached leadership, the first question was from Victor, asking for his name, and the name went into the report to the board. Nobody on Joe's team has volunteered anything in a meeting since.
 
 **What Dana and Linda can do:** Linda reissues the message, with the why: "This comes from the audit findings. It isn't about any particular incident or team. It applies to changes to production systems and network devices, not to routine helpdesk requests. Questions to Dana." Three sentences, and most of the decoding problem goes away.
 
-Inside the network team, Marcus, who was loudest about the accusation, does something more useful once he's cooled down. He starts documenting every one of his own changes in the ticket, visibly, and at the next team meeting he says he skipped it on a change last year and got lucky. He's the most senior engineer on the team. People notice.
+Inside the network team, Marcus, who was loudest about the accusation, does something more useful once he's cooled down. He starts documenting every one of his own changes in the ticket, visibly, and at the next team meeting he says he skipped it on a change last year and got lucky. He's the most senior tech on the team. People notice.
 
-Dana calls the Northway engineer who made the change and thanks him for owning it so quickly in the postmortem. She tells him the review should have started with what made the change look safe at the time. It's a small thing, and he mentions it to Joe.
+Dana calls the Northway tech who made the change and thanks him for owning it so quickly in the postmortem. She tells him the review should have started with what made the change look safe at the time. It's a small thing, and he mentions it to Joe.
 
 **What gets escalated:** Dana takes one point to Linda: the postmortem format. The first question at the last review was about a name, and the org has stopped hearing from the people closest to the problems. Linda agrees, and rewrites the postmortem template so its first question is "what made this change look safe at the time?" instead of "whose change was it?" The harder part, that the person who asked for the name was her boss, she takes to Victor herself, framed around what the org has stopped hearing.
 
-**Verification:** Over the next month, change documentation goes up across all three teams, including Northway. Marcus stops saying the message was about him. And at the next incident review, one of Joe's engineers speaks up in the first ten minutes.
+**Verification:** Over the next month, change documentation goes up across all three teams, including Northway. Marcus stops saying the message was about him. And at the next incident review, one of Joe's techs speaks up in the first ten minutes.
 
 > **Above your pay grade:** A blame culture is something you can push against. Retaliation is different. If someone is being demoted, excluded, threatened, or pushed out for reporting a problem, raising a safety or security concern, or reporting misconduct, that may be illegal, depending on where you are and what they reported. Document what happened and take it to HR, your ethics or compliance hotline, or your union representative if you have one. See Chapter 2.
 

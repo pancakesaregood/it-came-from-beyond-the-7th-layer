@@ -52,7 +52,7 @@ Orgs have priority inflation for the same reason networks would without a trust 
 
 ### Syslog to a server that doesn't exist
 
-Every network engineer has found a device sending syslog to a logging host that was decommissioned years ago. The device is dutifully sending messages. They're UDP, so there's no acknowledgment. Nobody receiving them knows they're missing, and nobody sending them knows they're going nowhere.
+Every network person has found a device sending syslog to a logging host that was decommissioned years ago. The device is dutifully sending messages. They're UDP, so there's no acknowledgment. Nobody receiving them knows they're missing, and nobody sending them knows they're going nowhere.
 
 Orgs have intake channels like that everywhere. The shared mailbox nobody's watched since the person who set it up left. The request form that emails a distribution list with no members. The chat channel where the team used to take requests before they moved to tickets. People send things, hear nothing back, and conclude that the team on the other end doesn't care.
 
@@ -76,9 +76,9 @@ Richard Daft and Robert Lengel's media richness theory says channels differ in h
 
 ### Interruptions are expensive
 
-Gloria Mark and her colleagues found that when people were interrupted, they compensated by working faster, but at the cost of more stress, frustration, and effort (Mark et al., 2008). Leslie Perlow studied software engineers who were constantly interrupted and always short of time, a feeling she called a "time famine." Scheduled quiet time raised their self-rated productivity, but the gains faded once the study ended and the old incentives came back (Perlow, 1999).
+Gloria Mark and her colleagues found that when people were interrupted, they compensated by working faster, but at the cost of more stress, frustration, and effort (Mark et al., 2008). Leslie Perlow studied software developers who were constantly interrupted and always short of time, a feeling she called a "time famine." Scheduled quiet time raised their self-rated productivity, but the gains faded once the study ended and the old incentives came back (Perlow, 1999).
 
-For 9.4, this means channel choice has a cost on the receiving end. Chat feels free to the sender. For the receiver, every message is an interrupt. Orgs where every request arrives by direct message end up with engineers who never get uninterrupted time and who start to resent the people sending them.
+For 9.4, this means channel choice has a cost on the receiving end. Chat feels free to the sender. For the receiver, every message is an interrupt. Orgs where every request arrives by direct message end up with people who never get uninterrupted time and who start to resent the people sending them.
 
 ### Meetings as a channel
 
@@ -86,7 +86,7 @@ Steven Rogelberg's research on meetings found that a lot of meeting time is poor
 
 ### Incident communication
 
-Site reliability engineering practice separates the people fixing an incident from the person communicating about it, so engineers aren't constantly interrupted for status updates and stakeholders get regular, predictable updates through one channel (Beyer et al., 2016). It's a transport fix for one of the most conflict-heavy moments in IT.
+Site reliability practice separates the people fixing an incident from the person communicating about it, so techs aren't constantly interrupted for status updates and stakeholders get regular, predictable updates through one channel (Beyer et al., 2016). It's a transport fix for one of the most conflict-heavy moments in IT.
 
 ### Priority definitions
 
@@ -116,7 +116,7 @@ The most common cross-layer failure that starts here is the rumor that arrives f
 | The helpdesk triages by who yells loudest | No trust boundary | Trusting endpoint markings |
 | A team "never responds" | Requests arriving on an unwatched channel | Syslog to a decommissioned host |
 | A reply-all thread with 40 people that nobody can stop | Broadcast channel for a unicast conversation | Broadcast storm |
-| Engineers stop working during incidents to give updates | No incident comms role | Control plane traffic starving the data plane |
+| Techs stop working during incidents to give updates | No incident comms role | Control plane traffic starving the data plane |
 | The escalation path fails the first time it's used | Untested escalation | Standby router with stale config |
 | Every decision needs a meeting | No reliable async channel | Using a synchronous protocol for everything |
 
@@ -192,7 +192,7 @@ Sam Ortiz, a year into the job, says it out loud in a team meeting: "We're not r
 
 **The fix:** Tomás drafts a one-page priority definition using impact and urgency:
 
-- **P1:** a site or a critical service is down, or a whole team can't work. Phone call to the on-call engineer, not just a ticket.
+- **P1:** a site or a critical service is down, or a whole team can't work. Phone call to whoever's on call, not just a ticket.
 - **P2:** a critical function is degraded or a single user can't do a time-critical task (like Beverly at month-end).
 - **P3:** one person is affected and there's a workaround.
 - **P4:** requests and questions.
@@ -203,7 +203,7 @@ Tomás can't enforce that alone: the first operations director told "P3" will ca
 
 **What gets escalated:** Linda knows the trust boundary will only hold if someone above the operations directors backs it. She brings it to Victor, framed in his terms: real dispatch outages are waiting behind password resets, and that costs trucks on the road. Victor sends a short note to the operations directors endorsing the definitions. That's the 9.3 move that makes the 9.4 fix stick.
 
-**Verification:** Two months later, P1s are down to a small fraction of tickets, and genuine dispatch outages get an engineer on the phone within minutes. Rosa Delgado, the dispatch floor supervisor, was annoyed when her printer jam came back as a P3, until a dispatch terminal failure got handled in 15 minutes. Beverly's month-end tickets now come in as P2s, and she's stopped calling Linda.
+**Verification:** Two months later, P1s are down to a small fraction of tickets, and genuine dispatch outages get a tech on the phone within minutes. Rosa Delgado, the dispatch floor supervisor, was annoyed when her printer jam came back as a P3, until a dispatch terminal failure got handled in 15 minutes. Beverly's month-end tickets now come in as P2s, and she's stopped calling Linda.
 
 ## Key takeaways
 

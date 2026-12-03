@@ -200,7 +200,7 @@ You planned the FIN and got a RST. "Whatever, do what you want," and they're gon
 
 ## Scenario
 
-Kenji Sato, Halvorsen's security engineer, needs every network device moved to the new MFA-backed TACACS servers by the end of the quarter. It's an audit commitment. Priya Nair owns most of the devices.
+Kenji Sato, Halvorsen's security analyst, needs every network device moved to the new MFA-backed TACACS servers by the end of the quarter. It's an audit commitment. Priya Nair owns most of the devices.
 
 They've had three conversations about it, all the same. Kenji brings it up at the end of an unrelated meeting, lists what's behind schedule, and asks when it'll be done. Priya, caught off guard, says "Soon, I'm working on it." Kenji says "Fine, just get it done," and leaves. Priya goes back to her desk feeling steamrolled, and the work slips, because every time she thinks about it, she thinks about those conversations.
 

@@ -50,7 +50,7 @@ This is where the device profile earns its place in the model. Each trait sets a
 
 **Neuroticism shows up at 8.2.** People higher in Neuroticism tend to react more strongly to everyday stressors and take longer to come back down (Suls & Martin, 2005). In network terms, their storm control threshold is set lower. That's not a defect. It often comes with being the first to notice that something's wrong. But it means the same sharp comment on a bridge call costs them more.
 
-**Agreeableness shows up at 8.5.** It shapes someone's default conflict mode. In one study of students and managers, people higher in Agreeableness leaned toward avoiding, and also toward collaborative problem-solving, while people lower in it were more comfortable with a dominating, competing style (Antonioni, 1998). Neither is wrong, but a high-Agreeableness engineer and a low-Agreeableness one will often misread each other: one sees bluntness as aggression, the other sees diplomacy as evasion.
+**Agreeableness shows up at 8.5.** It shapes someone's default conflict mode. In one study of students and managers, people higher in Agreeableness leaned toward avoiding, and also toward collaborative problem-solving, while people lower in it were more comfortable with a dominating, competing style (Antonioni, 1998). Neither is wrong, but a high-Agreeableness tech and a low-Agreeableness one will often misread each other: one sees bluntness as aggression, the other sees diplomacy as evasion.
 
 **Openness shows up at 8.6.** It affects how someone takes in an unfamiliar idea or an unexpected message. Higher Openness tends to mean more willingness to consider another interpretation. Lower Openness tends to mean a stronger pull toward the familiar reading. This matters a lot when a conflict hinges on how someone decoded something.
 
@@ -64,7 +64,7 @@ Here's where the analogy gets useful, and where people tend to misuse the model.
 
 ### Default config vs running config
 
-The device profile is the **startup config**: what someone does when nothing in the situation pushes them otherwise. But people constantly adjust their running config. The quiet engineer can run a meeting. The blunt one can be gentle with a new hire. The worrier can be calm for a customer.
+The device profile is the **startup config**: what someone does when nothing in the situation pushes them otherwise. But people constantly adjust their running config. The quiet tech can run a meeting. The blunt one can be gentle with a new hire. The worrier can be calm for a customer.
 
 One useful finding: when researchers track people's behavior many times a day, they find that most people show a wide range of behavior over a week. A trait describes where someone's behavior usually centers, not every moment (Fleeson, 2001). Your quiet coworker is extraverted some of the time. Your blunt coworker is agreeable some of the time.
 
@@ -72,9 +72,9 @@ Think of a trait as the five-minute utilization average on an interface. It tell
 
 ### Changing the running config costs CPU
 
-People can act against their defaults, but there's a cost. Brian Little's free trait theory suggests that people regularly act "out of character" for things they care about, like an introverted engineer giving a great presentation because the project matters, and that doing it for long stretches may be tiring and need recovery time afterward (Little, 2008). That cost hasn't been tested much, but it's a reasonable bet.
+People can act against their defaults, but there's a cost. Brian Little's free trait theory suggests that people regularly act "out of character" for things they care about, like an introverted tech giving a great presentation because the project matters, and that doing it for long stretches may be tiring and need recovery time afterward (Little, 2008). That cost hasn't been tested much, but it's a reasonable bet.
 
-That predicts something useful. When someone has been running against their defaults all day (the introvert who's been on calls since 8 a.m., the blunt engineer who's been diplomatic with a vendor for three hours), their reserves are low. That's a good time to expect them to fall back to defaults, and a bad time to start a hard conversation. Stress makes it worse, as we'll see at 8.2.
+That predicts something useful. When someone has been running against their defaults all day (the introvert who's been on calls since 8 a.m., the blunt tech who's been diplomatic with a vendor for three hours), their reserves are low. That's a good time to expect them to fall back to defaults, and a bad time to start a hard conversation. Stress makes it worse, as we'll see at 8.2.
 
 ### Defaults change slowly over a lifetime
 

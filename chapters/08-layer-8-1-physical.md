@@ -130,7 +130,7 @@ layer8# show media-type
 - **Count the hours, don't trust the feeling.** After 17 or 18 hours awake, performance drops to about what a couple of drinks would do, whether you feel it or not (Dawson & Reid, 1997).
 - **Don't make relationship decisions on a brown-out.** No hard conversations, no "let's talk about how you handled that," no strongly worded emails when you or the other person is running on fumes. Note the issue and pick it up when everyone has slept.
 - **Eat.** It sounds stupid in a technical book. It isn't. Incident bridges are full of people who haven't eaten since breakfast and are decoding every message at their worst.
-- **Rotate people off long incidents.** A fresh engineer will make better calls than an exhausted one, even if the exhausted one knows more. (Building that into on-call practice is a Layer 9 fix.)
+- **Rotate people off long incidents.** A fresh tech will make better calls than an exhausted one, even if the exhausted one knows more. (Building that into on-call practice is a Layer 9 fix.)
 
 ### Fix the cooling, not the clock speed
 

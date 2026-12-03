@@ -69,12 +69,12 @@ The examples follow one fictional company over about three years, so you can wat
 
 The people you'll see most:
 
-- **The IT team:** Marcus Webb (senior network engineer, steady in an outage, quick to fix first and explain later), Priya Nair (network engineer, documents everything, avoids open conflict), Grace Okafor (systems lead, runs a clean change window, pushes back), Kenji Sato (security engineer, spots risk early, says no a lot), Tomás Herrera (helpdesk lead, great with angry users, absorbs too much), and Sam Ortiz (junior helpdesk tech, curious, quick to take things personally).
+- **The IT team:** Marcus Webb (senior network specialist, steady in an outage, quick to fix first and explain later), Priya Nair (network specialist, documents everything, avoids open conflict), Grace Okafor (systems lead, runs a clean change window, pushes back), Kenji Sato (security analyst, spots risk early, says no a lot), Tomás Herrera (helpdesk lead, great with angry users, absorbs too much), and Sam Ortiz (junior helpdesk tech, curious, quick to take things personally).
 - **IT leadership:** Dana Kowalski (IT operations manager, protective of her team, grabs control when anxious) and Linda Park (director of IT, sees the political picture, sometimes waits too long to decide).
 - **The wider company:** Beverly Shaw (accounts payable supervisor, escalates fast when ignored), Victor Lindqvist (COO, treats IT as a cost in budget season, decides fast when given real options), Farah Siddiqui (finance business partner for IT), Hélène Gagnon (the new CISO), Darren Liu (applications manager), and Rosa Delgado (dispatch floor supervisor, builds her own tools when IT is too slow).
 - **From the acquisitions:** Joe Tremblay (Northway's IT manager) and Joost de Vries (IT lead at Halvorsen Europe in Rotterdam).
 - **For the clinical division:** Nadia Rahman (Halvorsen's privacy and compliance lead), and at Kestrel Ridge, Dr. Elena Marsh (director of laboratory medicine), Owen Tremblay (IT security manager), and Carla Mendes (procurement officer). Joe and Owen aren't related, so they always go by first names.
-- **Outside:** Ray Dufresne (account engineer at Corvid) and Mei Lin Zhao (lead auditor at an audit firm).
+- **Outside:** Ray Dufresne (account tech at Corvid) and Mei Lin Zhao (lead auditor at an audit firm).
 
 Everyone in the cast is right sometimes and wrong sometimes. There's no villain, and no role (manager, security, compliance, auditor, user) is ever cast as the problem. That's deliberate. In most workplace conflicts there isn't one, and when someone really is acting in bad faith, the list below is where to start. All the companies, people, and incidents are fictional. The laws, regulators, standards, and protocols are real.
 

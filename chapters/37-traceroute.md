@@ -8,7 +8,7 @@ Step 4 of the method is the same move, pointed at things that travel between peo
 
 ## Reading a traceroute, and its traps
 
-Before porting it, remember what experienced engineers know about reading traceroute output, because every lesson carries over.
+Before porting it, remember what experienced techs know about reading traceroute output, because every lesson carries over.
 
 - **Asterisks don't always mean the path is broken.** A hop showing `* * *` may just be rate-limiting or filtering its replies, and traffic passes through it fine. A silent hop isn't necessarily a blocking hop.
 - **One slow hop isn't proof.** Each time is a round trip from you, not that hop's share of the delay. Routers are often slow to answer probes and fast to forward traffic. Worry when the delay carries through to every hop after it.

@@ -57,7 +57,7 @@ Then something causes **correlated demand**: month-end, a merger, a major outage
 
 ### Utilization and the queue
 
-Every network engineer knows that a link at 95% utilization isn't "efficiently used." It's a link with deep queues, high latency, and drops. Latency doesn't climb steadily with load. It stays low for a long time and then goes vertical.
+Every network person knows that a link at 95% utilization isn't "efficiently used." It's a link with deep queues, high latency, and drops. Latency doesn't climb steadily with load. It stays low for a long time and then goes vertical.
 
 Queueing theory explains why. In a simple queue, the expected wait time grows roughly in proportion to utilization divided by idle capacity (Kingman, 1961). The practitioner version, popularized for IT in *The Phoenix Project*, is that wait time is roughly the percentage busy divided by the percentage idle (Kim et al., 2013). At 50% busy, that ratio is 1. At 80%, it's 4. At 90%, it's 9. At 95%, it's 19.
 
@@ -83,7 +83,7 @@ Brooks was talking about late software projects, but the lesson carries: headcou
 
 ### Distance changes who talks to whom
 
-Thomas Allen studied engineering organizations in the 1970s and found that how often people communicated dropped off sharply with physical distance, even across short distances within a building (Allen, 1977). People on the same floor talked. People two buildings away mostly didn't.
+Thomas Allen studied R&D organizations in the 1970s and found that how often people communicated dropped off sharply with physical distance, even across short distances within a building (Allen, 1977). People on the same floor talked. People two buildings away mostly didn't.
 
 Remote work changes the shape of that rather than removing it. A large study of Microsoft employees during the shift to firm-wide remote work found that collaboration networks became more static and more siloed, with fewer connections across groups, and that communication shifted toward asynchronous channels (Yang et al., 2022).
 

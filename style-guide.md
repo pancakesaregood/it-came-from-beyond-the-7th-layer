@@ -8,7 +8,7 @@ Network pros (whatever their job title says), sysadmins, helpdesk techs, and IT 
 
 ## 2. Voice
 
-Written by a network guy, for network people. A senior network pro explaining something over lunch to someone sharp but frustrated.
+Written by a network person, for network people. A senior network pro explaining something over lunch to someone sharp but frustrated.
 
 - **Casual and direct.** Short sentences and fragments are fine. Get to the point.
 - **First person singular** for the author ("I've watched this happen on a dozen bridges"). **Second person** for the reader.
@@ -28,9 +28,11 @@ Each source book had a flip, and the combined book keeps all four:
 
 Humor targets protocols, headers, processes, situations, and the author's own mistakes. Never a person, role, profession, team, org, regulator, government, or party. Compliance, security, privacy, legal, procurement, and auditors are **allies with constraints**.
 
-### The word "engineer" (since v0.12.0)
+### The words "engineer" and "engineering" (since v0.12.0)
 
-"Engineer" is restricted in Ontario: without a license you can't use it in a way that suggests you may practice professional engineering (*Professional Engineers Act*, s. 40(2)(a.1), (b)), and Professional Engineers Ontario reads that broadly. The author isn't licensed. Never describe the author, the narrator, or the book as an engineer or an engineer's guide; the book is for "network and IT pros." Keep the word where it's accurate and someone else's: characters' job titles, researchers' own terms (Schein's engineering culture, software engineers in a study), field names (site reliability engineering, social engineering), and quotations. Generic statements about the occupation ("every network engineer knows") describe readers, not the author, and are allowed, but prefer "network people" in new text, and avoid lines that include the narrator ("every engineer has..."; five existing ones await the author's review). Don't search-and-replace the word; decide each use. Chapter 31 tells the story.
+Don't use them in the book's own prose (author decision, 2026-12-02). "Engineer" is restricted in Ontario: without a license you can't use it in a way that suggests you may practice professional engineering (*Professional Engineers Act*, s. 40(2)(a.1), (b)), and Professional Engineers Ontario reads that broadly. The author isn't licensed, and the book is for "network and IT pros." Use plain words that fit the sentence: network person or people, tech, sysadmin, network specialist, security analyst, designer, developer. The cast: Marcus and Priya are network specialists, Kenji a security analyst, Ana a sysadmin, Ray an account tech at Corvid.
+
+The only exceptions are other people's words: proper names (the *Professional Engineers Act*, Professional Engineers Ontario), quotations and the old subtitle quoted in Chapter 31's case, and published titles in `references.md`. Decide each use by hand; Chapter 31 explains why a search-and-replace isn't enough.
 
 ## 3. Hard rules
 

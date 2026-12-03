@@ -106,7 +106,7 @@ Views on this differ. Some privacy advocates and some regulators outside the US 
 
 At 10.1, the last step before a Rule enters an organization, it picks up its **Applicability**: whether it applies here at all. It's less a transformation than a gate, the way Layer 1 gates everything above it. If a Rule doesn't apply to this data in this jurisdiction, nothing written above it matters. In header terms, Applicability decides the Rule's **Dst**: which systems, data, and people it's actually addressed to.
 
-The most common cross-layer failure that starts here is a Rule that skips the gate. Nobody checks Applicability, so the org treats a narrow Rule as a broadcast, applies it everywhere to be safe, and writes the broad version into policy. Three hops later, an engineer is enforcing a requirement on systems it was never addressed to, and blaming "compliance" for it. Chapter 31 follows a Rule into the org and shows where the scope changes.
+The most common cross-layer failure that starts here is a Rule that skips the gate. Nobody checks Applicability, so the org treats a narrow Rule as a broadcast, applies it everywhere to be safe, and writes the broad version into policy. Three hops later, a tech is enforcing a requirement on systems it was never addressed to, and blaming "compliance" for it. Chapter 31 follows a Rule into the org and shows where the scope changes.
 
 ## Failure symptoms
 

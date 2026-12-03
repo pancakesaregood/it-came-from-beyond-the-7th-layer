@@ -45,3 +45,21 @@ What the book's Chapter 31 account adds is the layer mapping and the diagnosis b
 3. ~~Confirm the book should say the author is in Ontario.~~ Confirmed by the author 2026-12-02; Chapters 1 and 31 keep it.
 4. The cast's "network engineer" titles at a fictional company that also operates in Ontario: PEO's position would object to unlicensed staff holding such titles in Ontario. The book doesn't say whether Marcus or Priya are licensed, and the titles reflect common industry usage. Keep as is, or retitle (for example "network specialist") and say why in Chapter 31?
 5. Legal applicability of the old subtitle stays undetermined; the book says so. A lawyer could settle it if it ever matters.
+
+## Follow-up: author decision to remove the word (2026-12-02)
+
+The author asked for every "engineer" and "engineering" in the book's own prose to go, in plain words, and for the author's voice to be gender-neutral. Done line by line (129 lines changed), not by search-and-replace:
+
+| Before | After |
+|---|---|
+| Marcus, Priya: (senior) network engineer | (senior) network specialist |
+| Kenji: security engineer | security analyst |
+| Ana and others: systems engineer | sysadmin |
+| Ray: account engineer; Corvid's sales engineer | account tech; presales tech |
+| "every network engineer knows", "network engineers" | "every network person", "network people" |
+| generic "the engineers", "an engineer" on teams | "the techs", "a tech" |
+| Perlow's software engineers; Schein's engineering culture | software developers; designers |
+| site reliability engineering practice; engineering organizations (Allen) | site reliability practice; R&D organizations |
+| "I'm a network guy" (Ch 1), "Written by a network guy" (style guide) | "network person" |
+
+Kept, because they're other people's words: the *Professional Engineers Act* and Professional Engineers Ontario, the old subtitle and old wording quoted in the Chapter 31 and 39 case, and published titles in `references.md` (for example the Internet Engineering Task Force on RFCs). Characters keep their own pronouns; only the author's voice was made neutral. This resolves open questions 2 and 4 above. The built web edition was scanned afterward: every remaining use is one of those exceptions.

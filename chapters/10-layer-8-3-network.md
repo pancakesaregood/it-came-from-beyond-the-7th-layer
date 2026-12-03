@@ -38,7 +38,7 @@ People route requests the same way. When a message comes in from you, the receiv
 
 When a router learns the same route from several sources, it picks the one with the lowest **administrative distance**, a ranking of how much it trusts each source. On Cisco gear, a directly connected network has an administrative distance of 0, a static route is 1, eBGP is 20, OSPF is 110, and RIP is 120 (Cisco Systems, n.d.-c). Something you can see directly beats something a neighbor told you.
 
-People are supposed to work like that. What you saw yourself should beat what someone told you about a person. In practice, hearsay often gets in first. If a coworker tells you the new engineer is "kind of difficult," that route lands in your table before you've had a single direct interaction, and it gets treated as if it were connected.
+People are supposed to work like that. What you saw yourself should beat what someone told you about a person. In practice, hearsay often gets in first. If a coworker tells you the new hire is "kind of difficult," that route lands in your table before you've had a single direct interaction, and it gets treated as if it were connected.
 
 **What this predicts:** when you have a strong opinion about someone, check where you learned it. `show ip route` tells you the source of every route. Ask yourself the same thing: did I see this, or did I hear it?
 
@@ -66,7 +66,7 @@ Put a short-timer person and a long-timer person together, and you get a predict
 
 ### Backdoor links
 
-The org chart is the documented topology. The way work actually flows is different. There's always a backdoor link: the systems engineer who'll do your network team a favor because you helped them once, the person in finance who actually knows how procurement works. Those informal links carry a huge share of real traffic.
+The org chart is the documented topology. The way work actually flows is different. There's always a backdoor link: the sysadmin who'll do your network team a favor because you helped them once, the person in finance who actually knows how procurement works. Those informal links carry a huge share of real traffic.
 
 **What this predicts:** if you only use the documented paths, you'll be slow. If you only use the backdoor links, you'll create conflict with the people who own the official ones. Know both.
 
@@ -82,7 +82,7 @@ The most widely used model of workplace trust comes from Roger Mayer, James Davi
 - **Benevolence:** Do they care about my interests, not just their own?
 - **Integrity:** Do they stick to principles I find acceptable? Do they do what they say?
 
-Think of it as a composite metric, like EIGRP's, which combines bandwidth and delay (and optionally load and reliability) into one number. A route can look good on one component and terrible on another. You might completely trust a senior engineer's ability and not trust them at all to have your back in a postmortem.
+Think of it as a composite metric, like EIGRP's, which combines bandwidth and delay (and optionally load and reliability) into one number. A route can look good on one component and terrible on another. You might completely trust a senior tech's ability and not trust them at all to have your back in a postmortem.
 
 The model also includes a person's **propensity to trust**: their general starting assumption about other people. That's a device profile setting. Some people's default is permit-any and they adjust down. Others start at deny-all and need evidence.
 
@@ -194,7 +194,7 @@ You've been reliable for a month and the route still isn't back. Requests to tha
 
 ## Scenario
 
-Six months ago, Halvorsen's network team had an engineer, Derek, who made several changes that took down systems team servers without warning. He left the company. Nobody on the systems team was sorry.
+Six months ago, Halvorsen's network team had a network specialist, Derek, who made several changes that took down systems team servers without warning. He left the company. Nobody on the systems team was sorry.
 
 Priya Nair inherits Derek's unfinished project: migrating the data center server VLANs to a new pair of switches. It needs the systems team's cooperation for every cutover window.
 
@@ -212,9 +212,9 @@ There's also the phrase "this time," which points to an unrepaired integrity bre
 
 Nobody's ever asked. Grace talks for 15 minutes about the changes that went in without notice and the weekend her team spent rebuilding a cluster. Priya listens, takes notes, and asks two follow-up questions.
 
-Then Priya makes a small, specific commitment: every cutover will have a systems team engineer on the call, and nothing moves without their go. She also sets a hello timer: a short written update every Friday, whether there's news or not.
+Then Priya makes a small, specific commitment: every cutover will have someone from the systems team on the call, and nothing moves without their go. She also sets a hello timer: a short written update every Friday, whether there's news or not.
 
-**Verification:** The first cutover goes smoothly, with Grace's engineer on the call. Priya sends her Friday update, every Friday, including the boring ones. By the third cutover, the change reviews take two days instead of two weeks, and the "this time" language is gone. The penalty decayed because there were no new flaps. The route came back.
+**Verification:** The first cutover goes smoothly, with Grace's sysadmin on the call. Priya sends her Friday update, every Friday, including the boring ones. By the third cutover, the change reviews take two days instead of two weeks, and the "this time" language is gone. The penalty decayed because there were no new flaps. The route came back.
 
 > **Above your pay grade:** Damaged trust between coworkers is normal and fixable. Some things that look like trust problems aren't. If someone is retaliating against you for raising a concern, deliberately sabotaging your work, spreading false information about you, or consistently denying things you know happened, that goes beyond a bad route. Document what you see and take it to your manager or HR. See Chapter 2.
 

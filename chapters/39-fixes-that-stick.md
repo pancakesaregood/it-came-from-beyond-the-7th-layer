@@ -4,7 +4,7 @@
 
 You've found the fault. Now comes the part where most network outages actually happen: the fix.
 
-Every engineer has a story about the change that was supposed to fix one thing and broke three others. Pushed at 2 p.m. on a Tuesday without telling anyone. Applied to every switch at once without testing one first. No rollback plan, made by someone who was sure it would work. Change management exists because good engineers with correct diagnoses still cause outages, and the same is true above Layer 7. You can diagnose a conflict, a structural fault, or a broken requirement perfectly and still make it worse with a badly handled fix.
+Every tech has a story about the change that was supposed to fix one thing and broke three others. Pushed at 2 p.m. on a Tuesday without telling anyone. Applied to every switch at once without testing one first. No rollback plan, made by someone who was sure it would work. Change management exists because good techs with correct diagnoses still cause outages, and the same is true above Layer 7. You can diagnose a conflict, a structural fault, or a broken requirement perfectly and still make it worse with a badly handled fix.
 
 This chapter covers steps 7 and 8 of the method: fixing at the layer that broke, and making sure the fix holds.
 
@@ -50,7 +50,7 @@ Bring intent as a **question, not a loophole**. "The clause only says removable 
 
 When you can't meet a requirement as written, there are two legitimate tools, and they're often confused. A **compensating control** meets the requirement's intent another way: the risk is still managed, just differently. An **exception** (or waiver, or risk acceptance) formally acknowledges that the requirement isn't being met, and that someone with the authority has accepted the remaining risk, for a defined period. One says "we're managing this differently," the other "we're carrying this risk, knowingly, for now." Both are legitimate. Pretending one is the other isn't. And some requirements allow neither: an internal exception doesn't change what a law or contract requires (Chapter 23).
 
-Think of them as static routes in your compliance routing table. Documented, with a description of what they're for, who added them, and why, they're healthy. Undocumented, they look exactly like a failure to the next auditor, engineer, or incident. And exceptions should work like a time-based ACL, with an expiry date built in. An exception with no expiry isn't an exception. It's a permanent policy change made without the policy owner's review.
+Think of them as static routes in your compliance routing table. Documented, with a description of what they're for, who added them, and why, they're healthy. Undocumented, they look exactly like a failure to the next auditor, tech, or incident. And exceptions should work like a time-based ACL, with an expiry date built in. An exception with no expiry isn't an exception. It's a permanent policy change made without the policy owner's review.
 
 PCI DSS has one of the most structured approaches, worth borrowing even if you never touch card data. A compensating control has to meet the intent and rigor of the original requirement, provide a similar level of defense, go beyond what other requirements already demand, and be proportionate to the risk, and the standard provides a worksheet for documenting the constraint, the objective, the risk, the control, its validation, and its maintenance (PCI DSS v4.0.1, Appendices B and C). That's a good record for any framework.
 

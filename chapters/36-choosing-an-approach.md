@@ -2,7 +2,7 @@
 
 *Choosing an Approach*
 
-Every network troubleshooting course teaches the same three core approaches, and every experienced engineer has a favorite. Some always start at Layer 1: check the cable, check the lights, work up. Some start at the application: what's the error, work down. Some start in the middle with a ping and go whichever way the result points.
+Every network troubleshooting course teaches the same three core approaches, and every experienced tech has a favorite. Some always start at Layer 1: check the cable, check the lights, work up. Some start at the application: what's the error, work down. Some start in the middle with a ping and go whichever way the result points.
 
 None of them is always right. The skill is choosing the one that fits the symptoms. The same is true above Layer 7, with one addition: when a problem crosses layers, there's a fourth approach, and it's the one this book has been building toward. Decapsulation.
 
@@ -91,7 +91,7 @@ Each of these is a real fix aimed at the wrong place:
 - **Rewording the email to someone who doesn't trust you** (8.3 treated as 8.4).
 - **Treating a misread message as a values conflict** (8.6 treated as 8.7).
 - **Coaching two people who are each following opposite incentives** (Layer 9 treated as Layer 8).
-- **Arguing with an engineer about a scope that was widened two hops upstream** (Layer 9 treated as Layer 8).
+- **Arguing with a tech about a scope that was widened two hops upstream** (Layer 9 treated as Layer 8).
 - **Asking for an exception to a "regulation" that's really an internal standard** (Layer 9 treated as Layer 10).
 
 ## One conflict, three approaches

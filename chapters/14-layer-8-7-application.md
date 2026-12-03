@@ -55,7 +55,7 @@ People have a few core needs that work the same way. When one is threatened, the
 
 Two services on the same IP can't both bind to port 443. One gets it, one fails. That's a real conflict, and no amount of good communication changes it.
 
-But network engineers solve this all the time without picking a loser. A reverse proxy can put both services behind 443 and route by hostname. Or you give them separate IP addresses. The conflict was real, but only on one field. Route on a different field and both services run.
+But network people solve this all the time without picking a loser. A reverse proxy can put both services behind 443 and route by hostname. Or you give them separate IP addresses. The conflict was real, but only on one field. Route on a different field and both services run.
 
 Some value conflicts are like that. Security and speed really do pull against each other. But "security vs speed" across the board is rarely the actual conflict. It's usually security vs speed on one specific change, at one time, for one system. Split on a different field (scope, time, risk level) and both can often be served.
 
@@ -168,13 +168,13 @@ Interests work both ways. If you're the one saying no, say why in terms of your 
 
 Once both sides' interests are on the table, treat it as a design problem: two applications want one port. Before anyone evaluates anything, list every architecture that could carry both. A reverse proxy is one service fronting both, like a shared intake for two teams' requests. Split routing sends the change through one path and the emergency fix through another. A separate address means the pilot gets its own segment. A schedule-based ACL means one team gets the window weeknights and the other gets it weekends.
 
-Write the designs down before you rank them. Separating "what could work" from "which one" keeps people from killing a design before it's drawn, which is what Fisher and Ury mean by inventing options before deciding. Compromise sounds like losing. A design with two services up sounds like engineering. And remember the window in the next room: the best design often changes a field nobody was arguing about.
+Write the designs down before you rank them. Separating "what could work" from "which one" keeps people from killing a design before it's drawn, which is what Fisher and Ury mean by inventing options before deciding. Compromise sounds like losing. A design with two services up sounds like good design. And remember the window in the next room: the best design often changes a field nobody was arguing about.
 
 ### Query the authoritative source
 
 When two people quote different answers, they're usually reading two caches. In DNS you'd settle it by querying the zone's authoritative server directly, not whichever resolver answered first. Do the same: agree on the authoritative source before you look at the answer. "Can we agree the vendor's support matrix decides this, whichever way it comes out?" Then go read it together.
 
-Good authoritative sources are the vendor documentation, the security policy, the SLA, the monitoring data, the RFC, or what similar organizations do. Fisher and Ury call these objective criteria. Agreeing on the source first matters, because once someone has seen the answer, they'll argue about which server counts. It moves the argument from "my opinion vs yours" to two engineers reading the same record.
+Good authoritative sources are the vendor documentation, the security policy, the SLA, the monitoring data, the RFC, or what similar organizations do. Fisher and Ury call these objective criteria. Agreeing on the source first matters, because once someone has seen the answer, they'll argue about which server counts. It moves the argument from "my opinion vs yours" to two techs reading the same record.
 
 ### Check the infrastructure services
 

@@ -30,7 +30,7 @@ Things that live here:
 
 ### TLS certificates
 
-The best analogy for assurance is something every network engineer already manages, usually with some resentment: **TLS certificates.**
+The best analogy for assurance is something every network person already manages, usually with some resentment: **TLS certificates.**
 
 A certificate authority validates something about you, issues a certificate, and that certificate is valid for a fixed period. Relying parties check it and trust you on that basis. It can be revoked if something goes wrong. When it expires, trust ends, no matter how secure your server actually is. And the industry trend is toward shorter lifetimes. The CA/Browser Forum agreed in 2025 to cut maximum validity for publicly trusted TLS certificates from 398 days to 200 days in March 2026, 100 days in March 2027, and 47 days in March 2029 (Ballot SC-081), which pushes everyone toward automated, continuous renewal instead of an annual scramble.
 

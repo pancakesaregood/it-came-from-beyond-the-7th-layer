@@ -156,7 +156,7 @@ layer9# show change-approvals pending
 
 Halvorsen needs a site-to-site connection to Northway's main office, which means new firewall rules on Halvorsen's edge. Marcus writes the change request and submits it to CAB.
 
-Since the audit, any change to firewall rules also needs a security review from Hélène Gagnon's team. Kenji Sato, the security engineer, sits in both worlds: he reports to Dana, with a dotted line to Hélène. He's the one who'd do the review.
+Since the audit, any change to firewall rules also needs a security review from Hélène Gagnon's team. Kenji Sato, the security analyst, sits in both worlds: he reports to Dana, with a dotted line to Hélène. He's the one who'd do the review.
 
 The change sits for three weeks.
 

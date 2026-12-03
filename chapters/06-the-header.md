@@ -48,7 +48,7 @@ Most human communication leaves the Type field blank, and the receiver fills it 
 
 Programmers have a precise vocabulary for what goes wrong, and it's worth borrowing even if you don't write code. In a programming language, every value has a type (a number, some text, true or false), and the language has rules about what happens when you hand it the wrong one.
 
-- **Type mismatch** is sending one type where the receiver expected another. A manager asks "Are we going ahead with the cutover?" and gets "I'm really worried about it": a feeling where a decision was expected. An engineer says "That outage was brutal" and gets back "Root cause was a failed optic": a fact where an acknowledgment was needed.
+- **Type mismatch** is sending one type where the receiver expected another. A manager asks "Are we going ahead with the cutover?" and gets "I'm really worried about it": a feeling where a decision was expected. A tech says "That outage was brutal" and gets back "Root cause was a failed optic": a fact where an acknowledgment was needed.
 - **Implicit coercion** is the receiver converting a value without being asked, the way some languages decide the text `"0"` equals the number zero. "The change window ran over" arrives as "you ran over the change window." Nobody decided to convert it. It happened in the parser, and it tends to follow predictable paths: personal bias (8.6, Chapter 13) and an org's culture (9.6, Chapter 21) both push neutral facts toward "accusation."
 - **Null** is the absence of a value, and receivers almost never treat it as "no data." No reply gets read as "they're ignoring me." No announcement about a rumored reorg gets read as confirmation. Don't confuse it with a `Null0` route (Chapter 18), which is the opposite failure: there, the sender's request dies in a black hole. With a null value, nothing was sent, and the receiver invents a payload anyway.
 - **A schema** is a shared definition of what a message should contain. Ticket templates, change request forms, and incident reports are schemas, and they're underrated, because a schema with a required "source" field is what keeps Via from getting stripped.
@@ -67,7 +67,7 @@ At 8.4 (Chapter 11), a checksum is paraphrasing back what you heard to confirm i
 
 The IPv4 header checksum is recalculated at every router, because every router decrements the TTL. So a valid header checksum proves only that each hop got a clean copy of the header from the previous one. It proves nothing about whether what arrived matches what the original sender sent. Jerome Saltzer, David Reed, and David Clark made the general argument in a famous 1984 paper: some functions, like checking that data arrived correctly, can only be done completely by the endpoints (Saltzer et al., 1984).
 
-**What this predicts:** a chain of managers each saying "got it" is a series of hop-by-hop checksums. Every one can be valid, and the engineer at the bottom can still be building the wrong thing. The only check that works is end to end: go back to the original source and confirm.
+**What this predicts:** a chain of managers each saying "got it" is a series of hop-by-hop checksums. Every one can be valid, and the tech at the bottom can still be building the wrong thing. The only check that works is end to end: go back to the original source and confirm.
 
 ## Payload
 

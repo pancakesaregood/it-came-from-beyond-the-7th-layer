@@ -6,7 +6,7 @@ Halvorsen's group security policy has a sentence that's been there for years: "M
 
 Nobody in Canada ever thought twice about it. Staff connecting to the VPN use MFA. Done.
 
-Then Joost de Vries, the IT lead at Halvorsen Europe, sends Kenji Sato a polite but pointed email after his first full review of the group policies. Halvorsen Europe has now enabled MFA on every remote path into its environment, including the support tunnels that vendors use to reach the warehouse management system. He'd like to know when the Canadian side will do the same, because, as far as he can tell, Corvid's engineers connect to Halvorsen's Canadian systems through a jump host with a password and nothing else.
+Then Joost de Vries, the IT lead at Halvorsen Europe, sends Kenji Sato a polite but pointed email after his first full review of the group policies. Halvorsen Europe has now enabled MFA on every remote path into its environment, including the support tunnels that vendors use to reach the warehouse management system. He'd like to know when the Canadian side will do the same, because, as far as he can tell, Corvid's techs connect to Halvorsen's Canadian systems through a jump host with a password and nothing else.
 
 Kenji's first reaction is defensive. "Remote access" has always meant staff VPN. Everybody knows that. Joost's reply, two days later, is that nobody in Rotterdam knew that, and the policy doesn't say it.
 
@@ -20,7 +20,7 @@ Three sources of different readings live here:
 
 - **The way the rule is written.** Some rules are written as broad principles that have to be interpreted. Others are written as specific prescriptions that leave less room. The more interpretation a rule needs, the more readings you'll get.
 - **National and regional culture.** Societies differ in how strictly they expect rules to be followed, how directly they communicate, and how much they rely on context.
-- **Professional culture.** Clinicians, lawyers, auditors, engineers, and executives each bring their own working definitions of words like "risk," "urgent," and "secure."
+- **Professional culture.** Clinicians, lawyers, auditors, technologists, and executives each bring their own working definitions of words like "risk," "urgent," and "secure."
 
 None of these makes one reading right and another wrong. They make the differences predictable, which means they can be troubleshot.
 
@@ -75,14 +75,14 @@ The model has well-known critics. Brendan McSweeney, among others, argued that i
 
 ### Professional cultures
 
-Culture isn't only national. Edgar Schein described three distinct cultures inside organizations: the **operators** who run the day-to-day work, the **engineers** who design systems, and the **executives** who manage the organization's finances and survival (Schein, 1996). Each has its own assumptions, and many organizational problems come from those assumptions clashing.
+Culture isn't only national. Edgar Schein described three distinct cultures inside organizations: the **operators** who run the day-to-day work, the **designers** who build systems, and the **executives** who manage the organization's finances and survival (Schein, 1996). Each has its own assumptions, and many organizational problems come from those assumptions clashing.
 
 In regulated environments, more professional cultures join in, and they decode the same words very differently:
 
 - To a **clinician**, "risk" often means risk to the patient right now, and "urgent" is measured in minutes.
 - To a **lawyer**, "risk" often means legal exposure, and precision in wording matters a great deal.
 - To an **auditor**, "risk" means a control failing, and the question is always "what's the evidence?"
-- To a **security engineer**, "risk" means threats and vulnerabilities, and "secure" means hard to attack.
+- To a **security analyst**, "risk" means threats and vulnerabilities, and "secure" means hard to attack.
 - To an **executive**, "risk" is often financial and strategic, weighed against cost.
 
 None of them is wrong. They're decoding with different character sets. (The clinical vs IT case file, Chapter 46, is built around this.)
@@ -165,7 +165,7 @@ Kenji explains the Canadian reading: the sentence was written when the VPN was t
 **The fix:**
 
 - **What Kenji controls:** He rewrites the policy sentence so it parses one way: "Multi-factor authentication is required for all remote access, meaning any interactive connection into Halvorsen systems from outside Halvorsen networks, including staff, contractors, and vendors." He adds a definitions section to the policy for terms that have been causing different readings.
-- **What gets escalated:** The vendor access gap goes to Linda Park as a risk item, with a remediation plan. Corvid's engineers will need MFA on the jump host, which requires a change on Corvid's side and a small contract amendment.
+- **What gets escalated:** The vendor access gap goes to Linda Park as a risk item, with a remediation plan. Corvid's techs will need MFA on the jump host, which requires a change on Corvid's side and a small contract amendment.
 - **Who they bring in:** Kenji asks Joost to review the revised policy before it's published, specifically as a strict reader. Joost finds two more terms that Canada has been reading liberally ("sensitive data" and "promptly"), and both get definitions.
 
 **Verification:** MFA goes live on Corvid's jump host a month later. The revised policy is published with its new definitions, and Kenji adds a step to the policy review process: every revision gets read by someone from a different site before it goes out.

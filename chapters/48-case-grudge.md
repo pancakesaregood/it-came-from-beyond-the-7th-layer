@@ -103,7 +103,7 @@ And there's a fourth cache entry, at Layer 8 on Joe's side: a negative cache abo
 
 ## Follow stream
 
-A malware incident at a company that hadn't yet been acquired led to three reasonable responses: an insurer's condition, a security policy, and a security engineer's careful memory. The incident was cleaned up and the network rebuilt. But the condition was waiting for a verification nobody sent, the policy had no end date, and the engineer's last detailed look at the network was two years old. Meanwhile, the team that did the rebuilding learned, one slow approval at a time, that their work didn't seem to count. When their lead finally said "why bother?", the helpdesk lead asked someone to look at it.
+A malware incident at a company that hadn't yet been acquired led to three reasonable responses: an insurer's condition, a security policy, and a security analyst's careful memory. The incident was cleaned up and the network rebuilt. But the condition was waiting for a verification nobody sent, the policy had no end date, and the analyst's last detailed look at the network was two years old. Meanwhile, the team that did the rebuilding learned, one slow approval at a time, that their work didn't seem to count. When their lead finally said "why bother?", the helpdesk lead asked someone to look at it.
 
 ## Diagnosis and fix
 

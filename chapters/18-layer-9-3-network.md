@@ -21,7 +21,7 @@ That's 9.3.
 - **Sponsors, blockers, and connectors:** the people who carry a proposal, the people who can stop it, and the people everything passes through.
 - **Decision paths:** the actual route a decision takes, hop by hop.
 
-You've met a routing table already, at 8.3 (Chapter 10). There, it lived in one person's head: their record of you, deciding what happens to your requests. At Layer 9, the routing table is **distributed**. Every manager, lead, and long-tenured engineer holds a piece of it, nobody holds the whole thing, and a decision has to route through several pieces to get made.
+You've met a routing table already, at 8.3 (Chapter 10). There, it lived in one person's head: their record of you, deciding what happens to your requests. At Layer 9, the routing table is **distributed**. Every manager, lead, and long-tenured tech holds a piece of it, nobody holds the whole thing, and a decision has to route through several pieces to get made.
 
 ## Who owns this layer
 
@@ -64,17 +64,17 @@ The classic framework comes from John French and Bertram Raven, who described fi
 | Legitimate | Authority from a role or title | The director who can approve the budget |
 | Reward | Control over things people want | The manager who decides training budgets and on-call swaps |
 | Coercive | The ability to impose costs | The CAB chair who can push your change to next week |
-| Expert | Knowledge others depend on | The only engineer who understands the storage platform |
-| Referent | Respect people want to be associated with | The senior engineer everyone listens to because they've earned it |
-| Informational | A reason or evidence that changes minds on its own merits | The engineer whose packet capture settles the argument |
+| Expert | Knowledge others depend on | The only person who understands the storage platform |
+| Referent | Respect people want to be associated with | The senior tech everyone listens to because they've earned it |
+| Informational | A reason or evidence that changes minds on its own merits | The tech whose packet capture settles the argument |
 
-The useful insight for most IT people is that **legitimate power is only one of six.** Individual contributors often hold a lot of expert and informational power, and some build referent power over years. That's why a senior engineer with no direct reports can effectively veto a director's technical decision.
+The useful insight for most IT people is that **legitimate power is only one of six.** Individual contributors often hold a lot of expert and informational power, and some build referent power over years. That's why a senior tech with no direct reports can effectively veto a director's technical decision.
 
 > **Evidence check (E2):** French and Raven's framework is one of the most widely cited in organizational behavior, and it holds up well as a way to think about where influence comes from. Measuring the bases precisely has been harder, and early field studies had real methodological problems (Podsakoff & Schriesheim, 1985). Use it as a lens, not a measurement tool. The informal network research below is on firmer ground.
 
 ### Powerlessness corrupts too
 
-Rosabeth Moss Kanter made an argument in 1979 that's especially useful for techs who are frustrated with their managers. She described power as the ability to get things done, and argued, from her research inside large companies, that managers without real power often become controlling and rules-bound, focused on small details, because the small details are the only things they can control (Kanter, 1979). She called it a power failure in management circuits, which is a phrase any network engineer can appreciate.
+Rosabeth Moss Kanter made an argument in 1979 that's especially useful for techs who are frustrated with their managers. She described power as the ability to get things done, and argued, from her research inside large companies, that managers without real power often become controlling and rules-bound, focused on small details, because the small details are the only things they can control (Kanter, 1979). She called it a power failure in management circuits, which is a phrase any network person can appreciate.
 
 That changes how you read a lot of manager behavior. The manager who scrutinizes every change request may not distrust you. They may have no upstream route: no budget authority, no seat in the meeting where priorities get set, no real way to deliver what their team needs. So they filter locally, because it's the only lever they have.
 
@@ -84,7 +84,7 @@ That changes how you read a lot of manager behavior. The manager who scrutinizes
 
 David Krackhardt and Jeffrey Hanson showed that mapping who people actually turn to reveals a structure very different from the org chart. They distinguished an **advice network** (who people go to for help), a **trust network** (who they confide in), and a **communication network** (who talks to whom about work) (Krackhardt & Hanson, 1993). For 9.3, the advice network matters most: when a decision needs expertise, it routes through the advice network, and the person at its center often has more say than anyone with a title.
 
-Rob Cross and Andrew Parker found that a small number of central connectors carry a large share of an organization's information flow, and they're often not senior: a long-tenured engineer, an executive assistant, a lead who's worked in three departments (Cross & Parker, 2004). If a connector doesn't know what you're working on, much of the org won't either.
+Rob Cross and Andrew Parker found that a small number of central connectors carry a large share of an organization's information flow, and they're often not senior: a long-tenured tech, an executive assistant, a lead who's worked in three departments (Cross & Parker, 2004). If a connector doesn't know what you're working on, much of the org won't either.
 
 ## In the packet
 
@@ -166,7 +166,7 @@ Dana Kowalski, her manager, likes it. "Put it in for the budget review." Priya d
 
 **The wrong first guess:** Priya's first read is Layer 8: maybe Dana isn't really backing her. She considers going around Dana to Linda Park, the director, which would damage the one route she definitely has.
 
-**The swap test:** Priya asks around and finds she isn't alone. Two other engineers' tool requests died the same quiet death over the last two years, while the applications team's tool requests get approved regularly. Different people, same pattern. That's Layer 9.
+**The swap test:** Priya asks around and finds she isn't alone. Two other techs' tool requests died the same quiet death over the last two years, while the applications team's tool requests get approved regularly. Different people, same pattern. That's Layer 9.
 
 **Tracing the path:** Instead of resubmitting, Priya asks Dana the question she should have asked first: "How does the budget review actually work, and who else should I talk to?"
 

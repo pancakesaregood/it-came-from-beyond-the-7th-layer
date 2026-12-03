@@ -51,7 +51,7 @@ Big rules get fragmented the same way. A regulation with a scope section, defini
 
 Two more network behaviors show up here. **Convergence:** after a topology change, routers briefly disagree, and orgs converge on a new rule the same way, with some teams enforcing last year's version for months. That's normal, not proof of carelessness, so plan for it. **Silent drops:** the guidance that clarified scope was published but never forwarded, or the exception a customer agreed to lives in the inbox of someone who left. If a requirement seems to have no context, assume some was dropped, and deliver rule changes like TCP, to named owners who acknowledge them, not like UDP to a distribution list (8.4, Chapter 11).
 
-> **Where the analogy breaks:** Routers don't have opinions about packets. Every hop in a rule's delivery chain does: a lawyer's caution, an auditor's past experience, an engineer's preference for a simple rule. Some of those rewrites add real value, like turning "reasonable" into something you can configure. The goal is translation you can trace. Also, packets don't change in flight. Rules do: regulations get amended and standards get new versions while your org is still converging on the last one.
+> **Where the analogy breaks:** Routers don't have opinions about packets. Every hop in a rule's delivery chain does: a lawyer's caution, an auditor's past experience, a tech's preference for a simple rule. Some of those rewrites add real value, like turning "reasonable" into something you can configure. The goal is translation you can trace. Also, packets don't change in flight. Rules do: regulations get amended and standards get new versions while your org is still converging on the last one.
 
 ## The framework behind it
 
@@ -84,7 +84,7 @@ The practical lesson: whenever someone says "the new rule requires," ask which c
 
 ### Why rules change shape: implementation research
 
-Jeffrey Pressman and Aaron Wildavsky's *Implementation* (1973) followed a federal program from Washington to the city where it was supposed to happen, and showed how it stalled. Their key point works like path availability: when something has to pass through many decision points, high odds at each multiply into poor odds overall. Illustratively, eight hops at 95% each gives about 66% end to end. Michael Lipsky's *Street-Level Bureaucracy* (1980) added that the people at the last hop make many small judgment calls that effectively become the policy. The engineer who decides whether "all unencrypted protocols" includes the out-of-band network is making policy too, so make those calls deliberately and write them down.
+Jeffrey Pressman and Aaron Wildavsky's *Implementation* (1973) followed a federal program from Washington to the city where it was supposed to happen, and showed how it stalled. Their key point works like path availability: when something has to pass through many decision points, high odds at each multiply into poor odds overall. Illustratively, eight hops at 95% each gives about 66% end to end. Michael Lipsky's *Street-Level Bureaucracy* (1980) added that the people at the last hop make many small judgment calls that effectively become the policy. The tech who decides whether "all unencrypted protocols" includes the out-of-band network is making policy too, so make those calls deliberately and write them down.
 
 > **Evidence check (E2):** Both books are widely cited classics about government programs, not IT departments. They describe tendencies, not laws. The 95% figure is hypothetical, not from either book.
 
@@ -167,7 +167,7 @@ Halvorsen Clinical Logistics has signed its anchor contract with Kestrel Ridge H
 
 The contract's security schedule includes this sentence: "The Vendor shall encrypt all Personal Health Information in transit."
 
-Kenji Sato, Halvorsen's security engineer, owns the control framework. He turns the contract schedule into an update to Halvorsen's network security standard. To keep it simple and auditable, he writes: "Unencrypted protocols are prohibited on Halvorsen networks." It's clean, it's easy to test, and it's a fair security goal in general.
+Kenji Sato, Halvorsen's security analyst, owns the control framework. He turns the contract schedule into an update to Halvorsen's network security standard. To keep it simple and auditable, he writes: "Unencrypted protocols are prohibited on Halvorsen networks." It's clean, it's easy to test, and it's a fair security goal in general.
 
 The standard goes out by email. Marcus Webb's team writes a procedure from it and starts working through the environment. Telnet goes. HTTP management interfaces go. Then, on a Thursday night change window, the team blocks cleartext traffic on the out-of-band management network, which is where the cold-storage temperature sensors talk Modbus TCP to their controllers.
 

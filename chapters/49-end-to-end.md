@@ -26,7 +26,7 @@ If there's one idea to keep from this book, it's the one the networking world se
 
 In 1984, Jerome Saltzer, David Reed, and David Clark argued that some functions can only be done correctly at the endpoints of a system. You can add checks in the middle, and they help, but they can't guarantee that what arrived is what was sent (Saltzer et al., 1984). That paper shaped how the internet was built: a simple network in the middle, and the intelligence at the edges.
 
-It's also the most useful thing to know about people, organizations, and rules. In this book's cases, the hops in the middle mostly did their best with what they received. That's common. It isn't guaranteed. The CISO wrote a careful policy. The manager forwarded it. The engineer relayed it accurately. The privacy lead summarized it correctly. Every hop-by-hop check passed, and still the engineer at the bottom ended up arguing about a requirement nobody had actually asked for, because nobody had gone back to the endpoint.
+It's also the most useful thing to know about people, organizations, and rules. In this book's cases, the hops in the middle mostly did their best with what they received. That's common. It isn't guaranteed. The CISO wrote a careful policy. The manager forwarded it. The tech relayed it accurately. The privacy lead summarized it correctly. Every hop-by-hop check passed, and still the tech at the bottom ended up arguing about a requirement nobody had actually asked for, because nobody had gone back to the endpoint.
 
 So the last step of the method is the one that matters most. When something has crossed layers and gone wrong, go back to the person who wrote the original. Ask them what they meant. Read it back to them. It's usually quicker than it sounds, and it often ends the argument. When it doesn't, you've learned the disagreement is real.
 
@@ -52,13 +52,13 @@ The goal was never zero conflict. It's conflict that gets resolved at the right 
 
 ## write memory
 
-Every network engineer has lost a config change by forgetting to save it. You make the fix, it works, you move on, and three weeks later the box reloads and everything's back the way it was.
+Every network person has lost a config change by forgetting to save it. You make the fix, it works, you move on, and three weeks later the box reloads and everything's back the way it was.
 
 Fixes at every layer of this stack work the same way. The conversation that cleared the air, the agreement about how status gets reported, the standard that finally got a source column, the exception that got an expiry date: all of it lives in the running config. Life reloads constantly. People go on vacation, teams reorganize, contracts renew, memories fade, and the same arguments come back.
 
 So write it down. Send the two-line summary. Put the agreement in the runbook and the source in the standard. Ask the other end to confirm you got it right. Check in when you said you would.
 
-And then do the thing every good engineer does at the end of a change: verify it held, end to end.
+And then do the thing every good tech does at the end of a change: verify it held, end to end.
 
 `copy running-config startup-config`
 

@@ -4,7 +4,7 @@
 
 The clinic portal goes down at 7:40 on a Monday morning, which is when clinics start booking specimen pickups for the day. By 8:15, there are three companies on the bridge: Halvorsen, Corvid Managed Services (which runs the portal's hosting and load balancers), and the payment processor whose hosted payment form lets clinics pay their invoices.
 
-The outage itself is fixed by 9:00. A certificate on the load balancer had expired. Corvid replaced it, and while they were in there, one of their engineers fixed a long-standing annoyance: the payment form, which loads from the processor's domain, had been throwing browser warnings on some clinic machines. The engineer configured the load balancer to proxy the payment form's path through the portal's own domain. Warnings gone. Everyone's happy.
+The outage itself is fixed by 9:00. A certificate on the load balancer had expired. Corvid replaced it, and while they were in there, one of their techs fixed a long-standing annoyance: the payment form, which loads from the processor's domain, had been throwing browser warnings on some clinic machines. The tech configured the load balancer to proxy the payment form's path through the portal's own domain. Warnings gone. Everyone's happy.
 
 Until Thursday, when Kenji Sato reviews the change and goes pale. The payment form used to send card data straight from the clinic's browser to the processor. Now it flows through Halvorsen's load balancer, which Corvid manages. Card data is passing through systems that were deliberately kept out of PCI DSS scope.
 
@@ -26,7 +26,7 @@ Funding conditions live here too. When an organization accepts public funding or
 
 ### The demarc
 
-Every network engineer who's dealt with a carrier knows the **demarc**: the demarcation point where the carrier's responsibility ends and the customer's begins. In US telecom regulation, the demarcation point is a defined concept (47 C.F.R. § 68.105), and in practice it's often a physical box on the wall, a smart jack or NID. Everything on the carrier's side is theirs to fix. Everything on your side is yours.
+Every network person who's dealt with a carrier knows the **demarc**: the demarcation point where the carrier's responsibility ends and the customer's begins. In US telecom regulation, the demarcation point is a defined concept (47 C.F.R. § 68.105), and in practice it's often a physical box on the wall, a smart jack or NID. Everything on the carrier's side is theirs to fix. Everything on your side is yours.
 
 The demarc is useful because it settles arguments before they start. When the circuit's down, the first question is "which side of the demarc is the fault on?", and the answer decides who gets a truck roll.
 
@@ -82,7 +82,7 @@ Public funding agreements and research grants often come with data obligations. 
 
 At 10.2, a Rule picks up its **Obligation**: which role it lands on, and where the demarc sits. The same privacy law puts different duties on the organization responsible for the data and on the vendor acting for it. In header terms, Obligation refines **Dst**, and it's the field most often lost when a Rule is passed down.
 
-The most common cross-layer failure that starts here is an obligation that changes owner in transit. A duty that legally belongs to the customer arrives at Halvorsen through a contract, gets restated internally without the contract reference, and reaches the engineer as "the law requires us to." The Via field has been stripped, and with it the information about who can actually negotiate. Chapter 33 covers that kind of address translation across layers.
+The most common cross-layer failure that starts here is an obligation that changes owner in transit. A duty that legally belongs to the customer arrives at Halvorsen through a contract, gets restated internally without the contract reference, and reaches the tech as "the law requires us to." The Via field has been stripped, and with it the information about who can actually negotiate. Chapter 33 covers that kind of address translation across layers.
 
 ## Failure symptoms
 
@@ -132,7 +132,7 @@ layer10# show flow-down
 
 - **Flow-down gaps.** When a customer obligation isn't reflected in a vendor contract, take it to whoever owns the contracts, with the specific clauses side by side.
 - **Unclear roles.** If nobody can say whether a vendor is acting on your behalf or independently for a given dataset, that's a question for privacy before the next change, not after the next incident.
-- **Demarc disputes.** If you and a vendor genuinely disagree about where responsibility sits, escalate to the contract owners on both sides rather than settling it engineer to engineer.
+- **Demarc disputes.** If you and a vendor genuinely disagree about where responsibility sits, escalate to the contract owners on both sides rather than settling it tech to tech.
 
 ### Who to bring in
 
@@ -153,7 +153,7 @@ Back to the payment form and the three companies pointing at each other.
 - **Halvorsen's PCI DSS responsibility matrix:** it lists Corvid as responsible for "hosting infrastructure and load balancers" and Halvorsen as responsible for "application configuration." It doesn't mention the payment path at all.
 - **Corvid's managed services agreement:** it says Corvid performs changes "as requested by the customer," and that changes affecting security scope require customer approval.
 
-**`show flow-down`:** Put next to each other, the gap is obvious. Halvorsen's scoping depended on the payment path never touching its systems. That assumption lived in Kenji's head and an architecture diagram, never in the responsibility matrix or Corvid's change process. Corvid's engineer had no way to know the payment path was a boundary, because nobody had told Corvid it was one.
+**`show flow-down`:** Put next to each other, the gap is obvious. Halvorsen's scoping depended on the payment path never touching its systems. That assumption lived in Kenji's head and an architecture diagram, never in the responsibility matrix or Corvid's change process. Corvid's tech had no way to know the payment path was a boundary, because nobody had told Corvid it was one.
 
 **The fix:**
 
@@ -161,7 +161,7 @@ Back to the payment form and the three companies pointing at each other.
 - **What gets escalated:** Nadia Rahman treats the four days of proxied traffic as a potential security incident. She works with the processor and Halvorsen's QSA to assess whether card data was stored or logged anywhere along the way. The load balancer's logs show headers only, not request bodies, and that finding is documented.
 - **Who they bring in:** The QSA confirms what evidence they'll need to see for the next assessment. Linda Park and Corvid's account lead agree to a contract amendment: changes to any path listed as a scope boundary need written approval from Halvorsen security.
 
-**Verification:** The responsibility matrix gets a new row, "payment form path: must remain direct from browser to processor; no proxying, inspection, or caching by Halvorsen or Corvid," with Kenji as the owner. Corvid adds the payment path to its change checklist for the Halvorsen account. Three weeks later, a Corvid engineer on an unrelated ticket stops and asks before touching that path. The demarc is on the wall now.
+**Verification:** The responsibility matrix gets a new row, "payment form path: must remain direct from browser to processor; no proxying, inspection, or caching by Halvorsen or Corvid," with Kenji as the owner. Corvid adds the payment path to its change checklist for the Halvorsen account. Three weeks later, a Corvid tech on an unrelated ticket stops and asks before touching that path. The demarc is on the wall now.
 
 ## Key takeaways
 

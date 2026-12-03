@@ -114,7 +114,7 @@ Wrong if:   never: the change doesn't depend on H1 being proved
 Escalate:   if anyone asks, to a lawyer; the book makes no legal finding
 ```
 
-The fix was the smallest one that met the constraint. The model stayed, the argument stayed, and so did the word wherever it describes someone else: the engineering culture in Schein's research, the software engineers in Perlow's study, and Marcus's job title, which is what his employer calls him, as much of the industry does. Whether it should, in Ontario, is the same question one level down, and it's Halvorsen's to answer, not mine. A search-and-replace would have changed those too, and been wrong every time. Changing the sources also didn't prove the fix had reached everything, which is Chapter 39's half of the story.
+The fix was the smallest one that met the constraint: the model stayed, and so did the argument. Later I went further and took the word out of the book's own prose altogether. That couldn't be a search-and-replace either. Marcus became a network specialist, Kenji a security analyst, the people in Perlow's study software developers, and every "network engineer" reading this a network person, one line at a time. The statute's name, the regulator's, and the old subtitle in this story stayed, because they're somebody else's words. Changing the sources also didn't prove the fix had reached everything, which is Chapter 39's half of the story.
 
 I wrote a book about the strange things that happen above Layer 7. Then I found Layer 10 on my own cover.
 

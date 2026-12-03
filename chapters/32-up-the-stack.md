@@ -32,7 +32,7 @@ An organization's day-to-day work is its data plane, flowing through people and 
 
 **Silence in the telemetry is a null, not a zero.** That quarter, most of the helpdesk skipped the survey's free-text questions, and the summary read that as "no major concerns." Research on organizational silence describes how people hold back concerns they believe won't be acted on, or that could cost them (Morrison & Milliken, 2000), and how many carry unspoken beliefs about when speaking up is risky (Detert & Edmondson, 2011). A blank comment box after a dropped punt is about the clearest null there is: people learned it wasn't worth it.
 
-**Punts get NAT'd on the way up, too.** "Two engineers raised concerns about the migration timeline" becomes "IT is pushing back on the project." Each translation makes the punt easier for the control plane to classify, and less accurate. When you punt something up, keep the Via field: say who it came from and exactly what they said.
+**Punts get NAT'd on the way up, too.** "Two techs raised concerns about the migration timeline" becomes "IT is pushing back on the project." Each translation makes the punt easier for the control plane to classify, and less accurate. When you punt something up, keep the Via field: say who it came from and exactly what they said.
 
 > **Evidence check (E2):** Hirschman's framework is a classic in economics and organization studies. The silence research is well established in management studies. Neither is a precise model of any one team, so use them as lenses.
 

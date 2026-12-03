@@ -4,7 +4,7 @@
 
 The ticket has been reassigned four times.
 
-The systems team built a new server and opened a ticket for the network team: "New server needs network connectivity." The network team kicked it back: "Missing info. Which VLAN? How many NICs? Bonded?" Systems filled in the VLAN and sent it back. Network kicked it back again: "Need rack and port location." Systems added the rack. Network asked whether the NICs should be in an LACP bundle. By then, the systems engineer had stopped replying, and the network engineer had started telling people that systems "never gives us what we need."
+The systems team built a new server and opened a ticket for the network team: "New server needs network connectivity." The network team kicked it back: "Missing info. Which VLAN? How many NICs? Bonded?" Systems filled in the VLAN and sent it back. Network kicked it back again: "Need rack and port location." Systems added the rack. Network asked whether the NICs should be in an LACP bundle. By then, the sysadmin had stopped replying, and the network specialist had started telling people that systems "never gives us what we need."
 
 Nobody in that thread was lazy. Each team had a complete, sensible idea of what a finished request looks like. They just didn't have the same idea, and nobody had ever written either one down.
 
@@ -40,7 +40,7 @@ Teams work the same way. Inside a team, information spreads almost for free: the
 
 ### Stuck in EXSTART: the MTU mismatch
 
-Here's a fault every OSPF engineer has met at least once. Two routers see each other's hellos. They reach 2-WAY. They start exchanging database descriptions to build a full adjacency, and then they get stuck. `show ip ospf neighbor` shows the neighbor sitting in EXSTART or EXCHANGE, retrying, never reaching FULL. No routes ever get exchanged.
+Here's a fault anyone who's run OSPF has met at least once. Two routers see each other's hellos. They reach 2-WAY. They start exchanging database descriptions to build a full adjacency, and then they get stuck. `show ip ospf neighbor` shows the neighbor sitting in EXSTART or EXCHANGE, retrying, never reaching FULL. No routes ever get exchanged.
 
 The usual cause is an MTU mismatch. Each side's database description packets announce its interface MTU, a router refuses a neighbor claiming a bigger MTU than its own, and the exchange can never finish. Everything else is configured correctly. The routers are perfectly willing. They just have different ideas about how big a frame is allowed to be.
 
@@ -167,25 +167,25 @@ layer9# diff handoff-spec <team-a> <team-b>
 - **Dual reporting conflicts.** If the two managers can't agree on defaults, it goes to whoever they both report to, or to whoever designed the dual line.
 - **Boundaries in the wrong place.** If two teams are permanently in collaboration mode on routine work, or a reciprocal dependency is split across two teams with different managers and metrics, that's a structural question for the director. Bring the evidence: the bounce rate, the delays, the incidents.
 
-> **Swap test:** Before the consolidation, the network and systems teams had separate managers, and the server build handoff bounced constantly. After it, with one manager over both, it still bounced. The Northway engineers, brought in new, hit the same bounces within a week. Different people, same failure. The fault was a handoff spec that had never been written. Not the people, and not the reporting line.
+> **Swap test:** Before the consolidation, the network and systems teams had separate managers, and the server build handoff bounced constantly. After it, with one manager over both, it still bounced. The Northway techs, brought in new, hit the same bounces within a week. Different people, same failure. The fault was a handoff spec that had never been written. Not the people, and not the reporting line.
 
 ## Scenario
 
 When Linda consolidated network, systems, and helpdesk under Dana, part of the pitch was ending the server build fights. One manager, one team, no more "network vs systems." Dana believed it.
 
-Six months later, server builds for the Northway integration are bouncing worse than ever. A typical ticket goes back and forth four times before anyone touches a switch. The systems engineers think the network team is hiding behind process. Marcus thinks the systems team sends half-finished requests and expects the network team to guess the rest.
+Six months later, server builds for the Northway integration are bouncing worse than ever. A typical ticket goes back and forth four times before anyone touches a switch. The sysadmins think the network team is hiding behind process. Marcus thinks the systems team sends half-finished requests and expects the network team to guess the rest.
 
 **The wrong first guess:** Dana reads it as residual friction between Marcus and Grace, the old rivalry from before the consolidation. She's planning a team-building session. More hellos.
 
-**Swap test:** Priya points out that the two new Northway engineers, who don't know any of the history, are hitting the same bounces. And when she looks back at tickets from before the consolidation, the bounce rate was about the same. Different people, different reporting line, same fault.
+**Swap test:** Priya points out that the two new Northway techs, who don't know any of the history, are hitting the same bounces. And when she looks back at tickets from before the consolidation, the bounce rate was about the same. Different people, different reporting line, same fault.
 
-**`diff handoff-spec`:** Priya and Ana, a senior systems engineer on Grace's team, sit down for half an hour and each write what their team considers a complete server connectivity request.
+**`diff handoff-spec`:** Priya and Ana, a senior sysadmin on Grace's team, sit down for half an hour and each write what their team considers a complete server connectivity request.
 
 The systems list: server name, location, VLAN, "needs network." That's what they've always sent, because in their heads, the network team knows which ports are free and how the racks are wired.
 
 The network list: server name, rack and U position, number of NICs, speed, bonded or not, LACP mode, VLANs per NIC, IP addressing, whether it needs anything at the firewall, and the target date.
 
-Neither list is unreasonable. They just don't match: an MTU mismatch that's been there for years. For most of that time, it was hidden by Derek, the network engineer who left in year one (his legacy turns up at 8.3, Chapter 10). He used to walk over to the server room and work out the missing details himself. He was running `mtu-ignore`, and when he left, the mismatch surfaced.
+Neither list is unreasonable. They just don't match: an MTU mismatch that's been there for years. For most of that time, it was hidden by Derek, the network specialist who left in year one (his legacy turns up at 8.3, Chapter 10). He used to walk over to the server room and work out the missing details himself. He was running `mtu-ignore`, and when he left, the mismatch surfaced.
 
 **The fix:** Priya and Ana turn the network list into a ticket template with required fields, and add a short "why we need this" note under each one, so the systems team understands what the fields are for. They agree a turnaround: network responds within two business days of a complete request.
 

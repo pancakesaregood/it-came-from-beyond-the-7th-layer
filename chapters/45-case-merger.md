@@ -6,7 +6,7 @@
 
 Six months after the acquisition, the Northway integration is officially on track. The depots are on Halvorsen's network, Northway's on-call is in Halvorsen's rotation (Chapter 39), and Northway's changes go through Halvorsen's change calendar.
 
-Inside IT, it isn't on track. Joe Tremblay and his team of five, now called "Northway IT," is miserable. A printer VLAN change at a depot, something Joe's team used to do in ten minutes, now takes a week, because it waits for CAB. Two of Joe's engineers have started making small changes outside the calendar to keep the depots running, and Grace's team has caught them. Halvorsen people have started saying "cowboys." Northway people have started saying "paperwork department."
+Inside IT, it isn't on track. Joe Tremblay and his team of five, now called "Northway IT," is miserable. A printer VLAN change at a depot, something Joe's team used to do in ten minutes, now takes a week, because it waits for CAB. Two of Joe's techs have started making small changes outside the calendar to keep the depots running, and Grace's team has caught them. Halvorsen people have started saying "cowboys." Northway people have started saying "paperwork department."
 
 Joe himself has changed. At Northway, he approved everything and knew where everything was. Now he reports to Dana, has no budget, can't approve a change, and spends most of his day in meetings he didn't ask for.
 
@@ -28,7 +28,7 @@ Tomás, who's been at Halvorsen longest, remembers the last acquisition, a small
 | 2 | Month 3 | 9 | Linda | Network team | Directive | Reorg by email: platform and site services, effective Monday |
 | 3 | Month 4 | 8 | Marcus | Meeting | Message | "The junior team" |
 | 4 | Month 5 | 9 | Depot | CAB | Change | Printer VLAN: a week in the queue |
-| 5 | Month 5 | 8 | Joe's engineers | Depots | Workaround | Small changes outside the calendar |
+| 5 | Month 5 | 8 | Joe's techs | Depots | Workaround | Small changes outside the calendar |
 | 6 | Month 6 | 8 | Halvorsen staff | Each other | Message | "Cowboys" |
 
 ```
@@ -78,7 +78,7 @@ Dana, who'd learned a lot over the past year, didn't start with anyone's attitud
 
 Joe now faced absorb, escalate, or exit (Chapter 40). His role was real, but smaller than the one he'd had, and Halvorsen would never run like Northway. He'd used voice, well, and it had partly worked. So he chose to absorb, deliberately, with a boundary and a review date: he'd stay a year in the new role and decide again after the next budget cycle. He told Dana, which surprised her, and told his team honestly that things would be better than the last six months, it still wasn't Northway, and he'd understand if that wasn't enough for some of them.
 
-For one of them, it wasn't. An engineer who'd been with Joe for ten years left, cleanly: he handed over, documented the depot systems he'd built, and in his exit interview described, structurally, what had gone wrong. Dana used it in the plan for Halvorsen's next acquisition. That was a legitimate result too.
+For one of them, it wasn't. A tech who'd been with Joe for ten years left, cleanly: he handed over, documented the depot systems he'd built, and in his exit interview described, structurally, what had gone wrong. Dana used it in the plan for Halvorsen's next acquisition. That was a legitimate result too.
 
 ## Verification
 

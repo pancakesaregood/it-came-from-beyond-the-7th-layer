@@ -30,7 +30,7 @@ This is the layer where the conversation with compliance stops being about "can 
 
 ### Reading the RFC, not just the keywords
 
-Network engineers know RFC 2119, the document that defines what MUST, SHOULD, and MAY mean in specifications. Those keywords are essential. They tell an implementer exactly what's required. But anyone who's implemented a protocol from an RFC knows the keywords aren't the whole document. Good RFCs explain *why*: the problem being solved, the design rationale, and the security considerations. When the keywords leave a situation uncovered, the rationale is how you figure out what the authors would have wanted.
+Network people know RFC 2119, the document that defines what MUST, SHOULD, and MAY mean in specifications. Those keywords are essential. They tell an implementer exactly what's required. But anyone who's implemented a protocol from an RFC knows the keywords aren't the whole document. Good RFCs explain *why*: the problem being solved, the design rationale, and the security considerations. When the keywords leave a situation uncovered, the rationale is how you figure out what the authors would have wanted.
 
 Rules work the same way. The literal requirement is the MUST. The intent is the rationale. If you only read the keywords, every situation the authors didn't foresee turns into an argument. If you read the rationale too, you can often find an answer both sides agree serves the rule's purpose.
 

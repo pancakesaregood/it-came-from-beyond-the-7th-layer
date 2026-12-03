@@ -63,7 +63,7 @@ Lower sublayers are also cheaper to check, and faults there cause symptoms every
 
 ### 4. Everything surfaces at Layer 8
 
-This is the rule that makes the whole stack necessary. Organizational and environmental faults almost never show up as organizational or environmental. They show up as people who "can't get along," a manager who "doesn't listen," a security engineer who "says no to everything." People are what you can see, and we tend to explain behavior with character rather than circumstance (that's the fundamental attribution error, which we'll meet properly at 8.6).
+This is the rule that makes the whole stack necessary. Organizational and environmental faults almost never show up as organizational or environmental. They show up as people who "can't get along," a manager who "doesn't listen," a security analyst who "says no to everything." People are what you can see, and we tend to explain behavior with character rather than circumstance (that's the fundamental attribution error, which we'll meet properly at 8.6).
 
 So Layer 9 and Layer 10 problems wear Layer 8 costumes. The diagnostic that sees through the costume is the **swap test**: if you swapped the people and the conflict would carry on, it isn't a Layer 8 problem. It's the hardware swap you already know. Replace the device, and if the fault persists, it wasn't the device. Chapter 15 adds two more tests, but the swap test is the one you'll use most.
 
@@ -85,7 +85,7 @@ That's not just politeness. It's accuracy. Configurations change. A port that's 
 
 Here's how the three layers show up in a single ordinary request. It's year three at Halvorsen Freight, and the company now moves lab specimens for Kestrel Ridge Health, a hospital network in Ontario.
 
-At 4:50 on a Friday, Marcus Webb, a senior network engineer, gets a chat message from his manager, Dana Kowalski:
+At 4:50 on a Friday, Marcus Webb, a senior network specialist, gets a chat message from his manager, Dana Kowalski:
 
 > "Need the specimen-tracking VLAN locked down before the Kestrel Ridge review. Monday?"
 

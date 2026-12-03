@@ -62,7 +62,7 @@ That second version is something you can troubleshoot, and it already has a clue
 
 ## Move 4: Know the baseline
 
-You can't spot abnormal without knowing normal. That's why every serious monitoring setup collects weeks of utilization and error rates before anyone trusts an alert. People, teams, and orgs have baselines too, and they're different for each. A quiet engineer being quiet isn't a symptom. A chatty one going quiet might be. A team that's always been formal isn't damaged because it's formal. A lot of misdiagnosis comes from comparing someone to *your* baseline instead of theirs.
+You can't spot abnormal without knowing normal. That's why every serious monitoring setup collects weeks of utilization and error rates before anyone trusts an alert. People, teams, and orgs have baselines too, and they're different for each. A quiet tech being quiet isn't a symptom. A chatty one going quiet might be. A team that's always been formal isn't damaged because it's formal. A lot of misdiagnosis comes from comparing someone to *your* baseline instead of theirs.
 
 ```
 layer8# show baseline <relationship>
@@ -75,7 +75,7 @@ For Tomás and Dana, the baseline is a good working relationship. Dana has alway
 
 ## Move 5: Decide whether to troubleshoot at all
 
-A busy syslog server fills with messages that don't need action, and part of being a good engineer is knowing which ones to ignore. Some friction is just friction. Before you invest real effort, ask: is this a pattern or a one-off, is it causing real impact, and will it get worse if I leave it? If it's a one-off with no impact, letting it go isn't avoiding. It's triage. Tomás's situation passes: it's a pattern, it's causing conflicting priorities, and it's getting worse.
+A busy syslog server fills with messages that don't need action, and part of being a good tech is knowing which ones to ignore. Some friction is just friction. Before you invest real effort, ask: is this a pattern or a one-off, is it causing real impact, and will it get worse if I leave it? If it's a one-off with no impact, letting it go isn't avoiding. It's triage. Tomás's situation passes: it's a pattern, it's causing conflicting priorities, and it's getting worse.
 
 ## Move 6: Ask which layer, roughly
 
