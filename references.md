@@ -368,7 +368,6 @@ No citations. (The fundamental attribution error is cited where it's covered, at
 - Farinacci, D., Li, T., Hanks, S., Meyer, D., & Traina, P. (2000). *Generic Routing Encapsulation (GRE)* (RFC 2784). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc2784
 - Andrews, M. (1998). *Negative caching of DNS queries (DNS NCACHE)* (RFC 2308). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc2308.
 - National Institute of Standards and Technology. (2025). *Digital identity guidelines: Authentication and authenticator management* (NIST SP 800-63B-4), sec. 3.1.1.2. https://csrc.nist.gov/pubs/sp/800/63/b/4/final.
-- Babiarz, J., Chan, K., & Baker, F. (2006). *Configuration guidelines for DiffServ service classes* (RFC 4594). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc4594.
 - IEEE. (2022). *IEEE standard for local and metropolitan area networks: Bridges and bridged networks* (IEEE Std 802.1Q-2022).
 
 ## 35: Before you touch anything
@@ -381,9 +380,6 @@ No new citations (sources cited in earlier chapters).
 
 ## 37: Traceroute: people, decisions, and rules
 
-- Cross, R., Rebele, R., & Grant, A. (2016). Collaborative overload. *Harvard Business Review, 94*(1), 74-79.
-- Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST SP 800-53 Rev. 5). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5.
-- National Institute of Standards and Technology. National Online Informative References (OLIR) program and Cybersecurity and Privacy Reference Tool (CPRT). https://csrc.nist.gov/projects/olir; https://csrc.nist.gov/projects/cprt.
 - **United States.** 45 C.F.R. § 164.316(b)(2)(i) (retain required documentation for 6 years from creation or last effective date, whichever is later). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.316.
 - PCI Security Standards Council. (2024). *Payment Card Industry Data Security Standard: Requirements and testing procedures* (v4.0.1). Requirement 10.5.1 (audit log history retained at least 12 months, three months immediately available).
 - Krackhardt, D., & Hanson, J. R. (1993). Informal networks: The company behind the chart. *Harvard Business Review, 71*(4), 104-111.
@@ -399,12 +395,7 @@ No new citations (sources cited in earlier chapters).
 
 - AXELOS. (2019). *ITIL foundation: ITIL 4 edition*. TSO.
 - Gawande, A. (2009). *The checklist manifesto: How to get things right*. Metropolitan Books.
-- Appelbaum, S. H., Habashy, S., Malo, J.-L., & Shafiq, H. (2012). Back to the future: Revisiting Kotter's 1996 change model. *Journal of Management Development, 31*(8), 764-782.
 - Bridges, W. (1991). *Managing transitions: Making the most of change*. Addison-Wesley.
-- Hiatt, J. M. (2006). *ADKAR: A model for change in business, government and our community*. Prosci.
-- Kotter, J. P. (1995). Leading change: Why transformation efforts fail. *Harvard Business Review, 73*(2), 59-67.
-- International Organization for Standardization & International Electrotechnical Commission. (2022). *ISO/IEC 27005:2022 Information security, cybersecurity and privacy protection: Guidance on managing information security risks*. ISO.
-- Joint Task Force. (2018). *Risk management framework for information systems and organizations: A system life cycle approach for security and privacy* (NIST SP 800-37 Rev. 2). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-37r2.
 - PCI DSS v4.0.1, Appendix B (compensating controls) and Appendix C (compensating controls worksheet).
 - Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (Eds.). (2016). *Site reliability engineering: How Google runs production systems*. O'Reilly Media.
 
@@ -416,10 +407,7 @@ No new citations (sources cited in earlier chapters).
 - Hirschman, A. O. (1970). *Exit, voice, and loyalty: Responses to decline in firms, organizations, and states*. Harvard University Press.
 - Rusbult, C. E., Farrell, D., Rogers, G., & Mainous, A. G., III. (1988). Impact of exchange variables on exit, voice, loyalty, and neglect: An integrative model of responses to declining job satisfaction. *Academy of Management Journal, 31*(3), 599-627.
 - Institute of Internal Auditors. (2020). *The IIA's Three Lines Model: An update of the Three Lines of Defense*. https://www.theiia.org/.
-- International Organization for Standardization. (2018). *ISO 19011:2018 Guidelines for auditing management systems*. ISO.
 - RFC Editor. *RFC errata*. https://www.rfc-editor.org/errata.php.
-- National Institute of Standards and Technology. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (NIST SP 800-61 Rev. 3). https://csrc.nist.gov/pubs/sp/800/61/r3/final. National Institute of Standards and Technology. (2006). *Minimum security requirements for federal information and information systems* (FIPS 200). Definitions via the NIST CSRC glossary (https://csrc.nist.gov/glossary/term/incident; https://csrc.nist.gov/glossary/term/event).
-- PCI Security Standards Council. *Request for Comments* process. https://www.pcisecuritystandards.org/get_involved/request_for_comments/.
 - **European Union.** Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law, arts. 2 (material scope), 6 (conditions for protection), and 15 (public disclosures). https://eur-lex.europa.eu/eli/dir/2019/1937/oj.
 - **Canada.** *Public Servants Disclosure Protection Act*, S.C. 2005, c. 46, ss. 8 (wrongdoings), 12 (disclosure to supervisor or senior officer), 13 (disclosure to the Commissioner), 19.1 (reprisal complaints, 60 days).
 - **Canada (Ontario).** PHIPA, s. 70 (non-retaliation for good-faith disclosures to the Commissioner). https://laws-lois.justice.gc.ca/eng/acts/P-31.9/.
@@ -453,10 +441,27 @@ Not citations: starting points for checking the current text of a law, a regulat
 - Public consultation channels: Regulations.gov (https://www.regulations.gov/), *Canada Gazette* (https://gazette.gc.ca/), European Commission "Have Your Say" (https://ec.europa.eu/info/law/better-regulation/have-your-say).
 - National standards bodies: Standards Council of Canada (https://www.scc-ccn.ca/), ANSI (https://www.ansi.org/), NEN (https://www.nen.nl/).
 
+## Further reading (not cited in the text)
+
+Useful background on topics the book touches, kept here so the chapter lists above only hold sources the text actually cites.
+
+- Appelbaum, S. H., Habashy, S., Malo, J.-L., & Shafiq, H. (2012). Back to the future: Revisiting Kotter's 1996 change model. *Journal of Management Development, 31*(8), 764-782.
+- Babiarz, J., Chan, K., & Baker, F. (2006). *Configuration guidelines for DiffServ service classes* (RFC 4594). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc4594.
+- Cross, R., Rebele, R., & Grant, A. (2016). Collaborative overload. *Harvard Business Review, 94*(1), 74-79.
+- Hiatt, J. M. (2006). *ADKAR: A model for change in business, government and our community*. Prosci.
+- International Organization for Standardization & International Electrotechnical Commission. (2022). *ISO/IEC 27005:2022 Information security, cybersecurity and privacy protection: Guidance on managing information security risks*. ISO.
+- International Organization for Standardization. (2018). *ISO 19011:2018 Guidelines for auditing management systems*. ISO.
+- Joint Task Force. (2018). *Risk management framework for information systems and organizations: A system life cycle approach for security and privacy* (NIST SP 800-37 Rev. 2). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-37r2.
+- Joint Task Force. (2020). *Security and privacy controls for information systems and organizations* (NIST SP 800-53 Rev. 5). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5.
+- Kotter, J. P. (1995). Leading change: Why transformation efforts fail. *Harvard Business Review, 73*(2), 59-67.
+- National Institute of Standards and Technology. (2025). *Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile* (NIST SP 800-61 Rev. 3). https://csrc.nist.gov/pubs/sp/800/61/r3/final. National Institute of Standards and Technology. (2006). *Minimum security requirements for federal information and information systems* (FIPS 200). Definitions via the NIST CSRC glossary (https://csrc.nist.gov/glossary/term/incident; https://csrc.nist.gov/glossary/term/event).
+- National Institute of Standards and Technology. National Online Informative References (OLIR) program and Cybersecurity and Privacy Reference Tool (CPRT). https://csrc.nist.gov/projects/olir; https://csrc.nist.gov/projects/cprt.
+- PCI Security Standards Council. *Request for Comments* process. https://www.pcisecuritystandards.org/get_involved/request_for_comments/.
+
 ## Open [VERIFY] flags
 
 Resolved 2026-11-30 against publisher listings, library catalogs, and the original posts: Rainey (5th ed., 2014), Dekker (3rd ed., 2014), Yang et al. (11 authors), Bezos (2015 letter, published 2016), Allspaw (URL), Goodhart (conference volume, pp. 1-20), Gelfand et al. (DOI; author list kept short because the paper has more than 40 authors), Cross et al. (pp. 74-79), Cohen & Bradford (3rd ed., 2017), Minto (3rd ed., 2009), and the NIS2 transposition sentence in Chapter 27 (reworded to what trackers agree on).
 
 | Source | What to check |
 |---|---|
-| Raven, B. H. (1965) | Page range 371-382 against a copy of Steiner & Fishbein (1965) |
+| Raven, B. H. (1965) | Page range against a copy of Steiner & Fishbein (1965). Checked 2026-12-03: Raven's own later reference (Raven, 1993, *Journal of Social Issues*) gives 371-381; other secondary listings give 371-382. The volume itself wasn't accessible, so the flag stays |

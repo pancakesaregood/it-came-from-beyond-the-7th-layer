@@ -126,6 +126,8 @@ def merge_references():
     # Everything above the verification log.
     body = text.split("## Open [VERIFY] flags")[0]
     body, _, lookup = body.partition("## Where to look things up")
+    # Sources the text doesn't cite are listed apart, so the reference list only holds cited works.
+    lookup, _, further = lookup.partition("## Further reading (not cited in the text)")
     entries = {}
     for line in body.splitlines():
         if not line.startswith("- ") or "(See chapter" in line:
@@ -138,6 +140,8 @@ def merge_references():
     lines += [":::", ""]
     if lookup.strip():
         lines += ["## Where to look things up {.unnumbered}", "", lookup.strip(), ""]
+    if further.strip():
+        lines += ["## Further reading {.unnumbered}", "", further.strip(), ""]
     path = os.path.join(SRC, "99-references.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))

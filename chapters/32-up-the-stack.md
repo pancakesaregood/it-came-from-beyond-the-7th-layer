@@ -18,7 +18,7 @@ A router has a **data plane** that forwards packets fast, in hardware, without l
 
 Punts are expensive, and a flood of them can take a router down. So routers protect the CPU with **control plane policing** (CoPP): rate limits on punted traffic, by class. Routing protocol traffic gets a high limit and everything else gets less, and when a limit is exceeded, punts get dropped. That keeps the router alive. It also means some legitimate punts never arrive.
 
-The people running the network also need to know what the data plane is doing without examining every packet. So they get **telemetry**: interface counters that count everything but only as totals, and flow records that are often sampled, one packet in a thousand. They see aggregates and samples, never the whole stream.
+The people running the network also need to know what the data plane is doing without examining every packet. So they get **telemetry**: interface counters that count everything but only as totals, and flow records that are often sampled, one packet in a thousand (Phaal et al., 2001; Claise et al., 2013). They see aggregates and samples, never the whole stream.
 
 ### Across the layers
 
@@ -50,7 +50,7 @@ None of that is Halvorsen following a Rule. It's Halvorsen talking back to Layer
 
 ### The networking behavior
 
-Your network **advertises** its prefixes to upstream providers and peers. A well-run upstream doesn't accept just any advertisement: it checks that you're entitled to the prefix, using prefix lists and increasingly RPKI, signed authorizations that say which network may originate which prefix. Advertise a prefix you can't actually deliver traffic to, and you've created a black hole. Many specific routes can be **aggregated** into one summary, which keeps the table manageable and hides detail. And advertisements travel fast and get recorded: you can withdraw a bad one, but route collectors already have a copy.
+Your network **advertises** its prefixes to upstream providers and peers. A well-run upstream doesn't accept just any advertisement: it checks that you're entitled to the prefix, using prefix lists and increasingly RPKI, signed authorizations that say which network may originate which prefix (Lepinski & Kent, 2012). Advertise a prefix you can't actually deliver traffic to, and you've created a black hole. Many specific routes can be **aggregated** into one summary, which keeps the table manageable and hides detail. And advertisements travel fast and get recorded: you can withdraw a bad one, but route collectors already have a copy.
 
 ### Across the layers
 
