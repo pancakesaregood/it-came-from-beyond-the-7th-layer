@@ -104,7 +104,7 @@ Every part of this book has used the same discipline, and it fits in eight steps
 4. **Follow the path.** Trace it back through Via, hop by hop, toward its source (Chapter 37).
 5. **Find the corrupted layers.** Where did it change shape? Keep two or three hypotheses alive until a test rules one out. Usually a reading mismatch, a stripped or rewritten header, a missing lower layer, or a stale cache (Chapter 36).
 6. **Check headers against payload.** Is this conflict about the payload, or about a header? If people agree once they see the payload, fixing the header ends it. If they don't, it's a real disagreement (Chapter 36).
-7. **Fix at the layer that broke,** and at every layer that broke (Chapters 39 and 40).
+7. **Fix so it reaches every layer that broke,** acting from wherever you can (Chapters 39 and 40).
 8. **Verify end to end** with the original source, not the last hop (Chapter 39).
 
 ```mermaid
@@ -118,7 +118,7 @@ flowchart TD
     F -- Payload --> G[Real disagreement: solve where the payload lives]
     F -- Header --> H[Fix the header]
     F -- Neither --> I[Look for a tunnel]
-    G --> J[7. Fix at each layer that broke]
+    G --> J[7. Fix so it reaches each layer that broke]
     H --> J
     I --> J
     J --> K([8. Verify end to end])
@@ -137,7 +137,7 @@ Replace it with a **layer hypothesis**. Instead of "Dana doesn't respect me," tr
 - "Something changed at Layer 9 two months ago that I never heard about." (A Directive that skipped a hop.)
 - "Dana and I want different things about how the helpdesk is run." (8.7.)
 - "Someone benefits from this staying the way it is." (A 9.7 incentive, maybe deliberate. Test it last, on behavior, never on motive.)
-- "This is right for us and wrong for the people we serve." (9.7 against 10.7. Test it on the record: would the people the rules protect accept what was decided if they saw it? Chapter 30.)
+- "This is right for us and wrong for the people we serve." (9.7 against 10.7. Test it on the record with `show protected-interest`: could we justify it to the people it affects, and is it proportionate? Chapter 30.)
 
 Each is testable, and each points to a different fix. That's the whole point of the model. Rank them, say how sure you are, and name the result that would prove each one wrong.
 
@@ -161,5 +161,5 @@ Confidence is a word, not a number. "Medium" is honest. "73%" is a guess in a la
 - Before any method, make it safe, and check your own hop: your state, your team's config, and your own org's readings.
 - Write a problem statement about the connection, not the person, and compare it with the connection's own baseline.
 - Not every friction needs troubleshooting. Decide on purpose.
-- The method is eight steps: capture, identify, read the headers, follow the path, find the corrupted layer, check headers against payload, fix at the layer that broke, and verify end to end.
+- The method is eight steps: capture, identify, read the headers, follow the path, find the corrupted layer, check headers against payload, fix so it reaches the layer that broke, and verify end to end.
 - Replace character hypotheses with layer hypotheses. They're testable, and they point to fixes.

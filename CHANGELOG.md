@@ -25,6 +25,7 @@ A hardening pass: accuracy, credibility, and field usability, with no new layers
 - **Field tools.** Appendix C lists every command (six had been dropped by a generator bug) and has an index. The triage chart has a "partly" branch. The worksheet gains alternatives, confidence, Seq, Trace ID, and Chapter 38's three-column note.
 - **Publishing.** EPUB callout labels now pass contrast on light and dark reader themes. Long tables break across PDF pages. A new check inspects the web edition's links, anchors, alt text, and headings, and CI runs lint, the phrasing scan, and a Codex consistency check.
 - **New subtitle:** *A Field Guide to People, Politics, and Policy for Network and IT Pros*. "Engineer" is a protected title in Canada, and the author isn't one. The page and README now describe readers as network and IT pros.
+  - *Clarification, 2026-12-03:* the subtitle and audience wording were changed to avoid ambiguity about regulated professional titles and the author's qualifications in Ontario, Canada. Title rules vary by province and context, and no legal finding was made about the original subtitle (see Chapter 31).
 - **Length.** 123,851 to 125,321 words (+1.2%), mostly appendix tools and case revisions, after about 700 words of cuts.
 - Audiobook re-rendered for every changed chapter.
 

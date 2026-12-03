@@ -6,7 +6,7 @@ You've found the fault. Now comes the part where most network outages actually h
 
 Every tech has a story about the change that was supposed to fix one thing and broke three others. Pushed at 2 p.m. on a Tuesday without telling anyone. Applied to every switch at once without testing one first. No rollback plan, made by someone who was sure it would work. Change management exists because good techs with correct diagnoses still cause outages, and the same is true above Layer 7. You can diagnose a conflict, a structural fault, or a broken requirement perfectly and still make it worse with a badly handled fix.
 
-This chapter covers steps 7 and 8 of the method: fixing at the layer that broke, and making sure the fix holds.
+This chapter covers steps 7 and 8 of the method: fixing so the change reaches the layer that broke, and making sure it holds.
 
 ## Treat fixes like changes
 

@@ -603,6 +603,10 @@ layer10# show intent <rule>
 layer10# show protected-interest
 ! In this specific situation, what could go wrong for the people the rule protects?
 ! Does our design prevent that? Could another design prevent it better?
+! Who entrusted us with this, and who carries the cost if we're wrong?
+! Could we justify it to the people affected, or to whoever speaks for them?
+! Is it lawful, necessary, and proportionate to the harm it prevents?
+! Can they challenge it, and who independently checks that we acted properly?
 ```
 
 ```

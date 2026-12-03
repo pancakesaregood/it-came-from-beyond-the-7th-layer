@@ -42,7 +42,7 @@ You can't control every hop on the path. You can control yours. Keep the Via fie
 
 Look back at the cases together, and the same few things kept going wrong. I chose cases that show them, so test that against your own. The source got stripped, so nobody downstream knew where a requirement came from. A house reading widened a Rule without saying which part was the Rule. A metric got re-marked into a target. A null got read as an answer. A grudge got cached and never expired. And at the bottom of almost every one, two people who'd never have argued about the payload argued about a header instead.
 
-And the same few things fixed them. Someone captured first. Someone asked who it really came from. Someone decapsulated all the way down to the purpose. Someone fixed it at the layer that broke, not the layer where it surfaced. And someone went back to the original source and asked, "Is this what you meant?"
+And the same few things fixed them. Someone captured first. Someone asked who it really came from. Someone decapsulated all the way down to the purpose. Someone made the fix reach the layer that broke, not just the layer where it surfaced. And someone went back to the original source and asked, "Is this what you meant?"
 
 ## Conflict isn't the bug
 

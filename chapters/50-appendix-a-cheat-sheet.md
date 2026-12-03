@@ -11,7 +11,7 @@ Print it, pin it near your desk, or keep it open during your next incident.
 ## The ground rules
 
 1. Every conflict is between at least two stacks.
-2. Peer layers talk to peer layers. Fix at the layer of the fault.
+2. Peer layers talk to peer layers. Find the layer of the fault, fix from wherever you can reach, and verify the fix arrives.
 3. Lower layers gate upper layers. Find the lowest broken sublayer first.
 4. Everything surfaces at Layer 8. Run the swap test before you blame a person.
 5. Check your own hop first.
@@ -19,7 +19,7 @@ Print it, pin it near your desk, or keep it open during your next incident.
 
 ## The method
 
-Capture, identify the PDU, read the headers, follow the path, find the corrupted layer, check headers against payload, fix at the layer that broke, verify end to end (Chapter 35).
+Capture, identify the PDU, read the headers, follow the path, find the corrupted layer, check headers against payload, fix so it reaches the layer that broke, verify end to end (Chapter 35).
 
 ## Layer 8: the person
 

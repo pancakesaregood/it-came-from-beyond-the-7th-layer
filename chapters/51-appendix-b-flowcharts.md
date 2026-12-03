@@ -42,7 +42,7 @@ flowchart TD
     F -- Payload --> G[Solve where the payload lives]
     F -- Header --> H[Fix the header]
     F -- Neither --> I[Look for a tunnel]
-    G --> J[7. Fix at each layer that broke]
+    G --> J[7. Fix so it reaches each layer that broke]
     H --> J
     I --> J
     J --> K[8. Verify end to end] --> V{{Held?}}

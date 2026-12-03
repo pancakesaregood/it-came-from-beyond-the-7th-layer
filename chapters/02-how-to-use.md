@@ -45,11 +45,13 @@ This book leans on real research, and that research isn't all equally strong. I'
 
 | Class | What it means | Examples | How to treat it |
 |---|---------|-------------|---------|
-| E1 | Strong evidence or settled consensus | Big Five traits, emotion regulation, sleep research, the actual text of a law | Solid enough to build on |
+| E1 | Strong empirical evidence or scientific consensus | Big Five traits, emotion regulation, sleep research | Solid enough to build on |
 | E2 | Published research with real limits | Psychological safety, trust repair, attachment at work, French and Raven's bases of power, DORA | Useful, with limits you should know |
-| E3 | Established professional practice | Interest-based negotiation, ITIL, blameless postmortems, Thomas-Kilmann modes as vocabulary | Proven in use, not in the lab |
+| E3 | Established professional practice | Interest-based negotiation, ITIL, blameless postmortems, Thomas-Kilmann modes as vocabulary | Established in practice; empirical support varies |
 | E4 | This book's own heuristic or analogy | The sublayer map, the PDU model, every networking analogy | A lens to test, not a finding |
 | E5 | Contested or weakly supported | National culture dimensions, Maslow's strict hierarchy, MBTI, DISC, and Enneagram as measurement | Use the idea and the critique together |
+
+Laws, regulations, standards, and contracts are a different kind of source. Their own text is the authority on what they say, not evidence about whether they work, so an Evidence check names them as primary texts instead of giving them a class. How a rule is read, applied, or enforced gets a class like anything else, and a regulator's authority doesn't make every reading of its rules correct.
 
 The classes are categories, not a ranking: a good E3 practice can be more useful at work than an E1 finding. And E4 covers the frame this whole book hangs on. Nobody has tested whether the layer model helps people diagnose conflict, so treat it as a tool you check against your own results. Your team probably uses at least one E5 tool, and it can be a useful way to start a conversation. Just don't treat a four-letter code as a spec sheet.
 

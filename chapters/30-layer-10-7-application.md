@@ -78,7 +78,9 @@ Some decisions are made for people who can't see them: who reads patient records
 
 Two things follow. First, Purpose has a second half. A rule prevents a harm, and it protects someone: patients, citizens, customers, the people downstream of a shared system. Name them when you run `show intent`, because a design that suits everyone in the meeting can still fail the people who weren't in it. Second, a trust decision widens the transparency test in Chapter 40. That one asks whether you'd be comfortable if everyone involved knew what you did. The trust test asks it of the people who weren't in the room: would the people the decision is held for accept it if they could see it, and would the record let them? Public bodies build that second half into how they work (Chapter 15).
 
-> **Evidence check (E3, E4):** Duties owed to people who depend on your judgment are old and well established in law and professional practice, as fiduciary duties, custodians' duties (PHIPA, s. 17, is one), and public office. Treating "who it's held for" as part of a rule's Purpose, and the trust test itself, are this book's synthesis.
+Acceptance is where the test starts, not where it ends. A necessary security control can be unpopular, a popular shortcut can still be wrong, and the people affected often want different things. So the fuller test is about stewardship: could you justify the decision to them, or to the people who speak for them? Is it lawful, necessary, and proportionate to the harm it prevents? Can the people it affects challenge it? And who, independent of you, checks that you acted properly? Transparency doesn't mean telling everyone everything. Some decisions rest on confidential information, and then accountability means review by someone authorized and independent: an auditor, a privacy officer, a regulator, a court.
+
+> **Evidence check (E3, E4):** Duties owed to people who depend on your judgment are old and well established in law and professional practice, as fiduciary duties, custodians' duties (PHIPA, s. 17, is one), and public office. Treating "who it's held for" as part of a rule's Purpose, and the trust test itself, are this book's synthesis. Holding something in trust in this sense doesn't make every decision a legal fiduciary duty; whether one exists depends on the law and the relationship.
 
 > **Not legal advice:** Knowing a rule's intent helps you design better solutions and have better conversations with compliance. It doesn't change what the rule requires. Whether a design meets a legal requirement is a decision for your privacy, compliance, and legal teams.
 
@@ -112,6 +114,10 @@ layer10# show intent <rule>
 layer10# show protected-interest
 ! In this specific situation, what could go wrong for the people the rule protects?
 ! Does our design prevent that? Could another design prevent it better?
+! Who entrusted us with this, and who carries the cost if we're wrong?
+! Could we justify it to the people affected, or to whoever speaks for them?
+! Is it lawful, necessary, and proportionate to the harm it prevents?
+! Can they challenge it, and who independently checks that we acted properly?
 ```
 
 ```
@@ -151,7 +157,7 @@ Back to Dana, Nadia, and the specimen data.
 
 Then Priya asks Nadia the mirror question. "What's the rule protecting here?"
 
-**`show intent <rule>`:** Nadia walks through it. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1) and (2)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it. And it protects patients, who will never see the analytics feed and have no practical way to object to it, so the design has to be one they'd accept if they could.
+**`show intent <rule>`:** Nadia walks through it. Halvorsen holds this data because Kestrel Ridge, a health information custodian, engaged it to move specimens. Halvorsen is acting on Kestrel Ridge's behalf, and it can only use patient information as Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s. 17(1) and (2)). PHIPA's purposes include protecting the confidentiality of patients' health information while still allowing it to be used to deliver care. The harm the rule is aimed at is patient information being used for purposes patients and the hospital never expected, by people who don't need it. And it protects patients, who will never see the analytics feed and have no practical way to object to it, so the design has to be one they'd accept if they could, and one Kestrel Ridge's privacy office can check on their behalf.
 
 Put that way, Dana's goal and the rule's purpose aren't in conflict at all. The analytics team doesn't need patient information. They need operational patterns.
 
@@ -171,5 +177,5 @@ The rule didn't block a good outcome. It shaped it into one that put nobody at r
 - Intent is usually written down: purpose clauses, recitals, regulator guidance, and objective statements in standards.
 - The rule's text is the position, and its intent is the interest. Your request is a position too. Lead with the need.
 - Knowing the intent helps you design better solutions. It never gives you permission to skip the literal requirement.
-- Some decisions are held in trust for people who can't see them. Name who a rule protects, and ask whether they'd accept your decision if they could see it.
+- Some decisions are held in trust for people who can't see them. Name who a rule protects. Ask whether they'd accept your decision if they could see it, then whether you could justify it, whether it's proportionate, and who checks you.
 - People reasonably disagree about how much regulation is right. You don't need to settle that to protect what a rule protects.

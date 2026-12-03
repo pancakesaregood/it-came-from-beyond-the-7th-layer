@@ -108,13 +108,16 @@ H1  Could read as claiming a protected title       confidence: medium
       for: PEA s. 40(2)(a.1), (b); PEO guidance
 H2  Only describes the intended readers            confidence: low
       against: it's on the cover, next to my name
-Working:    H1 is enough to act on; the fix is cheap and reversible
+Working:    a real chance of ambiguity justifies a cheap, reversible fix
 Intervene:  8.4, the wording (decided at 9.5); nothing at 10.x is mine
-Wrong if:   never: the change doesn't depend on H1 being proved
+Wrong if:   a qualified legal opinion finds no title concern (H1 weakens;
+            the new wording stays, because it fits the readers better),
+            or any page, file, or download still shows the old wording
+            (the fix didn't propagate)
 Escalate:   if anyone asks, to a lawyer; the book makes no legal finding
 ```
 
-The fix was the smallest one that met the constraint: the model stayed, and so did the argument. Later I went further and took the word out of the book's own prose altogether. That couldn't be a search-and-replace either. Marcus became a network specialist, Kenji a security analyst, the people in Perlow's study software developers, and every "network engineer" reading this a network person, one line at a time. The statute's name, the regulator's, and the old subtitle in this story stayed, because they're somebody else's words. Changing the sources also didn't prove the fix had reached everything, which is Chapter 39's half of the story.
+Three questions hide in that block, and they have different answers. Did the old subtitle create a real title problem? Unknown, and a lawyer's to settle. Was changing it a reasonable precaution? Yes, because it was cheap, reversible, and a better description anyway. Did the change reach everything? That one can be checked, and Chapter 39 checks it. Acting sensibly on a hypothesis doesn't prove it. The fix was the smallest one that met the constraint: the model stayed, and so did the argument. Later I went further and took the word out of the book's own prose altogether. That couldn't be a search-and-replace either. Marcus became a network specialist, Kenji a security analyst, the people in Perlow's study software developers, and every "network engineer" reading this a network person, one line at a time. The statute's name, the regulator's, and the old subtitle in this story stayed, because they're somebody else's words. Changing the sources also didn't prove the fix had reached everything, which is Chapter 39's half of the story.
 
 I wrote a book about the strange things that happen above Layer 7. Then I found Layer 10 on my own cover.
 

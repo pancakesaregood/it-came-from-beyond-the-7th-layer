@@ -100,7 +100,7 @@ Views on this differ. Some privacy advocates and some regulators outside the US 
 
 > **Not legal advice:** Whether any of these laws applies to your organization, whether a particular transfer is permitted, and whether a provider's legal obligations create a risk for your data are questions for your privacy and legal teams.
 
-> **Evidence check (E1, E3):** This section relies on primary legal texts and official guidance, which describe the rules but not how every regulator or court will apply them in every case. Where those sources have been challenged or revised, the snapshot says so.
+> **Evidence check (primary texts, E3):** This section relies on primary legal texts and official guidance, which describe the rules but not how every regulator or court will apply them in every case. Where those sources have been challenged or revised, the snapshot says so.
 
 ## In the packet
 

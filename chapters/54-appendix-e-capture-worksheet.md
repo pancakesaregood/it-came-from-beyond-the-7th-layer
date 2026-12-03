@@ -80,7 +80,8 @@ Write the whole exchange as a short paragraph, end to end, as the people involve
 - **Contributing factors:**
 - **Payload or header?**
 - **Where you'll intervene, and whether it's yours:**
-- **Fix, at each layer that broke:**
+- **Who it's held for, and could you justify it to them?** (`show protected-interest`, Chapter 30)
+- **Fix, reaching each layer that broke:**
   - Layer 8:
   - Layer 9:
   - Layer 10:

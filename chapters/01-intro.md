@@ -117,7 +117,7 @@ stack# show layer
 ! Is there a Directive inside this Message? A Rule inside the Directive?
 ```
 
-**Fix and verify.** You'll fix at the layers where the fault lives, which is the most common thing people get wrong, and you'll check that the fix held instead of assuming that because the shouting stopped, the problem is solved.
+**Fix and verify.** You'll make sure the fix reaches the layers where the fault lives, which is the most common thing people get wrong, and you'll check that the fix held instead of assuming that because the shouting stopped, the problem is solved.
 
 None of this will make conflict go away, and it shouldn't. Teams that never disagree are usually teams where people stopped saying what they think. The goal is conflict that gets resolved at the right layer, in a reasonable amount of time, without leaving damage in the routing tables.
 

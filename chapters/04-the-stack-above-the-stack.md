@@ -51,7 +51,7 @@ OSI describes two hosts talking. So does this model. Between two people, there's
 
 ### 2. Peer layers talk to peer layers
 
-A fault at one layer needs a fix that reaches that layer. Start wherever you have access, as long as the fix gets there. If two people want different things (8.7), better listening (8.4) will help them have the conversation, but it won't make their goals line up. If two teams are measured on opposite metrics (9.7), no amount of coaching the people on those teams will fix it. If a rule really does apply to your data (10.1), arguing about the auditor's tone won't change that.
+Find the layer of the fault, fix from wherever you can reach, and verify the fix arrives. Where the fault starts and where you can act are often different places, and that's fine as long as the fix gets there. If two people want different things (8.7), better listening (8.4) will help them have the conversation, but it won't make their goals line up. If two teams are measured on opposite metrics (9.7), no amount of coaching the people on those teams will fix it. If a rule really does apply to your data (10.1), arguing about the auditor's tone won't change that.
 
 The most common mistake in this whole book is applying a real fix at the wrong layer. It's like replacing a cable to fix a routing loop: a perfectly good action, aimed at the wrong place.
 

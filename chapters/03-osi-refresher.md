@@ -34,7 +34,7 @@ Logically, each layer talks to the same layer on the other host. TCP on your mac
 
 Physically, of course, everything goes down your stack, across the wire, and up the other one. But the logical conversation happens between peers.
 
-This turns out to be one of the most useful ideas in the whole book. If two people have a conflict about values (8.7), the fix has to happen at 8.7. Better listening (8.4) will help the values conversation happen, but it won't resolve it on its own. If two teams are measured on opposite things (9.7), no amount of coaching the people will fix it. You have to match the layer of the fix to the layer of the fault.
+This turns out to be one of the most useful ideas in the whole book. If two people have a conflict about values (8.7), the fix has to reach 8.7. Better listening (8.4) will help the values conversation happen, but it won't resolve it on its own. If two teams are measured on opposite things (9.7), no amount of coaching the people will fix it. You have to match the layer of the fix to the layer of the fault.
 
 ### 3. Encapsulation
 

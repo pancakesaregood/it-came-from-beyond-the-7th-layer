@@ -65,7 +65,7 @@ These are lint rules. `scripts/lint.py` and the consistency pass check every one
 Introduced in Chapter 4, used everywhere:
 
 1. Every conflict is between at least two stacks.
-2. Peer layers talk to peer layers. Fix at the layer of the fault.
+2. Peer layers talk to peer layers. Find the layer of the fault, fix from wherever you can reach, and verify the fix arrives.
 3. Lower layers gate upper layers. Find the lowest broken sublayer first.
 4. Everything surfaces at Layer 8. Layer 9 and 10 problems wear Layer 8 costumes.
 5. Check your own hop first.
@@ -224,11 +224,12 @@ Every **Evidence check** callout carries its class or classes in the label: `> *
 
 | Class | Meaning | Examples | How we write about it |
 |---|---|---|---|
-| E1 | Strong empirical support or consensus | Big Five, emotion regulation, sleep research, primary legal texts | "Research consistently shows..." or "The act says...," cited |
+| E1 | Strong empirical support or scientific consensus | Big Five, emotion regulation, sleep research | "Research consistently shows..." or "The act says...," cited |
 | E2 | Published research with meaningful limits | Psychological safety, trust repair, attachment at work, French and Raven, Westrum, DORA, Gottman outside couples | "There's decent evidence that...," limits named |
-| E3 | Established professional practice or guidance | Interest-based negotiation, ITIL, SRE roles, blameless postmortems, HALT, SCARF, one-way and two-way doors, Thomas-Kilmann as vocabulary | "Widely used in practice," not "research shows" |
+| E3 | Established professional practice or guidance (empirical support varies) | Interest-based negotiation, ITIL, SRE roles, blameless postmortems, HALT, SCARF, one-way and two-way doors, Thomas-Kilmann as vocabulary | "Widely used in practice," not "research shows" |
 | E4 | The author's heuristic, analogy, or synthesis | The sublayer map, the PDU model, trait-to-sublayer placements | "In my experience" or "a lens," never as a finding |
 | E5 | Speculative, contested, or weakly supported | Hofstede's dimensions, Maslow's strict hierarchy, MBTI, DISC, Enneagram, ADKAR as measurement | The idea and its critique together |
+| Primary texts | The authoritative wording of a law, regulation, standard, or contract | Statutes, PCI DSS, the GDPR, a customer contract | Cited and dated; not given a class, because the text is the authority on what it says, not evidence that it works. Label them "primary texts" in the callout |
 | Avoid | Vendor whitepapers, uncited blog posts, "studies show" with no study | | Don't cite |
 
 Author heuristics never use measurement words ("every time," "a huge fraction," "the single most effective") unless a source is cited.

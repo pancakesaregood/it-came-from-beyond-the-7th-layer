@@ -10,7 +10,7 @@ This book is free. It's licensed under the Creative Commons Attribution-NonComme
 
 Version {{VERSION}}, public preview, {{DATE}}. This book is updated as it goes. Get the latest version, report a mistake, or see what changed at <https://pancakesaregood.github.io/it-came-from-beyond-the-7th-layer/>.
 
-Halvorsen Freight, Northway Transport, Halvorsen Clinical Logistics, Kestrel Ridge, Bramblewood, and every person and incident in this book are fictional. Any resemblance to real organizations, people, or bridge calls is a coincidence, however familiar it feels.
+Halvorsen Freight, Northway Transport, Halvorsen Clinical Logistics, Kestrel Ridge, Bramblewood, and the people and incidents in the scenarios and case files are invented for teaching. Any resemblance to real organizations, people, or bridge calls is a coincidence, however familiar it feels. Two things are real: the author's field note in Chapter 1, and the story of this book's own subtitle change in Chapters 31 and 39.
 
 Real laws, regulators, standards, RFCs, protocols, and products are named for accuracy. Product names are trademarks of their respective owners.
 
