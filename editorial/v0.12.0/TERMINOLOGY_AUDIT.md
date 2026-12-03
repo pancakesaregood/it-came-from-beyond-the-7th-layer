@@ -42,6 +42,6 @@ What the book's Chapter 31 account adds is the layer mapping and the diagnosis b
 
 1. ~~Approve changing the GitHub repository description.~~ Approved and changed 2026-12-02.
 2. The five narrator-inclusive lines: keep, or change to "network person"/"good tech"?
-3. Confirm the book should say the author is in Ontario (Chapters 1 and 31 do).
+3. ~~Confirm the book should say the author is in Ontario.~~ Confirmed by the author 2026-12-02; Chapters 1 and 31 keep it.
 4. The cast's "network engineer" titles at a fictional company that also operates in Ontario: PEO's position would object to unlicensed staff holding such titles in Ontario. The book doesn't say whether Marcus or Priya are licensed, and the titles reflect common industry usage. Keep as is, or retitle (for example "network specialist") and say why in Chapter 31?
 5. Legal applicability of the old subtitle stays undetermined; the book says so. A lawyer could settle it if it ever matters.
