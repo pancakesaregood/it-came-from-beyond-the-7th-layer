@@ -32,3 +32,13 @@ Items raised during the v0.11.0 revision that are out of scope for it. Each one 
 | Interactive diagnostic tool or app | New product; would imply precision the method doesn't have |
 | Courses, certification, community platform | Out of scope; would imply validation that doesn't exist |
 | Site redesign | No accessibility or usability problem found that needs one |
+
+## Added in v0.12.1 (deferred, not started)
+
+| Item | Why deferred |
+|---|---|
+| Formal WCAG 2.2 AA audit of the web reader | v0.12.1 ran automated checks and manual keyboard, contrast, and zoom tests in Chromium; a formal audit needs assistive-technology users and tools beyond this environment |
+| Firefox, Safari, and real mobile devices | Only the in-app Chromium browser was available; mobile was tested by viewport emulation |
+| Word-level read-along highlighting | Paragraph-level timing is exact; word level needs forced alignment and would drift on respelled numbers |
+| Raven (1965) page range | Needs the printed volume |
+| Manifests for v0.9.0 to v0.12.0 | Earlier releases predate the gate; they stay as published |

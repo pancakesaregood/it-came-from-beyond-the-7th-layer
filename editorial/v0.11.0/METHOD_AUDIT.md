@@ -16,7 +16,7 @@
 | ID | Sev | Status |
 |---|---|---|
 | MC-001 | S2 | fixed (C-012/C-013) |
-| MC-002 | S3 | needs author: Appendix A rule 2 is locked by style guide section 5. Kept as written; Chapter 4 now says the fix must reach the fault's layer, starting wherever you have access. Author to decide whether to reword the rule |
+| MC-002 | S3 | fixed in v0.12.1 (author authorized changing the rule): "Find the layer of the fault, fix from wherever you can reach, and verify the fix arrives", consistent across chapters, appendices, flowcharts, and style guide (editorial/v0.12.1, I-08) |
 | MC-003 | S3 | fixed (C-012/C-013) |
 | MC-004 | S2 | fixed (C-012/C-013) |
 | MC-005 | S3 | fixed (C-012/C-013) |
