@@ -84,13 +84,24 @@ aside.suggest .suggest-small { font-size: 0.8rem; opacity: 0.7; margin: 0; }
 }
 .ra-open:hover, .ra-open:focus-visible { opacity: 1; }
 .ra-open span { opacity: 0.75; }
-.ra-on { background: #fff1b8; box-shadow: -6px 0 0 #fff1b8, 6px 0 0 #fff1b8; border-radius: 3px; transition: background 0.3s; }
+/* The paragraph being read: a clear fill plus an amber bar in the left margin, so the
+   position is obvious at a glance in either theme. */
+.ra-on {
+  background: #fff1b8; border-radius: 3px; transition: background 0.25s;
+  box-shadow: -8px 0 0 #fff1b8, 8px 0 0 #fff1b8, -13px 0 0 #c98a00;
+}
 tr.ra-on td, tr.ra-on th { background: #fff1b8; }
+tr.ra-on { box-shadow: none; }
 .ra-live .ra-seekable { cursor: pointer; }
+.ra-live .ra-seekable:not(.ra-on):hover {
+  background: rgba(128, 128, 128, 0.13); border-radius: 3px;
+  box-shadow: -8px 0 0 rgba(128, 128, 128, 0.13), 8px 0 0 rgba(128, 128, 128, 0.13);
+}
 @media (prefers-color-scheme: dark) {
   .readalong { background: #121a20; }
-  .ra-on { background: #3b3416; box-shadow: -6px 0 0 #3b3416, 6px 0 0 #3b3416; }
-  tr.ra-on td, tr.ra-on th { background: #3b3416; }
+  .ra-on { background: #4d4110; box-shadow: -8px 0 0 #4d4110, 8px 0 0 #4d4110, -13px 0 0 #f0b429; }
+  tr.ra-on td, tr.ra-on th { background: #4d4110; }
+  tr.ra-on { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ra-on { transition: none; } }
 

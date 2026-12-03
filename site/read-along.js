@@ -121,7 +121,17 @@
     var play = bar.querySelector(".ra-play"), time = bar.querySelector(".ra-time"),
         seek = bar.querySelector(".ra-seek"), speed = bar.querySelector(".ra-speed"),
         follow = bar.querySelector(".ra-follow input");
-    var active = null, lastUserScroll = 0, autoScrolling = false, started = false;
+    var active = null, lastUserScroll = 0, autoScrolling = false, started = false, pending = null;
+
+    // The audio isn't fetched until it's needed, and a seek before it has loaded is
+    // ignored by browsers, so hold the target and apply it once the metadata arrives.
+    function seekTo(t) {
+      if (audio.readyState >= 1) audio.currentTime = t;
+      else { pending = t; audio.load(); }
+    }
+    audio.addEventListener("loadedmetadata", function () {
+      if (pending !== null) { audio.currentTime = pending; pending = null; }
+    });
 
     var saved = parseFloat(localStorage.getItem(KEY) || "0");
     if (saved > 5 && saved < data.duration - 10) {
@@ -147,7 +157,7 @@
 
     play.addEventListener("click", function () {
       if (audio.paused) {
-        if (!started && saved > 5 && saved < data.duration - 10) audio.currentTime = saved;
+        if (!started && saved > 5 && saved < data.duration - 10) seekTo(saved);
         started = true;
         document.body.classList.add("ra-live");
         audio.play();
@@ -160,7 +170,7 @@
     });
     audio.addEventListener("ended", function () { localStorage.removeItem(KEY); highlight(-1); });
     speed.addEventListener("change", function () { audio.playbackRate = parseFloat(speed.value); });
-    seek.addEventListener("input", function () { audio.currentTime = parseFloat(seek.value); started = true; });
+    seek.addEventListener("input", function () { seekTo(parseFloat(seek.value)); started = true; highlight(segAt(parseFloat(seek.value))); });
 
     function segAt(t) {                       // last segment that has started by time t
       var lo = 0, hi = segs.length - 1, ans = -1;
@@ -218,7 +228,7 @@
       el.addEventListener("click", function (e) {
         if (!live() || e.target.closest("a, button, input, select, label")) return;
         if (window.getSelection && String(window.getSelection()).length) return;
-        audio.currentTime = segs[first[bi]][2];
+        seekTo(segs[first[bi]][2]);
         lastUserScroll = 0;
         if (audio.paused) audio.play();
       });
