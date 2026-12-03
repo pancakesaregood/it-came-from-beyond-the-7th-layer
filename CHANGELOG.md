@@ -2,6 +2,19 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
+## 0.12.1 (unreleased)
+
+A verification release: no new chapters or features, and every correction checked through the whole publishing stack.
+
+- **Real and invented, distinguished.** The copyright page and site footer no longer call everything fictional: the scenarios and case files are invented, while the Chapter 1 field note and the story of the subtitle change are real.
+- **Chapter 31's diagnosis is falsifiable.** "Wrong if: never" is gone. The case now separates three questions (was there a real title problem, was the change a reasonable precaution, did it reach everything) and names what would weaken each.
+- **Ground rule 2 rewritten:** "Peer layers talk to peer layers. Find the layer of the fault, fix from wherever you can reach, and verify the fix arrives." Updated everywhere it appears.
+- **Evidence classes tightened.** E1 is empirical evidence only. Laws and standards are primary texts, the authority on what they say, not a class. E3 now reads "established in practice; empirical support varies."
+- **A fuller trust test.** `show protected-interest` adds justification, lawfulness, necessity, proportionality, the right to challenge, and independent checking. Acceptance stays the starting question, not the whole test.
+- **Read-along and reading settings hardened.** Quiet error messages with retry, no failures when browser storage is blocked, Previous and Next paragraph buttons for keyboard users, visible focus outlines, and saved narration positions that reset when a chapter's audio changes.
+- **Release gate.** Every release now ships a manifest and SHA-256 checksums, the download page links to its own version instead of "latest", and publishing stops if any edition, file, or audio timing doesn't match.
+- **References.** Twelve uncited entries moved to a Further reading section; sFlow, IPFIX, and RPKI now cited where used.
+
 ## 0.12.0 (2026-12-02)
 
 - **Read-along (web edition).** An optional "Listen along" button on each chapter page opens the narration and highlights the paragraph being read, follows it down the page, and lets you click a paragraph to jump there. Off until you ask for it.
