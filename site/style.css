@@ -151,3 +151,12 @@ footer {
   .cover { max-width: 260px; margin: 0 auto; }
   .pitch { text-align: left; }
 }
+
+/* A card with a main download and a second, alternate download (the PDF and its
+   dyslexia-friendly edition). Links can't nest, so the card is a div. */
+.card-split .card-main { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
+.card-split .card-alt {
+  margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line);
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: var(--sky);
+}
+.card-split .card-alt-note { font-size: 0.85rem; }
