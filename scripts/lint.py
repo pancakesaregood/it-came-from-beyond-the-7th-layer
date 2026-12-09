@@ -43,7 +43,7 @@ def main():
     problems = 0
     total = 0
     verify = []
-    files = sorted(glob.glob("chapters/*.md")) + ROOT_FILES
+    files = sorted(glob.glob("chapters/*.md")) + sorted(glob.glob("commands/*.md")) + ROOT_FILES
     print(f"{'file':48} {'words':>6} {'target':>6} {'diff':>6}")
     for path in files:
         if not os.path.exists(path):

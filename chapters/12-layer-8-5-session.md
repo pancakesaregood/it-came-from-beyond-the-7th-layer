@@ -12,7 +12,7 @@ Both of those are session failures. One never opened. The other opened without a
 
 ## What lives at this layer
 
-8.5 manages the conversation itself, as a thing with a beginning, a middle, and an end.
+The conversation itself, as a thing with a beginning, a middle, and an end:
 
 - **Opening:** how a hard conversation starts, and whether both people agreed to have it.
 - **Conflict modes:** the stance each person takes once it starts. Push, yield, problem-solve, split the difference, or step away.
@@ -70,6 +70,12 @@ TLS can resume a previous session without a full handshake, as long as both side
 
 Follow-up conversations work the same way, if you kept the state. A short written summary after a hard conversation is your session ticket. Without it, the next conversation starts from scratch, and probably relitigates things you thought were settled.
 
+### Tunnels
+
+Sessions can carry other sessions. A GRE tunnel looks like one conversation between two routers, and inside it are dozens of others that the routers in the middle never see.
+
+A conversation that looks like it's about a firewall design can be carrying a budget fight inside it, or a turf war, or a two-year-old grudge. Everyone in the room sees the outer header, so they troubleshoot the visible conversation while the real one passes through untouched. Picking the right mode, and closing with a FIN, won't help if you're negotiating the wrong session. Chapter 34 covers how to find the tunnel.
+
 > **Where the analogy breaks:** A TCP session that ends in a RST leaves no residue. The next connection starts clean. A conversation that ends in a RST leaves plenty: frustration, a story about what the other person meant, an entry in the 8.3 routing table. And unlike BGP, people don't announce their capabilities. You often have to infer someone's mode from their behavior, mid-conversation, while you're also trying to have it.
 
 ## The theory behind it
@@ -118,12 +124,6 @@ Couples aren't coworkers, and this hasn't been tested at work, but it's a fair b
 
 Two widely read practitioner books are useful at this layer. *Difficult Conversations* (Stone et al., 1999) suggests opening from "the third story," a description of the problem that a neutral observer would agree with, instead of from your own version. *Crucial Conversations* (Patterson et al., 2002) focuses on keeping the conversation feeling safe enough that people keep talking. Both are grounded in practice more than controlled research, so treat them as good tools, not proven laws.
 
-## In the packet
-
-At 8.5, a Message is wrapped in a **Conversation**: the session it lives in, with an opening, a mode, and a close. Sessions can carry other sessions. A conversation that looks like it's about a firewall design can be carrying a budget fight inside it, or a turf war, or a two-year-old grudge, and only the endpoints know what's really in the tunnel.
-
-That's the most common cross-layer failure that starts here: a conflict tunneled inside another one. Everyone in the room can only see the outer header, so they troubleshoot the visible conversation while the real one passes through untouched. Picking the right mode, and closing with a FIN, won't help if you're negotiating the wrong session. Chapter 34 covers how to find the tunnel.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -137,28 +137,7 @@ That's the most common cross-layer failure that starts here: a conflict tunneled
 | Every follow-up starts from scratch | No record of what was agreed | No session ticket, full handshake every time |
 | Same argument, third time | Never closed properly | Session keeps resetting |
 
-## Show commands
-
-```
-layer8# show session mode self
-! What mode am I in right now? Competing, collaborating, compromising, avoiding, accommodating?
-! Is that the right mode for this situation, or just my default?
-! What mode is the other person in?
-```
-
-```
-layer8# show session state
-! Did we both agree to have this conversation, or did one of us start it?
-! Is the session still up, or has one of us mentally checked out?
-! Have I sent any keepalives, or has it all been content?
-```
-
-```
-layer8# debug session negotiation
-! What does each of us want out of this conversation: a decision, a brainstorm, to vent?
-! Have we said that out loud?
-! Are we disagreeing about the work, or has it become about us?
-```
+To check a session in progress, ask yourself `show session mode self` (which mode am I in, and is it the right one?), `show session state` (did we both agree to this, and is it still up?), and `debug session negotiation` (what does each of us want out of it?). The full questions are in Appendix C.
 
 ## Fixes
 
@@ -229,8 +208,6 @@ They close with a FIN. Priya summarizes: in-scope devices done in six weeks, Ken
 
 ## Key takeaways
 
-- Many hard conversations fail at 8.5: no handshake, mismatched modes, no clean close.
-- Ask for the conversation. Name the topic. Start soft.
-- All five Thomas-Kilmann modes are useful. The problem is defaulting to one regardless of the situation. Choose on purpose.
-- Keep task conflict and relationship conflict on separate VLANs. Disagreeing about the work is fine. Letting it leak into the relationship isn't.
-- Close with a FIN, not a RST. Summarize, confirm, and write it down.
+- Many hard conversations fail at the session, not the content: no handshake, mismatched modes, a RST instead of a FIN. Ask for the conversation, name your mode, and close by summarizing what was agreed.
+- All five conflict modes are useful. The fault is defaulting to one. Choose on purpose.
+- Keep task conflict and relationship conflict on separate VLANs.

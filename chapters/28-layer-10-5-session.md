@@ -16,7 +16,7 @@ Nobody lied, and nobody was careless. Dana treated a SOC 2 report like a certifi
 
 ## What lives at this layer
 
-10.5 is about the ongoing relationship between your organization and the people who check your work: auditors, certifiers, assessors, and the assurance teams of customers who rely on those checks. It's also about procurement, which is a session with formal rules of its own.
+In 8.5 the session was a conversation, and in 9.5 it was a decision. Here it's trust between organizations that can't inspect each other, kept up by the people who check your work: auditors, certifiers, assessors, and the assurance teams of customers who rely on those checks. Procurement lives here too, as a session with formal rules of its own.
 
 Things that live here:
 
@@ -44,9 +44,9 @@ Assurance works the same way:
 
 **What this predicts:** treat assurance like certificate management. Know what you hold, when each one expires, and how long renewal takes. Start renewing well before expiry. And never promise a relying party a certificate you haven't started validating.
 
-### Session establishment, keepalives, and teardown
+### Keeping the session up
 
-The session-layer view adds the lifecycle. Initial certification is session establishment: the most work, done once. Surveillance audits are keepalives: lighter, regular checks that keep the session up. A lapsed certification is a session teardown, and re-establishing it is much more expensive than keeping it alive.
+The lifecycle from 8.5 maps straight across. Initial certification is the handshake, surveillance audits are keepalives, and a lapse is a teardown that costs far more to re-establish than it would have cost to keep alive.
 
 **What this predicts:** the cost of assurance is mostly in keeping it up, not in getting it the first time. Teams that treat each audit as a one-off project burn out. Teams that treat it as a session, with controls that produce evidence as a side effect of normal work, find each keepalive easier than the last.
 
@@ -79,9 +79,7 @@ PCI DSS has its own assessment cycle. Depending on transaction volume and the ca
 
 Procurement belongs at this layer because it's a structured session between an organization and the market, with rules about how it opens, how it runs, and how it closes. Those rules are much stricter in the public sector, for a reason: public money is being spent, and the process has to treat all bidders fairly and transparently.
 
-- In the **EU**, public procurement above certain thresholds follows Directive 2014/24/EU, which requires contracting authorities to treat economic operators equally and act transparently (art. 18).
-- In **Canada**, trade agreements such as the Canadian Free Trade Agreement set procurement rules for covered public bodies above thresholds, and provinces have their own requirements. Ontario hospitals, for example, are among the designated broader public sector organizations subject to the province's Broader Public Sector Procurement Directive, issued under the *Broader Public Sector Accountability Act, 2010*.
-- In the **US**, federal procurement is governed by the Federal Acquisition Regulation, and states and other public bodies have their own rules.
+In Canada, trade agreements such as the Canadian Free Trade Agreement set procurement rules for covered public bodies above thresholds, and provinces add their own: Ontario hospitals, for example, fall under the province's Broader Public Sector Procurement Directive, issued under the *Broader Public Sector Accountability Act, 2010*. The EU (Directive 2014/24/EU, which requires equal treatment and transparency, art. 18) and US federal procurement (the Federal Acquisition Regulation) work on the same principle.
 
 The practical upshot for IT: once a public tender is issued, the buyer usually can't just negotiate with the vendor they like best, change the requirements partway through, or let one bidder fix a mistake that others didn't get a chance to fix. That can feel like inflexibility. It's actually the fairness rule that protects every bidder, including the one you prefer.
 
@@ -91,13 +89,9 @@ It would be dishonest to talk about assurance without mentioning its critics. In
 
 The other side is just as real. Assurance exists because relying parties can't inspect your systems themselves. A hospital can't send its security team to audit every vendor, and a card brand can't inspect every merchant. Independent assurance is how trust scales between organizations that don't know each other. Skip the debate about whether audits are good. Ask whether your controls would still exist if nobody checked. If the answer is yes, the audit is a keepalive on something real.
 
+The pull toward ritual has a mechanism. In the header model, a Rule's **Criterion** is how compliance will be checked, and what auditors test is what orgs tend to do. The Criterion becomes the org's Objective at 9.7 (Chapter 22), the Objective becomes a metric, and the org starts optimizing for passing the test instead of meeting the Rule's purpose. It's Goodhart's Law with an audit trail. Evidence also flows back up from here, to the auditor and the customer, and Chapter 32 covers what that upstream signal can and can't tell anyone.
+
 > **Evidence check (E2):** Power's critique is influential and widely discussed in accounting and governance research. It's an argument about tendencies in audit-heavy systems, not proof that any particular audit is pointless.
-
-## In the packet
-
-At 10.5, a Rule carries its **Criterion**: how compliance will be checked. Strictly, it's a header field rather than a step, because assurance runs alongside a Rule's delivery instead of happening before it. But it shapes everything below it, because what auditors test is what orgs tend to do.
-
-That's the most common cross-layer failure that starts here. The Criterion becomes the org's Objective at 9.7 (Chapter 22), the Objective becomes a metric, and the org starts optimizing for passing the test instead of meeting the Rule's purpose. It's Goodhart's Law with an audit trail. Evidence also flows back up at this layer, as telemetry and advertisements to the auditor and the customer, and Chapter 32 covers how that upstream signaling works and what it can't tell anyone.
 
 ## Failure symptoms
 
@@ -111,28 +105,7 @@ That's the most common cross-layer failure that starts here. The Criterion becom
 | Controls that only exist during audit season | Ritual, not a keepalive |
 | Frustration that the hospital "won't just negotiate" during an RFP | Public procurement rules unknown |
 
-## Show commands
-
-```
-layer10# show assurance-sessions
-! Which certifications, attestations, and assessments do we hold or need?
-! Who are the relying parties for each?
-! What's in scope, and does that match what customers actually buy?
-```
-
-```
-layer10# show certificate expiry
-! When does each certificate expire, or each report period end?
-! How long does renewal take, end to end?
-! What have we promised relying parties, and when?
-```
-
-```
-layer10# debug procurement-requirements
-! Is this a public tender? Which procurement rules govern it?
-! What's mandatory, and what's rated?
-! What can the buyer still clarify, and what's locked?
-```
+The scenario below uses two of this layer's commands: `show assurance-sessions` (what do we hold, for whom, and does the scope match what customers buy?) and `show certificate expiry` (when does each lapse, and how long does renewal take?). A third, `debug procurement-requirements`, is for tenders. Appendix C has all three in full.
 
 ## Fixes
 
@@ -155,9 +128,9 @@ layer10# debug procurement-requirements
 
 ## Scenario
 
-Back to Dana and the Type 2 report that can't exist yet.
+Dana has promised a report that can't exist yet, to a customer whose contract renews in May.
 
-**The wrong first guess:** Dana's first reaction is to ask Mei Lin whether Calder can "speed it up." Mei Lin's answer is kind but firm: the period is the period. A Type 2 report covering a period that hadn't happened would have no basis, and no relying party should trust it. Dana's second reaction is to assume the contract renewal is lost. Neither reaction asks what Bramblewood actually needs.
+**The wrong first guess:** Her first reaction is to ask Mei Lin whether Calder can "speed it up." Mei Lin's answer is kind but firm: the period is the period. A Type 2 report covering a period that hadn't happened would have no basis, and no relying party should trust it. Dana's second reaction is to assume the contract renewal is lost. Neither reaction asks what Bramblewood actually needs.
 
 **`show assurance-sessions`:** Nadia Rahman takes over with three questions. What does Bramblewood's vendor risk team need the report *for*? What do they accept from vendors who are partway through? And what can Halvorsen honestly provide now?
 
@@ -173,8 +146,6 @@ Back to Dana and the Type 2 report that can't exist yet.
 
 ## Key takeaways
 
-- Assurance works like TLS certificate management: validation first, a fixed validity period, relying parties, and expiry. Track it the same way.
-- Certification and attestation are different. ISO/IEC 27001 is a certification. A SOC 2 report is an attestation, and you have to read it.
-- A SOC 2 Type 2 report covers a period of time. You can't produce it faster than the period runs.
-- The real cost is in keeping the session alive. Design controls so evidence is a side effect of normal work.
-- Public procurement is a session with fairness rules. What feels like inflexibility is usually what protects every bidder.
+- Treat assurance like certificate management: know what you hold, when it expires, and how long renewal takes, and never promise a report you haven't started earning.
+- A SOC 2 report is an attestation, not a certificate, and a Type 2 covers a period. You can't produce it faster than the period runs.
+- The real cost is keeping the session alive. Design controls so evidence is a side effect of normal work.

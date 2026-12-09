@@ -6,7 +6,7 @@ Two people walk out of the same meeting. One of them is sure a decision was made
 
 Neither of them was lying. Neither of them misheard. The meeting just never established who had the authority to decide, so one person heard a decision and the other heard a recommendation. The session was never properly set up, so it couldn't be properly closed.
 
-That's 9.5. It's where work gets authorized, where decisions get made, and where many of the most bitter conflicts in IT start, because two people both believe the final call is theirs.
+In 8.5 the session was one conversation between two people, and the hard part was opening it well. In an organization the session is a decision, and the hard part is knowing who's allowed to close it. Many of the most bitter conflicts in IT start right here, with two people who both believe the final call is theirs.
 
 ## What lives at this layer
 
@@ -15,6 +15,8 @@ That's 9.5. It's where work gets authorized, where decisions get made, and where
 - **Decision rights.** Who actually gets the final say on a given kind of decision. Often unwritten.
 - **Process lifecycle.** How work gets opened, tracked, and closed, including how projects get killed.
 - **Change types.** Which changes need full review, which are pre-approved, and what happens in an emergency.
+
+In the header model, the Decision behind a Directive writes **Src**: who approved it, and under what authority. It's the field people most need when they want to question a Directive, and the one most often stripped on the way down ("it's been decided").
 
 ## Who owns this layer
 
@@ -28,7 +30,7 @@ A lot of 9.5 problems sit in the gap between process owners, who own *how* thing
 
 ### Half-open sessions
 
-A TCP connection starts with a three-way handshake: SYN, SYN-ACK, ACK. Between the second and third step, the server holds the connection in a half-open state, using memory in its connection table while it waits. Normally that lasts milliseconds. In a SYN flood, an attacker sends a huge number of SYNs and never completes them. The server's table fills up with half-open connections, and legitimate connections start getting refused.
+Go back to the three-way handshake from 8.5. Between the SYN-ACK and the final ACK, the server holds the connection half-open, using memory in its connection table while it waits. Normally that lasts milliseconds. In a SYN flood, an attacker sends a huge number of SYNs and never completes them. The server's table fills up with half-open connections, and legitimate connections start getting refused.
 
 Orgs get SYN-flooded by their own undecided requests. Every proposal, change request, or question that's been raised but not answered is a half-open session sitting in someone's table. It takes up attention, gets brought up in meetings, generates follow-ups, and blocks the work that depends on it. When enough of them pile up, approvers stop being able to process anything new. The queue is full of requests nobody ever closed, and most of them were fine.
 
@@ -53,6 +55,14 @@ When the remote end of a TCP connection closes, the local side goes into CLOSE_W
 Orgs are full of projects in CLOSE_WAIT. The business stopped caring months ago. The sponsor moved on. But nobody formally closed the project, so it still has people assigned, still shows up in status reports, and still has a meeting every other week. It's holding resources that other work needs, and because nobody ever made the decision to end it, nobody feels able to.
 
 **What this predicts:** projects need explicit endings. Killing a project is a decision someone with authority has to make and announce. Until they do, it'll keep holding its share of the PoE budget (9.1).
+
+### Decisions are cached
+
+A resolver keeps using a cached DNS answer until it expires, whether or not the source has changed. ARP entries work the same way. Decisions carry the same kind of lifetime, which this book calls **Cache TTL**: how long receivers keep acting on a PDU. A Rule's Cache TTL might be its review date. A Directive's is however long the decision stays valid. A Message's is how long the receiver remembers it, which can be a very long time when the Message was a bad one. (Don't confuse it with IP's TTL field, which despite the name is a hop count. That one has its own field here, Hop limit, in Chapter 33. This book never uses bare "TTL.")
+
+The failure is a decision that outlives the conditions that justified it. An emergency approval rule written after a bad outage stays in force for years after the risk has changed. Because it's policy, people treat it as permanent, and because it was written in a crisis, it often encodes a grudge.
+
+**What this predicts:** give decisions an expiry, the way you'd give a cache entry one. Chapter 34 covers stale caches at every layer, and how to flush them.
 
 > **Where the analogy breaks:** TCP has a spec. Everyone agrees what SYN, ACK, and FIN mean. Orgs don't, which is exactly the problem: the same meeting can be a decision to one person and a discussion to another. Governance also exists partly for reasons a router never has, like accountability, auditability, and making sure the right people were asked. A process can look inefficient and still be doing its real job, which is often to make sure someone can show later that the decision was made properly.
 
@@ -80,16 +90,6 @@ It's a corporate letter, not research, but it's a useful sorting question for go
 
 > **Evidence check (E2, E3):** DORA's findings come from large-scale survey research. The pattern has held across years of the same survey program, but it's correlational, self-reported, and from self-selected samples, so treat it as good evidence of a pattern, not proof of cause. RAPID and RACI are practitioner tools. ITIL is a practitioner framework. The one-way and two-way door idea is a heuristic from one executive.
 
-## In the packet
-
-At 9.5, a Directive picks up its **Decision**: who approved it, and under what authority. In header terms, this writes **Src**. It's the field people most need when they want to question a Directive, and the one most often stripped on the way down ("it's been decided").
-
-Decisions also carry a **Cache TTL**: how long receivers keep acting on a PDU. Network people know this mechanism from DNS records and ARP entries, which have lifetimes in seconds. A resolver keeps using a cached answer until it expires, whether or not the source has changed. A Rule's Cache TTL might be its review date. A Directive's is however long the decision stays valid. A Message's is how long the receiver remembers it, which can be a very long time when the Message was a bad one.
-
-Don't confuse it with IP's TTL field, which despite the name is a hop count. That one has its own field here, Hop limit, in Chapter 33. This book never uses bare "TTL."
-
-The most common cross-layer failure that starts here is a decision that outlives the conditions that justified it. An emergency approval rule written after a bad outage stays in force for years after the risk has changed. Because it's Layer 9 policy, people treat it as permanent, and because it was written in a crisis, it often encodes a grudge. Chapter 34 covers stale caches at every layer, and how to expire them.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -102,28 +102,7 @@ The most common cross-layer failure that starts here is a decision that outlives
 | Same change type takes three days one month, three weeks the next | No standard change path | No fast path |
 | A RACI with two A's on one row | Disputed accountability | Duplicate router IDs |
 
-## Show commands
-
-```
-layer9# show decision-rights <topic>
-! Who gets the final say on this? Is that written down anywhere?
-! Who has to agree, who gives input, who just needs to know?
-! Is this a one-way door or a two-way door?
-```
-
-```
-layer9# show sessions half-open
-! What decisions are we waiting on right now?
-! How long has each one been open? Does it have a decision date?
-! What does silence mean here: no, or go ahead?
-```
-
-```
-layer9# show change-approvals pending
-! What's waiting for approval, and from whom?
-! Which of these changes are routine enough to be standard changes?
-! Is any approval waiting on another approval that's waiting on this one?
-```
+Three questions find most of these: `show decision-rights <topic>` (who has the final say, and is it written down?), `show sessions half-open` (what are we waiting on, and since when?), and `show change-approvals pending` (what could be a standard change, and is anything waiting on itself?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -149,8 +128,6 @@ layer9# show change-approvals pending
 - **Missing decision rights.** When the same "who decides" fight keeps happening, leadership needs to assign the D. Bring the examples, and suggest who should have it.
 - **Governance as the bottleneck.** If approval times are causing real harm, escalate with data: lead times, how many changes are routine, what's waiting. Frame it as protecting governance for the changes that need it.
 - **Zombie projects.** Projects can usually only be killed by whoever sponsored them.
-
-> **Swap test:** In the scenario below, if Kenji left and someone else took his role, would the change still have sat for three weeks? Yes. The delay came from two approval processes that each waited for the other, and anyone in Kenji's seat would have been stuck in the middle of them.
 
 ## Scenario
 
@@ -191,8 +168,6 @@ Who's ultimately accountable for firewall rules in general, Marcus's team, Kenji
 
 ## Key takeaways
 
-- Many bitter IT conflicts are decision rights faults: two people who both believe the final call is theirs. Ask "who decides?" before you argue about what to decide.
-- Undecided requests are half-open sessions. Give them decision dates, define what silence means, and close them explicitly.
-- Governance is the control plane. Keep routine, low-risk changes on a pre-approved fast path so review time goes where it matters.
-- The research suggests heavyweight external approval of every change doesn't buy stability.
-- Projects need explicit endings. A project nobody's closed keeps holding people.
+- Many bitter IT conflicts are decision rights faults. Ask "who decides?" before you argue about what to decide.
+- Undecided requests are half-open sessions, and old decisions are stale caches. Give both an expiry, and close them explicitly.
+- Governance is the control plane. Keep routine changes on a pre-approved fast path so review time goes where it matters; the research says reviewing everything doesn't buy stability.

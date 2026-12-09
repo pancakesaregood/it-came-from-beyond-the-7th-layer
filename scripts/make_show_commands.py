@@ -3,6 +3,10 @@
 Run from the repo root:  python scripts/make_show_commands.py
 Collects every fenced code block whose first line starts with a known prompt,
 keeps the first occurrence of each command, and groups them by part.
+
+A chapter that names its commands in a sentence instead of printing them keeps the
+full blocks in commands/<same filename>.md; those are read as part of the chapter,
+after its own text, so the Codex stays complete.
 """
 import glob
 import os
@@ -27,6 +31,9 @@ for path in sorted(glob.glob("chapters/[0-9][0-9]-*.md")):
     if not part:
         continue
     text = open(path, encoding="utf-8").read()
+    extra = os.path.join("commands", os.path.basename(path))
+    if os.path.exists(extra):
+        text += "\n" + open(extra, encoding="utf-8").read()
     title = text.splitlines()[0].lstrip("# ").strip()
     # Pair fences properly: a block opens on its own ``` line (optionally with a language
     # tag) and closes on the next ``` line. Tagged blocks (mermaid) aren't commands.
