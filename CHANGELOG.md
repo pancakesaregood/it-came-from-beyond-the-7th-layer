@@ -1,8 +1,8 @@
-# Changelog
+﻿# Changelog
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
-## 0.13.0 (unreleased)
+## 0.13.0 (2026-12-09)
 
 Less repetition, same book. Chapters 8 to 30 cover the same seven sublayers three times, and every chapter used the same frame. That frame is gone; the content is unchanged.
 
