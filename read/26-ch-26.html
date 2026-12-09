@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>10.3 Network: They Came From the Regulator</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="27-ch-27.html" accesskey="n" rel="next">10.4 Transport: The Law That Took Years to Land</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="25-ch-25.html" accesskey="p" rel="previous">10.2 Data Link: Who Goes There?</a>
+</span>
+</div>
+</nav>
+<h1 data-number="26" id="ch-26">10.3 Network: They Came From the
+Regulator</h1>
+<div class="subtitle">
+<p>Institutions and Stakeholders</p>
+</div>
+<p>Linda Park forwards the email to Kenji Sato with one line on top:
+“Need this done before renewal. Can you scope it?”</p>
+<p>The email is from Halvorsen’s insurance broker. Halvorsen’s cyber
+insurance policy renews in two months, and the broker has “flagged some
+requirements from the underwriter.” Item one: Halvorsen needs to deploy
+a specific endpoint detection and response product, named by brand, on
+all endpoints and servers before renewal.</p>
+<p>Kenji reads it twice. Halvorsen already runs an EDR product, a
+different one, on almost everything. It’s been in place for two years.
+It works. Replacing it would take months, cost real money, and leave a
+gap during the cutover. He replies to Linda: “Are we sure the insurer
+requires that specific product? That would be unusual.”</p>
+<p>Linda doesn’t know. The broker said “requirements from the
+underwriter.” The underwriter is a big insurance company in another
+city. Nobody at Halvorsen has ever talked to them. The requirement
+arrived the way most Layer 10 requirements arrive: second-hand, through
+an intermediary, with the source a few hops away.</p>
+<p>To figure out what the insurer actually wants, Kenji needs to
+understand how requirements route to Halvorsen in the first place.</p>
+<h2 data-number="26.1" id="what-lives-at-this-layer-16">What lives at
+this layer</h2>
+<p>At 9.3, decisions routed through people inside the org. Here the
+routers are outside it: the institutions that can place requirements on
+your organization, and the paths those requirements take to reach
+you.</p>
+<p>Here’s a partial list of who’s out there:</p>
+<ul>
+<li><strong>Legislators</strong>, who pass the laws.</li>
+<li><strong>Regulators</strong>, who make rules, publish guidance,
+investigate, and enforce. In this book’s three jurisdictions, that
+includes bodies like the Office of the Privacy Commissioner of Canada,
+Ontario’s Information and Privacy Commissioner, the US Department of
+Health and Human Services’ Office for Civil Rights (which enforces
+HIPAA’s privacy and security rules), the Dutch data protection authority
+(Autoriteit Persoonsgegevens), and, coordinating the national
+authorities and issuing EU-wide guidance, the European Data Protection
+Board.</li>
+<li><strong>Standards bodies</strong>, like ISO and IEC, NIST, and the
+PCI Security Standards Council.</li>
+<li><strong>Auditors and certifiers</strong>, who assess you against
+requirements.</li>
+<li><strong>Card brands and payment processors</strong>, who enforce
+payment security through contracts.</li>
+<li><strong>Insurers</strong>, who set conditions for coverage.</li>
+<li><strong>Funders</strong>, who attach conditions to grants and public
+funding.</li>
+<li><strong>Customers</strong>, especially large ones, who push
+requirements down through contracts.</li>
+<li><strong>Employee representatives</strong>, such as unions under
+collective agreements and, in some countries, works councils with legal
+rights to be consulted on certain workplace systems.</li>
+<li><strong>Professional bodies</strong>, whose codes and licensing
+rules govern professionals on your staff.</li>
+<li><strong>The public and the media</strong>, who don’t issue
+requirements but whose expectations shape what everyone else does.</li>
+</ul>
+<p>Most of these institutions will never contact your IT team directly.
+Their requirements reach you through intermediaries: your compliance
+team, legal, procurement, a broker, a customer’s security team, an
+auditor’s findings. The path matters, because every intermediary is a
+hop, and as 10.4 (Chapter <a href="27-ch-27.html#ch-27">27</a>)
+explains, every hop translates.</p>
+<p>Each Rule arrives with a <strong>Claim</strong>: which institution is
+asserting it, and with what weight. This is where the
+<strong>Via</strong> field starts, the Rule’s AS path. A requirement
+asserted by a regulator, then restated by a customer, then by a broker,
+carries three hops of Via before it ever reaches your org.</p>
+<h2 data-number="26.2" id="the-networking-analogy-17">The networking
+analogy</h2>
+<h3 data-number="26.2.1" id="bgp-routes-learned-second-hand">BGP: routes
+learned second-hand</h3>
+<p>BGP is the right analogy here because it’s how the internet handles
+reachability information that originates far away and arrives through
+other networks.</p>
+<p>A route in BGP originates in one autonomous system and propagates
+from AS to AS. By the time it reaches you, it carries an <strong>AS
+path</strong>: the list of networks it passed through. You almost never
+peer with the originating AS directly. You learn its routes through your
+upstream providers and peers, each of which may have applied its own
+policy along the way: filtering some routes, preferring others, changing
+attributes.</p>
+<p>Requirements work the same way. A regulator originates a rule. It
+propagates through guidance, industry associations, auditors, contracts,
+and your own compliance team. By the time it reaches you, it has an AS
+path, whether anyone wrote it down or not.</p>
+<p><strong>What this predicts:</strong> when a requirement seems
+strange, look at its AS path. Which institution originated it, and which
+intermediaries did it pass through? The intermediary that changed it is
+usually the one you can talk to.</p>
+<h3 data-number="26.2.2" id="peering-vs-transit">Peering vs transit</h3>
+<p>In BGP, a <strong>transit</strong> provider carries your traffic to
+the whole internet and gives you everyone’s routes. A
+<strong>peer</strong> exchanges routes for its own networks and its
+customers, usually with no money changing hands.</p>
+<p>Your compliance and privacy teams are your transit provider for Layer
+10. They carry the full routing table from regulators, standards bodies,
+and legal developments to the rest of your org. A few direct peering
+relationships make sense too: your security team might participate
+directly in an industry information-sharing group, or your privacy
+officer might attend a regulator’s consultations. But for most IT
+people, nearly every Layer 10 route arrives via transit.</p>
+<p><strong>What this predicts:</strong> invest in the transit
+relationship. If your relationship with compliance is bad, you’ll still
+get routes, just fewer, with less detail, and later.</p>
+<h3 data-number="26.2.3"
+id="communities-the-tags-that-dont-always-get-forwarded">Communities:
+the tags that don’t always get forwarded</h3>
+<p>BGP communities are tags attached to routes that tell downstream
+networks how to treat them: don’t export this, prefer this, this route
+is from a customer. They’re incredibly useful, with one notorious catch.
+On common platforms, a router doesn’t send communities to its neighbors
+unless you configure it to (on Cisco IOS, for example, that’s
+<code>neighbor ... send-community</code>). Forget that line, and the
+route arrives with its tags stripped.</p>
+<p>Requirements carry tags too: “this is required,” “this is
+recommended,” “this is one example of an acceptable control,” “this only
+applies to systems handling payment data.” And just like communities,
+those tags often get stripped somewhere along the path. A recommendation
+arrives as a requirement. An example arrives as the only acceptable
+option. A narrow requirement arrives as a broad one.</p>
+<p><strong>What this predicts:</strong> when a requirement arrives
+without its tags, ask for them. “Is this required, or recommended? Is
+that product an example, or the only option?” Those questions recover
+the communities that got stripped.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>BGP routes carry their AS path automatically, in the protocol.
+Requirements don’t. Nobody stamps “originated by the regulator, modified
+by the broker” on an email. You have to reconstruct the path by asking.
+Also, BGP routes are all the same kind of thing. Requirements from
+different institutions carry very different authority, which is why you
+need the rule-source table (Chapter <a
+href="23-ch-23.html#ch-23">23</a>) alongside the routing map.</p>
+</div>
+<h2 data-number="26.3" id="the-framework-behind-it-3">The framework
+behind it</h2>
+<h3 data-number="26.3.1" id="stakeholders-and-salience">Stakeholders and
+salience</h3>
+<p>Management researchers have spent decades studying how organizations
+deal with the many groups that affect them or are affected by them. R.
+Edward Freeman’s work made the term “stakeholder” mainstream in
+strategic management (Freeman, 1984). The more practical question, which
+stakeholders actually get attention, was addressed by Ronald Mitchell,
+Bradley Agle, and Donna Wood, who proposed that a stakeholder’s
+<strong>salience</strong> depends on three attributes (Mitchell et al.,
+1997):</p>
+<ul>
+<li><strong>Power:</strong> can they make the organization do something
+it otherwise wouldn’t?</li>
+<li><strong>Legitimacy:</strong> is their claim seen as proper and
+appropriate?</li>
+<li><strong>Urgency:</strong> does their claim demand immediate
+attention?</li>
+</ul>
+<p>Stakeholders with all three get attention right away. Stakeholders
+with only one or two can wait for years.</p>
+<p>That explains a lot of IT life. A regulator with an open
+investigation has power, legitimacy, and urgency, and everything else
+stops. The same regulator’s guidance, published three years ago and
+never enforced against you, has power and legitimacy but no urgency, so
+it sits in a backlog. An insurer two months before renewal has urgency
+and power (it can decline coverage) and a fairly legitimate claim, so
+its broker’s email jumps the queue.</p>
+<p><strong>What this predicts:</strong> the order requirements get
+worked on reflects salience, not just importance. If something important
+keeps getting deprioritized, it’s probably missing urgency, and the fix
+might be to make the urgency visible (“this guidance is what auditors
+will test in six months”) rather than to argue it’s important.</p>
+<h3 data-number="26.3.2"
+id="why-everyone-ends-up-with-the-same-controls">Why everyone ends up
+with the same controls</h3>
+<p>If you’ve worked in more than one hospital, bank, or university,
+you’ve noticed they look alike. Same frameworks, same policies, same
+audit findings, sometimes the same paragraphs in their security
+policies. Paul DiMaggio and Walter Powell explained why organizations in
+the same field come to resemble one another, a process they called
+<strong>institutional isomorphism</strong> (DiMaggio &amp; Powell,
+1983). They described three mechanisms:</p>
+<ul>
+<li><strong>Coercive:</strong> pressure from institutions that
+organizations depend on, such as regulators, powerful customers, and
+funders. “We do this because we’re required to.”</li>
+<li><strong>Mimetic:</strong> copying under uncertainty. When nobody
+knows the right answer, organizations copy peers that seem successful.
+“We do this because everyone else does.”</li>
+<li><strong>Normative:</strong> shared professional norms, spread
+through training, certifications, and professional networks. “We do this
+because that’s what professionals do.”</li>
+</ul>
+<p>All three are rational. But they’re very different sources, and only
+the first one is actually a requirement. When a control exists because
+“every other hospital has it,” that’s mimetic, and it can be revisited
+in a way a coercive requirement can’t. Being able to tell them apart is
+the 10.3 version of <code>show rule-source</code>.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> Stakeholder theory and
+institutional theory are both well established and widely cited in
+management research. They’re lenses for understanding behavior, not
+measuring tools. Use them to ask better questions, not to score your
+stakeholders.</p>
+</blockquote>
+<h3 data-number="26.3.3" id="employee-representatives">Employee
+representatives</h3>
+<p>One institution IT people often forget is employee representation. In
+many places, unions and collective agreements can include provisions
+about workplace monitoring, technology changes, or data about employees.
+In the Netherlands, works councils have a legal right to approve certain
+decisions, including the introduction of systems that can monitor
+employees’ attendance, behavior, or performance (Works Councils Act,
+art. 27(1)(l)). A security tool that logs user activity can fall into
+that category.</p>
+<p>You don’t have to take a side on labor relations. You do need to know
+that these institutions exist, that their rights come from law or
+contract, and that a technical rollout can need their involvement.
+Finding out after deployment is expensive for everyone.</p>
+<h3 data-number="26.3.4"
+id="insurers-as-a-source-of-requirements">Insurers as a source of
+requirements</h3>
+<p>Cyber insurers have become a noticeable source of security
+requirements for many organizations. It’s common for insurance
+applications and renewals to ask detailed questions about specific
+controls, such as multi-factor authentication, backups, and endpoint
+protection, and for coverage or premiums to depend on the answers.</p>
+<p>People see this trend differently. Some security practitioners
+welcome it, because it puts financial weight behind controls they’ve
+been asking for. Others worry that questionnaires reward having a
+control on paper more than operating it well, or that they push
+organizations toward particular products. Either way, the important
+point for troubleshooting is the rule source: an insurer’s condition is
+a contract term between your org and the insurer. It isn’t a law, and
+its exact wording matters.</p>
+<h2 data-number="26.4" id="failure-symptoms-17">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What’s probably happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“The insurer requires…” / “The auditor requires…” with no
+document</td>
+<td>AS path unknown. Requirement learned second-hand.</td>
+</tr>
+<tr>
+<td>A product name where you’d expect a capability</td>
+<td>A community stripped, or an intermediary’s preference added</td>
+</tr>
+<tr>
+<td>“Every other hospital does it” offered as a requirement</td>
+<td>Mimetic pressure mistaken for coercive</td>
+</tr>
+<tr>
+<td>Important guidance sits in the backlog for years</td>
+<td>Low urgency, not low importance</td>
+</tr>
+<tr>
+<td>A rollout gets stopped by a group nobody consulted</td>
+<td>An institution missing from the routing map</td>
+</tr>
+<tr>
+<td>IT only hears about regulators through rumor</td>
+<td>Poor transit relationship with compliance</td>
+</tr>
+</tbody>
+</table>
+<p>Traffic flows the other way, too. Organizations signal upward through
+audit evidence, consultation responses, industry groups, and incident
+reports, and those signals work like route advertisements to your
+upstream, under rules about what you’re allowed to advertise. The common
+failure is forgetting that channel exists and treating every Rule as
+something that only flows down. Chapter <a
+href="32-ch-32.html#ch-32">32</a> covers how orgs signal Layer 10.</p>
+<p>To trace where a requirement came from:
+<code>show bgp neighbors</code> (which institutions can place
+requirements on us, and through whom?),
+<code>show route-origin &lt;requirement&gt;</code> (who originated it,
+what’s the path, and which tags got stripped?), and
+<code>show stakeholder salience</code> (power, legitimacy, urgency:
+which is missing?). Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> lists them all.</p>
+<h2 data-number="26.5" id="fixes-18">Fixes</h2>
+<h3 data-number="26.5.1" id="what-you-control-4">What you control</h3>
+<ul>
+<li><strong>Ask for the original.</strong> Before you scope any work,
+ask for the document the requirement came from: the questionnaire, the
+guidance, the finding, the contract clause. Forwarded summaries are
+where communities get stripped.</li>
+<li><strong>Translate products back into capabilities.</strong> When a
+requirement names a product, ask what capability it’s after. Most
+institutions care about outcomes (“endpoint detection and response on
+all endpoints”), not brands.</li>
+<li><strong>Build your routing map.</strong> Keep a simple list of the
+institutions that can place requirements on your systems, and who your
+contact is for each. It’s the 10.3 version of a network diagram.</li>
+</ul>
+<h3 data-number="26.5.2" id="what-to-escalate-11">What to escalate</h3>
+<ul>
+<li><strong>Requirements with no traceable origin.</strong> If nobody
+can produce the original, escalate to whoever owns the relationship with
+that institution (compliance for regulators, the broker relationship
+owner for insurers, the contract owner for customers).</li>
+<li><strong>Missing institutions.</strong> If a project affects
+employees, customers, or regulated data, ask whether any institution
+needs to be consulted before rollout, not after.</li>
+</ul>
+<h3 data-number="26.5.3" id="who-to-bring-in-3">Who to bring in</h3>
+<ul>
+<li><strong>Compliance or privacy</strong> as your transit provider for
+regulators and standards bodies.</li>
+<li><strong>Legal</strong> for anything involving works councils,
+unions, or other legal consultation rights.</li>
+<li><strong>Whoever owns the relationship</strong> with the insurer,
+funder, or customer, to get the original text and ask clarifying
+questions through the right channel.</li>
+</ul>
+<h2 data-number="26.6" id="scenario-17">Scenario</h2>
+<p>Kenji still has the broker’s email, a named EDR product Halvorsen
+doesn’t run, and two months until renewal.</p>
+<p><strong>The wrong first guess:</strong> Kenji’s first instinct is
+that the insurer is being unreasonable. Linda’s is that renewal is two
+months out and they’d better comply. Both of them are treating the
+broker’s email as the insurer’s requirement, and neither has seen the
+insurer’s actual words.</p>
+<p><strong><code>show route-origin &lt;requirement&gt;</code>:</strong>
+Kenji asks for the insurer’s actual renewal application, which takes the
+broker a week to send. The AS path turns out to be:</p>
+<ol type="1">
+<li><strong>The insurer</strong> asks, in the renewal questionnaire: “Is
+endpoint detection and response (EDR) deployed on all endpoints and
+servers? If not, describe the coverage gaps and your remediation
+plan.”</li>
+<li><strong>The broker</strong> summarizes this for Halvorsen and,
+trying to be helpful, adds a recommendation for an EDR product the
+broker has seen other clients use. In the summary, the recommendation
+and the requirement end up in the same bullet point.</li>
+<li><strong>Linda</strong> forwards the summary to Kenji.</li>
+</ol>
+<p>The insurer’s requirement is a capability, not a product. The product
+name was added at the broker hop, and the “recommendation” community got
+stripped when the two ideas were merged into one bullet.</p>
+<p><strong><code>show stakeholder salience</code>:</strong> The
+capability requirement is real, though, with power and urgency behind
+it, so Kenji checks coverage instead of arguing. Halvorsen’s existing
+EDR covers every endpoint in Canada and the US. It doesn’t cover
+Halvorsen Europe’s servers in Rotterdam, which were inherited in the
+acquisition and still run the old company’s antivirus. That’s a real
+gap, and the questionnaire asks about it directly.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li><strong>What Kenji controls:</strong> He drafts an accurate answer,
+with deployment numbers: EDR on all endpoints and servers in Canada and
+the US, Rotterdam on a dated remediation plan.</li>
+<li><strong>What gets escalated:</strong> The Rotterdam rollout turns
+out to need more than a deployment ticket. Joost de Vries points out
+that the EDR product logs user activity on the servers, and in the
+Netherlands, systems that can monitor employees may need works council
+approval under the Works Councils Act. Kenji escalates that to Nadia
+Rahman and Halvorsen Europe’s management rather than pushing ahead.</li>
+<li><strong>Who they bring in:</strong> Nadia brings in Dutch employment
+counsel, who confirms the consultation process. Halvorsen Europe’s
+management presents the rollout to the works council with a clear
+description of what the tool logs, who can see it, and what it’s used
+for. Linda asks the broker to separate requirements from recommendations
+in future summaries.</li>
+</ul>
+<p><strong>Verification:</strong> The renewal application goes in with
+an accurate answer and a remediation date. The insurer accepts the plan.
+The works council approves the rollout with an agreed limit on how the
+logs can be used, and the Rotterdam servers are covered six weeks later.
+Kenji adds the insurer, the broker, and the works council to Halvorsen’s
+routing map, with a contact for each.</p>
+<p>Nobody was wrong, exactly. The broker was trying to help, and the
+route arrived with the wrong communities.</p>
+<h2 data-number="26.7" id="key-takeaways-22">Key takeaways</h2>
+<ul>
+<li>Most Layer 10 requirements reach you second-hand. Reconstruct the AS
+path, and ask for the tags that got stripped in transit: required vs
+recommended, example vs only option.</li>
+<li>Your compliance and privacy teams are your transit provider. Invest
+in that relationship before you need it.</li>
+<li>Salience explains which requirements get worked first. And not every
+shared practice is a requirement: coercive, mimetic, and normative
+pressures look alike from inside, but only one is mandatory.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=26.%2010.3%20Network%3A%20They%20Came%20From%20the%20Regulator&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=26.%2010.3%20Network%3A%20They%20Came%20From%20the%20Regulator&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/26-layer-10-3-network.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

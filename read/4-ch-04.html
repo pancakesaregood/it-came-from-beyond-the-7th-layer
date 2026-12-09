@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>It Lurks Above the Stack</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="5-ch-05.html" accesskey="n" rel="next">The Payload Within</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="3-ch-03.html" accesskey="p" rel="previous">The Seven Layers You Thought You Knew</a>
+</span>
+</div>
+</nav>
+<h1 data-number="4" id="ch-04">It Lurks Above the Stack</h1>
+<div class="subtitle">
+<p>The Stack Above the Stack</p>
+</div>
+<p>Chapter <a href="1-ch-01.html#ch-01">1</a> opened with three
+meetings: the bridge call that ran two hours past the fix, the firewall
+fight that survived a change of cast, and the project stopped cold by
+“compliance won’t allow it.”</p>
+<p>All three felt like people problems. Everyone left each meeting with
+a theory about someone else’s attitude. But they live at three different
+layers. The first one really is about people: tired bodies, a bad
+medium, a message nobody confirmed. The second is about the
+organization, and you can tell because the fight survived a complete
+change of cast. The third is about the world outside the organization, a
+rule that arrived through so many hands that nobody could see it
+anymore.</p>
+<p>This chapter builds the map that tells them apart.</p>
+<h2 data-number="4.1" id="three-layers-seven-sublayers-each">Three
+layers, seven sublayers each</h2>
+<p>The old joke gives us Layer 8 (the user), Layer 9 (the organization),
+and Layer 10 (government, regulation, and everything else above the
+org). This book takes all three seriously, and gives each one the same
+treatment OSI gives the network: seven sublayers, each with one job.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sublayer</th>
+<th>Layer 8: the person</th>
+<th>Layer 9: the organization</th>
+<th>Layer 10: the environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.7 Application</td>
+<td>Needs, interests, and values</td>
+<td>Strategy, metrics, and incentives</td>
+<td>Intent and public interest</td>
+</tr>
+<tr>
+<td>.6 Presentation</td>
+<td>Encoding, decoding, and bias</td>
+<td>Culture and interpretation</td>
+<td>Interpretation and culture</td>
+</tr>
+<tr>
+<td>.5 Session</td>
+<td>Opening, holding, and closing hard conversations</td>
+<td>Governance and decision rights</td>
+<td>The assurance lifecycle</td>
+</tr>
+<tr>
+<td>.4 Transport</td>
+<td>Reliable delivery of meaning</td>
+<td>Channels and escalation paths</td>
+<td>How rules are made and delivered</td>
+</tr>
+<tr>
+<td>.3 Network</td>
+<td>Trust, reputation, and routing</td>
+<td>Power and influence</td>
+<td>Institutions and stakeholders</td>
+</tr>
+<tr>
+<td>.2 Data Link</td>
+<td>Emotional regulation</td>
+<td>Boundaries and handoffs</td>
+<td>Legal roles and boundaries</td>
+</tr>
+<tr>
+<td>.1 Physical</td>
+<td>Body state and medium</td>
+<td>Capacity and placement</td>
+<td>Location and jurisdiction</td>
+</tr>
+<tr>
+<td>Cross-cutting</td>
+<td>Device profile</td>
+<td>Org profile</td>
+<td>Rule-source table</td>
+</tr>
+</tbody>
+</table>
+<p>Under each layer sits a cross-cutting tool, the equivalent of
+<code>show version</code>. It doesn’t live at one sublayer because it
+shapes all of them. A person’s <strong>device profile</strong> is their
+personality defaults (Chapter <a href="7-ch-07.html#ch-07">7</a>). An
+organization’s <strong>org profile</strong> is the kind of org it is:
+its size, sector, funding, and stage of life (Chapter <a
+href="15-ch-15.html#ch-15">15</a>). And at Layer 10, the
+<strong>rule-source table</strong> tells you what kind of rule you’re
+looking at, because a statute, a contract clause, and a habit with a
+compliance badge all look the same until you ask where they came from
+(Chapter <a href="23-ch-23.html#ch-23">23</a>).</p>
+<h3 data-number="4.1.1" id="why-the-same-seven-at-every-layer">Why the
+same seven at every layer</h3>
+<p>You could fairly ask whether three different things really break into
+the same seven pieces, or whether we’ve forced them to. The best answer
+is to read the table across instead of down. Each row is doing the same
+job at a different scale.</p>
+<ul>
+<li><strong>.1 Physical</strong> is what physically exists and where it
+sits. A person’s body and the medium they’re talking over. A team’s
+headcount, budget, and location. The jurisdiction your data lives in. If
+any of these is wrong, nothing above it works, the same way a bad cable
+makes the routing protocol irrelevant.</li>
+<li><strong>.2 Data Link</strong> is the boundary and what checks
+traffic crossing it. Inside a person, that’s emotional regulation:
+noticing a reaction before you forward it. Inside an org, it’s team
+boundaries and handoffs. Outside it, it’s legal roles: where your
+responsibility ends and someone else’s begins.</li>
+<li><strong>.3 Network</strong> is routing: whose input actually gets
+through. Trust between two people, power and influence inside the org,
+and the institutions whose requirements route to you through
+others.</li>
+<li><strong>.4 Transport</strong> is delivery. Did the meaning arrive
+between two people? Did the request arrive through the right channel?
+Did the rule arrive intact after passing through regulation, guidance,
+contract, and policy?</li>
+<li><strong>.5 Session</strong> is the managed exchange with a beginning
+and an end. A hard conversation, a governance process, an audit
+cycle.</li>
+<li><strong>.6 Presentation</strong> is interpretation. A person’s
+decoder, an org’s culture, and a profession’s or country’s way of
+reading the same rule.</li>
+<li><strong>.7 Application</strong> is purpose. What the person needs,
+what the org is actually optimizing for, and what the rule exists to
+protect.</li>
+</ul>
+<p>That’s not proof the model is right. It’s a decent sign it isn’t
+arbitrary, and it pays off in a practical way: once you know what a row
+is for, you know roughly what to check at every layer. A delivery
+problem at 8.4 and a delivery problem at 10.4 call for the same
+instinct, which is to find out what was sent and compare it with what
+arrived.</p>
+<blockquote>
+<p><strong>Evidence check (E4):</strong> The order of the sublayers is a
+teaching device, not a research finding. There’s good research behind
+what lives at each sublayer, and the chapters that follow cite it.
+Nobody has shown that culture “sits above” decision rights, or that
+people process conflict in exactly this sequence. The order is useful
+because it puts the things that are cheapest to check and most likely to
+break everything else at the bottom, which is where a good
+troubleshooter starts anyway.</p>
+</blockquote>
+<h2 data-number="4.2" id="the-ground-rules">The ground rules</h2>
+<p>The model is only a diagram until you add the rules for using it.
+There are six, and the rest of the book leans on every one.</p>
+<h3 data-number="4.2.1"
+id="every-conflict-is-between-at-least-two-stacks">1. Every conflict is
+between at least two stacks</h3>
+<p>OSI describes two hosts talking. So does this model. Between two
+people, there’s your stack and theirs. Between two teams, each runs its
+own local Layer 9 config: its own metrics, channels, handoff rules, and
+culture. Between your org and a regulator, there’s your org’s reading of
+a rule and the regulator’s. A conflict is a fault in a connection, and a
+connection has two ends.</p>
+<h3 data-number="4.2.2" id="peer-layers-talk-to-peer-layers">2. Peer
+layers talk to peer layers</h3>
+<p>Find the layer of the fault, fix from wherever you can reach, and
+verify the fix arrives. Where the fault starts and where you can act are
+often different places, and that’s fine as long as the fix gets there.
+If two people want different things (8.7), better listening (8.4) will
+help them have the conversation, but it won’t make their goals line up.
+If two teams are measured on opposite metrics (9.7), no amount of
+coaching the people on those teams will fix it. If a rule really does
+apply to your data (10.1), arguing about the auditor’s tone won’t change
+that.</p>
+<p>The most common mistake in this whole book is applying a real fix at
+the wrong layer. It’s like replacing a cable to fix a routing loop: a
+perfectly good action, aimed at the wrong place.</p>
+<h3 data-number="4.2.3" id="lower-layers-gate-upper-layers">3. Lower
+layers gate upper layers</h3>
+<p>Within each layer, find the lowest broken sublayer first. Someone
+who’s slept three hours and is mid-panic (8.1, 8.2) is in poor shape to
+evaluate your well-reasoned proposal (8.7). A team at 100% utilization
+(9.1) can’t follow the best-designed process (9.5). An argument about a
+rule’s intent (10.7) is premature if nobody has checked that it applies
+to this data in this jurisdiction (10.1).</p>
+<p>Lower sublayers are also cheaper to check, and faults there cause
+symptoms everywhere above. That’s why so many long arguments end the
+moment someone asks a lower-layer question: “Wait, how long has he been
+up?” or “Hang on, is this data even in scope?”</p>
+<h3 data-number="4.2.4" id="everything-surfaces-at-layer-8">4.
+Everything surfaces at Layer 8</h3>
+<p>This is the rule that makes the whole stack necessary. Organizational
+and environmental faults almost never show up as organizational or
+environmental. They show up as people who “can’t get along,” a manager
+who “doesn’t listen,” a security analyst who “says no to everything.”
+People are what you can see, and we tend to explain behavior with
+character rather than circumstance (that’s the fundamental attribution
+error, which we’ll meet properly at 8.6).</p>
+<p>So Layer 9 and Layer 10 problems wear Layer 8 costumes. The
+diagnostic that sees through the costume is the <strong>swap
+test</strong>: if you swapped the people and the conflict would carry
+on, it isn’t a Layer 8 problem. It’s the hardware swap you already know.
+Replace the device, and if the fault persists, it wasn’t the device.
+Chapter <a href="15-ch-15.html#ch-15">15</a> adds two more tests, but
+the swap test is the one you’ll use most.</p>
+<h3 data-number="4.2.5" id="check-your-own-hop-first">5. Check your own
+hop first</h3>
+<p>Before you troubleshoot the far end, check your own interface. You’d
+do this with any network problem: verify your own NIC, your own IP
+config, your own default gateway, before you call the ISP.</p>
+<p>At every layer, that means something slightly different. At Layer 8,
+it’s your own state: are you rested, regulated, and reading this fairly?
+At Layer 9, it’s your own team’s config, because your team is somebody
+else’s Layer 9. At Layer 10, it’s your own org’s reading of the rule,
+because a lot of what feels like “the regulator” is your organization’s
+interpretation of the regulator, written by people you can talk to.</p>
+<p>And across all three, you’re a hop. Every message you receive, you’ll
+pass on to someone, with your own headers added. Check what you added
+before you blame what arrived.</p>
+<h3 data-number="4.2.6" id="diagnose-configuration-never-character">6.
+Diagnose configuration, never character</h3>
+<p>The model describes the state of a connection, a configuration, or a
+path, at a moment in time. It says “the link was flooded on Tuesday’s
+call,” “the two teams’ handoff specs don’t match,” or “the internal
+standard is stricter than the contract.” It never says “Marcus is an 8.2
+problem,” “that’s a toxic team,” or “the regulator is unreasonable.”</p>
+<p>That’s not just politeness. It’s accuracy. Configurations change. A
+port that’s err-disabled now can be up in five minutes, a handoff can be
+rewritten, and a policy can be reviewed. Turn a temporary state into a
+permanent label and you’ve stopped troubleshooting.</p>
+<h2 data-number="4.3" id="one-request-all-three-layers">One request, all
+three layers</h2>
+<p>Here’s how the three layers show up in a single ordinary request.
+It’s year three at Halvorsen Freight, and the company now moves lab
+specimens for Kestrel Ridge Health, a hospital network in Ontario.</p>
+<p>At 4:50 on a Friday, Marcus Webb, a senior network specialist, gets a
+chat message from his manager, Dana Kowalski:</p>
+<blockquote>
+<p>“Need the specimen-tracking VLAN locked down before the Kestrel Ridge
+review. Monday?”</p>
+</blockquote>
+<p>Marcus reads it once and types, “Another Friday fire drill. Sure.” He
+spends his Saturday rebuilding the VLAN’s firewall policy from scratch.
+On Monday, the review finds a gap anyway, and Marcus decides compliance
+will never be satisfied.</p>
+<p>Now pull the message apart, the way you’d pull apart a packet in
+Wireshark. It has layers.</p>
+<p><strong>The Message (Layer 8)</strong> is what actually crossed the
+wire between Dana and Marcus.</p>
+<ul>
+<li><strong>8.1:</strong> chat, at 4:50 on a Friday, from someone who’d
+been in meetings since 8.</li>
+<li><strong>8.2:</strong> Dana was anxious. She’d just found out about
+the review.</li>
+<li><strong>8.3:</strong> Marcus’s route to Dana carries some history.
+Her last “quick” Friday ask turned into a weekend.</li>
+<li><strong>8.4:</strong> fourteen words, no context, no request to
+confirm what “locked down” means.</li>
+<li><strong>8.6:</strong> Marcus decodes it as “you dropped this, fix
+it,” which isn’t what Dana meant.</li>
+</ul>
+<p><strong>The Directive (Layer 9)</strong> is what the org was actually
+asking for, wrapped inside that Message.</p>
+<ul>
+<li><strong>9.7:</strong> the security team is measured on passing
+customer reviews, so “pass Monday” became the objective.</li>
+<li><strong>9.5:</strong> a change to a production VLAN needs CAB
+approval, which nobody had scheduled.</li>
+<li><strong>9.4:</strong> the request arrived as a chat, not a ticket,
+so it existed in no queue and nobody’s capacity plan.</li>
+<li><strong>9.1:</strong> nobody allocated time for it. It landed on top
+of Marcus’s existing week.</li>
+</ul>
+<p><strong>The Rule (Layer 10)</strong> is the innermost payload.</p>
+<ul>
+<li><strong>10.2:</strong> Halvorsen handles specimen data on Kestrel
+Ridge’s behalf, and its contract requires that access to that data be
+restricted to the people who need it, and logged.</li>
+<li><strong>10.5:</strong> Kestrel Ridge’s review checks whether that’s
+true and whether there’s evidence.</li>
+<li><strong>10.7:</strong> the purpose underneath all of it is that
+patients shouldn’t be harmed because their health information was
+exposed.</li>
+</ul>
+<p>Marcus reacted to the outermost header: tone, timing, and history.
+That’s what everyone does, because the outer header is the only part
+that touches the wire. He never got to the payload, and neither did
+Dana’s message, because nobody had written it down. The actual
+requirement was narrower than a rebuild: restrict access to three
+application servers, and turn on logging. Done properly, it was a
+two-hour change with a clean audit trail. Done as a Saturday fire drill,
+it was a full redesign that still missed the logging, because nobody
+told Marcus that logging was half the point.</p>
+<p>Run the stack and the faults are clear. At Layer 8, a loaded message
+went over a lean medium with no checksum. At Layer 9, the request
+skipped the channel and the capacity plan. At Layer 10, nothing was
+broken at all. The rule was reasonable and the contract was clear. But
+it arrived three wrappers deep, and nobody unwrapped it.</p>
+<p>That’s the pattern this book keeps coming back to. <strong>The fault
+usually isn’t where the conflict surfaces.</strong> It surfaces at Layer
+8, because that’s where people are. It often lives a layer or two down
+in the packet.</p>
+<h2 data-number="4.4" id="rules-directives-and-messages">Rules,
+Directives, and Messages</h2>
+<p>That walk used three words you’ll see constantly from here on, so
+here’s the short version. The next two chapters give the long one.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Its PDU</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><strong>Rule</strong></td>
+<td>A law, regulation, standard, contract obligation, or norm, as it
+applies to an organization</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Directive</strong></td>
+<td>A policy, decision, process, priority, or assignment, as it reaches
+a team or a person</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Message</strong></td>
+<td>What one person actually says or does to another</td>
+</tr>
+</tbody>
+</table>
+<p>They nest the way OSI’s PDUs do. In OSI, the most abstract data (the
+application’s) is the innermost payload, and each lower layer wraps it
+in its own header. Here, the Rule is the innermost payload. The org
+wraps it into a Directive. A person wraps that into a Message. And
+<strong>only the Message ever touches the wire</strong> between two
+people.</p>
+<p><img src="../img/04-the-stack-above-the-stack-diagram-1.png"
+style="width:100.0%"
+alt="Nested boxes: the Message (Layer 8) wraps a Directive (Layer 9), which wraps a Rule (Layer 10). Each carries its own header in front of the payload, the purpose. The Layer 8 header holds tone, timing, relationship, and mood; the Layer 9 header holds owner, deadline, channel, and metric; the Layer 10 header holds jurisdiction, role, and source." /></p>
+<p>Two consequences shape the rest of the book:</p>
+<ol type="1">
+<li><strong>Receivers react to the outer header first.</strong> A switch
+only reads the outer header, and so do most people, most of the time.
+Tone, timing, and history get read before the payload, and often instead
+of it.</li>
+<li><strong>Every hop can change the payload.</strong> A router doesn’t
+rewrite the packets it forwards. People and orgs do it constantly.
+That’s why Chapter <a href="6-ch-06.html#ch-06">6</a> gives every PDU a
+header with a field for who it really came from.</li>
+</ol>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Network layers have clean boundaries enforced by headers. People and
+organizations don’t. A strong emotion changes how you read a Directive.
+An org’s culture shapes which Rules it even notices. A flooded nervous
+system can take several sublayers down at once, more like a power
+failure than one bad cable. And unlike a router, every hop in this stack
+rewrites the payload a little. Use the layers as a map of where to look,
+not as a claim about how minds or companies are wired.</p>
+</div>
+<h2 data-number="4.5" id="show-commands">Show commands</h2>
+<p>Every layer has its own diagnostic commands, written as CLI blocks,
+and you’ll meet them chapter by chapter. Each layer has its own prompt
+(<code>layer8#</code>, <code>layer9#</code>, <code>layer10#</code>), and
+the commands that cross layers use <code>stack#</code>. This is the
+first one, and you’ll use it more than any other:</p>
+<pre><code>stack# show layer
+! Where did this conflict surface, and where might it actually live?
+! Would it carry on if you swapped the people? (If yes, look above Layer 8.)
+! Is there a Directive inside this Message? A Rule inside the Directive?
+! What&#39;s the lowest sublayer I haven&#39;t checked yet?</code></pre>
+<h2 data-number="4.6" id="the-map">The map</h2>
+<p><img src="../img/04-the-stack-above-the-stack-diagram-2.png"
+style="height:7in"
+alt="The map, top to bottom: Layer 10, the environment, passes a Rule wrapped by the org to Layer 9, the organization, which passes a Directive wrapped by a person to Layer 8, the person, which puts a Message on the wire to Layers 1 to 7, the network you already know." /></p>
+<p>Here’s where we’re going:</p>
+<ul>
+<li><strong>Chapters <a href="5-ch-05.html#ch-05">5</a> and <a
+href="6-ch-06.html#ch-06">6</a></strong> finish the model: the three
+PDUs and their sublayer data types, and the header every PDU
+carries.</li>
+<li><strong>Part II, Layer 8,</strong> is the person: the device
+profile, then 8.1 through 8.7.</li>
+<li><strong>Part III, Layer 9,</strong> is the organization: the org
+profile and the swap test, then 9.1 through 9.7.</li>
+<li><strong>Part IV, Layer 10,</strong> is the environment: the
+rule-source table, then 10.1 through 10.7.</li>
+<li><strong>Part V</strong> follows PDUs across the layers: how a Rule
+becomes a Message, how signals climb back up, and what breaks in
+transit.</li>
+<li><strong>Part VI</strong> turns everything into one method, and
+<strong>Part VII</strong> runs eight real-feeling cases through the
+whole stack.</li>
+</ul>
+<h2 data-number="4.7" id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The stack above the stack has three layers, the person, the
+organization, and the environment, and each has seven sublayers that
+mirror OSI and do the same job at a different scale.</li>
+<li>Six ground rules: two stacks, peers talk to peers, lower gates
+upper, everything surfaces at Layer 8, check your own hop, and diagnose
+configuration rather than character.</li>
+<li>The swap test tells a Layer 8 problem from one above it: if the
+conflict would survive a change of people, look higher.</li>
+<li>A Rule gets wrapped into a Directive, which gets wrapped into a
+Message. Only the Message touches the wire, so the outer header gets
+read first.</li>
+<li>The fault usually isn’t where the conflict surfaces. Unwrap before
+you react.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=4.%20It%20Lurks%20Above%20the%20Stack&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=4.%20It%20Lurks%20Above%20the%20Stack&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/04-the-stack-above-the-stack.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

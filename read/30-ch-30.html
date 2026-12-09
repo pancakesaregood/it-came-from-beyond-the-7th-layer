@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>10.7 Application: What the Rule Was Trying to Save</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-part-v-it-spreads.html" accesskey="n" rel="next">Part V: It Spreads</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="29-ch-29.html" accesskey="p" rel="previous">10.6 Presentation: Same Rule, Different Planet</a>
+</span>
+</div>
+</nav>
+<h1 data-number="30" id="ch-30">10.7 Application: What the Rule Was
+Trying to Save</h1>
+<div class="subtitle">
+<p>Intent and Public Interest</p>
+</div>
+<p>Dana Kowalski has a good idea, and she’s excited about it.</p>
+<p>Halvorsen Clinical Logistics now has eight months of
+specimen-tracking data: every pickup, every drop-off, every delay,
+across all of Kestrel Ridge’s sites. Dana’s operations team wants to use
+it to optimize routes. Which clinics generate the most pickups, and
+when? Which runs are always late? Where could one driver cover two
+stops? It’s exactly the kind of analysis that would cut costs and get
+specimens to the lab faster, which is good for patients too.</p>
+<p>She asks Priya Nair to set up a copy of the tracking database for the
+analytics team.</p>
+<p>Nadia Rahman sees the request and says no.</p>
+<p>Dana’s frustrated, and she says so in the next meeting. “It’s our
+data. We collected it. We’re using it to make the service better for the
+hospital. What exactly is the problem?”</p>
+<p>Nadia’s answer starts with “the privacy rules don’t allow it,” and
+that’s where the meeting stalls. Dana hears a rule standing in the way
+of a good outcome. Nadia hears someone who wants to use patient
+information for something the patients never agreed to. They’re both
+arguing about positions. Neither of them has said out loud what they’re
+actually trying to protect.</p>
+<h2 data-number="30.1" id="what-lives-at-this-layer-20">What lives at
+this layer</h2>
+<p>The top of the stack: the purpose. Every rule at Layer 10 exists to
+protect something or someone, and knowing what that is changes how you
+work with the rule.</p>
+<p>Things that live here:</p>
+<ul>
+<li><strong>The intent of a rule.</strong> The specific harm it’s trying
+to prevent, or the outcome it’s trying to produce.</li>
+<li><strong>The public interest.</strong> The broader reasons societies
+make rules at all: protecting people from risks they can’t see or
+control, keeping markets and shared systems trustworthy, and balancing
+competing needs.</li>
+<li><strong>Mission and ethics.</strong> Your organization’s purpose,
+and the professional obligations of the people who work there, which sit
+beside the law and sometimes ask for more.</li>
+</ul>
+<p>This is the layer where the conversation with compliance stops being
+about “can we?” and starts being about “how do we do this in a way that
+protects what the rule protects?”</p>
+<h2 data-number="30.2" id="the-networking-analogy-21">The networking
+analogy</h2>
+<h3 data-number="30.2.1"
+id="reading-the-rfc-not-just-the-keywords">Reading the RFC, not just the
+keywords</h3>
+<p>Network people know RFC 2119, the document that defines what MUST,
+SHOULD, and MAY mean in specifications. Those keywords are essential.
+They tell an implementer exactly what’s required. But anyone who’s
+implemented a protocol from an RFC knows the keywords aren’t the whole
+document. Good RFCs explain <em>why</em>: the problem being solved, the
+design rationale, and the security considerations. When the keywords
+leave a situation uncovered, the rationale is how you figure out what
+the authors would have wanted.</p>
+<p>Rules work the same way. The literal requirement is the MUST. The
+intent is the rationale. If you only read the keywords, every situation
+the authors didn’t foresee turns into an argument. If you read the
+rationale too, you can often find an answer both sides agree serves the
+rule’s purpose.</p>
+<p><strong>What this predicts:</strong> before you argue about whether
+something is allowed, read the rationale. Find what the rule is
+protecting. That turns “can we?” into “how can we do this without
+causing the harm the rule is about?”</p>
+<h3 data-number="30.2.2" id="payload-vs-headers">Payload vs headers</h3>
+<p>The second analogy is simpler. Everything below 10.7 is headers:
+jurisdiction, roles, institutions, delivery, assurance, interpretation.
+They’re essential for getting the requirement to you intact. But the
+payload is the purpose, and if the headers arrive perfectly and the
+payload is missing, you’ve delivered nothing useful.</p>
+<p>At 8.7 (Chapter <a href="14-ch-14.html#ch-14">14</a>), this was the
+XY problem: someone wants X, decides Y is the way to get it, and asks
+about Y without ever mentioning X. Fisher and Ury’s positions and
+interests are the same idea. At Layer 10, the rule’s text is often the
+position, and its intent is the interest. Dana’s “give us the database”
+is a position too.</p>
+<p>The <strong>Purpose</strong> is a Rule’s innermost payload: the harm
+it exists to prevent, and the people it protects. Every header added
+below wraps around it, and the Message that finally reaches a person is
+often six headers away. So the most common failure involving 10.7 is a
+receiver who stops unwrapping too early, not a fault up here: people
+argue about the Directive’s scope and never reach the Purpose, which is
+usually the one thing both sides agree on. Chapter <a
+href="36-ch-36.html#ch-36">36</a> turns this into a method,
+decapsulating all the way down.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>RFCs usually have a single authoring group and a rationale written
+down in one place. Rules often have many authors over many years, and
+their intent can be contested, even among the people who wrote them. And
+unlike an RFC, knowing a rule’s intent never gives you permission to
+ignore its text. Intent helps you meet the rule well and helps you talk
+to compliance. It doesn’t replace the requirement.</p>
+</div>
+<h2 data-number="30.3" id="the-framework-behind-it-7">The framework
+behind it</h2>
+<h3 data-number="30.3.1" id="where-intent-is-written-down">Where intent
+is written down</h3>
+<p>Intent isn’t a mystery. Many rules state it outright, if you know
+where to look.</p>
+<ul>
+<li><strong>Purpose clauses.</strong> Many Canadian statutes open with a
+section stating their purpose. PIPEDA’s purpose section describes
+balancing two things: individuals’ right of privacy in their personal
+information, and organizations’ need to collect, use, and disclose it
+for purposes a reasonable person would consider appropriate (PIPEDA, s.
+3). Ontario’s PHIPA lists its purposes, which include protecting the
+confidentiality of personal health information and individuals’ privacy
+while facilitating the effective provision of health care (PHIPA, s.
+1(a)).</li>
+<li><strong>Recitals.</strong> EU regulations begin with recitals that
+explain the reasons behind the articles. The GDPR has 173 of them, and
+they’re often the best place to understand what an article is for.</li>
+<li><strong>Regulator guidance.</strong> Regulators publish guidance,
+decisions, and FAQs that explain how they read the rules and what
+they’re concerned about.</li>
+<li><strong>Objective statements in standards.</strong> PCI DSS v4.0’s
+customized approach gives many requirements a stated objective, so
+organizations can design alternative controls that meet it. That’s a
+standards body writing its rationale into the requirement.</li>
+</ul>
+<h3 data-number="30.3.2" id="why-societies-regulate">Why societies
+regulate</h3>
+<p>Knowing why rules exist in general helps you read any specific one.
+Textbooks on regulation describe common reasons governments step in
+(Baldwin et al., 2012), and a few matter constantly in IT:</p>
+<ul>
+<li><strong>Information gaps.</strong> People often can’t see how their
+data is handled, or judge whether a vendor’s security is any good. Rules
+requiring disclosure, notification, and minimum safeguards address
+that.</li>
+<li><strong>Costs that fall on others.</strong> When an organization’s
+security fails, much of the harm can land on people who had no say:
+customers, patients, the public. Rules can push some of that cost
+back.</li>
+<li><strong>Shared systems that depend on trust.</strong> Payment
+networks, health systems, and critical infrastructure only work if
+everyone can trust that participants meet a baseline.</li>
+<li><strong>Balancing competing needs.</strong> Many rules exist less to
+forbid things than to set the terms on which something useful can
+happen, like using health information to deliver care while protecting
+patients’ privacy.</li>
+</ul>
+<p>People disagree, sometimes strongly, about how much regulation is
+right in any given area. Some argue that more rules protect people
+better. Others argue that rules can impose costs, slow useful
+innovation, or fail to achieve their aims. Those debates are real and
+legitimate, and this book doesn’t take a side in them. For
+troubleshooting, the point is simpler: once you know which of these
+purposes a rule serves, you know what a good solution has to
+protect.</p>
+<h3 data-number="30.3.3" id="professional-ethics">Professional
+ethics</h3>
+<p>Professionals have obligations that sit beside the law. The ACM’s
+Code of Ethics and Professional Conduct, for example, asks computing
+professionals to contribute to society and human well-being, avoid harm,
+respect privacy, and design systems that are robustly and usably secure
+(ACM, 2018). Clinicians, lawyers, and accountants have their own
+codes.</p>
+<p>Those codes rarely tell you what to configure. But they’re a useful
+check at 10.7, because they ask the same question the rules ask, from
+the inside: who could this hurt, and have we done what we reasonably can
+to prevent it?</p>
+<h3 data-number="30.3.4" id="decisions-held-in-trust">Decisions held in
+trust</h3>
+<p>Some decisions are made for people who can’t see them: who reads
+patient records, how tax money is spent, what Halvorsen does with data a
+hospital entrusted to it, what an admin does with keys to systems a
+region depends on. The people those decisions serve usually can’t check
+them, challenge them, or take their business elsewhere. That’s what it
+means to hold something <strong>in trust</strong>, and it’s where the
+public interest stops being the reason behind someone else’s rule and
+becomes part of your own decision.</p>
+<p>Two things follow. First, Purpose has a second half. A rule prevents
+a harm, and it protects someone: patients, citizens, customers, the
+people downstream of a shared system. Name them when you run
+<code>show intent</code>, because a design that suits everyone in the
+meeting can still fail the people who weren’t in it. Second, a trust
+decision widens the transparency test in Chapter <a
+href="40-ch-40.html#ch-40">40</a>. That one asks whether you’d be
+comfortable if everyone involved knew what you did. The trust test asks
+it of the people who weren’t in the room: would the people the decision
+is held for accept it if they could see it, and would the record let
+them? Public bodies build that second half into how they work (Chapter
+<a href="15-ch-15.html#ch-15">15</a>).</p>
+<p>Acceptance is where the test starts, not where it ends. A necessary
+security control can be unpopular, a popular shortcut can still be
+wrong, and the people affected often want different things. So the
+fuller test is about stewardship: could you justify the decision to
+them, or to the people who speak for them? Is it lawful, necessary, and
+proportionate to the harm it prevents? Can the people it affects
+challenge it? And who, independent of you, checks that you acted
+properly? Transparency doesn’t mean telling everyone everything. Some
+decisions rest on confidential information, and then accountability
+means review by someone authorized and independent: an auditor, a
+privacy officer, a regulator, a court.</p>
+<blockquote>
+<p><strong>Evidence check (E3, E4):</strong> Duties owed to people who
+depend on your judgment are old and well established in law and
+professional practice, as fiduciary duties, custodians’ duties (PHIPA,
+s. 17, is one), and public office. Treating “who it’s held for” as part
+of a rule’s Purpose, and the trust test itself, are this book’s
+synthesis. Holding something in trust in this sense doesn’t make every
+decision a legal fiduciary duty; whether one exists depends on the law
+and the relationship.</p>
+</blockquote>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>Knowing a rule’s intent helps you design better solutions and have
+better conversations with compliance. It doesn’t change what the rule
+requires. Whether a design meets a legal requirement is a decision for
+your privacy, compliance, and legal teams.</p>
+</div>
+<h2 data-number="30.4" id="failure-symptoms-21">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What’s probably happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“The rules don’t allow it,” with no explanation of why</td>
+<td>Position without the interest</td>
+</tr>
+<tr>
+<td>“It’s our data, so we can use it”</td>
+<td>Purpose limits not understood, or the rule’s intent unknown</td>
+</tr>
+<tr>
+<td>A design that meets the letter of a rule and obviously misses its
+point</td>
+<td>Keywords read, rationale skipped</td>
+</tr>
+<tr>
+<td>Endless argument about whether something is technically allowed</td>
+<td>Nobody has asked what the rule protects</td>
+</tr>
+<tr>
+<td>Compliance seen as blocking good outcomes</td>
+<td>IT and compliance arguing positions, not interests</td>
+</tr>
+<tr>
+<td>Someone proposes skipping a requirement because “the intent is met
+anyway”</td>
+<td>Intent misused as a loophole</td>
+</tr>
+</tbody>
+</table>
+<p><code>show intent &lt;rule&gt;</code> asks what a rule is for and who
+it protects. <code>show protected-interest</code> turns that into this
+chapter’s trust test: what could go wrong for those people, whether you
+could justify the decision to them, whether it’s proportionate, and who
+checks. <code>show positions</code> and <code>show interests</code> come
+back from 8.7 with one more question: is there a design that meets both
+needs and the rule’s intent? Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has all four in full.</p>
+<h2 data-number="30.5" id="fixes-22">Fixes</h2>
+<h3 data-number="30.5.1" id="what-you-control-8">What you control</h3>
+<ul>
+<li><strong>Lead with the need, not the request.</strong> When you ask
+compliance for something, describe the outcome you need (“route planning
+based on pickup volumes and times”) before the method (“a copy of the
+database”). It’s the XY problem in reverse.</li>
+<li><strong>Look up the intent yourself.</strong> Read the purpose
+clause, the recitals, or the guidance before the meeting. You’ll ask
+better questions, and compliance will notice.</li>
+<li><strong>Propose designs that protect the interest.</strong> Minimize
+data, aggregate it, de-identify it, restrict access, shorten retention.
+Often the design that best protects the rule’s purpose also meets your
+actual need.</li>
+</ul>
+<h3 data-number="30.5.2" id="what-to-escalate-15">What to escalate</h3>
+<ul>
+<li><strong>Valuable uses the rules may not allow.</strong> Bring them
+to privacy or compliance as a question: “Here’s what we’re trying to
+achieve, and here’s how we’d protect the people the rule protects. Is
+there a way?”</li>
+<li><strong>Requirements whose intent nobody can explain.</strong> If no
+one can say what a rule protects, ask the owner. If the answer is
+“nothing anymore,” that’s a candidate for the escalation process in
+Chapter <a href="40-ch-40.html#ch-40">40</a>.</li>
+</ul>
+<h3 data-number="30.5.3" id="who-to-bring-in-7">Who to bring in</h3>
+<ul>
+<li><strong>Privacy and compliance</strong> as partners in designing the
+solution, not just approvers at the end.</li>
+<li><strong>The customer or data owner</strong>, when the data belongs
+to someone else’s relationship with the people it describes.</li>
+<li><strong>Legal</strong>, when the question is what a rule
+permits.</li>
+</ul>
+<h2 data-number="30.6" id="scenario-21">Scenario</h2>
+<p>Dana wants a copy of the tracking database for route planning, and
+Nadia has said no.</p>
+<p><strong>The wrong first guess:</strong> The meeting stalls on
+positions. Dana wants the database copy. Nadia says the rules don’t
+allow it. Linda Park, chairing, is about to ask Nadia for a formal
+opinion, which will take weeks and probably come back as “no.”</p>
+<p><strong><code>show interests</code>:</strong> Priya, asked to build
+the copy, asks a different question: “What does the analytics team
+actually need to see?” Pickup times, drop-off times, locations, run IDs,
+delays, volumes by site and hour. Do they need patient identifiers?
+No. Do they need specimen barcodes? Not really, just a count. Do they
+need individual records at all? Probably not, as long as they can see
+patterns.</p>
+<p>Then Priya asks Nadia the mirror question. “What’s the rule
+protecting here?”</p>
+<p><strong><code>show intent &lt;rule&gt;</code>:</strong> Nadia walks
+through it. Halvorsen holds this data because Kestrel Ridge, a health
+information custodian, engaged it to move specimens. Halvorsen is acting
+on Kestrel Ridge’s behalf, and it can only use patient information as
+Kestrel Ridge permits, for the purpose it was entrusted with (PHIPA, s.
+17(1) and (2)). PHIPA’s purposes include protecting the confidentiality
+of patients’ health information while still allowing it to be used to
+deliver care. The harm the rule is aimed at is patient information being
+used for purposes patients and the hospital never expected, by people
+who don’t need it. And it protects patients, who will never see the
+analytics feed and have no practical way to object to it, so the design
+has to be one they’d accept if they could, and one Kestrel Ridge’s
+privacy office can check on their behalf.</p>
+<p>Put that way, Dana’s goal and the rule’s purpose aren’t in conflict
+at all. The analytics team doesn’t need patient information. They need
+operational patterns.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li><strong>What Priya controls:</strong> She designs an aggregated
+operations feed instead of a database copy: pickups and deliveries by
+site, hour, and run, with counts and timings, and no patient identifiers
+or barcodes. Small cells, such as a site with only one or two pickups in
+an hour, get rolled up so they can’t be tied back to individual
+patients.</li>
+<li><strong>What gets escalated:</strong> Nadia reviews the design.
+Because the source data came to Halvorsen under its agreement with
+Kestrel Ridge, she doesn’t decide alone whether the aggregated feed is
+acceptable. She takes it to Kestrel Ridge.</li>
+<li><strong>Who they bring in:</strong> Owen Tremblay and Kestrel
+Ridge’s privacy office review the proposal. Faster specimen delivery
+helps them too. They agree in writing to Halvorsen using the aggregated,
+de-identified feed for route planning, with conditions on retention and
+on not attempting to re-identify the data. Nadia files the agreement
+with the contract.</li>
+</ul>
+<p><strong>Verification:</strong> The analytics team gets its feed. Two
+months later, Dana’s team consolidates three routes and cuts average
+specimen transit time. Kestrel Ridge’s lab director mentions it in a
+quarterly review. Nadia adds a line to Halvorsen’s data handling
+standard: proposed secondary uses of customer data start with the
+question “what’s the protected interest?”, not “can we?”</p>
+<p>The rule didn’t block a good outcome. It shaped it into one that put
+nobody at risk.</p>
+<h2 data-number="30.7" id="key-takeaways-26">Key takeaways</h2>
+<ul>
+<li>Every rule protects something or someone. Find out what, and the
+conversation changes from “can we?” to “how do we do this safely?”
+Intent is usually written down: purpose clauses, recitals, guidance,
+objectives.</li>
+<li>The rule’s text is the position and its intent is the interest. Your
+request is a position too, so lead with the need. Knowing the intent
+helps you design; it never lets you skip the literal requirement.</li>
+<li>Some decisions are held in trust for people who can’t see them. Name
+who a rule protects. Ask whether they’d accept your decision if they
+could see it, whether you could justify it, whether it’s proportionate,
+and who checks you.</li>
+<li>People reasonably disagree about how much regulation is right. You
+don’t need to settle that to protect what a rule protects.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=30.%2010.7%20Application%3A%20What%20the%20Rule%20Was%20Trying%20to%20Save&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=30.%2010.7%20Application%3A%20What%20the%20Rule%20Was%20Trying%20to%20Save&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/30-layer-10-7-application.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

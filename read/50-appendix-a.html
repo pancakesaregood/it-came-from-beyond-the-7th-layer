@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Appendix A: The Survival Kit</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="51-appendix-b.html" accesskey="n" rel="next">Appendix B: Escape Routes</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-appendices.html" accesskey="p" rel="previous">Appendices</a>
+</span>
+</div>
+</nav>
+<h1 data-number="50" id="appendix-a">Appendix A: The Survival Kit</h1>
+<div class="subtitle">
+<p>Cheat Sheet</p>
+</div>
+<p>Print it, pin it near your desk, or keep it open during your next
+incident.</p>
+<h2 data-number="50.1" id="before-anything-else">Before anything
+else</h2>
+<p><strong>Is anyone at risk, or is this above your pay grade?</strong>
+Harassment, threats, a crisis, a possible breach or reportable incident,
+a legal request, a question about whether a law applies, or suspected
+wrongdoing: stop troubleshooting and escalate (Chapters <a
+href="2-ch-02.html#ch-02">2</a> and <a
+href="40-ch-40.html#ch-40">40</a>). Deliberate misconduct isn’t a
+character diagnosis. It’s a report. When your org’s interest and the
+public’s part ways, Chapter <a href="40-ch-40.html#ch-40">40</a> has the
+route.</p>
+<h2 data-number="50.2" id="the-ground-rules-1">The ground rules</h2>
+<ol type="1">
+<li>Every conflict is between at least two stacks.</li>
+<li>Peer layers talk to peer layers. Find the layer of the fault, fix
+from wherever you can reach, and verify the fix arrives.</li>
+<li>Lower layers gate upper layers. Find the lowest broken sublayer
+first.</li>
+<li>Everything surfaces at Layer 8. Run the swap test before you blame a
+person.</li>
+<li>Check your own hop first.</li>
+<li>Diagnose configuration, never character.</li>
+</ol>
+<h2 data-number="50.3" id="the-method">The method</h2>
+<p>Capture, identify the PDU, read the headers, follow the path, find
+the corrupted layer, check headers against payload, fix so it reaches
+the layer that broke, verify end to end (Chapter <a
+href="35-ch-35.html#ch-35">35</a>).</p>
+<h2 data-number="50.4" id="layer-8-the-person">Layer 8: the person</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sublayer</th>
+<th>Core symptom</th>
+<th>First command</th>
+<th>First fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device profile</td>
+<td>Two people reacting oppositely to the same situation</td>
+<td><code>show version self</code></td>
+<td>Treat it as mismatched defaults, not a fault</td>
+</tr>
+<tr>
+<td>8.1 Physical</td>
+<td>Faults everywhere at once; a text thread getting hotter</td>
+<td><code>show environment self</code></td>
+<td>Sleep, eat, or upgrade the link to a call</td>
+</tr>
+<tr>
+<td>8.2 Data Link</td>
+<td>Instant sharp replies; going silent; repeating louder</td>
+<td><code>show interface status</code></td>
+<td>Store-and-forward; break the loop, with a recovery timer</td>
+</tr>
+<tr>
+<td>8.3 Network</td>
+<td>Requests to one person always sink</td>
+<td><code>show ip route &lt;person&gt;</code></td>
+<td>Check the route source; be boringly consistent</td>
+</tr>
+<tr>
+<td>8.4 Transport</td>
+<td>“I told you” vs “you never told me”</td>
+<td><code>show tcp window &lt;person&gt;</code></td>
+<td>Lead with the point, three max, ask for a checksum</td>
+</tr>
+<tr>
+<td>8.5 Session</td>
+<td>Ambushes, walkouts, the same argument three times</td>
+<td><code>show session state</code></td>
+<td>Ask for the conversation; name your mode; close with a FIN</td>
+</tr>
+<tr>
+<td>8.6 Presentation</td>
+<td>Neutral messages landing as attacks</td>
+<td><code>show ip nat translations</code></td>
+<td>Exact words; three readings; ask what they meant</td>
+</tr>
+<tr>
+<td>8.7 Application</td>
+<td>Both sides repeating the same demand</td>
+<td><code>show interests</code></td>
+<td>“What are you trying to accomplish?”</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="50.5" id="layer-9-the-organization">Layer 9: the
+organization</h2>
+<p>Start with the swap test. If swapping the people would stop it, go
+back to Layer 8.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sublayer</th>
+<th>Core symptom</th>
+<th>Usual owner</th>
+<th>First command</th>
+<th>First fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Org profile</td>
+<td>“How we do things” clashes between groups</td>
+<td>Rarely changeable</td>
+<td><code>show version org</code></td>
+<td>Find the reason behind the default first</td>
+</tr>
+<tr>
+<td>9.1 Physical</td>
+<td>Two teams fighting over the same people or money</td>
+<td>Finance, leadership</td>
+<td><code>show power inline</code></td>
+<td>Make the queue visible; offer options</td>
+</tr>
+<tr>
+<td>9.2 Data Link</td>
+<td>Work bouncing between teams</td>
+<td>Directors, team leads</td>
+<td><code>diff handoff-spec</code></td>
+<td>Agree what “ready” means with each neighbor</td>
+</tr>
+<tr>
+<td>9.3 Network</td>
+<td>Proposals that vanish without a no</td>
+<td>Nobody, fully</td>
+<td><code>show ip route decision</code></td>
+<td>Ask “who else should I talk to?”; pre-wire</td>
+</tr>
+<tr>
+<td>9.4 Transport</td>
+<td>“Nobody told us”; everything’s urgent</td>
+<td>IT ops, team leads</td>
+<td><code>show authoritative-source</code></td>
+<td>Declare systems of record</td>
+</tr>
+<tr>
+<td>9.5 Session</td>
+<td>Two people both sure they own the decision</td>
+<td>Process owners</td>
+<td><code>show decision-rights</code></td>
+<td>Ask “who decides?”; close sessions explicitly</td>
+</tr>
+<tr>
+<td>9.6 Presentation</td>
+<td>Bad news arrives late; neutral messages read as blame</td>
+<td>Leadership, leads</td>
+<td><code>show alert-handling</code></td>
+<td>Thank the messenger; go first on your own mistakes</td>
+</tr>
+<tr>
+<td>9.7 Application</td>
+<td>Every team hits its target and the service still fails</td>
+<td>Whoever writes scorecards</td>
+<td><code>diff metrics outcomes</code></td>
+<td>Read the other team’s scorecard</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="50.6" id="layer-10-the-environment">Layer 10: the
+environment</h2>
+<p>First, always: <code>show rule-source</code>. Statute, regulation,
+guidance, contract, standard, policy, procedure, or habit? Can I see the
+text? Who can grant an exception?</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sublayer</th>
+<th>Core symptom</th>
+<th>First command</th>
+<th>First fix</th>
+<th>Bring in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.1 Physical</td>
+<td>“The data’s in Canada, so we’re fine”</td>
+<td><code>show data-location</code></td>
+<td>Map logs, support access, and backups too</td>
+<td>Privacy, legal</td>
+</tr>
+<tr>
+<td>10.2 Data Link</td>
+<td>“Whose responsibility is that?” during an incident</td>
+<td><code>show demarc</code></td>
+<td>Write the responsibility matrix</td>
+<td>Legal, procurement</td>
+</tr>
+<tr>
+<td>10.3 Network</td>
+<td>“The insurer requires…” with no document</td>
+<td><code>show route-origin</code></td>
+<td>Get the original</td>
+<td>Compliance</td>
+</tr>
+<tr>
+<td>10.4 Transport</td>
+<td>A requirement much broader than its source</td>
+<td><code>traceroute &lt;requirement&gt;</code></td>
+<td>Find the hop where it changed shape</td>
+<td>That hop’s owner</td>
+</tr>
+<tr>
+<td>10.5 Session</td>
+<td>“We’ll have the report next month”</td>
+<td><code>show certificate expiry</code></td>
+<td>Track assurance like certificates</td>
+<td>Compliance, auditor</td>
+</tr>
+<tr>
+<td>10.6 Presentation</td>
+<td>Two sites follow one policy differently</td>
+<td><code>show parser-mode</code></td>
+<td>Fix the specification, not the reader</td>
+<td>Policy owner</td>
+</tr>
+<tr>
+<td>10.7 Application</td>
+<td>“The rules don’t allow it,” no reason given</td>
+<td><code>show intent &lt;rule&gt;</code></td>
+<td>Design for the protected interest</td>
+<td>Privacy, compliance</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="50.7" id="across-the-stack">Across the stack</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>PDU</th>
+<th>Layer</th>
+<th>Wrapped in</th>
+<th>Delivery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule</td>
+<td>10</td>
+<td>Jurisdiction, role, source, scope</td>
+<td>Broadcast (statute), multicast (standard you joined), unicast
+(contract)</td>
+</tr>
+<tr>
+<td>Directive</td>
+<td>9</td>
+<td>Owner, deadline, budget, house reading</td>
+<td>Mostly unicast and multicast inside the org</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>8</td>
+<td>Tone, relationship, mood, history</td>
+<td>Unicast, sometimes broadcast</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Header field</th>
+<th>The question to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Src, Dst</td>
+<td>Who’s it really from, and who actually has to act?</td>
+</tr>
+<tr>
+<td>Via</td>
+<td>Who forwarded it to me, and who did they get it from?</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>What kind of thing is this: fact, request, decision, statute,
+contract?</td>
+</tr>
+<tr>
+<td>DSCP</td>
+<td>What’s marked, and what’s actually staffed or funded?</td>
+</tr>
+<tr>
+<td>Hop limit</td>
+<td>How many times has this been retold?</td>
+</tr>
+<tr>
+<td>Flags</td>
+<td>Urgent, must land whole, confidential, political?</td>
+</tr>
+<tr>
+<td>Cache TTL</td>
+<td>How old is this, and is anyone acting on an older version?</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Has anyone checked with the original source?</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="50.8" id="choosing-an-approach-2">Choosing an
+approach</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>If…</th>
+<th>Use</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symptoms are vague, or it’s during or after an incident</td>
+<td>Bottom-up</td>
+<td>36</td>
+</tr>
+<tr>
+<td>A clear disagreement about a decision, in a healthy
+relationship</td>
+<td>Top-down</td>
+<td>36</td>
+</tr>
+<tr>
+<td>You’re not sure</td>
+<td>Divide and conquer: “can we have a working conversation at
+all?”</td>
+<td>36</td>
+</tr>
+<tr>
+<td>A sharp Message, a Directive “from above,” or “compliance says”</td>
+<td>Decapsulation</td>
+<td>36</td>
+</tr>
+<tr>
+<td>A message, decision, or requirement got distorted along the way</td>
+<td>Traceroute</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Everyone has a theory about everyone</td>
+<td>Packet capture</td>
+<td>38</td>
+</tr>
+<tr>
+<td>You can’t meet a requirement as written</td>
+<td>Compensating control or exception</td>
+<td>39</td>
+</tr>
+<tr>
+<td>It needs someone else to act</td>
+<td>Influence, write it up, or open a TAC case</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="50.9" id="never">Never</h2>
+<ul>
+<li>Never route around a legal, safety, security, or audit control.</li>
+<li>Never frame a structural fault as one person’s character.</li>
+<li>Never trade away a control to get something done.</li>
+<li>Never alter or backdate evidence.</li>
+<li>Never absorb a fault so quietly that its owner doesn’t know it
+exists.</li>
+</ul>
+<h2 data-number="50.10" id="after-the-fix">After the fix</h2>
+<p>Summarize what you agreed, and ask the other end to confirm. Write it
+down where it’ll survive a reload. Check in when you said you would.
+Verify that it held, end to end.</p>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=Appendix%20A%3A%20The%20Survival%20Kit&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=Appendix%20A%3A%20The%20Survival%20Kit&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/50-appendix-a-cheat-sheet.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

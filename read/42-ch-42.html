@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: The Bridge Call That Never Ended</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="43-ch-43.html" accesskey="n" rel="next">Case File: Showdown at the Change Board</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="41-ch-41.html" accesskey="p" rel="previous">Case File: The Ticket That Wouldn’t Close</a>
+</span>
+</div>
+</nav>
+<h1 data-number="42" id="ch-42">Case File: The Bridge Call That Never
+Ended</h1>
+<div class="subtitle">
+<p>The Micromanager on the Bridge</p>
+</div>
+<div class="case-meta">
+<p>Year one. Method: divide and conquer, then change management.
+Direction: down, then up.</p>
+</div>
+<p>At 10:20 on a Tuesday, a carrier fiber cut takes out the primary WAN
+circuit to Halvorsen’s second distribution center. The site fails over
+to its backup circuit, as designed, but the QoS policy on the backup was
+never updated after the last dispatch upgrade. Dispatch traffic lands in
+the wrong queue, and the dispatch screens time out every few minutes.
+Marcus Webb takes incident lead. Priya Nair starts working through the
+policy map. The carrier’s estimate is four to six hours.</p>
+<p>At 10:31, Dana Kowalski messages Marcus: “What’s the ETA?” At 10:35:
+“Any update?” At 10:38 she joins the bridge and asks for a summary. At
+10:42 she messages Priya directly. By 11:15, she’s asked for an update
+11 times, across the bridge, the incident channel, and direct messages
+to three techs. Priya has stopped twice in the middle of editing a
+policy map to write status.</p>
+<p>At 11:20, Dana asks for an ETA again. Marcus, unmuted, says: “If you
+keep asking, it’s going to take longer.” The bridge goes silent. Dana
+drops off the call and doesn’t message anyone for 40 minutes. Priya
+finishes the QoS fix at 11:48, and dispatch stabilizes.</p>
+<h2 data-number="42.1" id="the-wrong-first-guess-1">The wrong first
+guess</h2>
+<p>The techs’ read: Dana’s a micromanager who doesn’t trust them.
+Dana’s, as she’d describe it later: Marcus was rude to her in front of
+the whole bridge, and the team doesn’t understand the pressure she’s
+under. The obvious fix is to tell Dana to back off during incidents and
+tell Marcus to watch his tone. Both might help a little. Neither touches
+why it happened.</p>
+<h2 data-number="42.2" id="choosing-an-approach">Choosing an
+approach</h2>
+<p>Priya suggests divide and conquer. Can Dana and Marcus have a working
+conversation at all? On a normal day, yes: their one-on-ones are
+productive, and they disagree and resolve things regularly. So the
+baseline is healthy, and something specific to the incident pushed the
+connection off it. That points two ways at once: down, to what the
+incident did to everyone’s state, and up, to what was driving Dana.</p>
+<h2 data-number="42.3" id="capture-summary-1">Capture summary</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10:20</td>
+<td>1</td>
+<td>Carrier</td>
+<td>Halvorsen</td>
+<td>Event</td>
+<td>Fiber cut; failover to a mis-queued backup</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10:25</td>
+<td>9</td>
+<td>CFO’s office</td>
+<td>Linda</td>
+<td>Poll</td>
+<td>First of four requests for status in the hour</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10:30</td>
+<td>9</td>
+<td>Linda</td>
+<td>Dana</td>
+<td>Poll</td>
+<td>Every 10 minutes from here on</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10:31</td>
+<td>8</td>
+<td>Dana</td>
+<td>Marcus</td>
+<td>Poll</td>
+<td>“What’s the ETA?” (first of 11)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10:42</td>
+<td>8</td>
+<td>Dana</td>
+<td>Priya</td>
+<td>Poll</td>
+<td>Direct message mid-fix</td>
+</tr>
+<tr>
+<td>6</td>
+<td>11:20</td>
+<td>8</td>
+<td>Marcus</td>
+<td>Dana</td>
+<td>Message</td>
+<td>“If you keep asking, it’s going to take longer”</td>
+</tr>
+<tr>
+<td>7</td>
+<td>11:20</td>
+<td>8</td>
+<td>Dana</td>
+<td>Bridge</td>
+<td>Null</td>
+<td>Drops off; 40 minutes of silence</td>
+</tr>
+<tr>
+<td>8</td>
+<td>11:48</td>
+<td>2</td>
+<td>Priya</td>
+<td>Network</td>
+<td>Fix</td>
+<td>QoS policy corrected; dispatch stable</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="42.4" id="frame-details-1">Frame details</h2>
+<pre><code>Frame 4: Poll, Dana -&gt; Marcus (first of 11)
+    Src: Dana Kowalski [carrying: Linda &lt;- CFO&#39;s office]
+    Via: [stripped: the pressure from above isn&#39;t visible to Marcus]
+    Type: Request [decoded by Marcus as: distrust]
+    DSCP: EF (stated), every 3 to 4 minutes
+    Payload: &quot;What&#39;s the ETA?&quot;</code></pre>
+<pre><code>Frame 6: Message, Marcus -&gt; Dana, on an open bridge
+    Affect: [interrupted 11 times; not checked before forwarding]
+    Signal: unmuted, in front of 20 people
+    Payload: &quot;If you keep asking, it&#39;s going to take longer.&quot;</code></pre>
+<pre><code>Frame 7: Null, Dana -&gt; bridge
+    Payload: [none]
+    Type: [decoded by the techs as: sulking]
+          [actual: flight; she felt humiliated]</code></pre>
+<h2 data-number="42.5" id="expert-info-1">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>2 to 5</td>
+<td>A polling cascade. Each level polled the one below faster than it
+was being polled, so the load landed hardest on the people doing the
+fix</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>4, 5</td>
+<td>No agreed status cadence. With no traps, Dana had no reason to
+believe she’d hear about a change unless she asked (8.4, 9.4)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>4</td>
+<td>Dana had no action available. Asking for updates was her only
+release valve for the anxiety of waiting (8.2)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>6</td>
+<td>A frame forwarded without checking, on a public channel (8.2)</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>7</td>
+<td>Silence read as a value. It was a null (Chapter <a
+href="6-ch-06.html#ch-06">6</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="42.6" id="follow-stream-1">Follow stream</h2>
+<p>When Priya asks Dana about it a few days later, Dana describes the
+morning plainly. She felt out of control. The fiber cut was the
+carrier’s, the QoS fix was Priya’s, and waiting while dispatch was
+degraded felt intolerable. And above her, the CFO’s office had messaged
+Linda four times in the first hour, and Linda had messaged Dana every
+ten minutes, so Dana polled her techs every few minutes to always have
+something fresher than Linda’s last update. Marcus’s snap landed on
+Dana, but the pressure behind it started at the CFO’s office, four hops
+upstream.</p>
+<p>This is a problem network monitoring already solved. Poll a device’s
+SNMP counters too aggressively, and the polling itself loads the CPU,
+and a busy device gets busier. The fix is to stop polling and have the
+device send <strong>traps</strong>: push notifications when something
+changes, plus a predictable cadence for routine data.</p>
+<h2 data-number="42.7" id="diagnosis-and-fix-1">Diagnosis and fix</h2>
+<p><strong>The in-the-moment fix,</strong> used at the next significant
+incident a month later: in the first ten minutes, Priya posts in the
+incident channel, “Dana, I’ll be your single point of contact for
+status. I’ll post an update here every 20 minutes, whether or not
+anything’s changed, and immediately if anything big happens. Next update
+at 2:40.” That’s a trap. It gives Dana something reliable, so she has no
+reason to poll, and something to forward to Linda on a schedule, which
+breaks the cascade one level up.</p>
+<p><strong>The follow-up conversation,</strong> run as a normal change,
+two days after the fiber cut, in Dana’s office. Marcus opens: “What I
+said on the bridge was out of line, especially in front of everyone. I’m
+sorry.” Dana says the 11 messages were about her own anxiety, not doubt
+about the team. Their interests are compatible: Dana needs to tell Linda
+something accurate and recent, and the techs need uninterrupted time to
+fix things. Together they draft an incident communication standard: an
+incident lead who coordinates the fix, a comms lead who handles all
+status, updates on a fixed 20-minute cadence and immediately on any big
+change, and a one-paragraph leadership template. Leadership gets status
+from the comms lead’s updates, not from direct messages to techs.</p>
+<p><strong>The Layer 9 piece:</strong> Dana takes the standard to Linda,
+who agrees to forward the comms lead’s updates to the CFO’s office
+directly, on the same cadence. One stream of traps replaces the whole
+cascade. They agree to trial it for three incidents and review it.</p>
+<h2 data-number="42.8" id="verification-1">Verification</h2>
+<p>At the next significant incident, Priya is comms lead. Dana sends
+zero direct messages to techs, and Linda forwards three updates to the
+CFO’s office and gets no follow-up questions. After three incidents, the
+team makes one change: the comms lead can be anyone on the team, not
+just a senior tech, because it turns out to be a good way for newer
+techs to learn how incidents run.</p>
+<h2 data-number="42.9" id="stack-trace-1">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 3</td>
+<td>9</td>
+<td>DSCP</td>
+<td>Polling cascade from the CFO’s office down</td>
+<td>Leadership gets the comms stream directly</td>
+</tr>
+<tr>
+<td>4, 5</td>
+<td>8.4, 9.4</td>
+<td>Notice</td>
+<td>No agreed cadence, so polling</td>
+<td>Comms lead, fixed cadence, push updates</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8.2</td>
+<td>Affect</td>
+<td>Anxiety with no available action</td>
+<td>A reliable trap removes the trigger</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.2</td>
+<td>Affect</td>
+<td>Snap on an open bridge</td>
+<td>Specific apology in the follow-up</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8.6</td>
+<td>Type</td>
+<td>Silence decoded as sulking</td>
+<td>Honest explanation on both sides</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=42.%20Case%20File%3A%20The%20Bridge%20Call%20That%20Never%20Ended&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=42.%20Case%20File%3A%20The%20Bridge%20Call%20That%20Never%20Ended&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/42-case-micromanager.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.7 Application: The Secret Behind the Request</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-part-iii-it-came-from-the-org-chart.html" accesskey="n" rel="next">Part III: It Came From the Org Chart</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="13-ch-13.html" accesskey="p" rel="previous">8.6 Presentation: The Meaning That Mutated</a>
+</span>
+</div>
+</nav>
+<h1 data-number="14" id="ch-14">8.7 Application: The Secret Behind the
+Request</h1>
+<div class="subtitle">
+<p>Needs, Interests, and Values</p>
+</div>
+<p>Every helpdesk has seen this ticket:</p>
+<blockquote>
+<p>“Please open port 3389 on the firewall to my desktop. Thanks.”</p>
+</blockquote>
+<p>The answer is no. Exposing RDP to the internet is how you end up in
+an incident report. So the ticket gets rejected, the user escalates,
+their manager gets involved, and now there’s a meeting about why IT is
+“blocking the business.”</p>
+<p>But the user doesn’t actually want port 3389 open. They don’t know
+what port 3389 is. They found a forum post. What they want is to finish
+the quarterly report from home on Sunday without driving in. That’s a
+completely solvable problem, and it has nothing to do with the
+firewall.</p>
+<p>The ticket asked for a solution. The person needed something else.
+That’s 8.7, and it’s where most of the arguments that seem impossible
+turn out to have an answer.</p>
+<h2 data-number="14.1" id="what-lives-at-this-layer-6">What lives at
+this layer</h2>
+<p>The actual content of a conflict: what each person wants, and
+why.</p>
+<ul>
+<li><strong>Positions:</strong> what someone says they want. “Open the
+port.” “No changes this week.” “I need admin rights.”</li>
+<li><strong>Interests:</strong> why they want it. The underlying needs,
+worries, and goals that the position is meant to serve.</li>
+<li><strong>Needs:</strong> deeper and more universal: feeling in
+control of your work, feeling competent, feeling connected to the people
+you work with.</li>
+<li><strong>Values:</strong> what someone believes is important or
+right. Security, speed, fairness, process, autonomy.</li>
+</ul>
+<p>Everything below this layer is about getting a message delivered and
+understood. This layer is about the message itself. And it’s the layer
+most people jump to first, which is a problem, because if the lower
+layers aren’t working, 8.7 conversations don’t go anywhere.</p>
+<h2 data-number="14.2" id="the-networking-analogy-6">The networking
+analogy</h2>
+<h3 data-number="14.2.1" id="the-xy-problem">The XY problem</h3>
+<p>Anyone who’s spent time on technical forums knows the <strong>XY
+problem</strong>. Someone wants to do X. They decide Y is the way to do
+it. Y doesn’t work, so they ask for help with Y, without ever mentioning
+X. Everyone spends an hour helping with Y, when the real answer to X was
+something else entirely.</p>
+<p>“How do I get the last three characters of a filename?” (They want
+the file extension, and extensions aren’t always three characters.)</p>
+<p>Positions are Y. Interests are X. Most conflicts are two people
+arguing about their Ys.</p>
+<p><strong>What this predicts:</strong> when you hit a hard “no,” stop
+arguing about the Y and ask about the X. “What are you trying to
+accomplish?” is the single most useful question at this layer.</p>
+<p>Sometimes the question needs asking more than once. That’s because a
+Directive arriving from the organization turns into someone’s
+<strong>Interest</strong> here: “I need this done.” A person’s interest
+and the org’s Objective (9.7, Chapter <a
+href="22-ch-22.html#ch-22">22</a>) often travel together, but they
+aren’t the same, and a position can be a Directive’s payload in
+disguise. When Kenji won’t budge on a firewall rule, the position may be
+his, the interest may be his team’s metric, and the purpose may be a
+Rule two layers further down. Ask once and you get a person’s interest.
+Ask again and you may reach a Directive. Ask once more and you may reach
+a Rule and the harm it exists to prevent. Chapter <a
+href="36-ch-36.html#ch-36">36</a> turns that into a method:
+decapsulating all the way to the purpose.</p>
+<h3 data-number="14.2.2" id="headers-and-payload">Headers and
+payload</h3>
+<p>A router only looks at headers. It doesn’t care what’s inside the
+packet. It reads the destination, makes a decision, and moves on.</p>
+<p>Most conflict gets handled the same way. Everyone reacts to the
+headers (the stated position, the demand, the tone) and nobody opens the
+payload. The payload is where the actual need is.</p>
+<p><strong>What this predicts:</strong> to resolve something at 8.7, you
+need deep packet inspection. You have to look past what someone’s asking
+for and into what they need.</p>
+<h3 data-number="14.2.3" id="infrastructure-services">Infrastructure
+services</h3>
+<p>Every network depends on a few core services that nobody thinks about
+until they break: DNS, DHCP, time sync. When one of them fails, the
+symptoms rarely point at it. DNS breaks and people report “the internet
+is down” or “email isn’t working.” The error shows up everywhere except
+where the fault is.</p>
+<p>People have a few core needs that work the same way. When one is
+threatened, the conflict shows up as something else. An argument about a
+ticketing process might really be about someone feeling their judgment
+isn’t trusted. A fight about who owns a project might really be about
+feeling sidelined. The argument is the symptom. The threatened need is
+the fault.</p>
+<p><strong>What this predicts:</strong> when an argument seems out of
+proportion to its topic, check the infrastructure services. Something
+more basic is probably broken.</p>
+<h3 data-number="14.2.4" id="two-applications-one-port">Two
+applications, one port</h3>
+<p>Two services on the same IP can’t both bind to port 443. One gets it,
+one fails. That’s a real conflict, and no amount of good communication
+changes it.</p>
+<p>But network people solve this all the time without picking a loser. A
+reverse proxy can put both services behind 443 and route by hostname. Or
+you give them separate IP addresses. The conflict was real, but only on
+one field. Route on a different field and both services run.</p>
+<p>Some value conflicts are like that. Security and speed really do pull
+against each other. But “security vs speed” across the board is rarely
+the actual conflict. It’s usually security vs speed on one specific
+change, at one time, for one system. Split on a different field (scope,
+time, risk level) and both can often be served.</p>
+<p><strong>What this predicts:</strong> when values truly clash, don’t
+try to merge them. Look for a different field to route on.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A packet’s payload is fixed. It is what it is. People’s interests
+aren’t always fully formed, and sometimes the person doesn’t know their
+own X until someone asks. Interests also shift during a conversation:
+being listened to can change what someone wants. And some value
+conflicts really are one port with no proxy. When that happens, the
+answer is a policy decision, and it belongs to Layer 9.</p>
+</div>
+<h2 data-number="14.3" id="the-theory-behind-it-6">The theory behind
+it</h2>
+<h3 data-number="14.3.1" id="positions-and-interests">Positions and
+interests</h3>
+<p>The core framework for this layer comes from Roger Fisher and William
+Ury’s <em>Getting to Yes</em>, the product of the Harvard Negotiation
+Project (Fisher et al., 2011). Its approach, often called
+<strong>principled negotiation</strong> or interest-based negotiation,
+rests on four ideas:</p>
+<ol type="1">
+<li><strong>Separate the people from the problem.</strong> Deal with the
+relationship (8.3 through 8.6) and the substance (8.7) as separate
+things.</li>
+<li><strong>Focus on interests, not positions.</strong> Positions are
+often incompatible. The interests behind them often aren’t.</li>
+<li><strong>Invent options for mutual gain.</strong> Brainstorm before
+you decide. Don’t assume the pie is fixed. (Two applications, one port:
+look for the proxy before you pick a loser.)</li>
+<li><strong>Insist on objective criteria.</strong> Settle disagreements
+by reference to something both sides accept as fair: vendor
+documentation, policy, data, precedent. Not by who pushes harder. (Query
+the authoritative server, not the loudest cache.)</li>
+</ol>
+<p><em>Getting to Yes</em> tells an old story that Fisher and Ury
+credit, in their acknowledgments, to the management writer Mary Parker
+Follett. In her original 1925 version, she was in a small reading room
+at the Harvard Library. Someone wanted the window open. She wanted it
+shut. The positions were incompatible: a window can’t be open and shut.
+But the interests weren’t. The other person wanted fresh air. Follett
+didn’t want a cold draft blowing on her. So they opened the window in
+the empty room next door: fresh air, no draft (Follett, 1941). Neither
+position was satisfied. Both interests were.</p>
+<p>Fisher and Ury also gave us the <strong>BATNA</strong>: your Best
+Alternative To a Negotiated Agreement. It’s what you’ll do if this
+conversation doesn’t produce a deal. Knowing yours keeps you from
+accepting a bad deal or rejecting a good one. Knowing theirs helps you
+understand why they’re holding firm.</p>
+<p>William Ury’s follow-up, <em>Getting Past No</em> (Ury, 1991),
+focuses on difficult counterparts. Two ideas from it are especially
+useful. “Go to the balcony” means stepping back mentally before reacting
+(that’s the 8.2 fix, in negotiation language). “Build a golden bridge”
+means making it easy for the other person to say yes without losing
+face.</p>
+<h3 data-number="14.3.2"
+id="three-needs-that-sit-under-almost-everything">Three needs that sit
+under almost everything</h3>
+<p><strong>Self-Determination Theory</strong>, developed by Edward Deci
+and Richard Ryan, proposes that people have three basic psychological
+needs (Deci &amp; Ryan, 2000; Ryan &amp; Deci, 2000):</p>
+<ul>
+<li><strong>Autonomy:</strong> feeling that you have some control over
+your own work and choices.</li>
+<li><strong>Competence:</strong> feeling effective and capable at what
+you do.</li>
+<li><strong>Relatedness:</strong> feeling connected to and respected by
+the people around you.</li>
+</ul>
+<p>Research in workplaces backs this up. A large review found that
+satisfying these three needs is consistently linked to better well-being
+and motivation at work, and more modestly to performance, and that
+frustrating them is linked to the opposite (Van den Broeck et al.,
+2016).</p>
+<p>These are the infrastructure services. Plenty of IT conflicts make
+more sense once you see which need is under threat:</p>
+<ul>
+<li>A change approval process that requires sign-off for everything
+threatens <strong>autonomy</strong>.</li>
+<li>A user told “you don’t understand, just let us handle it” has their
+<strong>competence</strong> threatened.</li>
+<li>A team that’s excluded from a decision that affects them feels their
+<strong>relatedness</strong> threatened.</li>
+</ul>
+<p>The person won’t say “my need for autonomy is being frustrated.”
+They’ll argue about the process.</p>
+<blockquote>
+<p><strong>Evidence check (E1, E3, E5):</strong> Self-Determination
+Theory is well supported, including in workplace research. You may know
+Maslow’s hierarchy of needs better. It’s a famous pyramid, but when
+researchers tested it, they found little support for the strict ranking
+it proposes (Wahba &amp; Bridwell, 1976). It’s fine as a poster. Use SDT
+for troubleshooting. You may also run into <strong>SCARF</strong>
+(Status, Certainty, Autonomy, Relatedness, Fairness), a popular model
+from the leadership consulting world (Rock, 2008). It’s a decent
+checklist, but its neuroscience framing goes well beyond the evidence.
+Treat it as a conversation tool.</p>
+</blockquote>
+<h3 data-number="14.3.3" id="values">Values</h3>
+<p>Shalom Schwartz’s research on values, first across 20 countries and
+later many more, found a consistent set of basic values and,
+importantly, consistent <strong>tensions</strong> between them
+(Schwartz, 1992). Some values naturally pull against each other: valuing
+security, conformity, and tradition tends to conflict with valuing
+self-direction and stimulation.</p>
+<p>IT lives on that fault line. Security and change control sit on one
+side. Innovation, speed, and autonomy sit on the other. When Kenji and
+Marcus argue about a firewall change, each of them is often standing on
+a value the other one is pushing against, and the change is just where
+they meet.</p>
+<p>That’s not a problem to fix. Both values are legitimate, and an
+organization needs both. It’s a tension to manage, by being clear about
+which value wins in which situation. That usually means a Layer 9
+decision: a policy that says what risk level needs which approval.</p>
+<h2 data-number="14.4" id="failure-symptoms-6">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both sides repeating the same demand</td>
+<td>Arguing positions</td>
+<td>Two hosts stuck on the same rejected request</td>
+</tr>
+<tr>
+<td>A request for a specific technical solution from a non-technical
+person</td>
+<td>Solution offered instead of need</td>
+<td>The XY problem</td>
+</tr>
+<tr>
+<td>An argument out of proportion to its topic</td>
+<td>Threatened core need</td>
+<td>DNS failure showing up as “email’s broken”</td>
+</tr>
+<tr>
+<td>“You just don’t get it” from both sides</td>
+<td>Different values</td>
+<td>Two applications on one port</td>
+</tr>
+<tr>
+<td>Agreement that satisfies nobody</td>
+<td>Split the positions, ignored the interests</td>
+<td>Compromise on the wrong field</td>
+</tr>
+<tr>
+<td>A deal that collapses later</td>
+<td>One side’s interest was never surfaced</td>
+<td>Payload never inspected</td>
+</tr>
+<tr>
+<td>Someone holding firm against a reasonable offer</td>
+<td>Their BATNA is better than you think</td>
+<td>They have another route</td>
+</tr>
+</tbody>
+</table>
+<p>To separate the two: <code>show positions</code> (what is each side
+asking for?), <code>show interests</code> (why, and what are they
+worried about?), and <code>show policy-map</code> (is this a values
+tension that needs a policy decision, and what’s each side’s BATNA?).
+Appendix <a href="52-appendix-c.html#appendix-c">C</a> has them in
+full.</p>
+<h2 data-number="14.5" id="fixes-7">Fixes</h2>
+<h3 data-number="14.5.1" id="ask-about-the-x">Ask about the X</h3>
+<p>When someone hands you a position, ask about the interest behind it.
+The phrasing matters. “Why?” can sound like a challenge. These work
+better:</p>
+<ul>
+<li>“What are you trying to get done?”</li>
+<li>“What would that let you do?”</li>
+<li>“What’s the worry if we don’t?”</li>
+<li>“Help me understand what’s driving the deadline.”</li>
+</ul>
+<h3 data-number="14.5.2" id="share-your-own-x">Share your own X</h3>
+<p>Interests work both ways. If you’re the one saying no, say why in
+terms of your interest, not your position. “Policy says no” is a
+position. “If this server gets compromised, it can reach the payment
+system, and that’s an audit finding we can’t afford” is an interest, and
+it invites problem-solving instead of escalation.</p>
+<h3 data-number="14.5.3" id="design-before-you-choose">Design before you
+choose</h3>
+<p>Once both sides’ interests are on the table, treat it as a design
+problem: two applications want one port. Before anyone evaluates
+anything, list every architecture that could carry both. A reverse proxy
+is one service fronting both, like a shared intake for two teams’
+requests. Split routing sends the change through one path and the
+emergency fix through another. A separate address means the pilot gets
+its own segment. A schedule-based ACL means one team gets the window
+weeknights and the other gets it weekends.</p>
+<p>Write the designs down before you rank them. Separating “what could
+work” from “which one” keeps people from killing a design before it’s
+drawn, which is what Fisher and Ury mean by inventing options before
+deciding. Compromise sounds like losing. A design with two services up
+sounds like good design. And remember the window in the next room: the
+best design often changes a field nobody was arguing about.</p>
+<h3 data-number="14.5.4" id="query-the-authoritative-source">Query the
+authoritative source</h3>
+<p>When two people quote different answers, they’re usually reading two
+caches. In DNS you’d settle it by querying the zone’s authoritative
+server directly, not whichever resolver answered first. Do the same:
+agree on the authoritative source before you look at the answer. “Can we
+agree the vendor’s support matrix decides this, whichever way it comes
+out?” Then go read it together.</p>
+<p>Good authoritative sources are the vendor documentation, the security
+policy, the SLA, the monitoring data, the RFC, or what similar
+organizations do. Fisher and Ury call these objective criteria. Agreeing
+on the source first matters, because once someone has seen the answer,
+they’ll argue about which server counts. It moves the argument from “my
+opinion vs yours” to two techs reading the same record.</p>
+<h3 data-number="14.5.5" id="check-the-infrastructure-services">Check
+the infrastructure services</h3>
+<p>If the argument seems too big for its topic, ask yourself which core
+need might be threatened. Then address that directly. Sometimes giving
+someone a real choice in how something gets done (autonomy),
+acknowledging their expertise (competence), or including them in the
+decision (relatedness) dissolves a conflict that looked like it was
+about something else.</p>
+<h3 data-number="14.5.6" id="let-them-announce-the-route">Let them
+announce the route</h3>
+<p>A good failover is graceful: traffic moves to the new path without
+anyone seeing a drop. Give the other person the same thing. Make it easy
+to say yes without it looking like losing. Credit their concern, build
+their idea into the design, and let them announce the solution to their
+team. Ury calls it building a golden bridge. In routing terms, the best
+path wins faster when its owner gets to advertise it.</p>
+<h3 data-number="14.5.7" id="if-it-doesnt-work-6">If it doesn’t
+work</h3>
+<p>Sometimes every design fails one side’s interest. It’s one port,
+there’s no proxy, and the two of you have stopped making progress.</p>
+<ul>
+<li><strong>Know your backup route.</strong> Before the meeting, know
+what happens if there’s no agreement. That’s your BATNA, and it’s a
+floating static route: you don’t use it unless the dynamic path fails,
+but it keeps you from accepting a bad deal just to end the
+argument.</li>
+<li><strong>Escalate together.</strong> Don’t escalate against each
+other. “We’ve got two designs, and each one protects something real.
+Let’s take both to Linda, with what each one costs.” A joint escalation
+with both interests stated fairly gets decided on the merits. A race to
+the manager’s office gets decided on who arrived first.</li>
+<li><strong>Hand values clashes to policy.</strong> If the same fight
+comes back every month, the next section applies.</li>
+</ul>
+<h3 data-number="14.5.8" id="route-values-conflicts-to-policy">Route
+values conflicts to policy</h3>
+<p>If it really is a values clash, stop negotiating it case by case.
+Push for a clear rule at Layer 9: what kind of change needs what kind of
+review, what risk level is acceptable, who decides. It takes the fight
+out of each individual decision.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>Next time you’re about to say no, ask yourself: am I protecting an
+interest, or defending a position? Can I say the interest out loud?</p>
+</div>
+<h2 data-number="14.6" id="scenario-6">Scenario</h2>
+<p>It’s the week after a rough month-end close at Halvorsen Freight (the
+one where Sam froze on the call back at 8.2). Beverly Shaw, the accounts
+payable supervisor, sends a request to the helpdesk:</p>
+<blockquote>
+<p>“I need local admin rights on my laptop. Please make this happen
+before the next month-end.”</p>
+</blockquote>
+<p>Tomás Herrera escalates it to Kenji Sato in security, and Kenji’s
+answer is fast: no. Local admin rights for business users are against
+policy, full stop. Beverly replies to the thread and CCs her director,
+the controller.</p>
+<p>Now there’s a meeting on the calendar, and everyone’s walking in with
+a position.</p>
+<p><strong>The wrong first guess:</strong> It looks like a values clash.
+Security vs the business. Kenji will defend the policy, Beverly will
+argue she’s blocked from doing her job, and the controller will want IT
+to explain itself. Best case, someone compromises: maybe temporary admin
+rights for month-end week, which satisfies nobody and creates an audit
+problem.</p>
+<p><strong>The actual fault:</strong> Tomás asks for 15 minutes with
+Beverly before the meeting, and he asks the X question: “Walk me through
+what goes wrong at month-end. What would admin rights let you do?”</p>
+<p>It turns out the invoice approval add-in, the one that kept failing
+last month, updates itself automatically. The update needs admin rights,
+fails silently on her laptop, and leaves the add-in half-updated and
+broken. That’s why the ticket kept getting reopened: most fixes got
+undone by the next auto-update. Beverly had worked out on her own that
+if she had admin rights, the update would succeed. She’s not wrong.</p>
+<p>Her interests, once they’re on the table:</p>
+<ul>
+<li>Month-end close can’t fail. She’s accountable to the controller for
+it.</li>
+<li>She lost most of a day last month and doesn’t want it to happen
+again.</li>
+<li>She’s good at her job, and being told “no” by IT without any
+explanation made her feel like she was being treated as the problem.
+That’s competence.</li>
+</ul>
+<p>Kenji’s interests, which Tomás asks him about separately:</p>
+<ul>
+<li>Local admin rights on finance laptops would be flagged in the annual
+audit. That’s a Layer 10 constraint, not a preference.</li>
+<li>Finance laptops are high-value targets. Admin rights would make a
+phishing compromise much worse.</li>
+</ul>
+<p>None of these interests conflict. The positions did.</p>
+<p><strong>The fix:</strong> In the meeting, Tomás opens by stating both
+sides’ interests, out loud, before anyone states a position. Kenji
+explains the audit requirement as an objective criterion, not “because
+policy.” Beverly explains the add-in failures, which Kenji had never
+heard about.</p>
+<p>Then they invent options:</p>
+<ul>
+<li>Package the add-in so it updates through the company’s software
+deployment tool, with admin rights handled centrally. That takes the
+update out of Beverly’s hands entirely.</li>
+<li>Pin the add-in version during the last week of each month, so
+nothing updates during close.</li>
+<li>Have the helpdesk run a quick readiness check on the finance team’s
+add-ins on the 25th of every month.</li>
+<li>Give Beverly a direct line to Tomás during close week.</li>
+</ul>
+<p>They do all four. Kenji gets no admin rights and no audit finding.
+Beverly gets a close that won’t break on the add-in, and the direct line
+and readiness check take care of relatedness and competence. She has a
+partner in IT now, not a ticket queue.</p>
+<p>The golden bridge: Kenji makes a point of saying in the meeting, in
+front of the controller, that Beverly figured out the auto-update
+problem before IT did. That’s true, and it lets her walk out having won
+something.</p>
+<p><strong>Verification:</strong> Within two closes, month-end goes
+through without a single add-in ticket (Chapter <a
+href="41-ch-41.html#ch-41">41</a> explains the extra month). Beverly
+sends Tomás a two-line thank-you email and CCs the controller.</p>
+<p>(How the original ticket got to this point, and why it took four
+reopens and a director’s CC to get here, is its own story, and it goes
+all the way up to Layer 9. Chapter <a href="41-ch-41.html#ch-41">41</a>
+traces it.)</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Interest-based negotiation works for workplace disagreements about
+resources, process, and priorities. Some conflicts at this layer involve
+ethics or law: being asked to bypass a control you’re responsible for,
+to falsify a record, to hide an incident, or to do something you believe
+is unsafe. Those aren’t negotiations. Take them to your manager,
+compliance, legal, or HR, and if your organization has an ethics
+hotline, that’s what it’s for. See Chapter <a
+href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="14.7" id="key-takeaways-10">Key takeaways</h2>
+<ul>
+<li>Positions are what people ask for; interests are why. Most hard
+requests are XY problems, so ask what the person is trying to
+accomplish, and ask again.</li>
+<li>Autonomy, competence, and relatedness sit under a lot of conflict.
+When one is threatened, the argument shows up somewhere else.</li>
+<li>Use objective criteria to get out of “my opinion vs yours,” and when
+values truly clash, push the decision to policy instead of splitting the
+difference.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=14.%208.7%20Application%3A%20The%20Secret%20Behind%20the%20Request&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=14.%208.7%20Application%3A%20The%20Secret%20Behind%20the%20Request&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/14-layer-8-7-application.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

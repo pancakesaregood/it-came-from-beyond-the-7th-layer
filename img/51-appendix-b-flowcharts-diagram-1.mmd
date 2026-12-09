@@ -1,0 +1,20 @@
+%%{init: {"themeVariables": {"fontSize": "26px"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 20, "rankSpacing": 22, "padding": 6}}}%%
+flowchart TD
+    Start([Something's wrong]) --> Safe{{Risk, or above my pay grade?}}
+    Safe -- Yes --> TAC[Open a TAC case]
+    Safe -- No --> Self{{My own hop OK?}}
+    Self -- No --> FixSelf[Fix my own stack first]
+    FixSelf --> Self
+    Self -- Yes --> PS[Problem statement about the connection]
+    PS --> Need{{Pattern with impact?}}
+    Need -- No --> Let[Let it go]
+    Need -- Yes --> Swap{{Survives new people?}}
+    Swap -- No --> L8[Start at Layer 8]
+    Swap -- Yes --> PDU{{Rule inside?}}
+    Swap -- Partly --> Both[Split it: work each part at its layer]
+    Both --> Next
+    PDU -- No --> L9[Start at Layer 9]
+    PDU -- Yes --> L10[Start at the rule source]
+    L8 --> Next([Chart 2])
+    L9 --> Next
+    L10 --> Next

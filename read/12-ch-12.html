@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.5 Session: The Conversation Nobody Dared to Open</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="13-ch-13.html" accesskey="n" rel="next">8.6 Presentation: The Meaning That Mutated</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="11-ch-11.html" accesskey="p" rel="previous">8.4 Transport: The Message That Never Arrived</a>
+</span>
+</div>
+</nav>
+<h1 data-number="12" id="ch-12">8.5 Session: The Conversation Nobody
+Dared to Open</h1>
+<div class="subtitle">
+<p>Opening, Holding, and Closing Hard Conversations</p>
+</div>
+<p>Think of the conversation you’ve been avoiding. There’s probably one.
+Maybe it’s with a coworker who keeps dropping things on you, or a
+manager who keeps changing priorities, or a vendor who isn’t delivering.
+You’ve rehearsed it in the shower. You’ve drafted the opening line.
+You’ve decided three times to have it this week.</p>
+<p>It hasn’t happened, and the longer it doesn’t, the bigger it gets in
+your head.</p>
+<p>Or think of the opposite: the conversation that happened too fast.
+Someone stopped you in the hallway with “Hey, we need to talk about your
+change from last night,” and before you’d even put your coffee down, you
+were in a fight. Nobody agreed to have that conversation. It just
+started.</p>
+<p>Both of those are session failures. One never opened. The other
+opened without a handshake. And a lot of hard conversations that go
+badly fail at this layer: not because of what’s said, but because of how
+the conversation was opened, held, and closed.</p>
+<h2 data-number="12.1" id="what-lives-at-this-layer-4">What lives at
+this layer</h2>
+<p>The conversation itself, as a thing with a beginning, a middle, and
+an end:</p>
+<ul>
+<li><strong>Opening:</strong> how a hard conversation starts, and
+whether both people agreed to have it.</li>
+<li><strong>Conflict modes:</strong> the stance each person takes once
+it starts. Push, yield, problem-solve, split the difference, or step
+away.</li>
+<li><strong>Holding:</strong> keeping the conversation together when it
+gets tense.</li>
+<li><strong>Closing:</strong> ending it with something agreed, instead
+of just stopping.</li>
+<li><strong>Resuming:</strong> picking it back up later without starting
+from zero.</li>
+</ul>
+<p>The lower layers decide whether a conversation <em>can</em> work. 8.5
+decides whether it <em>does</em>.</p>
+<h2 data-number="12.2" id="the-networking-analogy-4">The networking
+analogy</h2>
+<h3 data-number="12.2.1" id="the-three-way-handshake">The three-way
+handshake</h3>
+<p>TCP doesn’t start sending data until both sides have agreed to talk.
+SYN, SYN-ACK, ACK. Each side confirms the other is there and ready, and
+they agree on starting parameters.</p>
+<p>Hard conversations need the same thing:</p>
+<ul>
+<li><strong>SYN:</strong> “Do you have 20 minutes this afternoon to talk
+about the migration timeline?”</li>
+<li><strong>SYN-ACK:</strong> “Sure, how about 2:30?”</li>
+<li><strong>ACK:</strong> “Great. I want to figure out how we hit the
+date without burning out your team.”</li>
+</ul>
+<p>Compare that to the hallway ambush. That’s sending data with no
+handshake. The other side wasn’t ready, didn’t know what was coming, and
+had no chance to bring their own state up. The usual response is a RST:
+defensiveness, a curt answer, a fight.</p>
+<p><strong>What this predicts:</strong> asking for the conversation is
+part of the conversation. Name the topic, agree on a time, and give the
+other person a chance to show up ready.</p>
+<h3 data-number="12.2.2" id="capability-negotiation">Capability
+negotiation</h3>
+<p>When two BGP routers open a session, they exchange capabilities in
+their OPEN messages, and the session can only use features both sides
+support. If they can’t agree on what’s required, the session doesn’t
+come up.</p>
+<p>In conflict, each person shows up proposing a mode. One wants to
+decide fast. One wants to explore options. One wants to avoid the topic
+entirely. If those don’t line up, the conversation never really
+establishes. One person pushes, the other retreats, and you end up with
+a “decision” that won’t survive the week.</p>
+<p><strong>What this predicts:</strong> say your mode out loud. “I need
+to make a call on this today” and “I just want to brainstorm, no
+decisions yet” set very different session parameters. Stating them up
+front prevents half the fights about how to have the conversation.</p>
+<h3 data-number="12.2.3" id="keepalives-and-the-hold-timer">Keepalives
+and the hold timer</h3>
+<p>BGP peers send keepalives to confirm the session is still up. If the
+hold timer expires without one, the session drops. On Cisco gear, the
+defaults are a 60-second keepalive and a 180-second hold time (Cisco
+Systems, n.d.-a).</p>
+<p>In a tense conversation, keepalives are the small signals that the
+relationship is still intact while you disagree about the substance. “I
+appreciate you raising this.” “I want to figure this out with you.” “I’m
+not trying to win here.” They don’t carry content. They keep the session
+up.</p>
+<p>Without them, the hold timer expires. One person decides the other is
+an adversary, and the conversation turns into a contest.</p>
+<h3 data-number="12.2.4" id="fin-vs-rst">FIN vs RST</h3>
+<p>TCP can close a connection two ways. A <strong>FIN</strong> is
+graceful: each side signals it’s done, acknowledges the other, and the
+connection closes cleanly with nothing lost. A <strong>RST</strong> is
+abrupt: tear it down, now, whatever was in flight.</p>
+<p>Most hard conversations end in a RST. Someone says “Fine, whatever,”
+and leaves. Someone closes the laptop. The meeting time runs out
+mid-sentence. Nothing was agreed, nothing was summarized, and each
+person walks away with their own version of what happened.</p>
+<p>A FIN sounds like: “Okay, here’s what I think we agreed. You’ll get
+me the test results by Wednesday, and I’ll hold the change until I see
+them. Did I get that right?”</p>
+<p>TCP even supports a <strong>half-close</strong>: one side says it’s
+done sending but keeps receiving. That’s a useful move in conversation
+too: “I’ve said my piece. I want to hear the rest of yours before we
+decide anything.”</p>
+<h3 data-number="12.2.5" id="session-resumption">Session resumption</h3>
+<p>TLS can resume a previous session without a full handshake, as long
+as both sides kept the session state. It’s faster and cheaper than
+starting over.</p>
+<p>Follow-up conversations work the same way, if you kept the state. A
+short written summary after a hard conversation is your session ticket.
+Without it, the next conversation starts from scratch, and probably
+relitigates things you thought were settled.</p>
+<h3 data-number="12.2.6" id="tunnels">Tunnels</h3>
+<p>Sessions can carry other sessions. A GRE tunnel looks like one
+conversation between two routers, and inside it are dozens of others
+that the routers in the middle never see.</p>
+<p>A conversation that looks like it’s about a firewall design can be
+carrying a budget fight inside it, or a turf war, or a two-year-old
+grudge. Everyone in the room sees the outer header, so they troubleshoot
+the visible conversation while the real one passes through untouched.
+Picking the right mode, and closing with a FIN, won’t help if you’re
+negotiating the wrong session. Chapter <a
+href="34-ch-34.html#ch-34">34</a> covers how to find the tunnel.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A TCP session that ends in a RST leaves no residue. The next
+connection starts clean. A conversation that ends in a RST leaves
+plenty: frustration, a story about what the other person meant, an entry
+in the 8.3 routing table. And unlike BGP, people don’t announce their
+capabilities. You often have to infer someone’s mode from their
+behavior, mid-conversation, while you’re also trying to have it.</p>
+</div>
+<h2 data-number="12.3" id="the-theory-behind-it-4">The theory behind
+it</h2>
+<h3 data-number="12.3.1" id="the-five-conflict-modes">The five conflict
+modes</h3>
+<p>Building on Blake and Mouton’s managerial grid (Blake &amp; Mouton,
+1964), Kenneth Thomas and Ralph Kilmann built the most widely used model
+of conflict styles. It describes behavior in conflict along two
+dimensions: <strong>assertiveness</strong> (how much you’re trying to
+satisfy your own concerns) and <strong>cooperativeness</strong> (how
+much you’re trying to satisfy the other person’s). Those two dimensions
+give five modes (Thomas, 1976; Thomas &amp; Kilmann, 1974):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Assertive</th>
+<th>Cooperative</th>
+<th>What it sounds like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Competing</td>
+<td>High</td>
+<td>Low</td>
+<td>“We’re doing it my way.”</td>
+</tr>
+<tr>
+<td>Collaborating</td>
+<td>High</td>
+<td>High</td>
+<td>“Let’s find something that works for both of us.”</td>
+</tr>
+<tr>
+<td>Compromising</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>“Let’s meet in the middle.”</td>
+</tr>
+<tr>
+<td>Avoiding</td>
+<td>Low</td>
+<td>Low</td>
+<td>“Let’s talk about this later.” (and later never comes)</td>
+</tr>
+<tr>
+<td>Accommodating</td>
+<td>Low</td>
+<td>High</td>
+<td>“Fine, we’ll do it your way.”</td>
+</tr>
+</tbody>
+</table>
+<p>The key idea in this model, and the one people most often miss:
+<strong>every mode is right in some situations.</strong> The trouble
+starts when you use one by default, whatever the situation.</p>
+<ul>
+<li><strong>Competing</strong> is right in an emergency, when a fast
+decision matters more than consensus. During an outage, someone needs to
+call it. It’s wrong as your default in every disagreement.</li>
+<li><strong>Collaborating</strong> is right when both sides’ concerns
+are too important to trade off and you need real buy-in. It’s slow, so
+it’s wrong for small decisions.</li>
+<li><strong>Compromising</strong> is right when time’s short, the stakes
+are moderate, and both sides have similar power. It’s wrong when
+splitting the difference gives you a solution that doesn’t actually work
+for either side.</li>
+<li><strong>Avoiding</strong> is right when the issue is trivial, when
+you need more information, or when people need to cool down first.
+(That’s the 8.2 break, and it’s a legitimate use of avoiding, as long as
+you come back.) It’s wrong when the issue matters and avoidance just
+lets it grow.</li>
+<li><strong>Accommodating</strong> is right when you realize you’re
+wrong, when the issue matters much more to them than to you, or when you
+want to build goodwill. (That’s an 8.3 deposit.) It’s wrong when you do
+it every time and quietly resent it.</li>
+</ul>
+<p>People do tend to have default modes, and those defaults connect back
+to the device profile. But defaults aren’t destiny. The goal is to
+choose the mode on purpose.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3):</strong> The Thomas-Kilmann model is
+widely used and the two-dimension framework is reasonable and useful.
+The Thomas-Kilmann Instrument itself is a self-report questionnaire that
+forces choices between paired statements (Kilmann &amp; Thomas, 1977),
+so it tells you how people see their own preferences, which isn’t always
+how they behave. Use the five modes as a vocabulary for choosing
+behavior, not as a personality test.</p>
+</blockquote>
+<h3 data-number="12.3.2"
+id="task-conflict-and-relationship-conflict">Task conflict and
+relationship conflict</h3>
+<p>Researchers separate <strong>task conflict</strong> (disagreements
+about the work: the design, the timeline, the approach) from
+<strong>relationship conflict</strong> (personal friction: annoyance,
+dislike, tension between people) (Jehn, 1995).</p>
+<p>For a while, the popular belief was that task conflict was healthy
+and only relationship conflict hurt. A large meta-analysis challenged
+that: on average, both kinds were associated with worse team performance
+and satisfaction (De Dreu &amp; Weingart, 2003). A later meta-analysis
+found a more nuanced picture: task conflict wasn’t consistently harmful,
+and it was more likely to help when it <strong>didn’t come with
+relationship conflict</strong> attached (de Wit et al., 2012).</p>
+<p>That gives a clear practical rule. Disagreeing about the work is
+fine, even useful. The danger is when it leaks into the
+relationship.</p>
+<p>Think of task traffic and relationship traffic as two VLANs. They
+should stay separate. When a disagreement about a firewall design turns
+into “you always do this,” the VLANs have leaked. Now you’re fighting on
+both at once.</p>
+<h3 data-number="12.3.3" id="how-it-starts-predicts-how-it-ends">How it
+starts predicts how it ends</h3>
+<p>John Gottman’s research found that the way a conflict discussion
+starts predicts how it goes. He called a hostile, critical opening a
+<strong>harsh startup</strong>. In one study of 124 newlywed couples,
+the first three minutes of a conflict discussion predicted which ones
+divorced within six years (Carrère &amp; Gottman, 1999), though the
+model wasn’t tested on a fresh sample. The same work highlights
+<strong>repair attempts</strong>: small moves during conflict, like a
+bit of humor or “okay, let me try that again,” that keep things from
+escalating (Gottman &amp; Silver, 1999).</p>
+<p>Couples aren’t coworkers, and this hasn’t been tested at work, but
+it’s a fair bet: openings set the session parameters, and repair
+attempts are keepalives.</p>
+<h3 data-number="12.3.4" id="practitioner-frameworks">Practitioner
+frameworks</h3>
+<p>Two widely read practitioner books are useful at this layer.
+<em>Difficult Conversations</em> (Stone et al., 1999) suggests opening
+from “the third story,” a description of the problem that a neutral
+observer would agree with, instead of from your own version. <em>Crucial
+Conversations</em> (Patterson et al., 2002) focuses on keeping the
+conversation feeling safe enough that people keep talking. Both are
+grounded in practice more than controlled research, so treat them as
+good tools, not proven laws.</p>
+<h2 data-number="12.4" id="failure-symptoms-4">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A conversation you’ve needed to have for weeks</td>
+<td>Session never opened</td>
+<td>SYN never sent</td>
+</tr>
+<tr>
+<td>Hallway ambush, instant defensiveness</td>
+<td>No handshake</td>
+<td>Data sent without SYN, peer replies RST</td>
+</tr>
+<tr>
+<td>One person pushes, the other goes quiet and agrees</td>
+<td>Mode mismatch</td>
+<td>Capability negotiation failure</td>
+</tr>
+<tr>
+<td>“Decisions” that unravel within a week</td>
+<td>Agreement without buy-in</td>
+<td>Session up, but on unsupported parameters</td>
+</tr>
+<tr>
+<td>Disagreement about work turns personal</td>
+<td>Task conflict leaked into relationship</td>
+<td>VLAN leakage</td>
+</tr>
+<tr>
+<td>Conversation ends with “fine” or a walkout</td>
+<td>Abrupt teardown</td>
+<td>RST</td>
+</tr>
+<tr>
+<td>Every follow-up starts from scratch</td>
+<td>No record of what was agreed</td>
+<td>No session ticket, full handshake every time</td>
+</tr>
+<tr>
+<td>Same argument, third time</td>
+<td>Never closed properly</td>
+<td>Session keeps resetting</td>
+</tr>
+</tbody>
+</table>
+<p>To check a session in progress, ask yourself
+<code>show session mode self</code> (which mode am I in, and is it the
+right one?), <code>show session state</code> (did we both agree to this,
+and is it still up?), and <code>debug session negotiation</code> (what
+does each of us want out of it?). The full questions are in Appendix <a
+href="52-appendix-c.html#appendix-c">C</a>.</p>
+<h2 data-number="12.5" id="fixes-5">Fixes</h2>
+<h3 data-number="12.5.1" id="open-with-a-handshake">Open with a
+handshake</h3>
+<ul>
+<li><strong>Ask for the conversation.</strong> “Can we find 20 minutes
+to talk about X?” Name the topic so nobody walks in blind.</li>
+<li><strong>Pick the time well.</strong> Not mid-incident, not at 4:55
+on a Friday. (That’s 8.1 and 8.2 working together.)</li>
+<li><strong>Start soft.</strong> Open with the third story, the version
+a neutral observer would agree with. “We’ve had three changes slip this
+month, and I think we see the reasons differently” lands very
+differently from “Your team keeps blocking my changes.”</li>
+</ul>
+<h3 data-number="12.5.2" id="negotiate-the-mode">Negotiate the mode</h3>
+<ul>
+<li><strong>Say what you want from the conversation.</strong> A
+decision, ideas, or just to be heard.</li>
+<li><strong>Choose the mode on purpose.</strong> Ask: how important is
+this to me? How important is it to them? How much time is there? Then
+pick. If you default to accommodating, check whether this one is worth
+standing your ground on. If you default to competing, check whether this
+is actually an emergency.</li>
+</ul>
+<h3 data-number="12.5.3" id="hold-the-session">Hold the session</h3>
+<ul>
+<li><strong>Send keepalives.</strong> Short, honest signals that you’re
+still on the same side. “I know this is frustrating. I want us to sort
+it out.”</li>
+<li><strong>Keep the VLANs separate.</strong> If it starts getting
+personal, name it and pull it back. “I think we’re drifting from the
+design into how we feel about each other’s teams. Can we stay on the
+design for now?”</li>
+<li><strong>Use repair attempts.</strong> “That came out wrong, let me
+try again” is one of the most useful sentences in any conflict.</li>
+<li><strong>Take the break if you need it.</strong> That’s a legitimate
+avoid, with a recovery timer (see 8.2).</li>
+</ul>
+<h3 data-number="12.5.4" id="close-with-a-fin">Close with a FIN</h3>
+<ul>
+<li><strong>Summarize.</strong> What did we agree? Who does what? By
+when?</li>
+<li><strong>Confirm it.</strong> “Did I get that right?” (That’s the 8.4
+checksum, used at session close.)</li>
+<li><strong>Name what’s still open.</strong> “We didn’t settle the
+rollback question. Can we pick that up Thursday?”</li>
+<li><strong>Write it down.</strong> A two-line follow-up message is your
+session ticket for next time.</li>
+</ul>
+<h3 data-number="12.5.5" id="if-it-doesnt-work-4">If it doesn’t
+work</h3>
+<p>You planned the FIN and got a RST. “Whatever, do what you want,” and
+they’re gone. Now the session is torn down, and you’re not sure what was
+agreed.</p>
+<ul>
+<li><strong>Don’t retransmit down the hallway.</strong> Chasing someone
+mid-reset turns one RST into two.</li>
+<li><strong>Write your own session ticket within a day.</strong> “Since
+we ended quickly, here’s where I think we landed: X. I’ll do Y on
+Tuesday unless you tell me otherwise by Monday. If I’ve got it wrong,
+tell me what I missed.” It records the state, sets a default, and leaves
+the door open, without blame.</li>
+<li><strong>Reopen with a handshake, not a retry.</strong> Propose a
+time and one line of agenda instead of walking back in with the same
+opening.</li>
+<li><strong>If it ends in a RST every time,</strong> add a session
+broker: a third person in the room whose only job is to summarize at the
+end. If the RSTs happen because nobody can actually say yes, the problem
+is decision rights (9.5, Chapter <a href="20-ch-20.html#ch-20">20</a>),
+and no closing technique will fix that.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>Which mode do you fall into when you’re tired or stressed? That’s
+your default. Most of the fixes at this layer come down to noticing it
+and choosing something else when the situation calls for it.</p>
+</div>
+<h2 data-number="12.6" id="scenario-4">Scenario</h2>
+<p>Kenji Sato, Halvorsen’s security analyst, needs every network device
+moved to the new MFA-backed TACACS servers by the end of the quarter.
+It’s an audit commitment. Priya Nair owns most of the devices.</p>
+<p>They’ve had three conversations about it, all the same. Kenji brings
+it up at the end of an unrelated meeting, lists what’s behind schedule,
+and asks when it’ll be done. Priya, caught off guard, says “Soon, I’m
+working on it.” Kenji says “Fine, just get it done,” and leaves. Priya
+goes back to her desk feeling steamrolled, and the work slips, because
+every time she thinks about it, she thinks about those
+conversations.</p>
+<p><strong>The wrong first guess:</strong> Kenji thinks Priya doesn’t
+take security seriously (8.7). Priya thinks Kenji doesn’t respect her
+workload or her (8.3). Their manager’s guess is that it’s a priority
+problem and the fix is to escalate it.</p>
+<p><strong>The actual fault:</strong> Look at the session itself.</p>
+<ul>
+<li><strong>No handshake.</strong> Every conversation started as an
+ambush at the end of another meeting. Priya never had a chance to bring
+her own state up.</li>
+<li><strong>Mode mismatch.</strong> Kenji was competing: he needed a
+commitment. Priya was avoiding, and then accommodating with a vague
+“soon” to make the pressure stop. The session never established on
+shared parameters.</li>
+<li><strong>VLAN leakage.</strong> The task question (when can these
+devices move?) had turned into a relationship question (does he respect
+me?).</li>
+<li><strong>RST every time.</strong> “Fine, just get it done” isn’t a
+close. Nothing was agreed, so the next conversation started from the
+same place.</li>
+</ul>
+<p><strong>The fix:</strong> Priya decides to open the session herself,
+properly. She messages Kenji: “Can we take 30 minutes Thursday to plan
+the TACACS migration? I want to get you a real date instead of
+‘soon.’”</p>
+<p>On Thursday, she names the mode: “I want to collaborate on this, not
+just get a deadline. I’ve got two other projects with hard dates, and I
+want to figure out a plan that actually works.”</p>
+<p>That changes Kenji’s posture. He explains the audit properly for the
+first time, and it turns out only the devices in scope for the payment
+systems audit, about a third, have a quarter-end deadline. The rest can
+follow next quarter.</p>
+<p>Halfway through, Priya says, “Honestly, the last few times we talked
+about this, I felt pretty steamrolled.” Kenji says he’d been feeling
+stonewalled, and they both laugh a little. That’s a repair attempt, and
+it works: the VLANs separate again.</p>
+<p>They close with a FIN. Priya summarizes: in-scope devices done in six
+weeks, Kenji’s team handles the TACACS server-side testing, and they
+meet for 15 minutes every other Friday. She sends it as a short message
+afterward.</p>
+<p><strong>Verification:</strong> The biweekly check-ins happen. The
+in-scope devices are done a week early. The fourth conversation about
+TACACS never needs to happen.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Most hard conversations are between peers, and this chapter is for
+those. Some conversations shouldn’t be held one-on-one. If the topic
+involves harassment, discrimination, threats, or anything with legal
+exposure, don’t try to manage the session yourself. HR, or your manager,
+should be part of it. And if you feel unsafe having a conversation with
+someone, that’s reason enough to escalate. See Chapter <a
+href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="12.7" id="key-takeaways-8">Key takeaways</h2>
+<ul>
+<li>Many hard conversations fail at the session, not the content: no
+handshake, mismatched modes, a RST instead of a FIN. Ask for the
+conversation, name your mode, and close by summarizing what was
+agreed.</li>
+<li>All five conflict modes are useful. The fault is defaulting to one.
+Choose on purpose.</li>
+<li>Keep task conflict and relationship conflict on separate VLANs.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=12.%208.5%20Session%3A%20The%20Conversation%20Nobody%20Dared%20to%20Open&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=12.%208.5%20Session%3A%20The%20Conversation%20Nobody%20Dared%20to%20Open&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/12-layer-8-5-session.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

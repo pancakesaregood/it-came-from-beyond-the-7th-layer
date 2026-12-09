@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.6 Presentation: Invasion of the Culture Snatchers</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="22-ch-22.html" accesskey="n" rel="next">9.7 Application: The Metric That Ate the Mission</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="20-ch-20.html" accesskey="p" rel="previous">9.5 Session: The Committee That Would Not Decide</a>
+</span>
+</div>
+</nav>
+<h1 data-number="21" id="ch-21">9.6 Presentation: Invasion of the
+Culture Snatchers</h1>
+<div class="subtitle">
+<p>Culture and Interpretation</p>
+</div>
+<p>After a bad outage, two teams read the same postmortem.</p>
+<p>One team reads it as a record of what happened and what everyone
+learned. The other reads it as a list of who got blamed, and notices
+that their team’s name appears four times and the other team’s appears
+once. The first team thinks the review went well. The second team stops
+volunteering information in reviews.</p>
+<p>Same document. Same words. Two completely different messages, because
+each team decoded it with what it already believed about how this org
+treats people when things go wrong.</p>
+<p>The org doesn’t just transmit events. It interprets them, and the
+interpretation depends on the culture it lands in.</p>
+<h2 data-number="21.1" id="what-lives-at-this-layer-12">What lives at
+this layer</h2>
+<ul>
+<li><strong>Norms.</strong> The unwritten rules about how things are
+done here: how fast, how formal, how direct.</li>
+<li><strong>Values and assumptions.</strong> What the org says it
+believes, and what it actually behaves as if it believes.</li>
+<li><strong>Blame vs learning.</strong> What happens when something goes
+wrong, and to whom.</li>
+<li><strong>Psychological safety.</strong> Whether people feel safe
+admitting mistakes, asking questions, and disagreeing.</li>
+<li><strong>Subcultures.</strong> Different teams, functions, and sites
+with their own local norms and their own way of reading the same
+events.</li>
+</ul>
+<p>Culture adds a <strong>House reading</strong> to every Directive: how
+the org’s culture decodes it, and so how it gets encoded on the way
+down. It sits between each person’s Reading (8.6, Chapter <a
+href="13-ch-13.html#ch-13">13</a>) and a profession’s or jurisdiction’s
+Prevailing reading (10.6, Chapter <a href="29-ch-29.html#ch-29">29</a>),
+and it mostly writes the <strong>Type</strong> field: whether a request
+arrives as a suggestion, a mandate, or an accusation.</p>
+<h2 data-number="21.2" id="who-owns-this-layer-5">Who owns this
+layer</h2>
+<ul>
+<li><strong>Leadership</strong> sets the tone, mostly through what it
+does rather than what it says, and especially through how it reacts to
+bad news.</li>
+<li><strong>Team leads</strong> run a local culture. Research on
+psychological safety finds it varies a lot between teams in the same
+organization, which means the team lead has real influence.</li>
+<li><strong>Everyone</strong> reproduces the culture every day by what
+they reward, laugh at, and stay quiet about.</li>
+</ul>
+<p>This is the sublayer where readers have the most influence over their
+own patch. You can’t change the org’s culture alone. You can change your
+team’s.</p>
+<h2 data-number="21.3" id="the-networking-analogy-12">The networking
+analogy</h2>
+<h3 data-number="21.3.1" id="docs-config-and-firmware">Docs, config, and
+firmware</h3>
+<p>Edgar Schein, whose work defined how most people think about
+organizational culture, described three levels (Schein &amp; Schein,
+2017):</p>
+<ul>
+<li><strong>Artifacts:</strong> what you can see. Tools, rituals, how
+meetings run, what’s on the walls.</li>
+<li><strong>Espoused values:</strong> what the org says it believes.
+Mission statements, values posters, the slide deck from the
+all-hands.</li>
+<li><strong>Basic underlying assumptions:</strong> the beliefs so deeply
+taken for granted that nobody states them. “Mistakes get punished.”
+“Speed matters more than process.” “Senior people’s ideas win.”</li>
+</ul>
+<p>That maps neatly onto a network device:</p>
+<ul>
+<li>Artifacts are the <strong>running config</strong>. You can
+<code>show</code> it.</li>
+<li>Espoused values are the <strong>documentation</strong>. They
+describe what the device is supposed to do, and they may or may not
+match what it does.</li>
+<li>Basic assumptions are the <strong>firmware</strong>. You can’t read
+it directly, everything runs on top of it, and you only see it through
+behavior. It’s also the hardest thing to change.</li>
+</ul>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>Updating the documentation doesn’t update the
+firmware.</strong> A new values statement changes the espoused values.
+It doesn’t change what happens to the next person who reports a
+mistake.</li>
+<li><strong>To find the real culture, diff behavior against the
+docs.</strong> Where the org’s actions consistently don’t match its
+stated values, you’ve found an underlying assumption.</li>
+<li><strong>Firmware changes are slow and need a reboot.</strong> Real
+culture change usually needs leaders to behave differently, repeatedly,
+over a long time, often triggered by something that makes the old
+assumption impossible to keep.</li>
+</ol>
+<h3 data-number="21.3.2" id="what-happens-to-the-alert-sender">What
+happens to the alert sender?</h3>
+<p>Every network person has lived with an alerting system that pages
+people at 3 a.m. for things that don’t matter. The predictable result is
+alert fatigue: people mute alerts, raise thresholds, or start ignoring
+pages. The monitoring system trained its own operators to stop
+listening.</p>
+<p>Now flip it around. In an org, people are the alert senders. When
+someone reports a problem (a risk, a mistake, a missed deadline, an
+outage they caused), the org’s reaction trains everyone watching. If the
+sender gets thanked and the problem gets fixed, people send more alerts.
+If the sender gets blamed, questioned in a hostile way, or quietly
+sidelined, everyone learns to stop sending. Problems don’t stop
+happening. They stop being reported, until they’re too big to hide.</p>
+<p><strong>What this predicts:</strong> to read a culture, watch what
+happens to the next person who reports bad news, especially bad news
+about themselves. That one reaction tells you more than any survey. And
+if you want more alerts, the fix is on the receiving end: change how bad
+news gets received.</p>
+<h3 data-number="21.3.3" id="team-code-pages">Team code pages</h3>
+<p>At 8.6 (Chapter <a href="13-ch-13.html#ch-13">13</a>), each person
+decoded messages with their own character set, so the same bytes could
+mean different things to different people. At Layer 9, whole teams share
+a code page. It’s learned from their history: what happened the last
+time leadership asked a question like that, what “please document your
+changes” meant the last time someone said it. A team that’s been burned
+reads a neutral message as an accusation, consistently, because that’s
+what its code page says.</p>
+<p><strong>What this predicts:</strong> when a message lands badly with
+a whole team, don’t just look at the wording. Look at the team’s history
+with that kind of message.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Firmware doesn’t have feelings about being upgraded. Culture does.
+People defend the assumptions they work by, often for good reasons: the
+“process is everything” culture may have come from an outage that nearly
+sank the company. Also, an org doesn’t run one firmware image. Every
+team, site, and function runs its own variant, and they interoperate
+badly.</p>
+</div>
+<h2 data-number="21.4" id="the-theory-behind-it-12">The theory behind
+it</h2>
+<h3 data-number="21.4.1" id="three-subcultures-in-every-it-org">Three
+subcultures in every IT org</h3>
+<p>Schein also described three subcultures that show up in almost every
+organization: <strong>operators</strong>, who run the day-to-day and
+value teamwork and practical know-how; <strong>designers</strong>, who
+build systems and value elegant, reliable solutions with as little human
+error as possible; and <strong>executives</strong>, who focus on
+financial survival and see the org from a distance (Schein, 1996). Each
+group has a different idea of what a good outcome looks like.</p>
+<p>IT people will recognize all three. The ops team that knows the
+workarounds, the designers who want to automate the humans out, and the
+executives looking at a cost line. A lot of cross-team conflict is these
+subcultures decoding the same event with different code pages.</p>
+<h3 data-number="21.4.2"
+id="westrum-culture-is-information-flow">Westrum: culture is information
+flow</h3>
+<p>Ron Westrum studied safety in organizations and described three types
+of culture defined by how information moves (Westrum, 2004):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pathological</th>
+<th>Bureaucratic</th>
+<th>Generative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oriented around</td>
+<td>Power</td>
+<td>Rules</td>
+<td>Performance</td>
+</tr>
+<tr>
+<td>Cooperation</td>
+<td>Low</td>
+<td>Modest</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Messengers</td>
+<td>Shot</td>
+<td>Neglected</td>
+<td>Trained</td>
+</tr>
+<tr>
+<td>Responsibility and risk</td>
+<td>Shirked</td>
+<td>Narrow</td>
+<td>Risks shared</td>
+</tr>
+<tr>
+<td>Bridging between teams</td>
+<td>Discouraged</td>
+<td>Tolerated</td>
+<td>Encouraged</td>
+</tr>
+<tr>
+<td>Failure leads to</td>
+<td>Scapegoating</td>
+<td>Justice</td>
+<td>Inquiry</td>
+</tr>
+<tr>
+<td>New ideas</td>
+<td>Get crushed</td>
+<td>Lead to problems</td>
+<td>Get implemented</td>
+</tr>
+</tbody>
+</table>
+<p>The DORA research found that teams in more generative cultures had
+better software delivery and organizational performance (Forsgren et
+al., 2018). That’s what makes Westrum useful for IT: it’s not just a
+nice idea about culture, it’s connected to outcomes techs care
+about.</p>
+<h3 data-number="21.4.3" id="psychological-safety">Psychological
+safety</h3>
+<p>Amy Edmondson defined psychological safety as a shared belief that
+the team is safe for interpersonal risk-taking (Edmondson, 1999). In her
+study of work teams in a manufacturing company, teams with higher
+psychological safety showed more learning behavior, like asking for
+help, talking about errors, and seeking feedback, and that learning
+behavior was linked to better performance.</p>
+<p>Two things about it are often misunderstood. It’s a property of the
+<strong>team</strong>, not the individual, and it varies a lot between
+teams in the same organization (Edmondson, 2018). And it isn’t the same
+as everyone being nice. A psychologically safe team can have sharp
+disagreements. What makes it safe is that disagreeing, or admitting a
+mistake, doesn’t cost you.</p>
+<p>Google’s internal Project Aristotle reportedly reached the same
+conclusion (Duhigg, 2016), but it’s a company study reported by a
+journalist, not peer-reviewed research, so treat it as a famous example,
+not evidence.</p>
+<h3 data-number="21.4.4" id="blameless-isnt-consequence-free">Blameless
+isn’t consequence-free</h3>
+<p>Blameless postmortems, popularized in web operations, are built on
+the idea that people who give honest accounts of their mistakes
+shouldn’t be punished for them, because otherwise nobody gives honest
+accounts and the org stops learning (Allspaw, 2012). Sidney Dekker’s
+work on just culture adds the nuance: blameless doesn’t mean nobody’s
+accountable, and the line between an honest mistake and reckless
+behavior isn’t obvious, so what matters is who draws it and how. The
+point is to draw that line deliberately, and fairly, rather than
+defaulting to blame whenever something goes wrong (Dekker, 2007).</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3):</strong> Psychological safety has a
+large and consistent research base, mostly survey-based and
+correlational. Westrum’s typology is supported mainly through the DORA
+research program, which is large-scale survey work. Schein’s model is
+enormously influential but comes mostly from qualitative case work, so
+treat it as a way to see culture, not a measurement. Blameless
+postmortems are a practitioner approach, consistent with the research on
+safety and learning.</p>
+</blockquote>
+<h2 data-number="21.5" id="failure-symptoms-12">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People find out about problems late, when they’re already big</td>
+<td>Messengers get punished</td>
+<td>Operators muting alerts after too many bad pages</td>
+</tr>
+<tr>
+<td>The values poster says “transparency” and nobody shares bad
+news</td>
+<td>Docs and firmware disagree</td>
+<td>Documentation that doesn’t match the device</td>
+</tr>
+<tr>
+<td>A neutral message gets read as an accusation by a whole team</td>
+<td>Team history</td>
+<td>Team code page</td>
+</tr>
+<tr>
+<td>Postmortems are quiet, short, and suspiciously blame-free</td>
+<td>People hiding their part</td>
+<td>Logging suppressed</td>
+</tr>
+<tr>
+<td>“Who made the change?” is the first question after any incident</td>
+<td>Blame orientation</td>
+<td>Pathological culture</td>
+</tr>
+<tr>
+<td>New ideas get “that won’t work here”</td>
+<td>Assumptions protecting the status quo</td>
+<td>Firmware that rejects new config</td>
+</tr>
+<tr>
+<td>Ops, design, and leadership each describe the same incident
+differently</td>
+<td>Subculture gap</td>
+<td>Three code pages</td>
+</tr>
+</tbody>
+</table>
+<p>A house reading can also widen a Rule. A cautious culture reads a
+narrow contract clause as a broad mandate and writes the broad version
+into policy, and the people at the bottom experience the widened
+Directive as overreach from “compliance.” Nobody downstream can see that
+the Rule was narrower. Chapter <a href="31-ch-31.html#ch-31">31</a>
+follows a Rule through its house reading and shows where the scope
+changes.</p>
+<p>To read your own org’s code page: <code>show alert-handling</code>
+(what happened to the last person who reported bad news?),
+<code>diff espoused-values actual-behavior</code> (what does it reward
+and punish in practice?), and
+<code>show logging postmortem &lt;incident&gt;</code> (did the last
+review find a system cause, or a person?). Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has the full set.</p>
+<h2 data-number="21.6" id="fixes-13">Fixes</h2>
+<h3 data-number="21.6.1" id="what-you-can-do-5">What you can do</h3>
+<p><strong>Run your team’s culture on purpose.</strong> You can’t change
+the org’s firmware, but your team runs its own local image. What you
+reward, how you react to mistakes, and what you laugh at are the
+config.</p>
+<p><strong>Thank the messenger, every time.</strong> When someone on
+your team reports a problem, especially one they caused, thank them
+before you do anything else. It’s one of the most useful habits at this
+layer. People watch what happens to the first person who speaks up.</p>
+<p><strong>Go first.</strong> Admit your own mistakes, out loud, early.
+If the most senior person on the team says “I think my change caused
+this,” everyone else learns it’s safe to say it too.</p>
+<p><strong>Run blameless reviews within your team.</strong> Your team’s
+internal reviews can be blameless even if the org’s aren’t. Start with
+“what made this look like the right call at the time?” rather than “who
+did this?”</p>
+<p><strong>Separate accountability from blame.</strong> Accountability
+means owning the follow-up: fixing it, sharing what you learned,
+changing the process. Blame means punishment. Be explicit about which
+one you’re asking for.</p>
+<p><strong>Decode before you react.</strong> When a message from
+leadership or another team lands badly, ask what the sender likely
+meant, and ask about the history behind your team’s reading. Then, if
+it’s still unclear, ask the sender.</p>
+<p><strong>Explain the why when you send.</strong> If you’re sending
+something that could be read as criticism, say why you’re sending it and
+what it isn’t. “This is for the audit, not because of anything that went
+wrong” costs one sentence.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>Ask yourself honestly: would someone on your team tell you about
+their mistake within the first five minutes of an outage? If you’re not
+sure, the answer is no.</p>
+</div>
+<h3 data-number="21.6.2" id="what-to-escalate-6">What to escalate</h3>
+<ul>
+<li><strong>A postmortem process that hunts for names.</strong> If the
+org’s incident reviews consistently focus on who rather than what,
+escalate it as a learning problem: point out what the org isn’t finding
+out, and suggest a format change.</li>
+<li><strong>Leadership reactions that punish messengers.</strong> This
+is the hardest escalation in the book, because the person you’d escalate
+to may be the one doing it. Frame it in their terms: problems are being
+reported late, and late problems cost more. Bring specific examples
+where earlier reporting would have mattered.</li>
+<li><strong>Retaliation.</strong> If someone is being punished for
+raising a legitimate concern, that’s above your pay grade. See the
+callout below.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>In the scenario below, would a different network team have read
+Linda’s message as an accusation? If they’d been through the same
+Northway incident and the same postmortem, probably yes. The reading
+came from the team’s recent history, not from anyone’s personality.</p>
+</div>
+<h2 data-number="21.7" id="scenario-12">Scenario</h2>
+<p>A month after a change at the Northway site caused a two-hour outage
+at one of its depots, Linda sends a short message to all of IT: “Going
+forward, please document all changes in the ticket before
+implementation. Thanks.”</p>
+<p>She means it as routine hygiene: the auditors asked for better change
+records, and more people are making changes in more places.</p>
+<p>Three teams decode it three ways.</p>
+<p><strong>The network team</strong> reads it as an accusation. The
+Northway outage was a network change, made by one of Northway’s techs
+under time pressure, and it wasn’t in a ticket. When the postmortem
+reached leadership, the first question was who made the change. So the
+network team decodes Linda’s message as “this is about you.” Marcus says
+so, loudly, in the team chat.</p>
+<p><strong>The helpdesk</strong> reads it as more paperwork. They make
+very few changes and aren’t sure it applies to them, so they start
+documenting password resets as “changes” just in case.</p>
+<p><strong>Joe Tremblay’s Northway team</strong> reads it as Halvorsen
+bureaucracy arriving. They’ve never put changes in a ticket. Joe’s reply
+to Dana is polite and short: “Understood.”</p>
+<p><strong>The wrong first guess:</strong> Linda hears about Marcus’s
+reaction secondhand and concludes he’s being defensive. Dana, hearing
+all three reactions, thinks it’s a communication problem with a simple
+fix: Linda should have been clearer.</p>
+<p><strong>Swap test:</strong> Dana runs it. If a different network team
+had been through that outage and that postmortem, would they have read
+the message the same way? Yes. The reading came from the team’s code
+page, and the code page was written in the postmortem. Joe’s team would
+read anything from Halvorsen this way at this point in the merger. The
+helpdesk’s confusion came from a message that didn’t say who it applied
+to.</p>
+<p>Then Dana runs <code>show alert-handling</code> and doesn’t love the
+result. During the outage, the Northway tech who made the change
+admitted it within minutes, before anyone had worked it out. When the
+postmortem summary reached leadership, the first question was from
+Victor, asking for his name, and the name went into the report to the
+board. Nobody on Joe’s team has volunteered anything in a meeting
+since.</p>
+<p><strong>What Dana and Linda can do:</strong> Linda reissues the
+message, with the why: “This comes from the audit findings. It isn’t
+about any particular incident or team. It applies to changes to
+production systems and network devices, not to routine helpdesk
+requests. Questions to Dana.” Three sentences, and most of the decoding
+problem goes away.</p>
+<p>Inside the network team, Marcus, who was loudest about the
+accusation, does something more useful once he’s cooled down. He starts
+documenting every one of his own changes in the ticket, visibly, and at
+the next team meeting he says he skipped it on a change last year and
+got lucky. He’s the most senior tech on the team. People notice.</p>
+<p>Dana calls the Northway tech who made the change and thanks him for
+owning it so quickly in the postmortem. She tells him the review should
+have started with what made the change look safe at the time. It’s a
+small thing, and he mentions it to Joe.</p>
+<p><strong>What gets escalated:</strong> Dana takes one point to Linda:
+the postmortem format. The first question at the last review was about a
+name, and the org has stopped hearing from the people closest to the
+problems. Linda agrees, and rewrites the postmortem template so its
+first question is “what made this change look safe at the time?” instead
+of “whose change was it?” The harder part, that the person who asked for
+the name was her boss, she takes to Victor herself, framed around what
+the org has stopped hearing.</p>
+<p><strong>Verification:</strong> Over the next month, change
+documentation goes up across all three teams, including Northway. Marcus
+stops saying the message was about him. And at the next incident review,
+one of Joe’s techs speaks up in the first ten minutes.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>A blame culture is something you can push against. Retaliation is
+different. If someone is being demoted, excluded, threatened, or pushed
+out for reporting a problem, raising a safety or security concern, or
+reporting misconduct, that may be illegal, depending on where you are
+and what they reported. Document what happened and take it to HR, your
+ethics or compliance hotline, or your union representative if you have
+one. See Chapter <a href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="21.8" id="key-takeaways-17">Key takeaways</h2>
+<ul>
+<li>The same event decodes differently depending on the culture it lands
+in. Teams share code pages written by their history, and updating the
+docs doesn’t update the firmware: diff behavior against stated values to
+find the real assumptions.</li>
+<li>How the org treats the person who reports bad news trains everyone
+watching. Psychological safety is a team property, and team leads have
+real influence over it.</li>
+<li>Blameless doesn’t mean consequence-free. It means drawing the line
+between honest mistakes and reckless behavior on purpose.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=21.%209.6%20Presentation%3A%20Invasion%20of%20the%20Culture%20Snatchers&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=21.%209.6%20Presentation%3A%20Invasion%20of%20the%20Culture%20Snatchers&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/21-layer-9-6-presentation.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

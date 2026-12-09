@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>8.3 Network: Revenge of the Routing Table</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="11-ch-11.html" accesskey="n" rel="next">8.4 Transport: The Message That Never Arrived</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="9-ch-09.html" accesskey="p" rel="previous">8.2 Data Link: Attack of the Broadcast Storm</a>
+</span>
+</div>
+</nav>
+<h1 data-number="10" id="ch-10">8.3 Network: Revenge of the Routing
+Table</h1>
+<div class="subtitle">
+<p>Trust, Reputation, and Routing</p>
+</div>
+<p>Send the exact same request, word for word, to two people on another
+team. “Can you check the DNS records for the new portal before the
+cutover?”</p>
+<p>One of them does it within the hour and sends you a screenshot. The
+other one doesn’t reply. When you follow up two days later, they say
+they’ve been swamped, and somehow it still doesn’t get done until you
+ask their manager.</p>
+<p>Same words. Same request. Same day. Different result.</p>
+<p>You’ll probably explain it as personality: one’s helpful, one’s not.
+Sometimes that’s true. But more often the difference is that the first
+person has a good route to you and the second one doesn’t. Somewhere in
+their head there’s an entry for your name, built from every interaction
+you’ve ever had and everything they’ve heard about you, and that entry
+decided what happened to your request before they’d finished reading
+it.</p>
+<p>Every person keeps a routing table, and you’re in all of them.</p>
+<h2 data-number="10.1" id="what-lives-at-this-layer-2">What lives at
+this layer</h2>
+<p>This layer holds the relationship between two people as it exists
+over time, and it answers the question “when this person sends me
+something, what do I do with it?”</p>
+<ul>
+<li><strong>Trust.</strong> How willing you are to depend on someone,
+and what you base that on.</li>
+<li><strong>History.</strong> Every past interaction, especially the bad
+ones.</li>
+<li><strong>Reputation.</strong> What you’ve heard about someone, which
+arrives before they do.</li>
+<li><strong>Informal networks.</strong> Who actually talks to whom,
+which is rarely what the org chart says.</li>
+<li><strong>Attachment tendencies.</strong> How people tend to handle
+closeness and distance in relationships, which affects how often they
+need to hear from you and what they do when things get tense.</li>
+</ul>
+<p>8.3 is also where everything from the layers below gets stored. A
+flooded moment at 8.2 doesn’t stay at 8.2. It gets written into the
+routing table as “that person blows up,” and it shapes every interaction
+after it.</p>
+<p>A Message crosses this layer as a <strong>Bid</strong>: an attempt to
+reach someone, which the receiver can turn toward or away from.
+Receivers read <strong>Src</strong> and <strong>Via</strong> at this
+layer, so the same Directive, delivered by someone with a good route to
+you and by someone with a dampened one, arrives as two different
+Messages.</p>
+<h2 data-number="10.2" id="the-networking-analogy-2">The networking
+analogy</h2>
+<h3 data-number="10.2.1" id="reputation-is-a-routing-table">Reputation
+is a routing table</h3>
+<p>A router doesn’t think hard about every packet. It does a fast lookup
+against a table it built earlier. The table was built from directly
+connected networks, static entries, and routes learned from neighbors,
+and once it’s built, forwarding decisions are nearly instant.</p>
+<p>People route requests the same way. When a message comes in from you,
+the receiver doesn’t evaluate you fresh. They look you up. The lookup
+says “reliable, prioritize,” or “flaky, deprioritize,” or “no route to
+host,” and they act on it before they’ve consciously thought about
+it.</p>
+<p><strong>What this predicts:</strong> most of the work at this layer
+happens <em>before</em> the request. You can’t fix a bad route by
+writing a better request. You fix it by changing what’s in the
+table.</p>
+<h3 data-number="10.2.2"
+id="administrative-distance-where-did-you-learn-that-route">Administrative
+distance: where did you learn that route?</h3>
+<p>When a router learns the same route from several sources, it picks
+the one with the lowest <strong>administrative distance</strong>, a
+ranking of how much it trusts each source. On Cisco gear, a directly
+connected network has an administrative distance of 0, a static route is
+1, eBGP is 20, OSPF is 110, and RIP is 120 (Cisco Systems, n.d.-c).
+Something you can see directly beats something a neighbor told you.</p>
+<p>People are supposed to work like that. What you saw yourself should
+beat what someone told you about a person. In practice, hearsay often
+gets in first. If a coworker tells you the new hire is “kind of
+difficult,” that route lands in your table before you’ve had a single
+direct interaction, and it gets treated as if it were connected.</p>
+<p><strong>What this predicts:</strong> when you have a strong opinion
+about someone, check where you learned it. <code>show ip route</code>
+tells you the source of every route. Ask yourself the same thing: did I
+see this, or did I hear it?</p>
+<h3 data-number="10.2.3" id="route-flapping-and-dampening">Route
+flapping and dampening</h3>
+<p>When a BGP route keeps going up and down, it causes churn across the
+internet. So BGP has <strong>route flap dampening</strong> (Villamizar
+et al., 1998). Each flap adds a penalty to the route. When the penalty
+crosses a suppress limit, the route gets suppressed: the router stops
+using it, even if it’s currently up. The penalty then decays over time,
+with a configurable half-life, and once it drops below a reuse limit,
+the route comes back.</p>
+<p>That’s how trust works after inconsistency. If you’re reliable
+sometimes and not other times, people stop routing through you, even on
+the days you’re reliable. Your route is suppressed.</p>
+<p><strong>What this predicts three things:</strong></p>
+<ol type="1">
+<li><strong>One flap doesn’t suppress you.</strong> Everyone drops a
+ball occasionally, and a single failure rarely ruins a
+relationship.</li>
+<li><strong>Repeated flaps do.</strong> It’s the pattern, not the
+incident.</li>
+<li><strong>You can’t argue your way out of suppression.</strong> A
+suppressed route doesn’t come back because it announces that it’s stable
+now. It comes back after enough time passes without new flaps. After
+you’ve broken trust, the fix is a stretch of boring, consistent
+behavior. Promises only help if you keep them, and each broken one is a
+new flap.</li>
+</ol>
+<h3 data-number="10.2.4" id="hello-and-dead-timers">Hello and dead
+timers</h3>
+<p>OSPF neighbors send hello packets to confirm they’re still there. If
+a router doesn’t hear a hello within the dead interval, it declares the
+neighbor down. And here’s the important detail: <strong>two OSPF routers
+with mismatched hello or dead timers won’t form an adjacency at
+all.</strong></p>
+<p>People have hello timers too. Some people need regular check-ins to
+feel the relationship is up. If they don’t hear from you for a while,
+they start to assume something’s wrong. Other people run long timers.
+They’re perfectly comfortable going weeks without contact, and frequent
+check-ins can feel like pressure. Under stress, they may stop sending
+hellos entirely.</p>
+<p>Put a short-timer person and a long-timer person together, and you
+get a predictable failure. One feels ignored. The other feels smothered.
+Neither is wrong. Their timers don’t match.</p>
+<p><strong>What this predicts:</strong> make the timers explicit. “I’ll
+send you a status every Friday” or “ping me if you haven’t heard from me
+by Wednesday” sets the hello interval out loud, so nobody has to
+guess.</p>
+<h3 data-number="10.2.5" id="backdoor-links">Backdoor links</h3>
+<p>The org chart is the documented topology. The way work actually flows
+is different. There’s always a backdoor link: the sysadmin who’ll do
+your network team a favor because you helped them once, the person in
+finance who actually knows how procurement works. Those informal links
+carry a huge share of real traffic.</p>
+<p><strong>What this predicts:</strong> if you only use the documented
+paths, you’ll be slow. If you only use the backdoor links, you’ll create
+conflict with the people who own the official ones. Know both.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>On a router, you can run <code>clear ip route *</code> and rebuild
+the table from scratch. People can’t. Old entries stick around,
+especially bad ones, and they don’t age out on a timer. A route can also
+be “suppressed” in someone’s head without them being aware of it. They
+just find themselves not quite getting to your requests. And unlike a
+routing protocol, people don’t always share the same metrics. What makes
+you trustworthy in one person’s table may barely register in
+another’s.</p>
+</div>
+<h2 data-number="10.3" id="the-theory-behind-it-2">The theory behind
+it</h2>
+<h3 data-number="10.3.1" id="what-trust-is-made-of">What trust is made
+of</h3>
+<p>The most widely used model of workplace trust comes from Roger Mayer,
+James Davis, and David Schoorman (1995). They define trust as a
+willingness to be vulnerable to someone else, to depend on them when you
+can’t fully control what they’ll do. And they break trustworthiness into
+three components:</p>
+<ul>
+<li><strong>Ability:</strong> Can they actually do it? Do they have the
+skills and knowledge?</li>
+<li><strong>Benevolence:</strong> Do they care about my interests, not
+just their own?</li>
+<li><strong>Integrity:</strong> Do they stick to principles I find
+acceptable? Do they do what they say?</li>
+</ul>
+<p>Think of it as a composite metric, like EIGRP’s, which combines
+bandwidth and delay (and optionally load and reliability) into one
+number. A route can look good on one component and terrible on another.
+You might completely trust a senior tech’s ability and not trust them at
+all to have your back in a postmortem.</p>
+<p>The model also includes a person’s <strong>propensity to
+trust</strong>: their general starting assumption about other people.
+That’s a device profile setting. Some people’s default is permit-any and
+they adjust down. Others start at deny-all and need evidence.</p>
+<p>Trust matters for real outcomes. A large meta-analysis found that
+trust in leaders was linked to better job performance, more willingness
+to go beyond the job description, and higher commitment and satisfaction
+(Dirks &amp; Ferrin, 2002).</p>
+<h3 data-number="10.3.2"
+id="different-breaks-different-repairs">Different breaks, different
+repairs</h3>
+<p>Not all trust failures are equal. Research on trust repair found that
+people respond differently depending on whether a violation looks like a
+failure of <strong>competence</strong> or of <strong>integrity</strong>
+(Kim et al., 2004). For competence failures, apologizing worked better
+than denying: owning the mistake signals you’ll learn from it. For
+integrity failures, denial worked better than apology when guilt was
+unclear, because people treat a single integrity violation as strong
+evidence about someone’s character.</p>
+<p>In network terms: a competence failure is a link that went down. It
+happens, and if you fix it and it stays up, people move on. An integrity
+failure is a router that advertised a route it didn’t have. That’s much
+harder to forget, because it means nothing it advertises can be fully
+trusted.</p>
+<h3 data-number="10.3.3" id="unwritten-promises">Unwritten promises</h3>
+<p>People don’t just track explicit promises. They track the ones they
+think were implied. Sandra Robinson’s research on <strong>psychological
+contracts</strong> found that when employees believed their employer had
+broken an implicit promise, their trust dropped, along with their
+performance and their intention to stay (Robinson, 1996).</p>
+<p>This happens between coworkers constantly. “I covered your on-call
+last month” turns into an implied promise you’d do the same. “We always
+loop each other in on changes” becomes a rule nobody wrote down. Break
+one of those and you take a trust hit you may not even know about.</p>
+<h3 data-number="10.3.4" id="attachment-tendencies">Attachment
+tendencies</h3>
+<p>Attachment theory started with John Bowlby’s work on how children
+bond with caregivers (Bowlby, 1969). In the 1980s, Cindy Hazan and
+Phillip Shaver applied it to adult relationships, describing broad
+patterns: <strong>secure</strong> (comfortable with closeness and with
+independence), <strong>anxious</strong> (worried about whether others
+will be there, needing reassurance), and <strong>avoidant</strong>
+(uncomfortable depending on others, preferring distance) (Hazan &amp;
+Shaver, 1987). Researchers have since looked at how these patterns show
+up at work, in how people relate to managers, handle feedback, and
+respond to stress (Harms, 2011).</p>
+<p>This is the source of the hello timer analogy. People with more
+anxious tendencies tend to run shorter timers. People with more avoidant
+tendencies tend to run longer ones, and may stop sending hellos under
+stress.</p>
+<blockquote>
+<p><strong>Evidence check (E1, E2):</strong> The trust model is strong
+and widely used. The research on competence vs integrity repair is
+promising, but mostly from lab studies. Attachment theory is well
+established for close relationships, and applying it at work is a
+younger, moderate-strength area. Use it as a lens for understanding
+mismatched check-in needs. Don’t use it to label people. “She’s
+anxiously attached” is a diagnosis, and you’re not qualified to make it.
+“She seems to want more frequent updates than I give” is an observation
+you can act on.</p>
+</blockquote>
+<h3 data-number="10.3.5" id="informal-networks">Informal networks</h3>
+<p>The idea that real work flows through informal relationships isn’t
+new. David Krackhardt and Jeffrey Hanson described how mapping the
+actual advice and trust networks in a company reveals a very different
+structure from the org chart, and how those hidden networks explain a
+lot of what goes right and wrong (Krackhardt &amp; Hanson, 1993).</p>
+<h2 data-number="10.4" id="failure-symptoms-2">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your requests to one person always sink, even simple ones</td>
+<td>Poor route in their table</td>
+<td>Low-preference route</td>
+</tr>
+<tr>
+<td>Someone has a strong opinion of you before you’ve worked
+together</td>
+<td>Reputation arrived first</td>
+<td>Route learned from a neighbor</td>
+</tr>
+<tr>
+<td>People stop relying on you even when you’re doing fine</td>
+<td>Past inconsistency</td>
+<td>Route suppressed by dampening</td>
+</tr>
+<tr>
+<td>“You never tell me anything” vs “you’re always checking up on
+me”</td>
+<td>Different check-in needs</td>
+<td>Hello timer mismatch</td>
+</tr>
+<tr>
+<td>One bad interaction colors everything after it</td>
+<td>Unrepaired trust break</td>
+<td>Bad entry that never aged out</td>
+</tr>
+<tr>
+<td>Work only moves when it goes through one specific person</td>
+<td>Reliance on informal paths</td>
+<td>Backdoor link carrying all traffic</td>
+</tr>
+<tr>
+<td>A coworker cools on you and you don’t know why</td>
+<td>Broken unwritten promise</td>
+<td>Silent route withdrawal</td>
+</tr>
+</tbody>
+</table>
+<p>The failure that spreads furthest from here is a negative cache entry
+that outlives the fix. A bad interaction gets cached as a grudge and
+keeps routing traffic long after the original fault is gone. Often the
+same incident is cached at Layer 9 too, as a policy written in response,
+and the two caches keep each other alive. Chapter <a
+href="34-ch-34.html#ch-34">34</a> covers how to clear them.</p>
+<p>To check your own table: <code>show ip route &lt;person&gt;</code>
+(what’s my entry for them, and where did I learn it?),
+<code>show bgp neighbors</code> (which key relationships are
+established, idle, or flapping?), and
+<code>traceroute &lt;message&gt;</code> (who did this pass through
+before it reached me?). Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has the rest of the
+questions.</p>
+<h2 data-number="10.5" id="fixes-3">Fixes</h2>
+<h3 data-number="10.5.1" id="check-the-route-source">Check the route
+source</h3>
+<p>Before you act on an opinion about someone, find out where it came
+from. If it’s hearsay, give it a high administrative distance and go get
+some direct experience. One straightforward conversation can replace a
+bad learned route with a good connected one.</p>
+<h3 data-number="10.5.2" id="stop-flapping">Stop flapping</h3>
+<p>If people have stopped relying on you, the fix is consistency, not
+reassurance. Make smaller commitments and keep every one of them.
+Under-promise. Each kept promise lets the penalty decay a little. Each
+broken one resets the clock.</p>
+<h3 data-number="10.5.3" id="repair-by-type">Repair by type</h3>
+<ul>
+<li><strong>Competence failure</strong> (you dropped the ball, made a
+technical mistake): own it quickly and specifically, fix it, and say
+what you’ll do differently. Then do that.</li>
+<li><strong>Integrity failure</strong> (you said one thing and did
+another, or someone believes you did): an apology helps, but it won’t be
+enough by itself. Expect repair to take time. Be boringly consistent,
+and be transparent about what you’re doing.</li>
+<li><strong>Broken unwritten promise:</strong> if someone cools on you
+and you don’t know why, ask. “I feel like something shifted between us.
+Did I drop something?” You might find out about a promise you didn’t
+know you’d made.</li>
+</ul>
+<h3 data-number="10.5.4" id="build-routes-before-you-need-them">Build
+routes before you need them</h3>
+<p>The worst time to meet the systems team lead is during an outage.
+Peer before the incident. Have coffee with people on teams you depend
+on. Help them when it’s cheap. When the bad day comes, you’ll have a
+route.</p>
+<h3 data-number="10.5.5" id="advertise-your-routes">Advertise your
+routes</h3>
+<p>If you’ve taken on new work, a new role, or a project from someone
+else, tell people. Don’t let them route to you based on stale
+information. “I own this now, here’s how I work, here’s how to reach me”
+is a route advertisement.</p>
+<h3 data-number="10.5.6" id="set-hello-timers-out-loud">Set hello timers
+out loud</h3>
+<p>If you and someone else keep clashing about how often you talk, make
+it explicit. Agree on a cadence. It takes the guessing out, and it stops
+both sides from reading meaning into silence.</p>
+<h3 data-number="10.5.7" id="if-it-doesnt-work-2">If it doesn’t
+work</h3>
+<p>You’ve been reliable for a month and the route still isn’t back.
+Requests to that person still stall.</p>
+<ul>
+<li><strong>Expect dampening.</strong> A suppressed route comes back
+only after its penalty decays, and asking “are we good?” every week
+counts as another flap. Keep being consistent and stop checking on
+it.</li>
+<li><strong>Settle for reachability.</strong> You don’t need a warm
+relationship. You need your requests to arrive and get worked. Put them
+in writing, make each one complete, and use the channel their team
+actually works from.</li>
+<li><strong>Add a static route, in the open.</strong> If the work can’t
+wait, route through someone they already trust, like a shared lead, and
+say so: “I’ve asked our team lead to sit in, so nothing gets lost
+between us.” Done quietly, it’s a backdoor, and it costs you more
+trust.</li>
+<li><strong>If it’s blocking real work,</strong> it’s a Layer 9 problem
+now: an assignment or an escalation path (9.2 and 9.4, Chapters <a
+href="17-ch-17.html#ch-17">17</a> and <a
+href="19-ch-19.html#ch-19">19</a>). Take it there as a work problem,
+with dates and tickets, and keep the relationship out of the
+complaint.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own stack</p>
+</div>
+<p>Run <code>show ip route</code> on your opinions of the people you
+clash with most. How many of those routes did you learn directly? How
+many came from someone else?</p>
+</div>
+<h2 data-number="10.6" id="scenario-2">Scenario</h2>
+<p>Six months ago, Halvorsen’s network team had a network specialist,
+Derek, who made several changes that took down systems team servers
+without warning. He left the company. Nobody on the systems team was
+sorry.</p>
+<p>Priya Nair inherits Derek’s unfinished project: migrating the data
+center server VLANs to a new pair of switches. It needs the systems
+team’s cooperation for every cutover window.</p>
+<p>Priya writes a clean, detailed change request and sends it to Grace
+Okafor’s team for review. It sits for a week. She follows up. Another
+week. When a review finally comes back, it’s full of questions that feel
+hostile, including one asking whether “the network team has considered
+the impact on production this time.”</p>
+<p><strong>The wrong first guess:</strong> Priya decides the systems
+team is obstructive. Maybe Grace doesn’t respect her. Her instinct, as
+someone who avoids open conflict, is to send ever better-documented
+requests. Her manager’s is to escalate to Grace’s director.</p>
+<p><strong>The actual fault:</strong> Run <code>traceroute</code> on the
+hostility. It comes from the systems team’s history with this project,
+not with Priya. Their routing table has an entry for “the VLAN migration
+project” learned from Derek, and it’s heavily dampened. Priya’s requests
+are arriving with Derek’s project name on them, and nobody told the
+systems team that the owner had changed or that the approach would be
+different. Priya never advertised the new route.</p>
+<p>There’s also the phrase “this time,” which points to an unrepaired
+integrity breach. In the systems team’s table, the network team said
+changes were safe and then took servers down. That’s a router
+advertising a route it didn’t have.</p>
+<p><strong>The fix:</strong> Priya asks Grace for 30 minutes in person.
+She’s nervous, but she starts plainly:</p>
+<p>“I’ve taken over the VLAN migration from Derek. I know it has history
+with your team. I want to tell you how I’m planning to run it, and I
+want to hear what went wrong last time so I don’t repeat it.”</p>
+<p>Nobody’s ever asked. Grace talks for 15 minutes about the changes
+that went in without notice and the weekend her team spent rebuilding a
+cluster. Priya listens, takes notes, and asks two follow-up
+questions.</p>
+<p>Then Priya makes a small, specific commitment: every cutover will
+have someone from the systems team on the call, and nothing moves
+without their go. She also sets a hello timer: a short written update
+every Friday, whether there’s news or not.</p>
+<p><strong>Verification:</strong> The first cutover goes smoothly, with
+Grace’s sysadmin on the call. Priya sends her Friday update, every
+Friday, including the boring ones. By the third cutover, the change
+reviews take two days instead of two weeks, and the “this time” language
+is gone. The penalty decayed because there were no new flaps. The route
+came back.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Damaged trust between coworkers is normal and fixable. Some things
+that look like trust problems aren’t. If someone is retaliating against
+you for raising a concern, deliberately sabotaging your work, spreading
+false information about you, or consistently denying things you know
+happened, that goes beyond a bad route. Document what you see and take
+it to your manager or HR. See Chapter <a
+href="2-ch-02.html#ch-02">2</a>.</p>
+</div>
+<h2 data-number="10.7" id="key-takeaways-6">Key takeaways</h2>
+<ul>
+<li>Everyone keeps a routing table of the people they work with. Check
+where your routes came from: direct experience should beat hearsay, but
+often doesn’t.</li>
+<li>Trust has three parts (ability, benevolence, integrity) that break
+and repair differently. Inconsistency gets you dampened, and the way
+back is a stretch of boring reliability.</li>
+<li>Mismatched check-in needs are mismatched hello timers. Make them
+explicit.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=10.%208.3%20Network%3A%20Revenge%20of%20the%20Routing%20Table&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=10.%208.3%20Network%3A%20Revenge%20of%20the%20Routing%20Table&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/10-layer-8-3-network.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

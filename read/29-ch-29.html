@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>10.6 Presentation: Same Rule, Different Planet</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="30-ch-30.html" accesskey="n" rel="next">10.7 Application: What the Rule Was Trying to Save</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="28-ch-28.html" accesskey="p" rel="previous">10.5 Session: Night of the Living Audit</a>
+</span>
+</div>
+</nav>
+<h1 data-number="29" id="ch-29">10.6 Presentation: Same Rule, Different
+Planet</h1>
+<div class="subtitle">
+<p>Interpretation and Culture</p>
+</div>
+<p>Halvorsen’s group security policy has a sentence that’s been there
+for years: “Multi-factor authentication is required for remote
+access.”</p>
+<p>Nobody in Canada ever thought twice about it. Staff connecting to the
+VPN use MFA. Done.</p>
+<p>Then Joost de Vries, the IT lead at Halvorsen Europe, sends Kenji
+Sato a polite but pointed email after his first full review of the group
+policies. Halvorsen Europe has now enabled MFA on every remote path into
+its environment, including the support tunnels that vendors use to reach
+the warehouse management system. He’d like to know when the Canadian
+side will do the same, because, as far as he can tell, Corvid’s techs
+connect to Halvorsen’s Canadian systems through a jump host with a
+password and nothing else.</p>
+<p>Kenji’s first reaction is defensive. “Remote access” has always meant
+staff VPN. Everybody knows that. Joost’s reply, two days later, is that
+nobody in Rotterdam knew that, and the policy doesn’t say it.</p>
+<p>Both of them are being reasonable, and both of them have read the
+same sentence. They decoded it differently.</p>
+<h2 data-number="29.1" id="what-lives-at-this-layer-19">What lives at
+this layer</h2>
+<p>Chapter <a href="13-ch-13.html#ch-13">13</a> covered interpretation
+for individuals (8.6), and Chapter <a href="21-ch-21.html#ch-21">21</a>
+for organizations (9.6). Layer 10 has the same problem at the scale of
+institutions and cultures: the same rule, read differently by
+professions, industries, and countries.</p>
+<p>Three sources of different readings live here:</p>
+<ul>
+<li><strong>The way the rule is written.</strong> Some rules are written
+as broad principles that have to be interpreted. Others are written as
+specific prescriptions that leave less room. The more interpretation a
+rule needs, the more readings you’ll get.</li>
+<li><strong>National and regional culture.</strong> Societies differ in
+how strictly they expect rules to be followed, how directly they
+communicate, and how much they rely on context.</li>
+<li><strong>Professional culture.</strong> Clinicians, lawyers,
+auditors, technologists, and executives each bring their own working
+definitions of words like “risk,” “urgent,” and “secure.”</li>
+</ul>
+<p>None of these makes one reading right and another wrong. They make
+the differences predictable, which means they can be troubleshot.</p>
+<p>The reading family that runs through 8.6 and 9.6 tops out here, with
+a Rule’s <strong>Prevailing reading</strong>. It sets the Rule’s
+<strong>Type</strong>: principle or prescription, floor or ceiling,
+intent to be met or text to be matched.</p>
+<h2 data-number="29.2" id="the-networking-analogy-20">The networking
+analogy</h2>
+<h3 data-number="29.2.1" id="strict-vs-liberal-parsers">Strict vs
+liberal parsers</h3>
+<p>In 1980, Jon Postel wrote a line into the TCP specification that
+became one of the most quoted ideas in networking: “be conservative in
+what you do, be liberal in what you accept from others” (RFC 761). It’s
+known as the robustness principle. A <strong>liberal</strong> parser
+accepts slightly malformed input and makes a reasonable guess about what
+the sender meant. A <strong>strict</strong> parser rejects anything that
+doesn’t match the specification exactly.</p>
+<p>For decades, liberal parsing made the internet more forgiving. But in
+2023, the IETF published a document arguing that the principle has a
+long-term cost (RFC 9413). When receivers tolerate sloppy input, senders
+never get told their output is wrong. The sloppiness spreads, new
+implementations have to accept it too, and the real protocol drifts away
+from the written one. Eventually, interoperability depends on unwritten
+knowledge about what everyone tolerates.</p>
+<p>Rule cultures work exactly like this. Some organizations,
+professions, and countries read rules liberally: they look for the
+intent, tolerate imprecise wording, and fill gaps with context. Others
+read them strictly: the text says what it says, and if the text is
+imprecise, that’s the author’s problem.</p>
+<p>Halvorsen Canada had been parsing its own policy liberally for years.
+“Remote access” was imprecise, but everyone filled in the gap the same
+way, so nobody noticed. Halvorsen Europe parses strictly. The moment a
+strict parser read the policy, the gap became visible.</p>
+<p><strong>What this predicts:</strong> when a strict reader and a
+liberal reader disagree about a rule, fix the specification instead of
+picking a winner. RFC 9413’s advice for protocols applies to policies
+too: make the text precise enough that a strict parser and a liberal
+parser produce the same result. Every gap that “everyone knows how to
+fill” is a future interoperability failure.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Parsers don’t have reasons for being strict or liberal. They’re just
+coded that way. People and cultures do have reasons: legal systems,
+history, the cost of getting it wrong in their field. And a protocol
+specification can eventually be made fully precise. Rules can’t, always.
+Some rules are deliberately written as principles because their authors
+wanted judgment applied, and no amount of tightening the text will
+remove the need to interpret.</p>
+</div>
+<h2 data-number="29.3" id="the-framework-behind-it-6">The framework
+behind it</h2>
+<h3 data-number="29.3.1" id="principles-vs-prescriptions">Principles vs
+prescriptions</h3>
+<p>Regulators choose how to write rules, and the choice shapes how much
+interpretation happens downstream. Julia Black, a leading scholar of
+regulation, has written about the trade-offs of
+<strong>principles-based</strong> regulation (Black, 2008). Principles
+are flexible and adapt to new technology without amendments, but they’re
+open to different readings. Prescriptive rules are clearer and easier to
+check, but they can go out of date and can encourage people to meet the
+letter while missing the point.</p>
+<p>You can see both styles in the standards IT people deal with:</p>
+<ul>
+<li><strong>Principles-based:</strong> The GDPR requires controllers and
+processors to implement “appropriate technical and organisational
+measures to ensure a level of security appropriate to the risk,” taking
+into account things like the state of the art, implementation costs, and
+the risks involved (GDPR, art. 32(1)). That sentence has to be decoded.
+What’s “appropriate”? For which risks?</li>
+<li><strong>Prescriptive:</strong> PCI DSS requires that the primary
+account number be rendered unreadable anywhere it’s stored, and lists
+acceptable methods (PCI DSS v4.0.1, requirement 3.5.1). That leaves much
+less room.</li>
+</ul>
+<p>Even PCI DSS has moved partway toward principles. Version 4.0
+introduced a <strong>customized approach</strong>, which lets
+organizations meet some requirements with their own controls if they can
+show they achieve the stated objective. That’s a deliberate trade: more
+flexibility, more interpretation, more evidence required.</p>
+<p><strong>What this means for you:</strong> when a rule is
+principles-based, different readings are expected, and the fix is a
+documented interpretation your org can defend. When a rule is
+prescriptive, different readings usually mean someone hasn’t read the
+actual text.</p>
+<h3 data-number="29.3.2" id="tight-and-loose-cultures">Tight and loose
+cultures</h3>
+<p>Michele Gelfand and colleagues studied 33 nations and found that
+societies differ in how strong their social norms are and how much
+deviation they tolerate, which they called <strong>tightness</strong>
+and <strong>looseness</strong> (Gelfand et al., 2011). Tight cultures
+have stronger norms and less tolerance for deviation. Loose cultures
+have weaker norms and more tolerance. Both have strengths: tighter
+cultures tend toward more order and coordination, looser ones toward
+more openness and flexibility.</p>
+<p>The parser analogy maps onto this directly. Tight cultures tend
+toward strict parsing of rules. Loose cultures tend toward liberal
+parsing. Neither is better. They’re different defaults, and trouble
+comes from assuming everyone shares yours.</p>
+<h3 data-number="29.3.3"
+id="national-culture-models-and-their-critics">National culture models,
+and their critics</h3>
+<p>Two models of national culture come up often in business settings,
+and you’ll probably run into both.</p>
+<p><strong>Hofstede’s cultural dimensions</strong> came from large
+surveys of employees across many countries and describe national
+cultures along several dimensions, including how societies handle
+uncertainty (“uncertainty avoidance”) and how they view inequality in
+power (“power distance”) (Hofstede, 2001). Uncertainty avoidance is
+particularly relevant to rules: it describes how comfortable a society
+is with ambiguity, and so how much it wants rules to remove it.</p>
+<p>The model has well-known critics. Brendan McSweeney, among others,
+argued that it treats nations as if they had a single uniform culture,
+and questioned whether survey data from one company’s employees can
+describe whole countries (McSweeney, 2002). Both views are worth
+knowing. The dimensions are a useful vocabulary, but they describe
+averages, not the person you’re emailing.</p>
+<p><strong>Erin Meyer’s <em>The Culture Map</em></strong> is a
+practitioner model built from work with international business teams
+(Meyer, 2014). It describes cultures along scales like how explicitly
+people communicate, how directly they give negative feedback, and how
+they make decisions. It draws on Edward Hall’s older distinction between
+<strong>low-context</strong> communication, where meaning is in the
+words, and <strong>high-context</strong> communication, where meaning
+depends heavily on shared context (Hall, 1976). Meyer’s model is widely
+used in business and is practical for teams, but it’s a practitioner
+framework, not a research instrument.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3, E5):</strong> Gelfand’s tight-loose
+research is published, peer-reviewed, and replicated across many
+countries. Hofstede’s dimensions are influential and heavily criticized,
+so present them with the critique. Meyer’s model is practitioner
+guidance: useful for conversations, not for measurement. None of them
+should be used to predict how a specific person will behave.</p>
+</blockquote>
+<h3 data-number="29.3.4" id="professional-cultures">Professional
+cultures</h3>
+<p>Culture isn’t only national. Edgar Schein described three distinct
+cultures inside organizations: the <strong>operators</strong> who run
+the day-to-day work, the <strong>designers</strong> who build systems,
+and the <strong>executives</strong> who manage the organization’s
+finances and survival (Schein, 1996). Each has its own assumptions, and
+many organizational problems come from those assumptions clashing.</p>
+<p>In regulated environments, more professional cultures join in, and
+they decode the same words very differently:</p>
+<ul>
+<li>To a <strong>clinician</strong>, “risk” often means risk to the
+patient right now, and “urgent” is measured in minutes.</li>
+<li>To a <strong>lawyer</strong>, “risk” often means legal exposure, and
+precision in wording matters a great deal.</li>
+<li>To an <strong>auditor</strong>, “risk” means a control failing, and
+the question is always “what’s the evidence?”</li>
+<li>To a <strong>security analyst</strong>, “risk” means threats and
+vulnerabilities, and “secure” means hard to attack.</li>
+<li>To an <strong>executive</strong>, “risk” is often financial and
+strategic, weighed against cost.</li>
+</ul>
+<p>None of them is wrong. They’re decoding with different character
+sets. (The clinical vs IT case file, Chapter <a
+href="46-ch-46.html#ch-46">46</a>, is built around this.)</p>
+<div class="callout callout-legal">
+<div class="callout-label">
+<p>Not legal advice</p>
+</div>
+<p>When a law is principles-based, how your organization interprets it
+is a decision for your compliance and legal teams. This chapter helps
+you see where interpretations differ. It doesn’t tell you which one to
+adopt.</p>
+</div>
+<h2 data-number="29.4" id="failure-symptoms-20">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What’s probably happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Everybody knows that’s what it means”</td>
+<td>A gap the liberal parsers have been filling. A strict parser hasn’t
+read it yet.</td>
+</tr>
+<tr>
+<td>Two sites follow the same policy and do different things</td>
+<td>Different parse modes, imprecise text</td>
+</tr>
+<tr>
+<td>One team calls another “careless,” and the other calls the first
+“rigid”</td>
+<td>Tight and loose readings clashing, framed as character</td>
+</tr>
+<tr>
+<td>The same word (“urgent,” “secure,” “risk”) causes repeated arguments
+between departments</td>
+<td>Professional cultures decoding differently</td>
+</tr>
+<tr>
+<td>A principles-based rule is applied with no documented
+interpretation</td>
+<td>Each reader inventing their own</td>
+</tr>
+<tr>
+<td>A national culture model is used to explain one person’s
+behavior</td>
+<td>A tool for averages used on an individual</td>
+</tr>
+</tbody>
+</table>
+<p>The failure is a parser mismatch at a boundary. A loosely typed
+reading lands in a strict org, or a strict one lands in a culture that
+runs on intent, and nobody converts explicitly. The strict side
+implements the narrowest literal reading, the loose side the broadest
+intent, and each thinks the other is careless. Chapter <a
+href="6-ch-06.html#ch-06">6</a> covers types and coercion; Chapter <a
+href="31-ch-31.html#ch-31">31</a> shows where each reading gets added on
+the way down.</p>
+<p>Three ways in: <code>show parser-mode</code> (principle or
+prescription, and are we reading it strictly or liberally?),
+<code>debug decode &lt;rule&gt;</code> (which words are carrying the
+disagreement?), and <code>show culture-profile</code> (what do “risk”
+and “required” mean to each party? It’s a conversation tool, never a
+measure of one person). Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has the full lists.</p>
+<h2 data-number="29.5" id="fixes-21">Fixes</h2>
+<h3 data-number="29.5.1" id="what-you-control-7">What you control</h3>
+<ul>
+<li><strong>Make your own writing parse strictly.</strong> When you
+write a standard, a procedure, or a change request, define the terms
+that matter. “Remote access means any connection into Halvorsen systems
+from outside Halvorsen’s networks, including staff, vendors, and
+automated integrations” can be parsed only one way.</li>
+<li><strong>Ask for the decode, not the verdict.</strong> When a reading
+surprises you, ask what the other person thinks the rule requires and
+why, in specific terms. You’ll often find you disagree about one
+word.</li>
+<li><strong>Don’t treat a parse mode as a character trait.</strong>
+“They’re rigid” and “they’re careless” are both ways of not fixing the
+spec.</li>
+</ul>
+<h3 data-number="29.5.2" id="what-to-escalate-14">What to escalate</h3>
+<ul>
+<li><strong>Imprecise policy text.</strong> Take it to the policy owner
+with both readings written out and the impact of each. Ask for a precise
+definition, not a ruling about who was right.</li>
+<li><strong>Undocumented interpretations of principles-based
+rules.</strong> If your org relies on a reading of “appropriate
+measures” that exists only in people’s heads, ask compliance to write it
+down.</li>
+</ul>
+<h3 data-number="29.5.3" id="who-to-bring-in-6">Who to bring in</h3>
+<ul>
+<li><strong>The policy owner</strong>, to fix the specification.</li>
+<li><strong>Compliance or legal</strong>, when the rule being
+interpreted is external and principles-based.</li>
+<li><strong>People from each culture involved</strong>, when writing or
+revising a policy that will be read across sites, professions, or
+countries. Have a strict reader review it before it’s published.</li>
+</ul>
+<h2 data-number="29.6" id="scenario-20">Scenario</h2>
+<p>Two offices, one sentence, two readings of “remote access.”</p>
+<p><strong>The wrong first guess:</strong> Kenji’s first draft reply to
+Joost explains, a little impatiently, that “remote access” has always
+meant staff VPN, and that Halvorsen Europe has over-applied the policy.
+Before sending it, he asks Priya Nair for a sanity check. Her reply is
+one line: “Does the policy actually say that anywhere?”</p>
+<p>It doesn’t.</p>
+<p><strong><code>debug decode &lt;rule&gt;</code>:</strong> On a call
+with Priya, Kenji asks Joost to walk through his reading instead of
+defending his own. Joost’s reasoning is straightforward. The policy says
+“remote access.” Vendor support tunnels are access, and they’re remote.
+If the authors had meant staff VPN only, they’d have written that. In
+his experience in the Netherlands, that’s how a policy gets read, by the
+people who write them as well as the people who follow them.</p>
+<p>Kenji explains the Canadian reading: the sentence was written when
+the VPN was the only remote path, and everyone has filled the gap the
+same way since.</p>
+<p><strong><code>show parser-mode</code>:</strong> Side by side, both
+readers are reasonable, and the text is the problem. Canada has been
+parsing liberally and filling the gap with history. Rotterdam parses
+strictly and fills nothing. And the strict reading exposed something
+real: vendor access to the Canadian systems, through Corvid’s jump host,
+is protected by a password and nothing else.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li><strong>What Kenji controls:</strong> He rewrites the policy
+sentence so it parses one way: “Multi-factor authentication is required
+for all remote access, meaning any interactive connection into Halvorsen
+systems from outside Halvorsen networks, including staff, contractors,
+and vendors.” He adds a definitions section to the policy for terms that
+have been causing different readings.</li>
+<li><strong>What gets escalated:</strong> The vendor access gap goes to
+Linda Park as a risk item, with a remediation plan. Corvid’s techs will
+need MFA on the jump host, which requires a change on Corvid’s side and
+a small contract amendment.</li>
+<li><strong>Who they bring in:</strong> Kenji asks Joost to review the
+revised policy before it’s published, specifically as a strict reader.
+Joost finds two more terms that Canada has been reading liberally
+(“sensitive data” and “promptly”), and both get definitions.</li>
+</ul>
+<p><strong>Verification:</strong> MFA goes live on Corvid’s jump host a
+month later. The revised policy is published with its new definitions,
+and Kenji adds a step to the policy review process: every revision gets
+read by someone from a different site before it goes out.</p>
+<p>Joost’s reading wasn’t rigid, and Canada’s wasn’t careless. The spec
+was ambiguous, and it took a strict parser to show it.</p>
+<h2 data-number="29.7" id="key-takeaways-25">Key takeaways</h2>
+<ul>
+<li>The same rule decodes differently depending on how it’s written and
+who reads it. That’s predictable, so it’s troubleshootable: when strict
+and liberal parsers disagree, fix the specification instead of declaring
+a winner.</li>
+<li>Principles-based rules invite interpretation by design, so document
+your org’s. With prescriptive rules, different readings usually mean
+someone hasn’t read the text.</li>
+<li>Cultural models describe tendencies, never one person. Ask what
+“risk” and “urgent” mean to each party before you argue about the
+answer.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=29.%2010.6%20Presentation%3A%20Same%20Rule%2C%20Different%20Planet&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=29.%2010.6%20Presentation%3A%20Same%20Rule%2C%20Different%20Planet&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/29-layer-10-6-presentation.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

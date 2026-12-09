@@ -1,0 +1,9 @@
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 40}}}%%
+flowchart TB
+    L10["Layer 10: the environment<br>10.1 to 10.7, rule-source table"]
+    L9["Layer 9: the organization<br>9.1 to 9.7, org profile"]
+    L8["Layer 8: the person<br>8.1 to 8.7, device profile"]
+    OSI["Layers 1 to 7:<br>the network you already know"]
+    L10 -->|"Rule, wrapped by the org"| L9
+    L9 -->|"Directive, wrapped by a person"| L8
+    L8 -->|"Message, on the wire"| OSI

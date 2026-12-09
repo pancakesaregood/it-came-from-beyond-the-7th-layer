@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Appendix B: Escape Routes</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="52-appendix-c.html" accesskey="n" rel="next">Appendix C: The Command Codex</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="50-appendix-a.html" accesskey="p" rel="previous">Appendix A: The Survival Kit</a>
+</span>
+</div>
+</nav>
+<h1 data-number="51" id="appendix-b">Appendix B: Escape Routes</h1>
+<div class="subtitle">
+<p>Flowcharts</p>
+</div>
+<p>Three charts and a table. The first is triage: whether this is
+something to troubleshoot at all, whether it’s yours, and roughly which
+layer it lives at. The second is the method itself. The third, a table,
+walks Layer 9 from the bottom up, and the fourth is for “we can’t do
+that because compliance.” If you’re in the middle of something heated,
+the first chart is the one that matters.</p>
+<h2 data-number="51.1" id="chart-1-triage">Chart 1: Triage</h2>
+<p><img src="../img/51-appendix-b-flowcharts-diagram-1.png"
+style="height:7in"
+alt="Chart 1, triage: safety and escalation checks, your own hop, whether to let it go, and the swap test that decides between Layer 8, the layers above it, or a split between both." /></p>
+<h2 data-number="51.2" id="chart-2-the-method">Chart 2: The method</h2>
+<p><img src="../img/51-appendix-b-flowcharts-diagram-2.png"
+style="height:7in"
+alt="Chart 2, the method: capture, identify, read the headers, follow the path, find where it changed, decide payload or header, fix at each layer, verify end to end, and if it didn’t hold, go back or absorb, escalate, or exit." /></p>
+<h2 data-number="51.3" id="chart-3-walking-layer-9-bottom-up">Chart 3:
+Walking Layer 9, bottom-up</h2>
+<p>Stop at the first “no.” That’s your lowest broken sublayer, and the
+place to start.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Order</th>
+<th>Check</th>
+<th>If no, start here</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Is there enough capacity for this work?</td>
+<td>Make the queue visible; push the priority decision up</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Do handoffs between the teams complete?</td>
+<td>Agree what “ready” means with each neighbor</td>
+<td>17</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Is the request reaching the person who really decides?</td>
+<td>Map the topology; trace the decision</td>
+<td>18, 37</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Is it on the right channel, with a real priority?</td>
+<td>Declare a system of record; define priorities</td>
+<td>19</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Is it clear who has the final say?</td>
+<td>Ask who decides; escalate to assign it</td>
+<td>20</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Is it safe to report bad news here?</td>
+<td>Thank messengers; fix the postmortem format</td>
+<td>21</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Are the teams’ metrics pulling the same way?</td>
+<td>Read scorecards; add a shared end-to-end measure</td>
+<td>22</td>
+</tr>
+<tr>
+<td>8</td>
+<td>All yes?</td>
+<td>Check the org profile, and Layer 10</td>
+<td>15, 23</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="51.4" id="chart-4-is-this-really-a-rule">Chart 4: Is
+this really a rule?</h2>
+<p><img src="../img/51-appendix-b-flowcharts-diagram-3.png"
+style="height:7in"
+alt="Chart 4, is this really a rule: escalate breaches and legal demands now; if no source is named, traceroute to one or treat it as habit; classify it with the rule-source table; check it says what you were told; read the intent; then comply, use a compensating control, take an exception with an owner and expiry, or escalate a fix to the rule’s owner." /></p>
+<h2 data-number="51.5" id="reading-the-charts">Reading the charts</h2>
+<p><strong>The first two checks are never optional.</strong> Safety and
+your own hop come before any method, because a well-run process aimed at
+the wrong thing, or run while you’re flooded, makes things worse.</p>
+<p><strong>“Let it go” is a legitimate exit.</strong> Some friction
+doesn’t need fixing, and choosing not to troubleshoot it is triage, not
+avoidance.</p>
+<p><strong>Hypotheses must be layer hypotheses.</strong> “She doesn’t
+respect me” can’t be tested. “She doesn’t know her direct assignments
+are causing conflicts” can.</p>
+<p><strong>The loop back is normal.</strong> Your first hypothesis will
+often be wrong, the same as with a network fault.</p>
+<p><strong>At Layer 10, the source decides the path.</strong> Some
+external requirements allow no exceptions at all, and internal approval
+never changes what a law or contract requires. When a box says
+“escalate,” hand it to the people with the authority to answer (Chapter
+<a href="40-ch-40.html#ch-40">40</a>).</p>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=Appendix%20B%3A%20Escape%20Routes&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=Appendix%20B%3A%20Escape%20Routes&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/51-appendix-b-flowcharts.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: When Two Networks Collide</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="46-ch-46.html" accesskey="n" rel="next">Case File: Two Worlds, One Ward</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="44-ch-44.html" accesskey="p" rel="previous">Case File: The Untouchable Vendor</a>
+</span>
+</div>
+</nav>
+<h1 data-number="45" id="ch-45">Case File: When Two Networks
+Collide</h1>
+<div class="subtitle">
+<p>Two IT Departments, One Network</p>
+</div>
+<div class="case-meta">
+<p>Year two. Method: the swap test, then absorb, escalate, or exit.
+Direction: everywhere at once, rooted in the org profile.</p>
+</div>
+<p>Six months after the acquisition, the Northway integration is
+officially on track. The depots are on Halvorsen’s network, Northway’s
+on-call is in Halvorsen’s rotation (Chapter <a
+href="39-ch-39.html#ch-39">39</a>), and Northway’s changes go through
+Halvorsen’s change calendar.</p>
+<p>Inside IT, it isn’t on track. Joe Tremblay and his team of five, now
+called “Northway IT,” is miserable. A printer VLAN change at a depot,
+something Joe’s team used to do in ten minutes, now takes a week,
+because it waits for CAB. Two of Joe’s techs have started making small
+changes outside the calendar to keep the depots running, and Grace’s
+team has caught them. Halvorsen people have started saying “cowboys.”
+Northway people have started saying “paperwork department.”</p>
+<p>Joe himself has changed. At Northway, he approved everything and knew
+where everything was. Now he reports to Dana, has no budget, can’t
+approve a change, and spends most of his day in meetings he didn’t ask
+for.</p>
+<p>Meanwhile, a reorg made things worse. Three months into the
+integration, Linda split the network team in two: a platform team for
+the core, data centers, and WAN, led by Marcus, and a site services team
+for the distribution centers and depots, led by Priya. It was announced
+by email on a Thursday, effective Monday. Within a month, Marcus and
+Priya, who’d worked side by side for five years, had more or less
+stopped talking, and depot cutovers were slipping.</p>
+<h2 data-number="45.1" id="the-wrong-first-guess-4">The wrong first
+guess</h2>
+<p>Halvorsen’s read: Joe is resisting the integration, his team doesn’t
+respect process, and maybe they “aren’t a fit.” Northway’s read:
+Halvorsen is arrogant, slow, and determined to make them feel stupid.
+And inside the network team, everyone read Marcus and Priya as a
+falling-out, especially after Marcus called site services “the junior
+team” in a meeting.</p>
+<h2 data-number="45.2" id="the-swap-test-1">The swap test</h2>
+<p>Tomás, who’s been at Halvorsen longest, remembers the last
+acquisition, a small carrier eight years earlier. Its three IT staff had
+all left within a year, and the reasons given at the time sound a lot
+like Joe’s team’s complaints now. And he remembers a split, years ago,
+between a “LAN team” and a “WAN team” that produced exactly the Marcus
+and Priya friction and was reversed after a year. Different people, same
+fights. Probably Layer 9, though two stories make a hypothesis, not a
+proof.</p>
+<h2 data-number="45.3" id="capture-summary-4">Capture summary</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Day 1</td>
+<td>9</td>
+<td>Halvorsen</td>
+<td>Northway IT</td>
+<td>Directive</td>
+<td>Every process at once (Chapter <a
+href="33-ch-33.html#ch-33">33</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Month 3</td>
+<td>9</td>
+<td>Linda</td>
+<td>Network team</td>
+<td>Directive</td>
+<td>Reorg by email: platform and site services, effective Monday</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Month 4</td>
+<td>8</td>
+<td>Marcus</td>
+<td>Meeting</td>
+<td>Message</td>
+<td>“The junior team”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Month 5</td>
+<td>9</td>
+<td>Depot</td>
+<td>CAB</td>
+<td>Change</td>
+<td>Printer VLAN: a week in the queue</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Month 5</td>
+<td>8</td>
+<td>Joe’s techs</td>
+<td>Depots</td>
+<td>Workaround</td>
+<td>Small changes outside the calendar</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Month 6</td>
+<td>8</td>
+<td>Halvorsen staff</td>
+<td>Each other</td>
+<td>Message</td>
+<td>“Cowboys”</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Frame 2: Directive, Linda -&gt; network team
+    Type: Reorg [no MOP, no pilot, no definition of success]
+    Allocation: [site services: 2 people, 6 sites to cut over;
+                 platform: the stable core]
+    Payload: &quot;Two teams, effective Monday. Thanks for your flexibility.&quot;</code></pre>
+<pre><code>Frame 4: Change, depot -&gt; CAB
+    Type: Normal change [should be: standard; nobody reviewed
+          Northway&#39;s routine work for the standard list]
+    Hop limit: 5 [one week of hops for a ten-minute task]</code></pre>
+<h2 data-number="45.4" id="expert-info-4">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>1, 4</td>
+<td>Two org profiles with different defaults, plugged together without
+reconciling them. A simple structure coordinated by Joe met a machine
+bureaucracy coordinated by process (Chapter <a
+href="15-ch-15.html#ch-15">15</a>)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>4</td>
+<td>Halvorsen’s standard change list covered Halvorsen’s routine work.
+Every trivial depot change went to CAB, which made the process feel like
+punishment, which drove the workarounds (9.5)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>2</td>
+<td>The reorg split reciprocal work (core and sites depend on each
+other, back and forth) across a new boundary with no interaction mode,
+and gave the site team most of the work with a fraction of the people
+(9.1, 9.2)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>2</td>
+<td>Opposing metrics: platform measured on zero core outages, site
+services on the cutover schedule. Every core change site services needed
+was a risk to Marcus’s number (9.7)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>3, 6</td>
+<td>Two code pages. To Halvorsen, process meant safety, written after
+outages. To Northway, it meant being distrusted (9.6)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>1</td>
+<td>Joe went from full legitimate power to almost none overnight, while
+keeping huge expert and referent power that Halvorsen wasn’t using
+(9.3)</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>2</td>
+<td>The change happened on a date. The transition was still in its
+neutral zone six months later, and nobody had said out loud what had
+ended (Chapter <a href="39-ch-39.html#ch-39">39</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="45.5" id="diagnosis-and-fix-4">Diagnosis and fix</h2>
+<p>Dana, who’d learned a lot over the past year, didn’t start with
+anyone’s attitude. She started with the stack, and wrote the method of
+procedure for the reorg after the fact.</p>
+<p><strong>What Dana could do herself:</strong></p>
+<ul>
+<li><strong>Reconciled the 9.5 defaults.</strong> She asked Joe’s team
+to bring the last 50 Northway changes, and with Kenji and the CAB chair,
+reviewed which were routine, low-risk, and repeatable. Eleven change
+types went onto the standard change list. The printer VLAN became a
+two-hour job again, inside the process.</li>
+<li><strong>Used Joe’s real power.</strong> She made Joe the formal
+owner of depot operations support, with decision rights over depot-level
+standard changes and a CAB seat for anything touching the depots. That
+gave him a route upstream again.</li>
+<li><strong>Gave each team a purpose and an interface.</strong> Northway
+IT became Depot Operations, with a written description of what it owns
+and how to request it. Between platform and site services, standard site
+work became a service with a ticket, and new designs got a weekly
+time-boxed design session where both teams worked together.</li>
+<li><strong>Credited the knowledge.</strong> The undocumented depot
+dependencies Lucie had shown Priya (Chapter <a
+href="37-ch-37.html#ch-37">37</a>) were written up by Joe’s team, with
+Lucie, and credited to her.</li>
+<li><strong>Named what had ended.</strong> Dana told Joe’s team plainly
+that Northway had been their company, that they’d built it, and that a
+lot of what they were proud of had been swept away in six months without
+anyone acknowledging it.</li>
+</ul>
+<p><strong>What she escalated:</strong> site services’ capacity, with
+three options in decision-memo format, and Joe’s new role, which needed
+a title, a small depot hardware budget, and a depot satisfaction measure
+on the IT scorecard. Linda borrowed a contractor for site services
+through the cutovers, approved Joe’s role and the measure, and gave him
+a smaller budget than he’d asked for. She also renamed the two network
+teams Core Network and Site Network. It was a small thing, and it
+helped.</p>
+<p><strong>The Layer 8 piece:</strong> Marcus called Priya and said the
+“junior team” comment was wrong, and that he knew site services had the
+harder job. Priya accepted it, and told him she’d been angry for a
+week.</p>
+<h2 data-number="45.6" id="joes-decision">Joe’s decision</h2>
+<p>Joe now faced absorb, escalate, or exit (Chapter <a
+href="40-ch-40.html#ch-40">40</a>). His role was real, but smaller than
+the one he’d had, and Halvorsen would never run like Northway. He’d used
+voice, well, and it had partly worked. So he chose to absorb,
+deliberately, with a boundary and a review date: he’d stay a year in the
+new role and decide again after the next budget cycle. He told Dana,
+which surprised her, and told his team honestly that things would be
+better than the last six months, it still wasn’t Northway, and he’d
+understand if that wasn’t enough for some of them.</p>
+<p>For one of them, it wasn’t. A tech who’d been with Joe for ten years
+left, cleanly: he handed over, documented the depot systems he’d built,
+and in his exit interview described, structurally, what had gone wrong.
+Dana used it in the plan for Halvorsen’s next acquisition. That was a
+legitimate result too.</p>
+<h2 data-number="45.7" id="verification-4">Verification</h2>
+<p>Changes outside the calendar stopped within a month, because there
+was no longer a reason to make them. Northway changes were still slower
+than anyone else’s, for a reason nobody had traced yet (Chapter <a
+href="48-ch-48.html#ch-48">48</a>). Joe’s team had the best depot
+satisfaction numbers in IT by the end of the quarter, which surprised
+nobody at the depots. The weekly design sessions produced the first
+three depot designs in four weeks with no “unbuildable” rejections.
+“Cowboys” and “paperwork department” faded, slowly. Joe’s review date is
+still ahead.</p>
+<h2 data-number="45.8" id="stack-trace-4">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 4</td>
+<td>Profile</td>
+<td>Defaults</td>
+<td>Simple structure merged into a machine bureaucracy,
+unreconciled</td>
+<td>Routine Northway work reviewed into the process</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9.5</td>
+<td>Decision</td>
+<td>Standard change list didn’t cover depot work</td>
+<td>Eleven new standard change types</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9.1</td>
+<td>Allocation</td>
+<td>Site team given most of the work with a fraction of the people</td>
+<td>Contractor through the cutovers</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9.2</td>
+<td>Assignment</td>
+<td>Reciprocal work split with no interaction mode</td>
+<td>Service mode plus weekly design sessions</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9.7</td>
+<td>Objective</td>
+<td>Opposing team metrics</td>
+<td>Shared cutover goal</td>
+</tr>
+<tr>
+<td>1</td>
+<td>9.3</td>
+<td>Mandate</td>
+<td>Joe’s expert power unused</td>
+<td>Formal depot ownership and a CAB seat</td>
+</tr>
+<tr>
+<td>3, 6</td>
+<td>9.6, 8</td>
+<td>Type, Affect</td>
+<td>Two code pages; a cutting remark</td>
+<td>Named what ended; Marcus’s apology</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=45.%20Case%20File%3A%20When%20Two%20Networks%20Collide&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=45.%20Case%20File%3A%20When%20Two%20Networks%20Collide&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/45-case-merger.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

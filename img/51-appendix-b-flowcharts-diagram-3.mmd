@@ -1,0 +1,20 @@
+%%{init: {"themeVariables": {"fontSize": "26px"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 20, "rankSpacing": 22, "padding": 6}}}%%
+flowchart TD
+    A(["Compliance won't allow it"]) --> S{{Breach, legal demand, or wrongdoing?}}
+    S -- Yes --> ESC[Escalate now]
+    S -- No --> B{{Source named?}}
+    B -- No --> C[Traceroute from candidate sources]
+    C --> D{{Found one?}}
+    D -- No --> H[Habit or worry: discuss as a risk]
+    D -- Yes --> E
+    B -- Yes --> E[Classify it with the rule-source table]
+    E --> I{{Says what we were told?}}
+    I -- No --> J[Fix the hop that changed it]
+    I -- Yes --> K[Read the intent]
+    K --> L{{Can we meet it as written?}}
+    L -- Yes --> M[Comply, designed to the intent]
+    L -- No --> N{{Another control meets the intent?}}
+    N -- Yes --> O[Compensating control, documented]
+    N -- No --> Q{{Rule broken?}}
+    Q -- No --> R[Exception with owner and expiry]
+    Q -- Yes --> T[Escalate a fix to the rule's owner]

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>They Live Above Layer 7</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="2-ch-02.html" accesskey="n" rel="next">Read This Before the Lights Go Out</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-epigraph.html" accesskey="p" rel="previous">The Packets Were Fine</a>
+</span>
+</div>
+</nav>
+<h1 data-number="1" id="ch-01">They Live Above Layer 7</h1>
+<div class="subtitle">
+<p>It’s Always Layer 8 (and 9, and 10)</p>
+</div>
+<p>It’s 2:40 in the morning and you’re on a bridge call with 23 people.
+Dispatch at all three distribution centers has lost visibility into
+their loads, which means drivers are sitting in idling trucks and
+someone in operations is calculating what that costs per minute. You can
+hear them calculating. It’s in their voice.</p>
+<p>Ten minutes in, someone finds it. An uplink on a distribution switch
+is throwing CRC errors like confetti. Bad optic. Someone on site swaps
+it, the errors stop, the links come up, and the dispatch screens
+repopulate. By 2:55, the network is fine.</p>
+<p>The call ends at 4:50.</p>
+<p>In those two hours, the systems lead wanted to know why nobody told
+them about a change last week. The network lead said it was posted in
+the channel, like always. The ops manager kept asking for an ETA on a
+problem that was already fixed, because nobody had said “it’s fixed” in
+words a non-technical person would believe. Two people spent 20 minutes
+arguing about whether the change advisory board had been bypassed, which
+had nothing to do with the optic. By the end, half the call was muted
+and the other half was saying things they’d regret by lunch.</p>
+<p>The technical fault, the one we’re all trained for, took 15 minutes.
+The other hour and 55 minutes was Layer 8.</p>
+<h2 data-number="1.1" id="same-fight-new-faces">Same fight, new
+faces</h2>
+<p>Now a different meeting. It’s the third one this quarter about who
+owns the firewall rules. The first was the senior security analyst and
+the apps lead: 50 minutes, some raised voices, and a promise that
+someone would “put together a RACI.” The second happened while the
+security analyst was on vacation, so his backup came instead and made
+almost exactly the same argument. By the third, the apps lead had moved
+on, and her replacement, six weeks into the job, took her old position
+on every point within ten minutes.</p>
+<p>Everyone listened. Everyone stayed calm. Each meeting ended with a
+little more understanding, and each time, two weeks later, the same
+fight came back.</p>
+<p>When a conflict survives a complete change of cast, it lives in the
+organization, not in the cast: who configures the firewall, who reviews
+it, who depends on it, who gets the final say (nobody ever wrote that
+down), and what each team is measured on. That’s Layer 9.</p>
+<h2 data-number="1.2" id="compliance-wont-allow-it">“Compliance won’t
+allow it”</h2>
+<p>And a third. You’ve spent three months on a project. The design’s
+been reviewed, the pilot worked, and the change went through CAB with
+two minor comments. Then, in a status meeting, someone from another
+department leans back and says, “Wait, can we even do that? I don’t
+think compliance will allow it.”</p>
+<p>Nobody in the room knows. Someone thinks there’s a policy. Someone
+else remembers an audit finding, maybe two years ago, maybe about a
+different system. The project goes on hold. Two months later, when you
+finally reach the privacy office, it takes them ten minutes to tell you
+what the rule actually says. Sometimes it doesn’t say what everyone
+thought. Sometimes it says something nobody would have guessed, and the
+design really does need to change, and you’d have known in week one if
+anyone had asked.</p>
+<p>Either way, the technical work was never the problem. The problem was
+a rule that had arrived through so many hands that nobody could see it
+anymore. That’s Layer 10.</p>
+<h2 data-number="1.3" id="the-joke-taken-seriously">The joke, taken
+seriously</h2>
+<p>You know the OSI model. Seven layers, Physical up through
+Application, built as an international standard in the late 1970s and
+early 1980s (Zimmermann, 1980). The protocols it was meant to
+standardize mostly lost to TCP/IP, but the model survived as the way
+every network person thinks about where a problem lives.</p>
+<p>At some point, and nobody seems to know who said it first, someone
+added an eighth layer: the user. Layer 8 joined PEBKAC and the ID-10T
+error in the helpdesk canon. Later versions stacked more on top: Layer 9
+for the organization and its politics, Layer 10 for government and
+regulation.</p>
+<p>The joke works because it’s true. Most of the hard problems in IT
+aren’t in the gear. The gear is deterministic. It does what it’s
+configured to do, and when it doesn’t, there’s a reason you can find.
+The complexity lives in the people, the organization, and the rules
+around the gear.</p>
+<p>But the joke has a flaw. When someone says “that’s a Layer 8
+problem,” they mean “that’s not my problem.” When they say “that’s a
+Layer 9 problem,” or “that’s political,” they mean “nothing anyone can
+do.” And “that’s a compliance thing” usually means “stop asking.” Each
+version closes the ticket with the root cause marked <em>weather</em>.
+The diagnosis is the end of the troubleshooting instead of the
+start.</p>
+<p>This book takes the joke seriously, all three layers of it. It breaks
+each one into seven sublayers that mirror OSI, gives each sublayer the
+same treatment a network person would, and turns the whole thing into a
+method: isolate the layer, test, fix, and verify.</p>
+<h2 data-number="1.4" id="every-end-of-every-link">Every end of every
+link</h2>
+<p>Every network person knows a connection has two ends. If you’re
+troubleshooting a link and only looking at the far side, you’re doing it
+wrong. That idea runs through the whole book, and it flips each version
+of the joke.</p>
+<p><strong>You’re Layer 8 too.</strong> The joke points at the user, but
+every model and fix in this book applies to you first. Not because
+you’re the problem, but because your end of the connection is the only
+one you can configure directly.</p>
+<p><strong>The org isn’t “them.”</strong> Managers and techs work inside
+the same structure. Managers usually have constraints the techs can’t
+see. Techs usually have information the managers don’t have. Nobody in
+this book is “them.”</p>
+<p><strong>Your org is a Layer 10 actor too.</strong> It chooses where
+to operate, where the data lives, which contracts to sign, and how to
+read the rules. A lot of what feels like “the regulator” is your own
+organization’s reading of the regulator, written by people you can talk
+to.</p>
+<p><strong>You’re a hop.</strong> Every message you receive, you’ll pass
+on to someone else, with your own additions. Before you blame what
+arrived, check what you added.</p>
+<h2 data-number="1.5" id="nothing-stays-in-one-layer">Nothing stays in
+one layer</h2>
+<p>Here’s the central idea of the book, and the reason it’s one book
+instead of three.</p>
+<p>Go back to the firewall meetings and the stalled project. Both felt
+like people problems from inside the room. In the firewall meetings,
+everyone had a theory about someone else’s attitude. In the status
+meeting, “compliance” turned into a person: the privacy officer nobody
+had called, the security analyst who “always says no.” The faults lived
+at Layers 9 and 10, but they surfaced at Layer 8, because that’s where
+people are.</p>
+<p>That’s normal, and network people already have the vocabulary for it.
+Every layer has a protocol data unit. Each layer takes the unit from the
+layer above, wraps its own header around it, and hands it down. The
+receiving end strips the headers off in reverse. You’ve drawn that
+diagram a hundred times, because it’s how you find where a fault
+lives.</p>
+<p>This book gives Layers 8 to 10 the same treatment. A rule from the
+outside world (a <strong>Rule</strong>) gets wrapped by the organization
+into a policy, priority, or assignment (a <strong>Directive</strong>),
+which gets wrapped by a person into what they actually say to you (a
+<strong>Message</strong>). The Message is the only thing that ever
+touches the wire between two people, so its outer header, the tone, the
+timing, the history, is what everyone reacts to first. The payload, the
+thing the whole stack exists to deliver, is often six headers deep, and
+most people never get that far.</p>
+<p>So most of the hard conflicts you’ll face span layers: built at one,
+mangled in transit, and unwrapped wrong at another. Chapters <a
+href="4-ch-04.html#ch-04">4</a> to <a href="6-ch-06.html#ch-06">6</a>
+build that model, and the rest of the book uses it.</p>
+<h2 data-number="1.6" id="why-it-people-are-well-equipped-for-this">Why
+IT people are well equipped for this</h2>
+<p>There’s a stereotype that technical people are bad with people, and
+worse with politics and paperwork. I’d argue the opposite. IT people
+already have the hardest skill this kind of work requires. We just
+haven’t pointed it in this direction.</p>
+<p>Think about what a good troubleshooter already does on a bad day:</p>
+<ul>
+<li><strong>They don’t trust the first explanation.</strong> “It’s the
+firewall” is a hypothesis, not a fact, however confident the person
+saying it sounds.</li>
+<li><strong>They gather data before they act.</strong> Logs, counters,
+captures, timestamps.</li>
+<li><strong>They isolate.</strong> One layer, one device, one path,
+before they change anything.</li>
+<li><strong>They know the diagram isn’t the network.</strong> Every tech
+has opened a diagram that described the network as it was three years
+ago. Org charts and policy libraries are about as current.</li>
+<li><strong>They know recurring problems point to design.</strong> One
+failure is an incident. The same failure five times is a design
+flaw.</li>
+<li><strong>They don’t argue with devices they don’t manage.</strong>
+When the fault is on the ISP’s edge, they open a case with the owner and
+bring good data.</li>
+<li><strong>They verify, and they document.</strong></li>
+</ul>
+<p>Every one of those transfers. What’s been missing isn’t the skill.
+It’s the map.</p>
+<p>We do have a few habits that work against us. We like to fix things
+fast, and sometimes a person needs to be heard before they can hear a
+fix. We treat emotion as noise, when how someone feels is often the most
+important signal on the wire. We treat power as slightly dirty, so we
+don’t look at it, and then we’re surprised when a decision gets made
+somewhere we didn’t expect. And we believe the best technical argument
+wins, when it often loses to an argument that was better routed. Each is
+a troubleshooting error, not a personality flaw, and troubleshooting
+errors are fixable.</p>
+<h2 data-number="1.7" id="what-this-book-is-and-isnt">What this book is
+and isn’t</h2>
+<p><strong>It’s a model.</strong> Three layers above OSI, seven
+sublayers each, a cross-cutting tool for each layer, and the units that
+travel between them.</p>
+<p><strong>It’s a method.</strong> One troubleshooting discipline for
+the whole stack, ported from the one you already use: approaches,
+traceroute, packet capture, change management, and escalation.</p>
+<p><strong>It’s a set of worked examples.</strong> Each sublayer has a
+scenario, and eight cases near the end follow a single conflict through
+every layer it touches, including the wrong first guess.</p>
+<p><strong>It’s built on real research,</strong> from personality and
+emotion science to organizational behavior to how rules are made and
+audited. I’ll tell you how strong the evidence is for the main ideas,
+because some of the frameworks you’ve been handed are well supported and
+some are mostly slideware.</p>
+<p>And here’s what it isn’t:</p>
+<p><strong>It isn’t therapy, HR advice, or legal advice.</strong> I’m a
+network person, not a psychologist, an org theorist, or a lawyer. This
+book will help with ordinary workplace friction, structural conflict,
+and rules you don’t understand. When something crosses into harassment,
+a crisis, retaliation, or a question about what the law requires of your
+organization, it’ll tell you plainly to hand it to someone who can act
+on it. That’s opening a TAC case, and escalating isn’t failure.</p>
+<p><strong>It isn’t a way to win arguments or play politics.</strong> If
+you use this model to prove someone else is broken, you’ve missed the
+point. It diagnoses a connection, a configuration, or a path at a moment
+in time. It never diagnoses a person, a team, or a regulator.</p>
+<p><strong>It isn’t a license to blame “the system” for
+everything.</strong> Some problems really are about one person. The
+tests in this book cut both ways.</p>
+<div class="callout callout-fieldnote">
+<div class="callout-label">
+<p>Field note</p>
+</div>
+<p>The first public versions of this book called it <em>A Network
+Engineer’s Guide</em>. I’m a network analyst, and in Ontario “engineer”
+is a regulated title, on the cover of a book about how rules reach
+people. I noticed, the way you notice a misconfigured interface before
+it causes an outage, and changed it. I’m not exempt from the stack
+either. Chapter <a href="31-ch-31.html#ch-31">31</a> has the trace.</p>
+</div>
+<h2 data-number="1.8" id="the-promise">The promise</h2>
+<p><strong>Isolate.</strong> When a conflict starts, you’ll be able to
+ask “which layer is this actually at?” instead of reacting to the
+loudest symptom. Is this person exhausted? Is this team measured on the
+opposite of yours? Is this rule a law, a contract clause, or a
+habit?</p>
+<p><strong>Unwrap before you react.</strong> You’ll learn to read past
+the outer header to the Directive inside, and past that to the Rule and
+its purpose, or to find out there isn’t one.</p>
+<p><strong>Test.</strong> Each sublayer comes with <strong>show
+commands</strong>: diagnostic questions written as CLI, because that’s
+how you already think about checking state.</p>
+<pre><code>stack# show layer
+! Where did this conflict surface, and where might it actually live?
+! Would it carry on if you swapped the people?
+! Is there a Directive inside this Message? A Rule inside the Directive?</code></pre>
+<p><strong>Fix and verify.</strong> You’ll make sure the fix reaches the
+layers where the fault lives, which is the most common thing people get
+wrong, and you’ll check that the fix held instead of assuming that
+because the shouting stopped, the problem is solved.</p>
+<p>None of this will make conflict go away, and it shouldn’t. Teams that
+never disagree are usually teams where people stopped saying what they
+think. The goal is conflict that gets resolved at the right layer, in a
+reasonable amount of time, without leaving damage in the routing
+tables.</p>
+<p>Let’s start with how to use this book.</p>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=1.%20They%20Live%20Above%20Layer%207&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=1.%20They%20Live%20Above%20Layer%207&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/01-intro.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

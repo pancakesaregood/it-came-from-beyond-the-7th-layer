@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: Showdown at the Change Board</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="44-ch-44.html" accesskey="n" rel="next">Case File: The Untouchable Vendor</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="42-ch-42.html" accesskey="p" rel="previous">Case File: The Bridge Call That Never Ended</a>
+</span>
+</div>
+</nav>
+<h1 data-number="43" id="ch-43">Case File: Showdown at the Change
+Board</h1>
+<div class="subtitle">
+<p>The Change Request Standoff</p>
+</div>
+<div class="case-meta">
+<p>Year one. Method: top-down, then decapsulation. Direction: down, from
+Layer 10 to Layer 8.</p>
+</div>
+<p>Halvorsen is moving its warehouse management system to a vendor’s
+hosted platform. The vendor contract has a firm cutover date, with
+penalties if Halvorsen misses it, and Marcus Webb owns the network side.
+The hosted application needs to reach an on-premises database that holds
+order and billing data, so Marcus submits a firewall change allowing the
+vendor’s address ranges into that database segment.</p>
+<p>Kenji Sato, the security analyst, rejects it at the change advisory
+board: “Scope is too broad.” Marcus narrows it to the vendor’s
+application servers and resubmits. Rejected again: “Doesn’t meet
+requirements for third-party access to this segment.” Marcus asks which
+requirements. Kenji says the access needs to meet the standard for that
+segment, and the proposal doesn’t.</p>
+<p>At the third CAB, four weeks before cutover, Marcus says in front of
+the whole board, “Security just says no to everything. Nobody can
+actually tell me what would get a yes.” Kenji says, flatly, “It’s not my
+job to design your network.” Dana Kowalski, chairing that week, ends the
+item and books a meeting with both of them.</p>
+<h2 data-number="43.1" id="the-wrong-first-guess-2">The wrong first
+guess</h2>
+<p>It looks like a classic 8.5 problem: two people in competing mode,
+each pushing harder every round, getting personal. Dana’s first plan is
+to work on how they talk to each other. Each of them, meanwhile,
+believes the other is the problem: Kenji is obstructive, or Marcus is
+cutting corners. Both guesses lead to a conversation about behavior.
+Neither would change the firewall rule.</p>
+<h2 data-number="43.2" id="choosing-an-approach-1">Choosing an
+approach</h2>
+<p>Dana chooses top-down. The conflict is about one decision: one rule,
+one segment, one deadline. Marcus and Kenji have worked together for
+years and normally get along. Nobody’s flooded outside CAB. So the
+substance is the likely fault. She meets each of them for 15 minutes and
+asks the same question: what are you trying to accomplish, and what are
+you worried about?</p>
+<h2 data-number="43.3" id="capture-summary-2">Capture summary</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Last year</td>
+<td>10</td>
+<td>Auditors</td>
+<td>Halvorsen</td>
+<td>Finding</td>
+<td>Third parties with inbound access to the billing-data segment, no
+compensating controls</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Last year</td>
+<td>9</td>
+<td>Security</td>
+<td>Security team</td>
+<td>Standard</td>
+<td>New third-party access needs private connectivity or a signed risk
+acceptance</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Week 1</td>
+<td>8</td>
+<td>Marcus</td>
+<td>CAB</td>
+<td>Request</td>
+<td>Firewall rule from vendor ranges to the database</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Week 1</td>
+<td>8</td>
+<td>Kenji</td>
+<td>Marcus</td>
+<td>Reject</td>
+<td>“Scope is too broad”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Week 2</td>
+<td>8</td>
+<td>Kenji</td>
+<td>Marcus</td>
+<td>Reject</td>
+<td>“Doesn’t meet requirements”</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Week 3</td>
+<td>8</td>
+<td>Marcus</td>
+<td>CAB</td>
+<td>Message</td>
+<td>“Security just says no to everything”</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="43.4" id="frame-details-2">Frame details</h2>
+<pre><code>Frame 5: Reject, Kenji -&gt; Marcus (at CAB)
+    Src: Kenji Sato
+    Via: [stripped, should be: internal standard &lt;- audit finding
+          &lt;- audit finding on third-party access]
+    Type: Reject [no reason code]
+    Flags: CONF (the audit report&#39;s distribution is restricted)
+    Payload: &quot;Doesn&#39;t meet requirements for third-party access.&quot;</code></pre>
+<pre><code>Frame 6: Message, Marcus -&gt; CAB
+    Type: Observation [decoded by Kenji as: accusation about his team]
+    Payload: &quot;Security just says no to everything.&quot;</code></pre>
+<h2 data-number="43.5" id="expert-info-2">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>5</td>
+<td>A reject with the reason code stripped. Kenji was enforcing a
+requirement he felt he couldn’t explain, because the audit report was
+confidential (8.4)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>3, 5</td>
+<td>Marcus retransmitted variations of the same change into a path that
+kept dropping it, without changing the encoding</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>4 to 6</td>
+<td>Every exchange happened at CAB: a public, time-boxed venue that’s
+bad for design work and pushes both sides into defending positions
+(8.5)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>6</td>
+<td>Routes degrading on both sides: “security says no to everything,”
+and “network tries to get around controls” (8.3)</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>1</td>
+<td>The real constraint was at Layer 10, an ACL neither tech
+controls</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="43.6" id="follow-stream-2">Follow stream</h2>
+<p>Top-down finds it in the first two conversations. Marcus’s interests:
+hit the cutover date, get a clear answer about what’s acceptable so he
+can design to it, and not look like he’s sneaking something risky past
+security. Kenji’s interests: last year’s audit produced a formal finding
+about this exact segment, which holds billing data. The auditors found
+third parties with inbound access and no documented compensating
+controls, with remediation due before the next audit. Since then, any
+new third-party access to that segment needs either private connectivity
+with restricted endpoints, or a documented risk acceptance signed by the
+director, with an expiry.</p>
+<p>Marcus had never heard of the finding. Nobody told the network team.
+So the conflict wasn’t Marcus against Kenji. Both wanted a rule that met
+the requirement. Only one of them knew what it was.</p>
+<h2 data-number="43.7" id="diagnosis-and-fix-2">Diagnosis and fix</h2>
+<p>Dana gets them together for an hour, off the CAB agenda, and opens by
+stating both sets of interests out loud before anyone states a position.
+Then she asks Kenji one question: “Is there a version of the audit
+finding you can share with Marcus?” Kenji checks with the compliance
+lead and gets permission to share a summary of the finding and the two
+acceptable patterns. It takes 20 minutes. He’s a little embarrassed he
+hadn’t asked before. He’d assumed the answer was no.</p>
+<p>With the requirement on the table, they stop arguing about whether
+and start designing how. A risk acceptance would be fast but would put
+the risk on Linda’s signature and solve nothing. An API layer would be
+cleanest but would take months. The vendor offers a site-to-site VPN
+with fixed endpoints, which, combined with a rule restricted to those
+endpoints and the database port, meets the first acceptable pattern in
+about two weeks.</p>
+<p>Two weeks is still tight against the cutover date. That’s a Layer 9
+problem, so Dana takes it: she calls the vendor’s project manager,
+explains the compliance requirement, and negotiates a one-week
+extension. It costs a small change fee, which Linda approves as cheaper
+than the penalty.</p>
+<p>Before they leave, Marcus says, “Sorry about the ‘security says no to
+everything’ thing. That wasn’t fair.” Kenji says, “I could’ve told you
+what I needed a lot sooner.” Two repair attempts. Both mostly take.</p>
+<h2 data-number="43.8" id="verification-2">Verification</h2>
+<p>The revised change goes through CAB in one meeting, with Kenji
+recommending approval, and the cutover happens on the extended date. At
+the next audit, the finding closes with no repeat. And Kenji starts
+including a requirement reference in every rejection, such as “doesn’t
+meet requirement 3 of the third-party access standard; see the summary
+on the security wiki.” It costs him a minute per review and saves
+everyone a resubmission cycle.</p>
+<p>The lesson that stuck for Kenji: when you’re enforcing a constraint
+you can’t fully explain, find the part you <em>can</em> explain. “I
+can’t share the audit report” was true. “I can’t tell you anything about
+what would pass” wasn’t.</p>
+<h2 data-number="43.9" id="stack-trace-2">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>Payload</td>
+<td>Audit finding created a hard requirement</td>
+<td>Treated as a fixed constraint; designed to it</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.4</td>
+<td>Via, Type</td>
+<td>Rejects with no reason code</td>
+<td>Shareable summary; requirement references in every reject</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>8.6</td>
+<td>Type</td>
+<td>Rejects decoded as obstruction, resubmits as corner-cutting</td>
+<td>Requirement made visible to both</td>
+</tr>
+<tr>
+<td>4 to 6</td>
+<td>8.5</td>
+<td>Conversation</td>
+<td>Public, time-boxed CAB as the only venue</td>
+<td>A dedicated working session</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.3</td>
+<td>Bid</td>
+<td>Routes degrading on both sides</td>
+<td>Repair attempts</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9.1</td>
+<td>Allocation</td>
+<td>Vendor date with no slack for compliance</td>
+<td>Manager negotiated an extension</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=43.%20Case%20File%3A%20Showdown%20at%20the%20Change%20Board&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=43.%20Case%20File%3A%20Showdown%20at%20the%20Change%20Board&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/43-case-change-request-standoff.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

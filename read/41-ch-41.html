@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Case File: The Ticket That Wouldn’t Close</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="42-ch-42.html" accesskey="n" rel="next">Case File: The Bridge Call That Never Ended</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="-part-vii-the-case-files.html" accesskey="p" rel="previous">Part VII: The Case Files</a>
+</span>
+</div>
+</nav>
+<h1 data-number="41" id="ch-41">Case File: The Ticket That Wouldn’t
+Close</h1>
+<div class="subtitle">
+<p>The Helpdesk Ticket That Turns Personal</p>
+</div>
+<div class="case-meta">
+<p>Year one. Method: packet capture. Direction: up, from Layer 8 to
+Layer 9.</p>
+</div>
+<p>You’ve seen pieces of this already. Sam froze on a call with Beverly
+at 8.2 (Chapter <a href="9-ch-09.html#ch-09">9</a>). Beverly’s request
+for admin rights became an interests conversation at 8.7 (Chapter <a
+href="14-ch-14.html#ch-14">14</a>). The CFO’s complaint about month-end
+set off the dropped hop Tomás traced in Chapter <a
+href="37-ch-37.html#ch-37">37</a>. This is the whole trace, and it’s the
+clearest example in the book of a conflict that felt personal to
+everyone in it and wasn’t.</p>
+<p>On the 3rd of the month, Beverly Shaw, the accounts payable
+supervisor, opens a ticket: the invoice approval add-in in her finance
+application won’t load. A tech re-registers it and closes the ticket in
+two hours. It’s reopened on the 9th and the 17th, fixed the same way
+each time. On the 27th, the day before month-end close, it fails again,
+and Beverly calls. On the 28th it fails before 9 a.m., and she emails
+Tomás Herrera with the subject line “Fourth time,” copying Linda Park,
+the director of IT. Her controller mentions it to the CFO, who mentions
+it to Linda.</p>
+<p>Tomás replies to everyone within ten minutes: “This is on me. My team
+should have caught this. I’ll personally make sure it’s resolved.” He
+spends most of that day, and part of Saturday, keeping the add-in alive
+through close. Meanwhile, Sam Ortiz has decided Beverly hates him, and
+in the helpdesk chat the consensus has hardened: Beverly is “the AP
+nightmare.”</p>
+<h2 data-number="41.1" id="the-wrong-first-guess">The wrong first
+guess</h2>
+<p>Everyone has a character theory. The helpdesk’s: Beverly is
+impossible and escalates everything. Beverly’s: the helpdesk doesn’t
+know what it’s doing and doesn’t care. Sam’s: she singled him out.
+Tomás’s: he failed his team and his customer, and it’s his job to absorb
+it. Each points to a different wrong fix: avoid Beverly, replace the
+staff, shield Sam, or have Tomás work harder.</p>
+<h2 data-number="41.2" id="capture-summary">Capture summary</h2>
+<p>Tomás chooses packet capture, partly because he’s too close to trust
+his own read. He’s exhausted, he feels responsible, and he’s heard the
+team’s opinion of Beverly so often it’s hard to separate from the data.
+On Monday he reads the whole ticket history and email thread, start to
+finish.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>Time</th>
+<th>Layer</th>
+<th>Src</th>
+<th>Dst</th>
+<th>Type</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3rd</td>
+<td>8</td>
+<td>Beverly</td>
+<td>Helpdesk</td>
+<td>Request</td>
+<td>Ticket: add-in won’t load. Polite, screenshot attached</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3rd</td>
+<td>9</td>
+<td>Tech</td>
+<td>Beverly</td>
+<td>Closure</td>
+<td>“Re-registered add-in, confirmed working”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9th</td>
+<td>8</td>
+<td>Beverly</td>
+<td>Helpdesk</td>
+<td>Request</td>
+<td>Reopen: “Same issue as last week”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>17th</td>
+<td>9</td>
+<td>Tech</td>
+<td>Beverly</td>
+<td>Closure</td>
+<td>Template reply, same fix</td>
+</tr>
+<tr>
+<td>5</td>
+<td>27th</td>
+<td>8</td>
+<td>Sam</td>
+<td>Beverly</td>
+<td>Commitment</td>
+<td>Phone call: “Today, definitely”</td>
+</tr>
+<tr>
+<td>6</td>
+<td>28th</td>
+<td>8</td>
+<td>Beverly</td>
+<td>Tomás, cc Linda</td>
+<td>Escalation</td>
+<td>“Fourth time. Affecting month-end close”</td>
+</tr>
+<tr>
+<td>7</td>
+<td>28th</td>
+<td>8</td>
+<td>Tomás</td>
+<td>All</td>
+<td>Statement</td>
+<td>“This is on me”</td>
+</tr>
+<tr>
+<td>8</td>
+<td>29th</td>
+<td>9</td>
+<td>CFO</td>
+<td>Linda</td>
+<td>Punt</td>
+<td>Slow IT response during close</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="41.3" id="frame-details">Frame details</h2>
+<pre><code>Frame 4: Closure, helpdesk -&gt; Beverly
+    Src: Helpdesk tech (third different tech in the thread)
+    Type: Closure [should be: problem investigation; recurrence not noticed]
+    Payload: &quot;We sincerely apologize for the inconvenience. A technician has
+              resolved the issue. Please let us know if you need further
+              assistance.&quot;
+    Checksum: [hop-by-hop only: add-in loads now; root cause never checked]</code></pre>
+<pre><code>Frame 6: Escalation, Beverly -&gt; Tomás (cc Linda)
+    Src: Beverly Shaw
+    DSCP: EF (stated) [re-marked on arrival as hostility]
+    Type: Status report [decoded as: complaint about people]
+    Payload: &quot;Fourth time. This is now affecting month-end close.&quot;</code></pre>
+<pre><code>Frame 7: Statement, Tomás -&gt; Beverly, Linda, team
+    Src: Tomás Herrera
+    Type: Admission of fault [incorrect: sent before diagnosis]
+    Via: [none: no root cause known yet]
+    Payload: &quot;This is on me. My team should have caught this.&quot;</code></pre>
+<h2 data-number="41.4" id="expert-info">Expert info</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Frame</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error</td>
+<td>2, 4</td>
+<td>Every closure restored service and none asked why it kept breaking.
+The closures scored well on time to close, every time</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>7</td>
+<td>A fault accepted on behalf of the team before anyone knew what the
+fault was. It confirmed to leadership that the helpdesk was the problem,
+and it protected the metric causing it</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>1 to 6</td>
+<td>Every contact except one was email or ticket comments. Nobody called
+Beverly to ask what was going on (8.1)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>5</td>
+<td>A promise made from a freeze, to make the pressure stop (8.2)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>3 to 6</td>
+<td>Beverly’s emails were her retransmits, getting louder because
+nothing acknowledged the actual problem (“this keeps coming back”)
+(8.4)</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>8</td>
+<td>The upstream punt reached the CFO NAT’d as “slow IT response,” and
+became the new urgent-ticket target that Tomás never heard about
+(Chapter <a href="37-ch-37.html#ch-37">37</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="41.5" id="follow-stream">Follow stream</h2>
+<p>Read in order, Beverly’s emails are polite and factual at first, then
+“same issue as last week,” then “this needs a permanent fix before
+month-end,” then “fourth time.” Her tone tracked the fault, not the
+person she was writing to, and every escalation came right after a
+reopen. The helpdesk’s side is three template replies from three
+different techs, each containing no new information. Each side decoded
+the other through character: Beverly’s urgency as hostility, the
+templates as indifference.</p>
+<h2 data-number="41.6" id="diagnosis-and-fix">Diagnosis and fix</h2>
+<p>There were two technical faults, and the first fix found only one.
+What kept both alive was at Layer 9. The helpdesk was measured on time
+to close and first-contact resolution, and re-registering the add-in
+scored well on both, every time. There was no process for noticing a
+ticket reopened three times, and no practice of handing recurring
+incidents to someone whose job was to find the underlying cause. In ITIL
+terms, there was incident management and no problem management. The org
+was rewarding the behavior that kept the problem alive. Underneath that,
+at 8.7, Beverly’s interest was a month-end close that doesn’t break, and
+“resolve the ticket” had shrunk to “the add-in loads now.”</p>
+<p>Tomás opens a problem record and writes the diagnosis the way Chapter
+<a href="35-ch-35.html#ch-35">35</a> asks for it, with what he doesn’t
+know left visible:</p>
+<pre><code>stack# show diagnosis detail &quot;Beverly&#39;s add-in, month-end&quot;
+Observed:   5 failures in 25 days, each &quot;fixed&quot; by re-registering
+Missing:    [vendor update history; Beverly&#39;s side of the 27th call]
+H1  Vendor auto-update fails without admin rights      confidence: medium
+      for: Beverly&#39;s own theory (Ch. 14)       unknown: [release notes not checked yet]
+H2  Metric rewards closing over fixing (9.7)           confidence: high
+      role: contributing; keeps H1 alive whatever H1 turns out to be
+H3  Beverly escalates everything (8.6)                 dropped
+      against: her tone rose only after each reopen
+H4  Profile or cache problem on her laptop                untested
+Working:    H1, kept alive by H2
+Intervene:  9.7 first; version pin for H1; admin rights: not mine (Kenji)
+Wrong if:   a failure with no update before it -&gt; reopen H4
+Escalate:   if the next close fails, to Linda, with this output</code></pre>
+<ul>
+<li><strong>The first fault.</strong> Tomás gives a senior tech
+protected time to work the problem record. The tech correlates the
+failure dates with the vendor’s release notes: four of the five failures
+followed an automatic update of the add-in, which needs admin rights it
+doesn’t have and fails silently. The following week, Beverly’s
+admin-rights request (Chapter <a href="14-ch-14.html#ch-14">14</a>) gets
+the four-part fix: centrally deployed updates, a version pin during
+close week, a readiness check on the 25th, and a direct line to
+Tomás.</li>
+<li><strong>Tomás stops absorbing.</strong> He sends Linda a follow-up
+replacing “this is on me” with what the capture showed: a vendor update
+problem, a metric that rewarded closing over fixing, and the fixes
+underway. He asks Dana to add a <strong>reopen rate</strong> to the
+helpdesk metrics. Then he takes a day off.</li>
+<li><strong>Sam.</strong> Tomás shows him Beverly’s emails in a row.
+“She’s not mad at me. She’s mad that it keeps breaking.” That’s the 8.2
+reappraisal, done with real data.</li>
+<li><strong>The channel.</strong> If a ticket is reopened, the next
+contact is a phone call, and any reply has to contain at least one new
+piece of information.</li>
+</ul>
+<h2 data-number="41.7" id="verification">Verification</h2>
+<p>The first check fails. The add-in breaks again on the 26th of the
+next month, with no update anywhere near it. That’s the “wrong if” line,
+so nobody reaches for the re-register button: the tech reopens H4. Five
+re-registrations had left a stale entry in Beverly’s profile that the
+update fix couldn’t touch. H1 was real, and it had hidden a second
+fault. Rebuilding the profile clears it, and the close after that has
+zero add-in tickets. The reopen rate flags two other recurring problems
+within two months, and Beverly starts asking for Sam by name for the
+readiness check. (A year later, the reopen rate itself becomes a target,
+which is its own story at 9.7, Chapter <a
+href="22-ch-22.html#ch-22">22</a>.)</p>
+<h2 data-number="41.8" id="stack-trace">Stack trace</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Layer</th>
+<th>Field</th>
+<th>Fault</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 6</td>
+<td>8.1</td>
+<td>Signal</td>
+<td>Everything by email</td>
+<td>Phone call on any reopen</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.2</td>
+<td>Affect</td>
+<td>Freeze, and a promise made to stop the pressure</td>
+<td>Correct the promise; reappraise with the real thread</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8.4</td>
+<td>Payload</td>
+<td>Template replies with no new information</td>
+<td>Every reply adds information</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8.6</td>
+<td>Type</td>
+<td>Urgency decoded as hostility</td>
+<td>Capture showed tone tracked the fault</td>
+</tr>
+<tr>
+<td>2, 4</td>
+<td>8.7</td>
+<td>Payload</td>
+<td>“Resolved” meant restored, not fixed</td>
+<td>Problem record; interests conversation</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Src, Type</td>
+<td>Fault accepted before diagnosis</td>
+<td>Replace with what the capture showed</td>
+</tr>
+<tr>
+<td>2, 4</td>
+<td>9.7</td>
+<td>DSCP</td>
+<td>Metric rewarded closing over fixing</td>
+<td>Reopen rate; problem management</td>
+</tr>
+<tr>
+<td>Next month, 26th</td>
+<td>Host (1 to 7)</td>
+<td>Profile</td>
+<td>Stale profile entry left by the re-registers, masked by the first
+fix</td>
+<td>Profile rebuilt after the “wrong if” test fired</td>
+</tr>
+</tbody>
+</table>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=41.%20Case%20File%3A%20The%20Ticket%20That%20Wouldn%27t%20Close&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=41.%20Case%20File%3A%20The%20Ticket%20That%20Wouldn%27t%20Close&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/41-case-helpdesk-ticket.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

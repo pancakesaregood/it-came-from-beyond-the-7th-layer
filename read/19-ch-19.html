@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>9.4 Transport: Escalation From Beyond</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="20-ch-20.html" accesskey="n" rel="next">9.5 Session: The Committee That Would Not Decide</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="18-ch-18.html" accesskey="p" rel="previous">9.3 Network: The Invisible Org Chart</a>
+</span>
+</div>
+</nav>
+<h1 data-number="19" id="ch-19">9.4 Transport: Escalation From
+Beyond</h1>
+<div class="subtitle">
+<p>Channels and Escalation Paths</p>
+</div>
+<p>The ticket says the change is Thursday. The Teams thread says it
+moved to Friday. The email from the operations director says “ASAP.” The
+notes from Monday’s meeting say “pending CAB.” Four channels, four
+answers, and three teams each acting confidently on a different one.</p>
+<p>When it goes wrong on Thursday night, nobody will say “our channels
+gave conflicting answers.” They’ll say “the network team didn’t tell
+us,” and “operations doesn’t read their email,” and “apps never updates
+the ticket.” Three people problems, all built on one transport
+problem.</p>
+<p>Chapter <a href="8-ch-08.html#ch-08">8</a> covered one person
+choosing the wrong medium for one conversation (8.1). This is the org
+version: what channels exist, which one counts, how urgency gets
+signaled, and whether the escalation path actually works when someone
+needs it.</p>
+<h2 data-number="19.1" id="what-lives-at-this-layer-10">What lives at
+this layer</h2>
+<ul>
+<li><strong>Channels.</strong> Meetings, email, chat, tickets, phone,
+shared documents, status pages. Each one carries a different kind of
+traffic, with different speed and reliability.</li>
+<li><strong>The system of record.</strong> The channel that’s
+authoritative for a given kind of information. Often undeclared.</li>
+<li><strong>Priority signals.</strong> How the org marks something as
+urgent: P1 tickets, “URGENT” in a subject line, a call from a VP.</li>
+<li><strong>Intake.</strong> Where requests come in, and whether
+anyone’s watching.</li>
+<li><strong>Escalation paths.</strong> The route a problem takes when
+the normal path isn’t working, especially after hours.</li>
+</ul>
+<h2 data-number="19.2" id="who-owns-this-layer-3">Who owns this
+layer</h2>
+<p>Usually nobody. Channels grow by accident: someone set up a chat
+workspace, someone else started a shared mailbox, a third team made
+their own request form. Nobody designed the whole.</p>
+<ul>
+<li><strong>Service management or IT operations</strong> typically owns
+the ticketing system and the priority definitions.</li>
+<li><strong>Team leads</strong> own their team’s intake: where requests
+to them should go and who watches it.</li>
+<li><strong>Leadership</strong> owns the escalation policy, and should
+own the rule for what counts as urgent.</li>
+</ul>
+<p>This is a layer where team leads and IT ops can fix a lot without
+asking permission, and where the fixes tend to stick.</p>
+<h2 data-number="19.3" id="the-networking-analogy-10">The networking
+analogy</h2>
+<h3 data-number="19.3.1" id="which-answer-is-authoritative">Which answer
+is authoritative?</h3>
+<p>DNS has an elegant answer to “which answer is true?” For any zone,
+there’s an <strong>authoritative</strong> server. Everyone else is a
+resolver with a cache. A cached answer might be current, or it might be
+stale, depending on the TTL and when it was fetched. When two resolvers
+disagree, you don’t argue about which one is right. You ask the
+authoritative server.</p>
+<p>Most orgs have no authoritative server for anything. The ticket, the
+chat thread, the email, and the meeting notes are all caches, holding
+whatever was true when someone last wrote to them, with no TTL and no
+indication of which one is the source. When they disagree, people pick
+whichever one they saw last, and then argue about who failed to
+communicate.</p>
+<p><strong>What this predicts:</strong> declare a system of record for
+each kind of information. Requests live in the ticket. Changes live on
+the change calendar. Incident status lives on the status page or the
+incident channel. When something changes in a chat conversation, someone
+updates the authoritative source, and everyone else points to it rather
+than restating it. Conflicts about “who said what” mostly disappear,
+because there’s one place to check.</p>
+<h3 data-number="19.3.2" id="when-everything-is-marked-ef">When
+everything is marked EF</h3>
+<p>QoS depends on most traffic <strong>not</strong> being priority.
+Voice gets marked EF and goes into the priority queue because it’s a
+small share of the traffic and it’s sensitive to delay. If every
+application marks its traffic EF, the priority queue fills up, the
+policer on the priority queue starts dropping, and voice ends up worse
+off than if nobody had marked anything.</p>
+<p>That’s why networks set a <strong>trust boundary</strong>. Instead of
+believing whatever markings the endpoints send, the network re-marks
+traffic at the edge based on what it actually is.</p>
+<p>Orgs have priority inflation for the same reason networks would
+without a trust boundary. If marking your request P1 gets it handled
+faster, everyone learns to mark everything P1. Soon most tickets are
+“critical,” the real emergencies wait in line with everything else, and
+the helpdesk starts triaging by who yells loudest, which is a priority
+scheme that rewards yelling.</p>
+<p><strong>What this predicts:</strong></p>
+<ol type="1">
+<li><strong>Priority has to be defined by what the problem is, not by
+how the requester feels about it.</strong> The usual definition combines
+impact (how many people or how much business is affected) and urgency
+(how fast it gets worse).</li>
+<li><strong>Someone has to own the trust boundary.</strong> Requesters
+can say what’s wrong. The team receiving the request should set the
+priority, using the definition.</li>
+<li><strong>Police the priority queue.</strong> If more than a small
+fraction of requests are marked top priority, the definitions aren’t
+being applied.</li>
+</ol>
+<h3 data-number="19.3.3"
+id="syslog-to-a-server-that-doesnt-exist">Syslog to a server that
+doesn’t exist</h3>
+<p>Every network person has found a device sending syslog to a logging
+host that was decommissioned years ago. The device is dutifully sending
+messages. They’re UDP, so there’s no acknowledgment. Nobody receiving
+them knows they’re missing, and nobody sending them knows they’re going
+nowhere.</p>
+<p>Orgs have intake channels like that everywhere. The shared mailbox
+nobody’s watched since the person who set it up left. The request form
+that emails a distribution list with no members. The chat channel where
+the team used to take requests before they moved to tickets. People send
+things, hear nothing back, and conclude that the team on the other end
+doesn’t care.</p>
+<p><strong>What this predicts:</strong> when a team “never responds,”
+check whether anyone’s listening on the channel the requests are
+arriving on. Every intake needs an owner who watches it, and dead
+channels need to be closed, or at least set up to auto-reply with where
+to go instead.</p>
+<h3 data-number="19.3.4"
+id="escalation-paths-are-untested-failover">Escalation paths are
+untested failover</h3>
+<p>You can configure HSRP or VRRP with a standby router that’s never
+actually taken over. Then the day the primary fails, you find out the
+standby’s config is stale, or the interface tracking was never set up,
+or nobody knows the failover takes 30 seconds longer than expected.</p>
+<p>Escalation paths are standby routers. Most orgs have a documented
+one: who to call when the normal process isn’t working, especially after
+hours. Most of them have never been tested. At 2 a.m., the on-call
+manager’s number is wrong, the escalation contact for the vendor left
+last year, and the person who’s supposed to approve an emergency change
+isn’t sure they’re allowed to.</p>
+<p><strong>What this predicts:</strong> test the escalation path before
+you need it. Walk through it with the people on it. Check the numbers.
+Run it in a tabletop exercise. The first time it gets used shouldn’t be
+the night of the outage.</p>
+<h3 data-number="19.3.5" id="order-and-flags">Order and flags</h3>
+<p>A Directive’s <strong>Notice</strong> is set at this layer: the
+channel it travels on, and whether delivery is confirmed. This is where
+<strong>Seq</strong> gets lost. TCP numbers every byte so the receiver
+can put segments back in order, whatever order they arrive in. Human
+PDUs don’t come numbered, so a Directive sent on three channels at once
+arrives in three different orders to three different people.</p>
+<p>The worst case is the rumor that arrives first. When the official
+channel is slow and the informal one is fast, people get the hallway
+version before the announcement, build their understanding on it, and
+then read the real announcement through it. People who built state on an
+early segment don’t discard it just because a later one disagrees.
+Chapter <a href="33-ch-33.html#ch-33">33</a> covers loss, jitter, and
+order across layers.</p>
+<p>Notices also carry <strong>Flags</strong>, the header’s last control
+field. This book uses four. Two are real and two are invented, and it’s
+worth being honest about which is which.</p>
+<ul>
+<li><strong>URG (real).</strong> TCP’s urgent flag was implemented so
+inconsistently that RFC 6093 recommended new applications not use it at
+all. That’s an accurate description of “URGENT” in a subject line, and
+of an escalation path where everything is marked urgent.</li>
+<li><strong>DF (real).</strong> Don’t fragment. If a DF packet is too
+big for a link, the router drops it and sends back an ICMP message so
+the sender can shrink it (RFC 1191). If something blocks that ICMP
+message, large packets just vanish (RFC 2923). The human version is a
+big change marked “must land as a whole, no discussion,” sent down a
+path where nobody feels able to say “this is too much at once” (Chapter
+<a href="33-ch-33.html#ch-33">33</a>).</li>
+<li><strong>CONF (invented):</strong> confidential, not for
+forwarding.</li>
+<li><strong>POL (invented):</strong> political, meaning that how this
+one routes depends on who’s backing it (9.3, Chapter <a
+href="18-ch-18.html#ch-18">18</a>). It never means party politics.</li>
+</ul>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>Networks don’t choose which channel to read. People do, and they
+often pick the one that’s most convenient for them rather than the one
+that’s authoritative. Channels also carry tone and relationship (8.1 and
+8.6, Chapters <a href="8-ch-08.html#ch-08">8</a> and <a
+href="13-ch-13.html#ch-13">13</a>, cover that), so moving a conversation
+from chat to a ticket can feel like a cold shoulder even when it’s the
+right move. Explain why when you redirect people, or the redirect itself
+becomes the conflict.</p>
+</div>
+<h2 data-number="19.4" id="the-theory-behind-it-10">The theory behind
+it</h2>
+<h3 data-number="19.4.1" id="channels-carry-different-things">Channels
+carry different things</h3>
+<p>Richard Daft and Robert Lengel’s media richness theory says channels
+differ in how much they can carry: face-to-face conversation carries
+tone, expression, and immediate feedback, while a written memo carries
+far less (Daft &amp; Lengel, 1986). At 8.1, it explained why a single
+Teams message can start a week-long feud. At org scale, the lesson is
+that different kinds of work need different channels. Complex,
+ambiguous, or emotional issues need rich channels. Routine requests and
+status updates need reliable, searchable ones. A lot of org conflict
+comes from using one channel for everything.</p>
+<h3 data-number="19.4.2" id="interruptions-are-expensive">Interruptions
+are expensive</h3>
+<p>Gloria Mark and her colleagues found that when people were
+interrupted, they compensated by working faster, but at the cost of more
+stress, frustration, and effort (Mark et al., 2008). Leslie Perlow
+studied software developers who were constantly interrupted and always
+short of time, a feeling she called a “time famine.” Scheduled quiet
+time raised their self-rated productivity, but the gains faded once the
+study ended and the old incentives came back (Perlow, 1999).</p>
+<p>For 9.4, this means channel choice has a cost on the receiving end.
+Chat feels free to the sender. For the receiver, every message is an
+interrupt. Orgs where every request arrives by direct message end up
+with people who never get uninterrupted time and who start to resent the
+people sending them.</p>
+<h3 data-number="19.4.3" id="meetings-as-a-channel">Meetings as a
+channel</h3>
+<p>Steven Rogelberg’s research on meetings found that a lot of meeting
+time is poorly spent, and that the quality of meetings is linked to how
+people feel about their jobs (Rogelberg, 2019). A common org failure is
+using meetings as the only reliable channel, because nothing written
+gets read. That turns every coordination problem into another
+meeting.</p>
+<h3 data-number="19.4.4" id="incident-communication">Incident
+communication</h3>
+<p>Site reliability practice separates the people fixing an incident
+from the person communicating about it, so techs aren’t constantly
+interrupted for status updates and stakeholders get regular, predictable
+updates through one channel (Beyer et al., 2016). It’s a transport fix
+for one of the most conflict-heavy moments in IT.</p>
+<h3 data-number="19.4.5" id="priority-definitions">Priority
+definitions</h3>
+<p>ITIL defines priority using impact and urgency (AXELOS, 2019).
+Whatever framework your org uses, the principle is the same: priority is
+a property of the problem, assessed against shared criteria, not a
+feeling the requester attaches to it.</p>
+<blockquote>
+<p><strong>Evidence check (E2, E3):</strong> The interruption findings
+are consistent but mostly come from small or single-site studies. Media
+richness is widely used, with mixed support for newer media. Rogelberg’s
+meeting research is mostly survey-based. SRE incident roles and ITIL
+priority definitions are practitioner frameworks, widely used and
+sensible, rather than research findings.</p>
+</blockquote>
+<h2 data-number="19.5" id="failure-symptoms-10">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely fault</th>
+<th>Network equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Nobody told us” when someone definitely did, somewhere</td>
+<td>No system of record</td>
+<td>Stale cached DNS answers</td>
+</tr>
+<tr>
+<td>Most tickets are P1, real emergencies wait</td>
+<td>Priority inflation</td>
+<td>Every app marking EF</td>
+</tr>
+<tr>
+<td>The helpdesk triages by who yells loudest</td>
+<td>No trust boundary</td>
+<td>Trusting endpoint markings</td>
+</tr>
+<tr>
+<td>A team “never responds”</td>
+<td>Requests arriving on an unwatched channel</td>
+<td>Syslog to a decommissioned host</td>
+</tr>
+<tr>
+<td>A reply-all thread with 40 people that nobody can stop</td>
+<td>Broadcast channel for a unicast conversation</td>
+<td>Broadcast storm</td>
+</tr>
+<tr>
+<td>Techs stop working during incidents to give updates</td>
+<td>No incident comms role</td>
+<td>Control plane traffic starving the data plane</td>
+</tr>
+<tr>
+<td>The escalation path fails the first time it’s used</td>
+<td>Untested escalation</td>
+<td>Standby router with stale config</td>
+</tr>
+<tr>
+<td>Every decision needs a meeting</td>
+<td>No reliable async channel</td>
+<td>Using a synchronous protocol for everything</td>
+</tr>
+</tbody>
+</table>
+<p>Four checks: <code>show authoritative-source &lt;topic&gt;</code>
+(where’s the single source of truth, and does everyone know?),
+<code>show qos markings</code> (how much of the queue is marked urgent,
+and who sets it?), <code>show escalation-path &lt;issue&gt;</code> (who
+gets called at 2 a.m., and are the numbers current?), and
+<code>test failover escalation</code> (when did we last walk it for
+real?). Appendix <a href="52-appendix-c.html#appendix-c">C</a> has the
+full lists.</p>
+<h2 data-number="19.6" id="fixes-11">Fixes</h2>
+<h3 data-number="19.6.1" id="what-you-can-do-3">What you can do</h3>
+<p><strong>Declare your team’s systems of record.</strong> Tell everyone
+you work with, in writing, where requests to your team go, where your
+changes are scheduled, and where your status lives. When something gets
+agreed in chat, update the ticket and say so in the thread (“Updated the
+ticket, that’s the source of truth”).</p>
+<p><strong>Own your intake.</strong> Make sure every channel that
+requests can arrive on has someone watching it. Close or redirect the
+dead ones.</p>
+<p><strong>Publish your priority definitions.</strong> Write down what
+each priority level means for your team in terms of impact and urgency.
+Then set priority on incoming requests yourselves. Requesters can tell
+you how bad it is. You decide where it goes in the queue, and you
+explain why.</p>
+<p><strong>Pick channels by what they’re carrying.</strong> Routine
+requests go in tickets. Quick questions go in chat. Ambiguous or tense
+issues get a call. Decisions go in writing. Incident status goes in one
+place, on a predictable schedule.</p>
+<p><strong>Protect focus time.</strong> Agree with your team on blocks
+where chat can wait. Perlow’s quiet time helped because it was a team
+agreement, not one person ignoring messages, and it faded when nobody
+kept it up.</p>
+<p><strong>Set up an incident comms role.</strong> On any significant
+incident, one person (not the person fixing it) owns updates to
+stakeholders, on a set cadence. If your org doesn’t do this formally,
+your team can still do it.</p>
+<p><strong>Test your escalation path.</strong> Walk your team’s
+after-hours escalation path once a quarter. Fix what’s broken.</p>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Check your own team</p>
+</div>
+<p>How many channels does your team accept requests on? If the answer is
+more than two, some of them aren’t being watched as closely as the
+requesters think.</p>
+</div>
+<h3 data-number="19.6.2" id="what-to-escalate-4">What to escalate</h3>
+<ul>
+<li><strong>Org-wide priority definitions.</strong> If priority means
+different things in different departments, or if senior people routinely
+bypass the definitions, leadership has to back the trust boundary.
+Without that, the helpdesk will lose every argument with a
+director.</li>
+<li><strong>Escalation policy.</strong> Who can approve emergency
+changes after hours, and who gets called when, is a leadership decision.
+If it’s unclear, escalate it before the incident, not during.</li>
+<li><strong>Channel sprawl across the org.</strong> Decisions about
+which tools the org uses belong to whoever owns those tools. Bring
+examples of what’s been lost between channels.</li>
+<li><strong>Conflicting systems of record between departments.</strong>
+If two departments each insist their system is authoritative for the
+same thing, that needs someone with authority over both.</li>
+</ul>
+<div class="callout callout-check">
+<div class="callout-label">
+<p>Swap test</p>
+</div>
+<p>In the scenario below, would a different helpdesk lead with a
+different team have fallen into triage-by-volume? Almost certainly.
+Without a definition of priority and someone backing the trust boundary,
+any helpdesk ends up serving the loudest caller. The people aren’t the
+fault. The marking scheme is.</p>
+</div>
+<h2 data-number="19.7" id="scenario-10">Scenario</h2>
+<p>Tomás Herrera’s helpdesk has a priority problem. Since the Northway
+integration started, almost every request from operations comes in
+marked P1. The dispatch floor marks everything P1, and so do some
+operations directors and a few managers who’ve learned it works.</p>
+<p>Tomás’s team has done what any helpdesk would do: they triage by
+volume. Whoever calls most, escalates fastest, or has the most senior
+name attached gets served first. The teams that put in a ticket and wait
+politely, like accounts payable and HR, have started to notice they’re
+always last. Beverly Shaw has started calling Linda directly, which only
+proves the point.</p>
+<p>Sam Ortiz, a year into the job, says it out loud in a team meeting:
+“We’re not really prioritizing. We’re just going in order of who’s
+angriest.”</p>
+<p><strong>The wrong first guess:</strong> The helpdesk’s read is that
+operations is entitled and pushy. Operations’ read is that the helpdesk
+is slow. Linda’s read, after the third call from Beverly, is that Tomás
+needs to manage his team’s response times better.</p>
+<p><strong>Swap test:</strong> Tomás pulls the numbers. Over the last
+month, more than 40% of tickets were marked P1. Most, on any reasonable
+definition, weren’t. When the dispatch floor at the second distribution
+center actually went down for an hour, its ticket sat behind a dozen
+“P1” password resets. Different requesters, different helpdesk staff,
+same result. It’s a QoS scheme where every application marks EF, and no
+one’s enforcing a trust boundary.</p>
+<p><strong>The fix:</strong> Tomás drafts a one-page priority definition
+using impact and urgency:</p>
+<ul>
+<li><strong>P1:</strong> a site or a critical service is down, or a
+whole team can’t work. Phone call to whoever’s on call, not just a
+ticket.</li>
+<li><strong>P2:</strong> a critical function is degraded or a single
+user can’t do a time-critical task (like Beverly at month-end).</li>
+<li><strong>P3:</strong> one person is affected and there’s a
+workaround.</li>
+<li><strong>P4:</strong> requests and questions.</li>
+</ul>
+<p>The key change: requesters describe the problem and its impact, and
+the helpdesk sets the priority against the definition and says why.</p>
+<p>Tomás can’t enforce that alone: the first operations director told
+“P3” will call Linda. So he takes it to Dana, and Dana takes it to Linda
+with Tomás’s numbers, including the hour the real outage waited in
+line.</p>
+<p><strong>What gets escalated:</strong> Linda knows the trust boundary
+will only hold if someone above the operations directors backs it. She
+brings it to Victor, framed in his terms: real dispatch outages are
+waiting behind password resets, and that costs trucks on the road.
+Victor sends a short note to the operations directors endorsing the
+definitions. That’s the 9.3 move that makes the 9.4 fix stick.</p>
+<p><strong>Verification:</strong> Two months later, P1s are down to a
+small fraction of tickets, and genuine dispatch outages get a tech on
+the phone within minutes. Rosa Delgado, the dispatch floor supervisor,
+was annoyed when her printer jam came back as a P3, until a dispatch
+terminal failure got handled in 15 minutes. Beverly’s month-end tickets
+now come in as P2s, and she’s stopped calling Linda.</p>
+<h2 data-number="19.8" id="key-takeaways-15">Key takeaways</h2>
+<ul>
+<li>Most “nobody told us” conflicts are a missing system of record.
+Declare one for each kind of information, and expect the rumor to beat
+the announcement when it isn’t.</li>
+<li>When everything is marked urgent, nothing is. Define priority by
+impact and urgency, and let the receiving team set it.</li>
+<li>Every intake needs an owner who’s actually listening, and every
+escalation path is a standby router: test it before the night you need
+it.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=19.%209.4%20Transport%3A%20Escalation%20From%20Beyond&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=19.%209.4%20Transport%3A%20Escalation%20From%20Beyond&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/19-layer-9-4-transport.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

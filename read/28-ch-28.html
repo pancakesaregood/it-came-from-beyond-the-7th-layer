@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>10.5 Session: Night of the Living Audit</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="29-ch-29.html" accesskey="n" rel="next">10.6 Presentation: Same Rule, Different Planet</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="27-ch-27.html" accesskey="p" rel="previous">10.4 Transport: The Law That Took Years to Land</a>
+</span>
+</div>
+</nav>
+<h1 data-number="28" id="ch-28">10.5 Session: Night of the Living
+Audit</h1>
+<div class="subtitle">
+<p>The Assurance Lifecycle</p>
+</div>
+<p>Bramblewood Health System’s vendor risk team sends Halvorsen its
+contract renewal checklist in March. Most of it is routine. One line
+isn’t: “Vendor to provide a current SOC 2 Type 2 report covering the
+services in scope.”</p>
+<p>Dana Kowalski gets the checklist from the account manager and replies
+the same afternoon. “No problem. We’re starting SOC 2 with Calder
+Assurance next month. We’ll have the report to you in April.”</p>
+<p>Two weeks later, Halvorsen’s kickoff call with Calder starts. Mei Lin
+Zhao, the lead auditor, walks through the plan, and about ten minutes
+in, she says something that makes Dana stop taking notes.</p>
+<p>“For a Type 2, we test whether your controls operated effectively
+over a period of time. We’ll need to agree on that period. There’s no
+fixed minimum, but first reports usually cover somewhere between three
+and twelve months, and three is about as short as anyone will rely on.
+The report covers that whole window, so we can’t issue it until the
+window’s over.”</p>
+<p>Dana does the math. If the period starts now and runs even three
+months, the report can’t exist until summer. She’s promised it for
+April. The contract renews in May.</p>
+<p>Nobody lied, and nobody was careless. Dana treated a SOC 2 report
+like a certificate you go and get. It’s more like a session you
+establish and then keep alive, and the session has rules about time.</p>
+<h2 data-number="28.1" id="what-lives-at-this-layer-18">What lives at
+this layer</h2>
+<p>In 8.5 the session was a conversation, and in 9.5 it was a decision.
+Here it’s trust between organizations that can’t inspect each other,
+kept up by the people who check your work: auditors, certifiers,
+assessors, and the assurance teams of customers who rely on those
+checks. Procurement lives here too, as a session with formal rules of
+its own.</p>
+<p>Things that live here:</p>
+<ul>
+<li><strong>Certification.</strong> A third party certifies that your
+management system conforms to a standard, like ISO/IEC 27001.
+Certifications are issued for a period and maintained through regular
+audits.</li>
+<li><strong>Attestation.</strong> An independent auditor reports an
+opinion on your controls against a set of criteria, like a SOC 2
+report.</li>
+<li><strong>Assessments.</strong> Like PCI DSS assessments, which
+validate compliance with a standard on an annual cycle.</li>
+<li><strong>Customer assurance.</strong> Questionnaires, evidence
+requests, and right-to-audit clauses.</li>
+<li><strong>Procurement.</strong> RFPs and tenders, especially in the
+public sector, where the process itself is governed by rules.</li>
+</ul>
+<h2 data-number="28.2" id="the-networking-analogy-19">The networking
+analogy</h2>
+<h3 data-number="28.2.1" id="tls-certificates">TLS certificates</h3>
+<p>The best analogy for assurance is something every network person
+already manages, usually with some resentment: <strong>TLS
+certificates.</strong></p>
+<p>A certificate authority validates something about you, issues a
+certificate, and that certificate is valid for a fixed period. Relying
+parties check it and trust you on that basis. It can be revoked if
+something goes wrong. When it expires, trust ends, no matter how secure
+your server actually is. And the industry trend is toward shorter
+lifetimes. The CA/Browser Forum agreed in 2025 to cut maximum validity
+for publicly trusted TLS certificates from 398 days to 200 days in March
+2026, 100 days in March 2027, and 47 days in March 2029 (Ballot SC-081),
+which pushes everyone toward automated, continuous renewal instead of an
+annual scramble.</p>
+<p>Assurance works the same way:</p>
+<ul>
+<li><strong>Validation before issuance.</strong> An initial
+certification audit, or the testing period for an attestation.</li>
+<li><strong>A fixed validity period.</strong> Certifications have
+cycles. Reports cover specific dates.</li>
+<li><strong>Relying parties.</strong> Customers and partners who trust
+you because of the report or certificate.</li>
+<li><strong>Expiry.</strong> When the period lapses, you can’t keep
+relying on the old report, even if nothing changed.</li>
+<li><strong>A trend toward continuous assurance.</strong> Shorter cycles
+and more frequent checks.</li>
+</ul>
+<p><strong>What this predicts:</strong> treat assurance like certificate
+management. Know what you hold, when each one expires, and how long
+renewal takes. Start renewing well before expiry. And never promise a
+relying party a certificate you haven’t started validating.</p>
+<h3 data-number="28.2.2" id="keeping-the-session-up">Keeping the session
+up</h3>
+<p>The lifecycle from 8.5 maps straight across. Initial certification is
+the handshake, surveillance audits are keepalives, and a lapse is a
+teardown that costs far more to re-establish than it would have cost to
+keep alive.</p>
+<p><strong>What this predicts:</strong> the cost of assurance is mostly
+in keeping it up, not in getting it the first time. Teams that treat
+each audit as a one-off project burn out. Teams that treat it as a
+session, with controls that produce evidence as a side effect of normal
+work, find each keepalive easier than the last.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A certificate authority validates one narrow thing, such as that you
+control a domain. An auditor’s opinion covers a whole set of controls,
+with scope, exceptions, and judgment calls. A certificate is either
+valid or not. A SOC 2 report can be “qualified,” with exceptions noted,
+and relying parties read those details closely. And nobody revokes an
+audit report through an OCSP responder. Trust is lost more slowly and
+more messily than that.</p>
+</div>
+<h2 data-number="28.3" id="the-framework-behind-it-5">The framework
+behind it</h2>
+<h3 data-number="28.3.1" id="certification-vs-attestation">Certification
+vs attestation</h3>
+<p>These two words get used interchangeably, and they shouldn’t be.</p>
+<p><strong>Certification</strong> means an accredited certification body
+has audited your management system and certified that it conforms to a
+standard. ISO/IEC 27001 is the best-known example in information
+security. Certification bodies operate under their own international
+standard, ISO/IEC 17021-1, and are accredited by national accreditation
+bodies (ISO/IEC 17021-1:2015). A typical ISO/IEC 27001 certification
+runs on a three-year cycle: an initial audit in two stages, surveillance
+audits in the intervening years, and a recertification audit before the
+certificate expires.</p>
+<p><strong>Attestation</strong> means an independent auditor gives an
+opinion, in a report, about your controls. A SOC 2 report is an
+attestation performed by a CPA firm against the AICPA’s Trust Services
+Criteria. Those criteria cover security (always included), plus
+availability, processing integrity, confidentiality, and privacy, which
+an organization can choose to include (AICPA, 2017 Trust Services
+Criteria, with points of focus revised in 2022). There’s no “SOC 2
+certificate.” There’s a report, usually shared under a non-disclosure
+agreement, that a reader has to actually read.</p>
+<p>SOC 2 reports come in two types:</p>
+<ul>
+<li><strong>Type 1</strong> reports on whether controls are suitably
+designed and in place at a point in time.</li>
+<li><strong>Type 2</strong> reports on whether controls are suitably
+designed and operated effectively over a period of time.</li>
+</ul>
+<p>That’s what caught Dana. A Type 1 is a snapshot. A Type 2 is a
+recording, and you can’t produce a recording of something that hasn’t
+happened yet.</p>
+<p>When a Type 2 report’s period ends and the next report isn’t ready
+yet, organizations often give customers a <strong>bridge
+letter</strong>: a statement from the organization’s management (not the
+auditor) saying whether anything material has changed since the period
+ended.</p>
+<h3 data-number="28.3.2" id="pci-dss-validation">PCI DSS validation</h3>
+<p>PCI DSS has its own assessment cycle. Depending on transaction volume
+and the card brands’ and acquirers’ rules, an organization validates its
+compliance annually, either through a <strong>Report on
+Compliance</strong> prepared by a Qualified Security Assessor or through
+a <strong>Self-Assessment Questionnaire</strong>, along with an
+<strong>Attestation of Compliance</strong>. Which path applies is set by
+the card brands and the acquirer, not by the organization. It’s another
+session with fixed rules about timing.</p>
+<h3 data-number="28.3.3"
+id="procurement-a-session-with-formal-rules">Procurement: a session with
+formal rules</h3>
+<p>Procurement belongs at this layer because it’s a structured session
+between an organization and the market, with rules about how it opens,
+how it runs, and how it closes. Those rules are much stricter in the
+public sector, for a reason: public money is being spent, and the
+process has to treat all bidders fairly and transparently.</p>
+<p>In Canada, trade agreements such as the Canadian Free Trade Agreement
+set procurement rules for covered public bodies above thresholds, and
+provinces add their own: Ontario hospitals, for example, fall under the
+province’s Broader Public Sector Procurement Directive, issued under the
+<em>Broader Public Sector Accountability Act, 2010</em>. The EU
+(Directive 2014/24/EU, which requires equal treatment and transparency,
+art. 18) and US federal procurement (the Federal Acquisition Regulation)
+work on the same principle.</p>
+<p>The practical upshot for IT: once a public tender is issued, the
+buyer usually can’t just negotiate with the vendor they like best,
+change the requirements partway through, or let one bidder fix a mistake
+that others didn’t get a chance to fix. That can feel like
+inflexibility. It’s actually the fairness rule that protects every
+bidder, including the one you prefer.</p>
+<h3 data-number="28.3.4" id="the-critique-audit-as-ritual">The critique:
+audit as ritual</h3>
+<p>It would be dishonest to talk about assurance without mentioning its
+critics. In <em>The Audit Society</em> (1997), Michael Power argued that
+audits can become “rituals of verification,” producing comfort for
+outsiders while pushing organizations to make themselves auditable
+rather than better. Many IT people will recognize the feeling: controls
+designed to generate evidence, not to reduce risk.</p>
+<p>The other side is just as real. Assurance exists because relying
+parties can’t inspect your systems themselves. A hospital can’t send its
+security team to audit every vendor, and a card brand can’t inspect
+every merchant. Independent assurance is how trust scales between
+organizations that don’t know each other. Skip the debate about whether
+audits are good. Ask whether your controls would still exist if nobody
+checked. If the answer is yes, the audit is a keepalive on something
+real.</p>
+<p>The pull toward ritual has a mechanism. A Rule’s
+<strong>Criterion</strong> is how compliance will be checked, and what
+auditors test is what orgs tend to do. The Criterion becomes the org’s
+Objective at 9.7 (Chapter <a href="22-ch-22.html#ch-22">22</a>), the
+Objective becomes a metric, and the org starts optimizing for passing
+the test instead of meeting the Rule’s purpose. It’s Goodhart’s Law with
+an audit trail. Evidence also flows back up from here, to the auditor
+and the customer, and Chapter <a href="32-ch-32.html#ch-32">32</a>
+covers what that upstream signal can and can’t tell anyone.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> Power’s critique is influential
+and widely discussed in accounting and governance research. It’s an
+argument about tendencies in audit-heavy systems, not proof that any
+particular audit is pointless.</p>
+</blockquote>
+<h2 data-number="28.4" id="failure-symptoms-19">Failure symptoms</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What’s probably happening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“We’ll get our SOC 2 next month”</td>
+<td>Attestation treated as a certificate you can just go and get</td>
+</tr>
+<tr>
+<td>“We’re SOC 2 certified”</td>
+<td>Certification and attestation confused</td>
+</tr>
+<tr>
+<td>Audit prep is a six-week panic every year</td>
+<td>Session torn down and re-established each time instead of kept
+alive</td>
+</tr>
+<tr>
+<td>Nobody knows when the ISO certificate or SOC 2 period expires</td>
+<td>Expiry not monitored</td>
+</tr>
+<tr>
+<td>A customer receives a report that doesn’t cover the services they
+buy</td>
+<td>Scope mismatch</td>
+</tr>
+<tr>
+<td>Controls that only exist during audit season</td>
+<td>Ritual, not a keepalive</td>
+</tr>
+<tr>
+<td>Frustration that the hospital “won’t just negotiate” during an
+RFP</td>
+<td>Public procurement rules unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The scenario below uses two of this layer’s commands:
+<code>show assurance-sessions</code> (what do we hold, for whom, and
+does the scope match what customers buy?) and
+<code>show certificate expiry</code> (when does each lapse, and how long
+does renewal take?). A third,
+<code>debug procurement-requirements</code>, is for tenders. Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has all three in full.</p>
+<h2 data-number="28.5" id="fixes-20">Fixes</h2>
+<h3 data-number="28.5.1" id="what-you-control-6">What you control</h3>
+<ul>
+<li><strong>Make evidence a side effect.</strong> Design controls so
+normal work produces evidence: tickets that capture approvals, automated
+access reviews, configuration exports, logged changes. Evidence you have
+to recreate during audit season is a sign the session wasn’t kept
+alive.</li>
+<li><strong>Track assurance like certificates.</strong> A simple
+calendar: what you hold, its period, its expiry, and the lead time to
+renew.</li>
+<li><strong>Don’t promise reports.</strong> If a customer asks when
+they’ll get a report or certificate, the answer comes from compliance
+and the auditor, not from your best guess.</li>
+</ul>
+<h3 data-number="28.5.2" id="what-to-escalate-13">What to escalate</h3>
+<ul>
+<li><strong>Commitments that don’t fit the assurance timeline.</strong>
+If a contract or a promise requires a report that can’t exist in time,
+escalate to the account owner and compliance immediately, with the
+timeline. Early bad news is negotiable. Late bad news isn’t.</li>
+<li><strong>Scope gaps.</strong> If what a customer buys isn’t covered
+by the report you have, raise it before they find out.</li>
+</ul>
+<h3 data-number="28.5.3" id="who-to-bring-in-5">Who to bring in</h3>
+<ul>
+<li><strong>Compliance</strong> to own the assurance calendar and
+customer commitments.</li>
+<li><strong>The auditor or certification body</strong> to explain
+options and timing. They can’t tell you how to pass, but they can
+explain how their process works.</li>
+<li><strong>Procurement</strong> for anything involving tenders, on
+either side.</li>
+</ul>
+<h2 data-number="28.6" id="scenario-19">Scenario</h2>
+<p>Dana has promised a report that can’t exist yet, to a customer whose
+contract renews in May.</p>
+<p><strong>The wrong first guess:</strong> Her first reaction is to ask
+Mei Lin whether Calder can “speed it up.” Mei Lin’s answer is kind but
+firm: the period is the period. A Type 2 report covering a period that
+hadn’t happened would have no basis, and no relying party should trust
+it. Dana’s second reaction is to assume the contract renewal is lost.
+Neither reaction asks what Bramblewood actually needs.</p>
+<p><strong><code>show assurance-sessions</code>:</strong> Nadia Rahman
+takes over with three questions. What does Bramblewood’s vendor risk
+team need the report <em>for</em>? What do they accept from vendors who
+are partway through? And what can Halvorsen honestly provide now?</p>
+<p><strong><code>show certificate expiry</code>:</strong> Nadia and Mei
+Lin lay out a realistic timeline. Calder can do a readiness assessment
+now to find gaps. Halvorsen can get a <strong>Type 1</strong> report in
+about two months, covering the design of its controls at a point in
+time. The <strong>Type 2</strong> observation period can start right
+after that and run for an initial period, with the first Type 2 report
+available afterward.</p>
+<p><strong>The fix:</strong></p>
+<ul>
+<li><strong>What Dana controls:</strong> She calls Bramblewood’s account
+contact the same week and corrects her commitment without spin: what a
+Type 2 report is, why it covers a period, and what Halvorsen can provide
+when.</li>
+<li><strong>What gets escalated:</strong> Linda Park and Nadia talk to
+Bramblewood’s vendor risk team directly. Bramblewood’s policy, like
+many, allows vendors to provide a Type 1 report plus a plan and a date
+for the Type 2, along with answers to Bramblewood’s own security
+questionnaire in the meantime. The contract renews with a clause
+requiring the Type 2 report by a specific date.</li>
+<li><strong>Who they bring in:</strong> Calder runs the readiness
+assessment. Priya Nair leads the evidence work. Her first priority is
+making evidence a side effect of normal work, so the Type 2 period
+doesn’t turn into nine months of screenshots.</li>
+</ul>
+<p><strong>Verification:</strong> The Type 1 report arrives on schedule.
+The Type 2 observation period starts the following week, and Priya’s
+automated evidence collection runs throughout. Nadia adds every
+assurance session Halvorsen holds to a single calendar with expiry
+dates, owners, and the lead time for each renewal. The next time anyone
+asks when a report will be ready, the answer is already written
+down.</p>
+<h2 data-number="28.7" id="key-takeaways-24">Key takeaways</h2>
+<ul>
+<li>Treat assurance like certificate management: know what you hold,
+when it expires, and how long renewal takes, and never promise a report
+you haven’t started earning.</li>
+<li>A SOC 2 report is an attestation, not a certificate, and a Type 2
+covers a period. You can’t produce it faster than the period runs.</li>
+<li>The real cost is keeping the session alive. Design controls so
+evidence is a side effect of normal work.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=28.%2010.5%20Session%3A%20Night%20of%20the%20Living%20Audit&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=28.%2010.5%20Session%3A%20Night%20of%20the%20Living%20Audit&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/28-layer-10-5-session.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

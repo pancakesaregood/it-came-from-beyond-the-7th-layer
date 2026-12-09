@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>Read This Before the Lights Go Out</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="-part-i-the-experiment-begins.html" accesskey="n" rel="next">Part I: The Experiment Begins</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="1-ch-01.html" accesskey="p" rel="previous">They Live Above Layer 7</a>
+</span>
+</div>
+</nav>
+<h1 data-number="2" id="ch-02">Read This Before the Lights Go Out</h1>
+<div class="subtitle">
+<p>How to Use This Book</p>
+</div>
+<p>This is the README. It’s short, and like most READMEs, you’ll get
+more out of everything else if you actually read it.</p>
+<h2 data-number="2.1" id="three-ways-to-read-it">Three ways to read
+it</h2>
+<p><strong>Straight through.</strong> Read Part I first. It’s short, and
+it builds the model everything else uses. Then the three layer parts in
+order: the person (Part II), the organization (Part III), and the
+environment (Part IV). Each builds on the one before, the same way OSI
+layers do. Part V follows conflicts across the layers, Part VI turns it
+all into one method, and Part VII runs eight cases through the whole
+stack.</p>
+<p><strong>By symptom.</strong> Once you know the model, jump around. If
+someone keeps going silent in meetings, start at 8.2 and 8.5. If the
+same fight keeps happening with different people, start with the swap
+test in Chapter <a href="15-ch-15.html#ch-15">15</a>. If a project
+stalls on “compliance,” start with Chapter <a
+href="23-ch-23.html#ch-23">23</a>. Appendix <a
+href="50-appendix-a.html#appendix-a">A</a> maps common symptoms to
+layers on one page.</p>
+<p><strong>In the middle of a fire.</strong> Go to Appendix <a
+href="51-appendix-b.html#appendix-b">B</a> (the flowcharts) and Appendix
+<a href="52-appendix-c.html#appendix-c">C</a> (the show commands).
+They’re built to be usable at 2 a.m. with a bridge call in one ear. Come
+back for the theory when it’s quiet.</p>
+<h2 data-number="2.2" id="reading-a-show-command">Reading a show
+command</h2>
+<p>Each sublayer comes with a few <strong>show commands</strong>:
+diagnostic questions written as CLI, because that’s how you already
+think about checking state.</p>
+<pre><code>layer8# show environment self
+! When did I last sleep a full night?
+! When did I last eat something that wasn&#39;t coffee?</code></pre>
+<p>The prompt tells you the layer: <code>layer8#</code> for the person,
+<code>layer9#</code> for the organization, <code>layer10#</code> for the
+environment, and <code>stack#</code> for commands that cross layers. The
+command names what you’re checking. The lines starting with
+<code>!</code> are the actual questions. Most are questions you ask
+yourself, because your end of the connection is the one you can see
+clearly and the one you can change.</p>
+<p>The verbs mean what they mean on a router. <strong>show</strong>
+checks current state. <strong>debug</strong> looks deeper, and should be
+used as sparingly as it is in production. <strong>ping</strong> is a
+quick, low-stakes check-in. <strong>traceroute</strong> follows
+something back to its source, whether that’s a rumor, a decision, or a
+requirement. <strong>test</strong> runs a deliberate check, like the
+swap test. <strong>diff</strong> compares what’s documented with what
+actually happens. <strong>decap</strong> strips one layer’s header to
+see what’s inside. Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> collects every command in the
+book.</p>
+<h2 data-number="2.3" id="callouts">Callouts</h2>
+<p>You’ll see a few recurring boxes:</p>
+<ul>
+<li><strong>Where the analogy breaks:</strong> in every sublayer
+chapter. People, orgs, and laws aren’t routers, and knowing where the
+model fails is part of using it well.</li>
+<li><strong>Evidence check:</strong> how strong the research is behind
+an idea, by class (E1 to E5, below).</li>
+<li><strong>Swap test:</strong> at Layers 9 and 10, whether the problem
+would survive a change of people.</li>
+<li><strong>Check your own stack</strong> (or team, or hop): a reminder
+to look at your end first.</li>
+<li><strong>Above your pay grade:</strong> when to stop and
+escalate.</li>
+<li><strong>Not legal advice:</strong> wherever a chapter talks about
+what a specific rule says.</li>
+<li><strong>Regulatory snapshot:</strong> time-sensitive facts about a
+rule, dated so they’re easy to check.</li>
+<li><strong>Field note:</strong> a short story from my own career.</li>
+</ul>
+<h2 data-number="2.4" id="evidence-classes">Evidence classes</h2>
+<p>This book leans on real research, and that research isn’t all equally
+strong. I’ll be upfront about which is which. Every <strong>Evidence
+check</strong> callout carries a class, like this: (E2). A callout that
+covers several ideas carries several.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 26%" />
+<col style="width: 38%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it means</th>
+<th>Examples</th>
+<th>How to treat it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Strong empirical evidence or scientific consensus</td>
+<td>Big Five traits, emotion regulation, sleep research</td>
+<td>Solid enough to build on</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Published research with real limits</td>
+<td>Psychological safety, trust repair, attachment at work, French and
+Raven’s bases of power, DORA</td>
+<td>Useful, with limits you should know</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Established professional practice</td>
+<td>Interest-based negotiation, ITIL, blameless postmortems,
+Thomas-Kilmann modes as vocabulary</td>
+<td>Established in practice; empirical support varies</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>This book’s own heuristic or analogy</td>
+<td>The sublayer map, the PDU model, every networking analogy</td>
+<td>A lens to test, not a finding</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Contested or weakly supported</td>
+<td>National culture dimensions, Maslow’s strict hierarchy, MBTI, DISC,
+and Enneagram as measurement</td>
+<td>Use the idea and the critique together</td>
+</tr>
+</tbody>
+</table>
+<p>Laws, regulations, standards, and contracts are a different kind of
+source. Their own text is the authority on what they say, not evidence
+about whether they work, so an Evidence check names them as primary
+texts instead of giving them a class. How a rule is read, applied, or
+enforced gets a class like anything else, and a regulator’s authority
+doesn’t make every reading of its rules correct.</p>
+<p>The classes are categories, not a ranking: a good E3 practice can be
+more useful at work than an E1 finding. And E4 covers the frame this
+whole book hangs on. Nobody has tested whether the layer model helps
+people diagnose conflict, so treat it as a tool you check against your
+own results. Your team probably uses at least one E5 tool, and it can be
+a useful way to start a conversation. Just don’t treat a four-letter
+code as a spec sheet.</p>
+<h2 data-number="2.5" id="not-legal-advice">Not legal advice</h2>
+<p>Parts of this book describe real laws, regulations, standards, and
+contracts, because you can’t troubleshoot Layer 10 without them. But
+this book explains how rules work, where they come from, how they
+travel, and who can answer questions about them. <strong>It doesn’t tell
+you what any law requires of your organization.</strong> That depends on
+facts I don’t have and judgment I’m not qualified to give. Real
+decisions belong with your legal, privacy, and compliance teams. Where a
+chapter describes what a specific rule says, it’s cited and dated, and
+it’s there to show how a mechanism works, not to settle your
+question.</p>
+<h2 data-number="2.6" id="meet-halvorsen-freight">Meet Halvorsen
+Freight</h2>
+<p>The examples follow one fictional company over about three years, so
+you can watch the same people run into each layer in turn.</p>
+<p><strong>Year one (Part II).</strong> Halvorsen Freight is a regional
+logistics company with about 2,000 employees, three distribution
+centers, and a dispatch floor that runs 24/7. When dispatch goes down,
+trucks stop moving, so every outage has an audience. The IT department
+is about 40 people. Its managed services provider is Corvid.</p>
+<p><strong>Year two (Part III).</strong> After an audit, Halvorsen
+creates a CISO role that reports to the CFO, not to IT. The director of
+IT consolidates network, systems, and helpdesk under one operations
+manager, formalizing what Dana had been doing informally. And Halvorsen
+buys Northway Transport, a smaller carrier with a six-person IT team
+that runs everything on handshakes.</p>
+<p><strong>Year three (Part IV).</strong> Halvorsen launches a clinical
+logistics division that moves lab specimens and medications for
+hospitals. That brings a contract with Kestrel Ridge Health, a hospital
+network in Ontario; another with Bramblewood Health System in the US; a
+subsidiary in Rotterdam, Halvorsen Europe; a customer portal that takes
+card payments; and customers who want audit reports.</p>
+<p>The people you’ll see most:</p>
+<ul>
+<li><strong>The IT team:</strong> Marcus Webb (senior network
+specialist, steady in an outage, quick to fix first and explain later),
+Priya Nair (network specialist, documents everything, avoids open
+conflict), Grace Okafor (systems lead, runs a clean change window,
+pushes back), Kenji Sato (security analyst, spots risk early, says no a
+lot), Tomás Herrera (helpdesk lead, great with angry users, absorbs too
+much), and Sam Ortiz (junior helpdesk tech, curious, quick to take
+things personally).</li>
+<li><strong>IT leadership:</strong> Dana Kowalski (IT operations
+manager, protective of her team, grabs control when anxious) and Linda
+Park (director of IT, sees the political picture, sometimes waits too
+long to decide).</li>
+<li><strong>The wider company:</strong> Beverly Shaw (accounts payable
+supervisor, escalates fast when ignored), Victor Lindqvist (COO, treats
+IT as a cost in budget season, decides fast when given real options),
+Farah Siddiqui (finance business partner for IT), Hélène Gagnon (the new
+CISO), Darren Liu (applications manager), and Rosa Delgado (dispatch
+floor supervisor, builds her own tools when IT is too slow).</li>
+<li><strong>From the acquisitions:</strong> Joe Tremblay (Northway’s IT
+manager) and Joost de Vries (IT lead at Halvorsen Europe in
+Rotterdam).</li>
+<li><strong>For the clinical division:</strong> Nadia Rahman
+(Halvorsen’s privacy and compliance lead), and at Kestrel Ridge,
+Dr. Elena Marsh (director of laboratory medicine), Owen Tremblay (IT
+security manager), and Carla Mendes (procurement officer). Joe and Owen
+aren’t related, so they always go by first names.</li>
+<li><strong>Outside:</strong> Ray Dufresne (account tech at Corvid) and
+Mei Lin Zhao (lead auditor at an audit firm).</li>
+</ul>
+<p>Everyone in the cast is right sometimes and wrong sometimes. There’s
+no villain, and no role (manager, security, compliance, auditor, user)
+is ever cast as the problem. That’s deliberate. In most workplace
+conflicts there isn’t one, and when someone really is acting in bad
+faith, the list below is where to start. All the companies, people, and
+incidents are fictional. The laws, regulators, standards, and protocols
+are real.</p>
+<h2 data-number="2.7" id="when-to-put-the-book-down">When to put the
+book down</h2>
+<p>This is the most important section in the chapter, so here it is
+plainly.</p>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>This book is for ordinary friction between people, structural
+conflict inside organizations, and rules you need to understand. It
+isn’t equipped for:</p>
+<ul>
+<li>harassment, discrimination, bullying, or retaliation</li>
+<li>threats, intimidation, or anything that makes someone feel
+unsafe</li>
+<li>signs that someone is in a mental health crisis, struggling with
+substance use, or might hurt themselves</li>
+<li>a possible security breach or reportable incident (these often have
+legal clocks attached)</li>
+<li>a request from law enforcement, a regulator, or a court</li>
+<li>any decision about whether a law applies to your organization, or
+what it requires</li>
+<li>suspected fraud, a deliberate violation, or being pressured to
+bypass a control</li>
+<li>a pattern that keeps coming back after reasonable fixes, especially
+where there’s a power difference</li>
+</ul>
+<p>When you hit one of these, open a TAC case. That means your manager,
+HR, your Employee Assistance Program, legal, your privacy officer or
+compliance team, an ethics or whistleblower channel, a union
+representative if you have one, or a licensed professional. If anyone is
+in immediate danger, call emergency services. Write down what happened.
+You don’t need to diagnose the problem first. You just need to hand it
+to someone with the right tools.</p>
+</div>
+<p>Later chapters point back here when they get close to these lines.
+Escalating isn’t failing to troubleshoot. Sometimes it’s the correct
+result of troubleshooting.</p>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=2.%20Read%20This%20Before%20the%20Lights%20Go%20Out&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=2.%20Read%20This%20Before%20the%20Lights%20Go%20Out&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/02-how-to-use.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>

@@ -1,0 +1,162 @@
+:root {
+  --bg: #101a22;
+  --panel: #16232d;
+  --line: #24343f;
+  --text: #d9e4ea;
+  --muted: #9fb3c1;
+  --cream: #f2deb0;
+  --sky: #8cc8ec;
+  --slime: #c5e3a5;
+  --alarm: #e79a96;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+a { color: var(--sky); }
+a:hover { color: var(--slime); }
+
+.hero {
+  background: radial-gradient(ellipse at 30% 40%, rgba(197, 227, 165, 0.10), transparent 60%), var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 227, 165, 0.15);
+}
+.kicker {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+h1 {
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+h1 span { display: block; }
+.cream { color: var(--cream); }
+.sky { color: var(--sky); }
+.subtitle { font-style: italic; font-size: 1.2rem; margin: 0; color: var(--text); }
+.author {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--cream);
+  margin: 10px 0 22px;
+}
+.lede { max-width: 38em; }
+.free { font-family: var(--sans); font-weight: 600; color: var(--slime); margin: 18px 0 14px; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  font-family: var(--sans);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--slime); color: var(--slime); }
+.btn.primary { background: var(--slime); color: #12200f; border-color: var(--slime); }
+.btn.primary:hover { background: #d6efb8; color: #12200f; }
+
+.version { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: 18px; }
+.badge {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--alarm);
+  border: 1.5px solid var(--alarm);
+  border-radius: 3px;
+  padding: 0 7px;
+  letter-spacing: 0.05em;
+  transform: rotate(-2deg);
+}
+
+main { max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; }
+section { padding: 36px 0 12px; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: none; }
+h2 {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin: 0 0 18px;
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--slime);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+}
+.card:hover { border-color: var(--slime); }
+.fmt { font-family: var(--sans); font-weight: 700; color: var(--sky); }
+.what { font-size: 0.92rem; color: var(--muted); }
+.note { font-size: 0.92rem; color: var(--muted); }
+
+.parts { padding-left: 1.4em; }
+.parts li { margin-bottom: 10px; }
+.parts strong { font-family: var(--sans); color: var(--cream); }
+.links li { margin-bottom: 6px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 28px 24px 40px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.small { font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .cover { max-width: 260px; margin: 0 auto; }
+  .pitch { text-align: left; }
+}
+
+/* A card with a main download and a second, alternate download (the PDF and its
+   dyslexia-friendly edition). Links can't nest, so the card is a div. */
+.card-split .card-main { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
+.card-split .card-alt {
+  margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line);
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: var(--sky);
+}
+.card-split .card-alt-note { font-size: 0.85rem; }

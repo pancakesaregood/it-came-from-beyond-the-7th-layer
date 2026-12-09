@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Jarnold B. Poppins" />
+  <meta name="description" content="The packets were fine. The people were not. An extended OSI model for conflict at work, from people to organizations to regulation, written for network pros, sysadmins, helpdesk, and IT managers." />
+  <title>The Signal From Below</title>
+  <style>
+    div.sitenav { display: flex; flex-direction: row; flex-wrap: wrap; }
+    span.navlink { flex: 1; }
+    span.navlink-label { display: inline-block; min-width: 4em; }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="read.css" />
+  
+</head>
+<body>
+<p class="back-link"><a href="../">&larr; It Came From Beyond the 7th Layer: downloads</a></p>
+<script src="read-settings.js"></script>
+<script src="read-along.js" defer></script>
+<nav id="sitenav">
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Up:</span> <a href="index.html" accesskey="u" rel="up">It Came From Beyond the 7th Layer</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Top:</span> <a href="index.html" accesskey="t" rel="top">It Came From Beyond the 7th Layer</a>
+</span>
+</div>
+<div class="sitenav">
+<span class="navlink">
+<span class="navlink-label">Next:</span> <a href="33-ch-33.html" accesskey="n" rel="next">Vanished in Transit</a>
+</span>
+<span class="navlink">
+<span class="navlink-label">Previous:</span> <a href="31-ch-31.html" accesskey="p" rel="previous">It Came Down the Stack</a>
+</span>
+</div>
+</nav>
+<h1 data-number="32" id="ch-32">The Signal From Below</h1>
+<div class="subtitle">
+<p>Up the Stack: Punts, Telemetry, and Advertisements</p>
+</div>
+<p>In February of year three, Tomás Herrera notices that the helpdesk’s
+ticket reopen rate has crept up from about 4% to 11%. He’s fairly sure
+he knows why: the user-confirmation sample was quietly dropped after the
+Northway integration, and since then his team’s been measured hard on
+time to close, and two of his techs have started closing tickets the
+moment a workaround works, without checking that the fault is fixed.</p>
+<p>He mentions it to Dana in their weekly one-on-one. Dana’s had six
+escalations that week, two of them from the COO’s office. She nods, says
+it’s worth looking at, and writes it at the bottom of a long list.</p>
+<p>In May, two of Tomás’s best techs resign within a month of each
+other. In June, Victor Lindqvist, the COO, sees the quarterly people
+report: helpdesk attrition is up sharply. He asks Linda what’s going on.
+Linda asks Dana. Dana remembers a conversation in February.</p>
+<p>None of that traffic was encapsulation. Nobody wrapped a Rule into a
+Directive into a Message. These were signals traveling
+<strong>up</strong> the stack, from people to the org, and from the org
+to the outside world, and they travel by a completely different
+mechanism. Network people know it well. It’s the control plane.</p>
+<h2 data-number="32.1" id="people-to-the-org-punts-and-telemetry">People
+to the org: punts and telemetry</h2>
+<h3 data-number="32.1.1" id="the-networking-behavior">The networking
+behavior</h3>
+<p>A router has a <strong>data plane</strong> that forwards packets
+fast, in hardware, without looking at them much, and a <strong>control
+plane</strong> that runs the routing protocols and makes decisions on a
+much slower general-purpose CPU. Most traffic never touches the control
+plane. But some packets can’t be handled in hardware, and those get
+<strong>punted</strong> up to the CPU.</p>
+<p>Punts are expensive, and a flood of them can take a router down. So
+routers protect the CPU with <strong>control plane policing</strong>
+(CoPP): rate limits on punted traffic, by class. Routing protocol
+traffic gets a high limit and everything else gets less, and when a
+limit is exceeded, punts get dropped. That keeps the router alive. It
+also means some legitimate punts never arrive.</p>
+<p>The people running the network also need to know what the data plane
+is doing without examining every packet. So they get
+<strong>telemetry</strong>: interface counters that count everything but
+only as totals, and flow records that are often sampled, one packet in a
+thousand (Phaal et al., 2001; Claise et al., 2013). They see aggregates
+and samples, never the whole stream.</p>
+<h3 data-number="32.1.2" id="across-the-layers">Across the layers</h3>
+<p>An organization’s day-to-day work is its data plane, flowing through
+people and teams without leadership looking at most of it. Leadership is
+the control plane: slower, with far less capacity, and responsible for
+direction and resources.</p>
+<p><strong>A punt is voice.</strong> Albert Hirschman’s classic analysis
+of how people respond when an organization they belong to is declining
+named two basic options: <strong>voice</strong>, trying to change things
+from inside by speaking up, and <strong>exit</strong>, leaving
+(Hirschman, 1970). Tomás’s February conversation was a punt: expensive
+for him to send, and expensive for Dana to process.</p>
+<p><strong>CoPP is why punts get dropped.</strong> Dana didn’t decide to
+ignore Tomás. Her control plane was rate-limited, like anyone’s, and his
+punt landed in a lower class than escalations from the COO’s office.
+Here’s the cross-layer failure: <strong>the punts most likely to be
+dropped are the early, quiet, low-priority ones</strong>, and those are
+often the ones that would have prevented the expensive ones later. A
+reopen-rate concern in February is cheap. Two resignations in May
+aren’t.</p>
+<p><strong>Telemetry is what the org sees instead,</strong> and it has
+every limitation network people already know. It’s
+<strong>aggregated</strong>: the quarterly report showed attrition, not
+the conversation in February. It’s <strong>sampled</strong>: an
+engagement survey captures what was asked, of whoever answered, on the
+day they answered. It <strong>lags</strong>: attrition is exit, and exit
+usually comes after voice has failed. And it <strong>measures what’s
+countable</strong>, which is 9.7’s lesson (Chapter <a
+href="22-ch-22.html#ch-22">22</a>): time to close was measurable, and
+“did the fix work?” wasn’t, until the reopen rate made it visible.</p>
+<p><strong>Silence in the telemetry is a null, not a zero.</strong> That
+quarter, most of the helpdesk skipped the survey’s free-text questions,
+and the summary read that as “no major concerns.” Research on
+organizational silence describes how people hold back concerns they
+believe won’t be acted on, or that could cost them (Morrison &amp;
+Milliken, 2000), and how many carry unspoken beliefs about when speaking
+up is risky (Detert &amp; Edmondson, 2011). A blank comment box after a
+dropped punt is about the clearest null there is: people learned it
+wasn’t worth it.</p>
+<p><strong>Punts get NAT’d on the way up, too.</strong> “Two techs
+raised concerns about the migration timeline” becomes “IT is pushing
+back on the project.” Each translation makes the punt easier for the
+control plane to classify, and less accurate. When you punt something
+up, keep the Via field: say who it came from and exactly what they
+said.</p>
+<blockquote>
+<p><strong>Evidence check (E2):</strong> Hirschman’s framework is a
+classic in economics and organization studies. The silence research is
+well established in management studies. Neither is a precise model of
+any one team, so use them as lenses.</p>
+</blockquote>
+<h3 data-number="32.1.3" id="rebuilding-the-telemetry">Rebuilding the
+telemetry</h3>
+<p>After the resignations, Linda and Dana changed what their control
+plane could see. Reopen rate went back onto Dana’s weekly dashboard,
+next to time to close, because together they show whether fast closes
+are real closes. Dana started skip-level coffees, one helpdesk tech a
+week, with one question: “What’s slowing you down that I don’t know
+about?” That’s sampled telemetry, with a far richer record per sample
+than a survey score. She told her team leads that concerns about how a
+metric is changing behavior now go to the top of her list, which is a
+CoPP policy change: early signals about the system get a higher limit
+than late signals about a symptom. And the next survey summary flagged
+blank sections as “no data,” with a note asking managers to follow up.
+Two follow-ups turned up issues nobody had written down.</p>
+<p>None of it was expensive. It was about deciding, on purpose, which
+signals the control plane would see.</p>
+<h2 data-number="32.2" id="the-org-to-layer-10-route-advertisements">The
+org to Layer 10: route advertisements</h2>
+<p>Every spring, Halvorsen produces a SOC 2 report. Every quarter, Nadia
+sends Kestrel Ridge a short attestation that access controls are still
+operating. Halvorsen Europe is registered with the Dutch national cyber
+security authority under NIS2. And twice a year, Linda sits on an
+industry working group drafting guidance for logistics providers in
+health care.</p>
+<p>None of that is Halvorsen following a Rule. It’s Halvorsen talking
+back to Layer 10, and the networking analogy for it is BGP.</p>
+<h3 data-number="32.2.1" id="the-networking-behavior-1">The networking
+behavior</h3>
+<p>Your network <strong>advertises</strong> its prefixes to upstream
+providers and peers. A well-run upstream doesn’t accept just any
+advertisement: it checks that you’re entitled to the prefix, using
+prefix lists and increasingly RPKI, signed authorizations that say which
+network may originate which prefix (Lepinski &amp; Kent, 2012).
+Advertise a prefix you can’t actually deliver traffic to, and you’ve
+created a black hole. Many specific routes can be
+<strong>aggregated</strong> into one summary, which keeps the table
+manageable and hides detail. And advertisements travel fast and get
+recorded: you can withdraw a bad one, but route collectors already have
+a copy.</p>
+<h3 data-number="32.2.2" id="across-the-layers-1">Across the layers</h3>
+<p><strong>Assurance reports are signed advertisements.</strong> A SOC 2
+report or an ISO/IEC 27001 certificate is the org saying “here’s what
+our controls do,” with a third-party check attached, like an RPKI
+signature (10.5, Chapter <a href="28-ch-28.html#ch-28">28</a>).
+Customers read an auditor’s opinion instead of taking Halvorsen’s word.
+<strong>What this predicts:</strong> advertisements backed by
+independent evidence get accepted, and unbacked ones get filtered. And
+the black-hole rule applies: an org that claims controls it doesn’t
+operate, in a questionnaire or a sales pitch, is announcing a prefix it
+can’t deliver. It works until an auditor samples the evidence or an
+incident tests the control.</p>
+<p><strong>Incident reports are advertisements with strict
+timers.</strong> NIS2, for example, sets staged reporting for
+significant incidents: an early warning within 24 hours of becoming
+aware, a notification within 72 hours, and a final report within a month
+of that notification (NIS2, art. 23). The cross-layer point is that the
+timer starts at Layer 10 but the information has to come all the way up
+from Layer 8: someone on the data plane has to notice the incident and
+punt it, fast, through every layer, to the person who can report it. A
+punt that sits at the bottom of a manager’s list for a week can turn a
+24-hour obligation into a missed one.</p>
+<div class="callout callout-snapshot">
+<div class="callout-label">
+<p>Regulatory snapshot (as of 2026)</p>
+</div>
+<p>These NIS2 timelines come from the directive itself. National
+transposing laws set the details. Check your own jurisdiction’s version
+with your compliance team.</p>
+</div>
+<p><strong>Participation shapes the Rules themselves.</strong>
+Consultation responses to proposed rules, comments on draft standards,
+and positions taken by industry associations are the slowest, most
+global advertisements. An association’s position is route aggregation:
+the regulator sees the summary, not the members inside it. Participating
+in rule-making is a normal, legitimate part of how these systems are
+designed to work, whatever anyone’s view of a particular rule.</p>
+<p>And here’s the cross-layer catch: an org’s upstream advertisements
+are only as accurate as the punts and telemetry that reached the person
+writing them. When Linda’s working group drafted guidance recommending
+MFA on every login, including drivers’ shared truck tablets, she asked
+Tomás and Joe Tremblay first. Joe’s answer was specific: drivers wear
+gloves half the year, the tablets are shared across shifts, and
+per-login MFA had produced a workaround at Northway within a week, a
+code taped to the back of the tablet. Linda’s comment recommended MFA
+tied to the driver’s badge at shift start, plus device controls, and the
+final guidance included an alternative along those lines. That was a
+punt from Layer 8 that made it all the way to Layer 10.</p>
+<h3 data-number="32.2.3"
+id="a-questionnaire-read-as-a-route-advertisement">A questionnaire, read
+as a route advertisement</h3>
+<p>Vendor security questionnaires are the advertisements IT people
+actually touch. When a new hospital customer sent a 140-question
+questionnaire, Nadia split it across five people, and the first drafts
+described the policy, not the practice. “Are privileged accounts
+reviewed quarterly?” Yes, because the policy says so, but Priya knew the
+last review was five months ago. “Is data encrypted at rest on all
+systems?” Yes, because the standard says so, but Grace knew about two
+legacy servers on a documented exception.</p>
+<p>Nadia’s rule for the final version was the BGP rule: advertise what
+you can deliver. Every “yes” had to be one an auditor could sample and
+confirm, and where practice didn’t match policy, the answer said so,
+with the exception and the plan. The customer came back with two
+follow-up questions, both about the exceptions, and accepted the
+answers. An honest advertisement with two documented exceptions gets
+accepted. A clean-looking one that fails its first sample costs
+credibility on every other answer.</p>
+<div class="callout callout-analogy">
+<div class="callout-label">
+<p>Where the analogy breaks</p>
+</div>
+<p>A router can’t learn that its CoPP policy is wrong unless someone
+reconfigures it. People can, and so can the people who punt: they notice
+when they’re dropped, and most stop after two or three, which is how
+organizational silence gets built. And BGP advertisements are
+machine-checked, while advertisements to Layer 10 involve judgment at
+every step. An audit report is an informed professional opinion,
+valuable for exactly that reason, and still an opinion.</p>
+</div>
+<p>Three checks follow the signal up:
+<code>show punt-path &lt;issue&gt;</code> (when my team raises this,
+where does it go, and how many like it were dropped?),
+<code>show telemetry &lt;team&gt;</code> (what does leadership actually
+see, and where are the nulls?), and <code>show advertisements</code>
+(what have we told Layer 10, and can we back it?). Appendix <a
+href="52-appendix-c.html#appendix-c">C</a> has the full lists.</p>
+<h2 data-number="32.3" id="fixes-24">Fixes</h2>
+<h3 data-number="32.3.1" id="what-you-control-10">What you control</h3>
+<ul>
+<li><strong>Punt with Via and Type.</strong> Say exactly what you’ve
+seen, from whom, and whether you’re asking for action or putting it on
+record.</li>
+<li><strong>If you’re a manager, set your own CoPP on purpose.</strong>
+Early, quiet signals about how your team’s work is going belong near the
+top.</li>
+<li><strong>Read nulls as missing data,</strong> and pair telemetry with
+sampling: skip-levels and retros catch what counters miss.</li>
+<li><strong>Don’t advertise what you can’t deliver.</strong> In
+questionnaires and sales answers, describe the controls that actually
+operate.</li>
+<li><strong>Know the reporting timers,</strong> and who to punt a
+possible incident to.</li>
+</ul>
+<h3 data-number="32.3.2" id="what-to-escalate-17">What to escalate</h3>
+<ul>
+<li><strong>Metrics that reward the wrong thing,</strong> to whoever
+owns the metric (Chapter <a href="22-ch-22.html#ch-22">22</a>).</li>
+<li><strong>Dropped punts that turned into exits.</strong> Say so in
+writing, so the control plane learns the cost of its rate limits.</li>
+<li><strong>Gaps between advertised and actual controls,</strong> to
+compliance, before an auditor finds them.</li>
+</ul>
+<div class="callout callout-paygrade">
+<div class="callout-label">
+<p>Above your pay grade</p>
+</div>
+<p>Reports of harassment, discrimination, safety concerns, or wrongdoing
+aren’t telemetry, and shouldn’t be rate-limited like ordinary
+escalations. They have their own channels, such as HR and ethics lines.
+If you receive one, route it there, and don’t summarize it on the way.
+And whether an incident triggers a legal reporting obligation is a
+decision for legal and compliance, so escalate immediately and let them
+decide.</p>
+</div>
+<h2 data-number="32.4" id="key-takeaways-28">Key takeaways</h2>
+<ul>
+<li>Signals going up the stack don’t travel by encapsulation. They
+travel through punts, telemetry, and route advertisements, and the
+early, quiet punts are dropped first, even though they’re often the most
+valuable.</li>
+<li>Telemetry is aggregated, sampled, lagging, and limited to what’s
+countable. Silence in it is a null, not a zero.</li>
+<li>Orgs advertise to Layer 10 through assurance reports, incident
+reports, and participation. Those advertisements are only as good as the
+signals that reached the people writing them, and false ones become
+black holes.</li>
+</ul>
+<aside class="suggest"><p>Spot a mistake in this chapter? <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=1-correction.yml&amp;chapter=32.%20The%20Signal%20From%20Below&amp;version=0.13.0">Suggest a correction</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/issues/new?template=2-fact-check.yml&amp;chapter=32.%20The%20Signal%20From%20Below&amp;version=0.13.0">Report a fact or citation</a> &middot; <a href="https://github.com/pancakesaregood/it-came-from-beyond-the-7th-layer/edit/main/chapters/32-up-the-stack.md">Edit this chapter</a></p><p class="suggest-small">Version 0.13.0. Free under CC BY-NC-SA 4.0.</p></aside>
+</body>
+</html>
