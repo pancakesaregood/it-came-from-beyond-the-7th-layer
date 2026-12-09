@@ -47,9 +47,10 @@ A second-order check: the first draft of C-01 opened 20 chapters with "In the he
 | EPUBCheck 5.4.0 | 0 fatals, 0 errors, 0 warnings |
 | `scripts/check_output.py` | 69 pages, 0 problems |
 
-## Still to do before release
+## Release (2026-12-09)
 
-- Audio: about 25 chapters' narration changed. `scripts/release.py` re-renders only changed chapters and repackages the M4B; the release gate checks timings match.
-- Read-along: realigns from the new timings; re-run the alignment audit (target 99% or better, as in v0.12.1).
-- Landing page: page count stays "about 350" (347); audio length to re-check after rendering.
-- An author read-through of at least one chapter per layer.
+Released as v0.13.0 on the author's instruction.
+
+- Audio: the 25 changed chapters re-rendered, the rest skipped as unchanged; M4B repackaged (15.4 hours). Release gate passed locally and against the uploaded assets; 51 chapters in sync.
+- Read-along audit on the live site: 4,571 of 4,593 segments matched (99.5%; v0.12.1 was 99.6%). Two new misses, both keep the previous highlight: the "UDP versus TCP" heading in 8.4 and the two-word line "It doesn't." in 10.6. The rest are the same part introductions, diagram descriptions and capture lines as before.
+- Landing page: page count stays "about 350" (347). The audiobook line said "About 14 hours", already wrong in v0.12.1 (15.8 hours); corrected to "About 15 hours".
