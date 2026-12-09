@@ -8,17 +8,19 @@ The systems team built a new server and opened a ticket for the network team: "N
 
 Nobody in that thread was lazy. Each team had a complete, sensible idea of what a finished request looks like. They just didn't have the same idea, and nobody had ever written either one down.
 
-That's 9.2. The work is fine on both sides. It gets dropped at the boundary.
+The work is fine on both sides. It gets dropped at the boundary.
 
 ## What lives at this layer
 
-9.2 is where teams meet. It covers how the org is divided up, and how work crosses those divisions.
+8.2 was one person's link between body and words. At Layer 9 the links are between teams: how the org is divided up, and how work crosses those divisions.
 
 - **Team boundaries.** Who's on which team, and what each team owns.
 - **Reporting lines.** The org chart, including the dotted lines.
 - **Ownership seams.** The places where one team's responsibility ends and the next one's begins, and the work that falls in the gap.
 - **Handoffs.** Every point where work leaves one team and enters another.
 - **Interaction modes.** How two teams are supposed to work together: closely, through a defined service, or not much at all.
+
+Crossing a boundary gives a Directive its **Assignment**: which team owns it, and what has to cross each boundary for the work to happen. Assignment writes **Dst**, who actually has to act. A Directive with the wrong Dst is like a frame sent to the wrong MAC address on a shared segment: everyone sees it, and nobody picks it up.
 
 ## Who owns this layer
 
@@ -102,12 +104,6 @@ Mary and Tom Poppendieck, writing about lean software development, described han
 
 > **Evidence check (E2, E3, E4):** Conway's Law and the mirroring hypothesis have decent empirical support, with known exceptions, notably open-source projects. Reading it as a map of where conflict collects is my extension. Thompson's interdependence types are a classic, widely used framework. Team Topologies is a practitioner framework: built from experience rather than controlled studies, widely adopted, and consistent with the research above.
 
-## In the packet
-
-At 9.2, a Directive picks up its **Assignment**: which team owns it, and what has to cross each boundary for the work to happen. In header terms, this writes **Dst**, who actually has to act. A Directive with the wrong Dst is like a frame sent to the wrong MAC address on a shared segment: everyone sees it, and nobody picks it up.
-
-The most common cross-layer failure that starts here is the answer that comes back by a different path. A request crosses the boundary one way, through a ticket, and the reply comes back another, through a manager or a hallway conversation, and lands with someone who never saw the request and has no state for it. Stateful devices drop traffic like that, and so do people. Chapter 33 covers asymmetric routing across layers.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -120,28 +116,9 @@ The most common cross-layer failure that starts here is the answer that comes ba
 | Two teams "collaborating" forever on routine work | Wrong interaction mode | Running a full mesh where a hub would do |
 | Fights always happen between the same two teams, whoever's on them | Seam in the org chart | Conway's Law |
 
-## Show commands
+One boundary failure spreads beyond this layer: the answer that comes back by a different path. A request crosses one way, through a ticket, and the reply comes back another, through a manager or a hallway conversation, to someone who never saw the request and has no state for it. Stateful devices drop traffic like that, and so do people. Chapter 33 covers asymmetric routing across layers.
 
-```
-layer9# show vlan brief
-! Who's actually on which team, as opposed to the org chart?
-! What does each team own? Is anything owned by no one?
-! What gets broadcast inside my team that the next team needs?
-```
-
-```
-layer9# show ip ospf neighbor
-! Which teams do we hand work to, and receive work from?
-! Which of those handoffs reliably complete, and which keep bouncing?
-! What mode are we supposed to be in with each team? Do they agree?
-```
-
-```
-layer9# diff handoff-spec <team-a> <team-b>
-! What does my team think a complete request looks like?
-! What does their team think? Has anyone ever written either down?
-! Who's quietly filling in the gaps?
-```
+At the boundary: `show vlan brief` (who's really on which team, and what does nobody own?), `show ip ospf neighbor` (which handoffs complete and which keep bouncing?), and `diff handoff-spec <team-a> <team-b>` (what does each side think a complete request looks like?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -197,8 +174,6 @@ For the bigger builds, the ones where the design isn't settled yet, they agree s
 
 ## Key takeaways
 
-- Teams are broadcast domains. What's common knowledge inside one is unknown next door, unless someone deliberately routes it across.
-- Handoffs that keep bouncing are usually an MTU mismatch: two teams with different definitions of "complete." More meetings won't fix it. A written spec will.
-- Someone silently absorbing incomplete handoffs is running `mtu-ignore`. It hides the fault until they're gone.
-- Match the coordination to the dependency: specs for sequential work, working together for reciprocal work, and make the interaction mode explicit.
-- Dual reporting lines leak untagged work. Tag the work, and get the two managers to agree on defaults.
+- Teams are broadcast domains. What's common knowledge inside one is unknown next door unless someone deliberately routes it across.
+- Handoffs that keep bouncing are an MTU mismatch: two definitions of "complete." A written spec fixes it; someone quietly absorbing the gaps only hides it.
+- Match coordination to the dependency, make the interaction mode explicit, and tag work that arrives through dual reporting lines.

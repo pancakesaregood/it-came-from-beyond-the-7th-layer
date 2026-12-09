@@ -108,24 +108,10 @@ Divide and conquer gets furthest fastest, and Tomás now has a layer hypothesis:
 
 > **Where the analogy breaks:** Network layers are independent enough to test one at a time. People's layers aren't. Asking someone about their interests (8.7) can make them feel heard (8.4) and change how they see you (8.3) all at once. That's mostly good news, since well-run troubleshooting tends to improve several layers together, but your test results won't be as clean as a ping. And unlike a NIC, people can't just discard an outer header once it's read. Sometimes the tone is the payload, and needs its own answer.
 
-## Show commands
-
-```
-stack# show pdu detail <thing>
-! What did this look like at each sublayer?
-! Which header is causing the trouble: tone, source, priority, scope?
-```
-
-```
-stack# decap <pdu>
-! Strip the outer header. What's the Directive inside?
-! Strip that. Is there a Rule inside, or several payloads with different sources?
-! What's the innermost purpose, and does everyone actually agree with it?
-```
+Decapsulation has two commands: `show pdu detail <thing>` (what did this look like at each sublayer, and which header is causing the trouble?) and `decap <pdu>` (strip the outer header, find the Directive, then the Rule, then the purpose). Appendix C has them in full.
 
 ## Key takeaways
 
 - Bottom-up fits vague or scattered symptoms and anything during or after an incident. Top-down fits clear disagreements in healthy relationships. Divide and conquer fits when you're not sure.
-- When a problem crosses layers, decapsulate: strip the outer header first, then find out whether there's a Rule inside, then find its purpose.
-- Ask whether the conflict is about the payload or a header. In my experience, most cross-layer fights turn out to be about headers.
+- When a problem crosses layers, decapsulate: strip the outer header, find out whether there's a Rule inside, then find its purpose. In my experience, most cross-layer fights turn out to be about headers.
 - The most common mistake is a real fix at the wrong layer.

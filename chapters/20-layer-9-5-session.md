@@ -16,7 +16,7 @@ In 8.5 the session was one conversation between two people, and the hard part wa
 - **Process lifecycle.** How work gets opened, tracked, and closed, including how projects get killed.
 - **Change types.** Which changes need full review, which are pre-approved, and what happens in an emergency.
 
-In the header model, the Decision behind a Directive writes **Src**: who approved it, and under what authority. It's the field people most need when they want to question a Directive, and the one most often stripped on the way down ("it's been decided").
+The Decision behind a Directive writes its **Src** field: who approved it, and under what authority. It's the field people most need when they want to question a Directive, and the one most often stripped on the way down ("it's been decided").
 
 ## Who owns this layer
 

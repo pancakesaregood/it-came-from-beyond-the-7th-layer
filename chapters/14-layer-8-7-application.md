@@ -14,7 +14,7 @@ The ticket asked for a solution. The person needed something else. That's 8.7, a
 
 ## What lives at this layer
 
-8.7 is the actual content of a conflict: what each person wants, and why.
+The actual content of a conflict: what each person wants, and why.
 
 - **Positions:** what someone says they want. "Open the port." "No changes this week." "I need admin rights."
 - **Interests:** why they want it. The underlying needs, worries, and goals that the position is meant to serve.
@@ -34,6 +34,8 @@ Anyone who's spent time on technical forums knows the **XY problem**. Someone wa
 Positions are Y. Interests are X. Most conflicts are two people arguing about their Ys.
 
 **What this predicts:** when you hit a hard "no," stop arguing about the Y and ask about the X. "What are you trying to accomplish?" is the single most useful question at this layer.
+
+Sometimes the question needs asking more than once. That's because a Directive arriving from the organization turns into someone's **Interest** here: "I need this done." A person's interest and the org's Objective (9.7, Chapter 22) often travel together, but they aren't the same, and a position can be a Directive's payload in disguise. When Kenji won't budge on a firewall rule, the position may be his, the interest may be his team's metric, and the purpose may be a Rule two layers further down. Ask once and you get a person's interest. Ask again and you may reach a Directive. Ask once more and you may reach a Rule and the harm it exists to prevent. Chapter 36 turns that into a method: decapsulating all the way to the purpose.
 
 ### Headers and payload
 
@@ -108,12 +110,6 @@ IT lives on that fault line. Security and change control sit on one side. Innova
 
 That's not a problem to fix. Both values are legitimate, and an organization needs both. It's a tension to manage, by being clear about which value wins in which situation. That usually means a Layer 9 decision: a policy that says what risk level needs which approval.
 
-## In the packet
-
-At 8.7, a Directive arriving from the organization becomes someone's **Interest**: "I need this done." That's the handoff point between Layer 9 and Layer 8, and it's where two things that look identical get confused. A person's interest and the org's Objective (9.7, Chapter 22) often travel together, but they aren't the same, and a position at 8.7 is sometimes a Directive's payload in disguise. When Kenji won't budge on a firewall rule, the position may be his, the interest may be his team's metric, and the purpose may be a Rule two layers further down.
-
-That's why the XY question, "what are you trying to accomplish?", sometimes needs asking more than once. The first answer is a person's interest. Ask again and you may reach a Directive. Ask once more and you may reach a Rule and the harm it exists to prevent. Chapter 36 turns that into a method: decapsulating all the way to the purpose.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -126,28 +122,7 @@ That's why the XY question, "what are you trying to accomplish?", sometimes need
 | A deal that collapses later | One side's interest was never surfaced | Payload never inspected |
 | Someone holding firm against a reasonable offer | Their BATNA is better than you think | They have another route |
 
-## Show commands
-
-```
-layer8# show positions
-! What exactly is each side asking for?
-! Is that a goal, or someone's idea of how to reach a goal?
-```
-
-```
-layer8# show interests
-! Why do they want that? What would it let them do?
-! What are they worried will happen if they don't get it?
-! What do I actually need, underneath what I'm asking for?
-! Which core need might be under threat: autonomy, competence, or relatedness?
-```
-
-```
-layer8# show policy-map
-! What does each side value most here: security, speed, control, fairness?
-! Is this a values tension that needs a policy decision instead of a negotiation?
-! What's my BATNA? What's theirs?
-```
+To separate the two: `show positions` (what is each side asking for?), `show interests` (why, and what are they worried about?), and `show policy-map` (is this a values tension that needs a policy decision, and what's each side's BATNA?). Appendix C has them in full.
 
 ## Fixes
 
@@ -248,8 +223,6 @@ The golden bridge: Kenji makes a point of saying in the meeting, in front of the
 
 ## Key takeaways
 
-- Positions are what people ask for. Interests are why. Positions often conflict when interests don't.
-- Most hard requests are XY problems. Ask what the person is trying to accomplish.
-- Three core needs sit under a lot of conflict: autonomy, competence, and relatedness. When one is threatened, the argument shows up somewhere else.
-- Use objective criteria to move from "my opinion vs yours" to "what does the standard say?"
-- Some values really do clash. Don't merge them. Route on a different field, or push the decision to policy.
+- Positions are what people ask for; interests are why. Most hard requests are XY problems, so ask what the person is trying to accomplish, and ask again.
+- Autonomy, competence, and relatedness sit under a lot of conflict. When one is threatened, the argument shows up somewhere else.
+- Use objective criteria to get out of "my opinion vs yours," and when values truly clash, push the decision to policy instead of splitting the difference.

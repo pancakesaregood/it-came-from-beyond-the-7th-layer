@@ -84,22 +84,7 @@ The check has to work in both directions. Real requirements get dismissed as "ju
 | A rule stricter than its source, defended as "required" | A legitimate internal choice presented as an obligation |
 | Nobody can say when a rule was last reviewed | A static route that never aged out |
 
-## Show commands
-
-```
-layer10# show rule-source
-! Where does this requirement actually come from?
-! Statute, regulation, guidance, contract, standard, policy, procedure, or habit?
-! Can I see the actual text? Does it say what we've been told it says?
-```
-
-```
-layer10# show rule-source detail
-! Who wrote it, and who owns it now?
-! When was it last reviewed? Which version, which audit, which system?
-! Who can grant an exception?
-! Is it stricter than the source it implements? If so, was that deliberate?
-```
+Both checks start with the text: `show rule-source` (statute, regulation, guidance, contract, standard, policy, procedure, or habit, and does it say what we've been told?) and `show rule-source detail` (who owns it, when was it reviewed, who can grant an exception, and is it stricter than its source on purpose?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -143,8 +128,6 @@ Nobody lied about the 90-day rule, and nobody was being difficult. It was a stat
 
 ## Key takeaways
 
-- Before you argue with any rule, ask what kind of rule it is. The source decides who wrote it, who can change it, and who can grant an exception.
-- When rule sources disagree, the more authoritative one wins, but a more specific internal rule can legitimately be stricter. It's a route your own org configured, and its owner can reconsider it.
-- Watch for disguised rules: habits, worries, and stale findings wearing a compliance badge. Run a reverse-path check back to the source text, and check its age.
-- Watch for the classic mix-ups: PCI DSS as law, SOC 2 as a certification, guidance as statute, and questionnaires as regulation.
-- "Which document is that from?" is a normal question. Ask it every time, about the rule and never about the person, and write down the answer.
+- Before you argue with any rule, ask what kind of rule it is. The source decides who wrote it, who can change it, and who can grant an exception. "Which document is that from?" is a normal question; ask it about the rule, never about the person.
+- When sources disagree, the more authoritative one wins, but a more specific internal rule can legitimately be stricter. It's a route your own org configured, and its owner can reconsider it.
+- Watch for disguised rules (habits, worries, and stale findings wearing a compliance badge) and for the classic mix-ups: PCI DSS as law, SOC 2 as a certification, guidance as statute.

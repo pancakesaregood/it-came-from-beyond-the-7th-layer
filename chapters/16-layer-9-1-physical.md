@@ -6,11 +6,11 @@ Two managers are in your director's office, and it's getting tense. One needs th
 
 Here's what nobody in that room said out loud: there are two contractors and three contractors' worth of work. Somebody was always going to lose. The only open question was whether that got decided on purpose, or got decided by whoever argued harder.
 
-That's 9.1. Before anything else in the org can work, there has to be enough power on the wire.
+Before anything else in an org can work, there has to be enough power on the wire.
 
 ## What lives at this layer
 
-9.1 is the physical substrate of the org: the stuff that gets counted and budgeted.
+8.1 was one person's power and cooling. This is the org's version: the stuff that gets counted and budgeted.
 
 - **Headcount.** How many people, with which skills, on which teams.
 - **Budget.** Money for staff, contractors, tools, and hardware.
@@ -20,6 +20,8 @@ That's 9.1. Before anything else in the org can work, there has to be enough pow
 - **Load.** How much work is being pushed through all of the above.
 
 The common thread is that everything here is finite. Every conflict at 9.1 comes back to the same thing: more demand than supply, and no clear rule for who gets what.
+
+The last header a Directive gets before it reaches a person is its **Allocation**: the people, hours, budget, and tools actually committed. Allocation is where **DSCP** gets settled. Every layer above can mark a Directive as critical, and this one decides what's actually resourced. When the two don't match, the stated priority is a marking nobody honors.
 
 ## Who owns this layer
 
@@ -91,12 +93,6 @@ For conflict, the important part is the cross-group ties. Those weak ties are th
 
 > **Evidence check (E1, E2, E3):** The queueing math is solid; how closely real teams follow it varies, but the shape of the curve holds. Brooks's law is a rule of thumb from experience, widely accepted in software, not a measured result. Allen's work is old but well replicated in spirit, and the Yang et al. study is large and recent, though it covers one company during an unusual period.
 
-## In the packet
-
-At 9.1, the last step before a Directive reaches a person, it picks up its **Allocation**: the people, hours, budget, and tools actually committed. In header terms, this is where **DSCP** gets settled. Every header above 9.1 can mark a Directive as critical, and 9.1 decides what's actually resourced. When the two don't match, the stated priority is a marking nobody honors.
-
-The most common cross-layer failure that starts here is the unfunded Directive. It has an Objective, a Decision, an owner, and a channel. It looks complete in every log. And it arrives at Layer 8 with no Allocation, so a person has to carry it out of time they don't have, which is how a Layer 9 fault turns into an 8.1 one: exhaustion, dropped balls, and eventually a Layer 8 conflict about who's not pulling their weight. Chapter 31 follows a Directive down the stack and shows where this happens.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -109,28 +105,9 @@ The most common cross-layer failure that starts here is the unfunded Directive. 
 | New hires made things slower for a while | Onboarding load | Adding links that need configuring before they carry traffic |
 | People are quietly burning out | Chronic overload | Thermal throttling |
 
-## Show commands
+The failure that travels furthest is the unfunded Directive. It has an Objective, a Decision, an owner, and a channel, and it looks complete in every log. It arrives at Layer 8 with no Allocation, so a person has to carry it out of time they don't have. That's how a Layer 9 fault becomes an 8.1 one: exhaustion, dropped balls, and eventually a Layer 8 conflict about who's not pulling their weight. Chapter 31 follows a Directive down the stack and shows where it happens.
 
-```
-layer9# show power inline
-! What's the budget for this team, in people, money, and hours?
-! Who's drawing more than they were allocated?
-! When it runs out, who gets shed first? Has anyone actually decided?
-```
-
-```
-layer9# show interface utilization <team>
-! Roughly how busy is this team? Is there any slack at all?
-! How long do requests wait before anyone starts them?
-! When are the predictable peaks?
-```
-
-```
-layer9# show inventory
-! What tools, access, and skills does the work actually need?
-! What's missing, and who's working around it?
-! Where do people sit, and which cross-team links does that cut?
-```
+For the budget itself: `show power inline` (what's allocated, who's over, and who gets shed first?), `show interface utilization <team>` (is there any slack, and when are the peaks?), and `show inventory` (what tools, access, and skills does the work need, and what's missing?). Appendix C has the full questions.
 
 ## Fixes
 
@@ -192,8 +169,6 @@ Linda makes the call: Northway gets priority, the third contractor covers part o
 
 ## Key takeaways
 
-- Everything at 9.1 is finite. Most conflict here is more demand than supply with no clear rule for who gets what.
-- Two teams fighting over the same resource are often a PoE budget with no priorities set. The fix is a priority decision by whoever owns the budget, not a better argument.
-- Shared teams are oversubscribed by design. Conflict spikes when demand correlates, and those peaks are predictable.
-- Wait times explode as utilization approaches 100%. A fully utilized team is a team whose queue is about to become everyone's problem. Slack is headroom.
+- Everything here is finite. Two teams fighting over the same resource are usually a PoE budget with no priorities set, and the fix is a priority decision by whoever owns the budget, not a better argument.
+- Wait times explode as utilization approaches 100%. Shared teams peak when demand correlates, and those peaks are predictable. Slack is headroom.
 - Placement changes cut the informal cross-team links first. Rebuild them on purpose.

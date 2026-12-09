@@ -8,7 +8,7 @@ One team reads it as a record of what happened and what everyone learned. The ot
 
 Same document. Same words. Two completely different messages, because each team decoded it with what it already believed about how this org treats people when things go wrong.
 
-That's 9.6. The org doesn't just transmit events. It interprets them, and the interpretation depends on the culture it lands in.
+The org doesn't just transmit events. It interprets them, and the interpretation depends on the culture it lands in.
 
 ## What lives at this layer
 
@@ -17,6 +17,8 @@ That's 9.6. The org doesn't just transmit events. It interprets them, and the in
 - **Blame vs learning.** What happens when something goes wrong, and to whom.
 - **Psychological safety.** Whether people feel safe admitting mistakes, asking questions, and disagreeing.
 - **Subcultures.** Different teams, functions, and sites with their own local norms and their own way of reading the same events.
+
+Culture adds a **House reading** to every Directive: how the org's culture decodes it, and so how it gets encoded on the way down. It sits between each person's Reading (8.6, Chapter 13) and a profession's or jurisdiction's Prevailing reading (10.6, Chapter 29), and it mostly writes the **Type** field: whether a request arrives as a suggestion, a mandate, or an accusation.
 
 ## Who owns this layer
 
@@ -102,12 +104,6 @@ Blameless postmortems, popularized in web operations, are built on the idea that
 
 > **Evidence check (E2, E3):** Psychological safety has a large and consistent research base, mostly survey-based and correlational. Westrum's typology is supported mainly through the DORA research program, which is large-scale survey work. Schein's model is enormously influential but comes mostly from qualitative case work, so treat it as a way to see culture, not a measurement. Blameless postmortems are a practitioner approach, consistent with the research on safety and learning.
 
-## In the packet
-
-At 9.6, a Directive picks up its **House reading**: how the org's culture decodes it, and therefore how it gets encoded on the way down. It's the middle member of the reading family. Below it is each person's Reading (8.6, Chapter 13). Above it is a profession's or jurisdiction's Prevailing reading (10.6, Chapter 29). In header terms, the House reading mostly writes the **Type** field: whether a request arrives as a suggestion, a mandate, or an accusation.
-
-The most common cross-layer failure that starts here is a house reading that widens a Rule. A cautious culture reads a narrow contract clause as a broad mandate, writes the broad version into policy, and the people at the bottom of the stack experience the widened Directive as overreach from "compliance." Nobody downstream can see that the Rule was narrower. Chapter 31 follows a Rule through its house reading and shows where the scope changes.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -120,28 +116,9 @@ The most common cross-layer failure that starts here is a house reading that wid
 | New ideas get "that won't work here" | Assumptions protecting the status quo | Firmware that rejects new config |
 | Ops, design, and leadership each describe the same incident differently | Subculture gap | Three code pages |
 
-## Show commands
+A house reading can also widen a Rule. A cautious culture reads a narrow contract clause as a broad mandate and writes the broad version into policy, and the people at the bottom experience the widened Directive as overreach from "compliance." Nobody downstream can see that the Rule was narrower. Chapter 31 follows a Rule through its house reading and shows where the scope changes.
 
-```
-layer9# show alert-handling
-! What happened to the last person who reported bad news?
-! What happened to the last person who admitted a mistake?
-! Would I report my own mistake here, quickly, to everyone?
-```
-
-```
-layer9# diff espoused-values actual-behavior
-! What does this org say it values?
-! What does it reward, tolerate, and punish in practice?
-! Where those don't match, what's the real assumption?
-```
-
-```
-layer9# show logging postmortem <incident>
-! What was the first question asked after the last incident?
-! Did the review find a system cause, or a person?
-! Would the people involved describe it the same way leadership would?
-```
+To read your own org's code page: `show alert-handling` (what happened to the last person who reported bad news?), `diff espoused-values actual-behavior` (what does it reward and punish in practice?), and `show logging postmortem <incident>` (did the last review find a system cause, or a person?). Appendix C has the full set.
 
 ## Fixes
 
@@ -205,8 +182,6 @@ Dana calls the Northway tech who made the change and thanks him for owning it so
 
 ## Key takeaways
 
-- The same event gets decoded differently depending on the culture it lands in. Teams share code pages, written by their history.
-- Culture has three levels: what you can see, what the org says, and the underlying assumptions everything runs on. Updating the docs doesn't update the firmware. Diff behavior against stated values to find the real assumptions.
-- How the org treats the person who reports bad news trains everyone watching. Thank the messenger, every time.
-- Psychological safety is a team property, it varies a lot between teams, and team leads have real influence over it.
-- Blameless doesn't mean consequence-free. It means drawing the line between honest mistakes and reckless behavior deliberately, rather than defaulting to blame.
+- The same event decodes differently depending on the culture it lands in. Teams share code pages written by their history, and updating the docs doesn't update the firmware: diff behavior against stated values to find the real assumptions.
+- How the org treats the person who reports bad news trains everyone watching. Psychological safety is a team property, and team leads have real influence over it.
+- Blameless doesn't mean consequence-free. It means drawing the line between honest mistakes and reckless behavior on purpose.

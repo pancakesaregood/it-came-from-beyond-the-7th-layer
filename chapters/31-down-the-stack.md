@@ -121,22 +121,7 @@ Three questions hide in that block, and they have different answers. Did the old
 
 I wrote a book about the strange things that happen above Layer 7. Then I found Layer 10 on my own cover.
 
-## Show commands
-
-```
-layer9# show directive build <rule>
-! For each sublayer, 9.7 to 9.1: what header got added, and by whom?
-! Objective: is it measuring the condition, or the appearance?
-! House reading: stricter than the Rule? Was that costed?
-! Allocation: what's actually committed, and for how long?
-```
-
-```
-stack# show overhead <pdu>
-! How big is the payload? How much header did it pick up at each layer?
-! For each header: what job is it doing for THIS payload?
-! Which headers are load-bearing for a Rule, and which are ceremonial?
-```
+Two commands do the walk: `show directive build <rule>` asks, for each sublayer from 9.7 down to 9.1, what header got added and by whom, and `show overhead <pdu>` asks how much header the payload picked up and which headers are load-bearing for a Rule and which are ceremonial. Appendix C has the full questions.
 
 ## Fixes
 
@@ -154,7 +139,6 @@ stack# show overhead <pdu>
 
 ## Key takeaways
 
-- A Rule entering an org picks up a header at each Layer 9 sublayer, and a Directive reaching a person picks up one at each Layer 8 sublayer. Every hop is a chance for the PDU to change.
+- A Rule entering an org picks up a header at each Layer 9 sublayer, and a Directive reaching a person picks up one at each Layer 8 sublayer. Every hop is a chance for the PDU to change, and the outer header decides whether the payload arrives.
 - A Directive with every header but Allocation looks perfect and does nothing. Check 9.1 first.
-- The same Directive arrives as very different Messages depending on who wraps it and how. The outer header decides whether the payload arrives.
 - Overhead is a ratio, and headers do real work. Find the ceremonial ones, but check Layer 10 before you cut them.

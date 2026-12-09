@@ -144,6 +144,8 @@ Same template as the books, with one addition:
 10. Callouts: Where the analogy breaks, Above your pay grade, and the Swap test at Layers 9 and 10
 11. Key takeaways
 
+**Changed in v0.13.0:** "In the packet" and "Show commands" are no longer separate sections. Their content is written into each chapter in its own words, and the command blocks live in `commands/`. The current template is in `style-guide.md` (section 7).
+
 ## One story, one cast
 
 Halvorsen Freight, about three years:

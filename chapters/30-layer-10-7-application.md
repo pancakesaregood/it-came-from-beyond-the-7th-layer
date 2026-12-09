@@ -16,7 +16,7 @@ Nadia's answer starts with "the privacy rules don't allow it," and that's where 
 
 ## What lives at this layer
 
-10.7 is the top of the stack: the purpose. Every rule at Layer 10 exists to protect something or someone, and knowing what that is changes how you work with the rule.
+The top of the stack: the purpose. Every rule at Layer 10 exists to protect something or someone, and knowing what that is changes how you work with the rule.
 
 Things that live here:
 
@@ -41,6 +41,8 @@ Rules work the same way. The literal requirement is the MUST. The intent is the 
 The second analogy is simpler. Everything below 10.7 is headers: jurisdiction, roles, institutions, delivery, assurance, interpretation. They're essential for getting the requirement to you intact. But the payload is the purpose, and if the headers arrive perfectly and the payload is missing, you've delivered nothing useful.
 
 At 8.7 (Chapter 14), this was the XY problem: someone wants X, decides Y is the way to get it, and asks about Y without ever mentioning X. Fisher and Ury's positions and interests are the same idea. At Layer 10, the rule's text is often the position, and its intent is the interest. Dana's "give us the database" is a position too.
+
+The **Purpose** is a Rule's innermost payload: the harm it exists to prevent, and the people it protects. Every header added below wraps around it, and the Message that finally reaches a person is often six headers away. So the most common failure involving 10.7 is a receiver who stops unwrapping too early, not a fault up here: people argue about the Directive's scope and never reach the Purpose, which is usually the one thing both sides agree on. Chapter 36 turns this into a method, decapsulating all the way down.
 
 > **Where the analogy breaks:** RFCs usually have a single authoring group and a rationale written down in one place. Rules often have many authors over many years, and their intent can be contested, even among the people who wrote them. And unlike an RFC, knowing a rule's intent never gives you permission to ignore its text. Intent helps you meet the rule well and helps you talk to compliance. It doesn't replace the requirement.
 
@@ -84,12 +86,6 @@ Acceptance is where the test starts, not where it ends. A necessary security con
 
 > **Not legal advice:** Knowing a rule's intent helps you design better solutions and have better conversations with compliance. It doesn't change what the rule requires. Whether a design meets a legal requirement is a decision for your privacy, compliance, and legal teams.
 
-## In the packet
-
-At 10.7, a Rule's innermost payload is its **Purpose**: the harm it exists to prevent, and the people it protects. It's the most abstract data in the whole stack, and so it sits deepest. Every header added at every layer below wraps around it, and the Message that finally reaches a person is often six headers away from it.
-
-That's why the most common cross-layer failure involving 10.7 isn't a fault at 10.7 at all. It's a receiver who stops unwrapping too early. People react to the Message's outer header, argue about the Directive's scope, and never reach the Purpose, which is usually the one thing both sides agree on. Chapter 36 turns this into a method: decapsulating all the way down, and bringing the purpose back up to the conversation where it was lost.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening |
@@ -101,32 +97,7 @@ That's why the most common cross-layer failure involving 10.7 isn't a fault at 1
 | Compliance seen as blocking good outcomes | IT and compliance arguing positions, not interests |
 | Someone proposes skipping a requirement because "the intent is met anyway" | Intent misused as a loophole |
 
-## Show commands
-
-```
-layer10# show intent <rule>
-! What does this rule say it's for? Purpose clause, recitals, guidance, objective?
-! Which harm is it trying to prevent?
-! Who does it protect, and could they see or check what we do with it?
-```
-
-```
-layer10# show protected-interest
-! In this specific situation, what could go wrong for the people the rule protects?
-! Does our design prevent that? Could another design prevent it better?
-! Who entrusted us with this, and who carries the cost if we're wrong?
-! Could we justify it to the people affected, or to whoever speaks for them?
-! Is it lawful, necessary, and proportionate to the harm it prevents?
-! Can they challenge it, and who independently checks that we acted properly?
-```
-
-```
-layer10# show positions
-! What is each side asking for?
-layer10# show interests
-! Why? What does each side actually need?
-! Is there a design that meets both needs and the rule's intent?
-```
+`show intent <rule>` asks what a rule is for and who it protects. `show protected-interest` turns that into this chapter's trust test: what could go wrong for those people, whether you could justify the decision to them, whether it's proportionate, and who checks. `show positions` and `show interests` come back from 8.7 with one more question: is there a design that meets both needs and the rule's intent? Appendix C has all four in full.
 
 ## Fixes
 
@@ -149,7 +120,7 @@ layer10# show interests
 
 ## Scenario
 
-Back to Dana, Nadia, and the specimen data.
+Dana wants a copy of the tracking database for route planning, and Nadia has said no.
 
 **The wrong first guess:** The meeting stalls on positions. Dana wants the database copy. Nadia says the rules don't allow it. Linda Park, chairing, is about to ask Nadia for a formal opinion, which will take weeks and probably come back as "no."
 
@@ -173,9 +144,7 @@ The rule didn't block a good outcome. It shaped it into one that put nobody at r
 
 ## Key takeaways
 
-- Every rule protects something or someone. Find out what, and the conversation changes from "can we?" to "how do we do this safely?"
-- Intent is usually written down: purpose clauses, recitals, regulator guidance, and objective statements in standards.
-- The rule's text is the position, and its intent is the interest. Your request is a position too. Lead with the need.
-- Knowing the intent helps you design better solutions. It never gives you permission to skip the literal requirement.
-- Some decisions are held in trust for people who can't see them. Name who a rule protects. Ask whether they'd accept your decision if they could see it, then whether you could justify it, whether it's proportionate, and who checks you.
+- Every rule protects something or someone. Find out what, and the conversation changes from "can we?" to "how do we do this safely?" Intent is usually written down: purpose clauses, recitals, guidance, objectives.
+- The rule's text is the position and its intent is the interest. Your request is a position too, so lead with the need. Knowing the intent helps you design; it never lets you skip the literal requirement.
+- Some decisions are held in trust for people who can't see them. Name who a rule protects. Ask whether they'd accept your decision if they could see it, whether you could justify it, whether it's proportionate, and who checks you.
 - People reasonably disagree about how much regulation is right. You don't need to settle that to protect what a rule protects.

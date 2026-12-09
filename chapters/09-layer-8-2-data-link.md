@@ -12,7 +12,7 @@ That's a Data Link failure. Something went out corrupted, and nobody ran the che
 
 ## What lives at this layer
 
-8.2 is the link between the body (8.1) and everything above it. It's where raw physical state turns into emotional signal, and where that signal either gets checked or gets passed straight up and out.
+This is the link between the body (8.1) and everything above it. It's where raw physical state turns into emotional signal, and where that signal either gets checked or gets passed straight up and out.
 
 Three things live here:
 
@@ -21,6 +21,8 @@ Three things live here:
 - **Regulation.** What you do with the signal once it arrives. Notice it, check it, change how you're reading the situation, or let it through unfiltered.
 
 **Emotions aren't the error.** Anger, fear, and embarrassment are data, and they often carry real information ("this matters to me," "I'm about to get blamed"). Data Link doesn't stop traffic from arriving. It checks it before it gets forwarded.
+
+Every Message leaves this layer carrying **Affect**: the emotional state around it, and whether anyone checked that state before the Message went out. Affect mostly writes the **DSCP** field. A flooded sender marks everything urgent, and a flooded receiver reads everything as urgent, whatever the original marking said.
 
 ## The networking analogy
 
@@ -107,12 +109,6 @@ One simple, well-studied tool: put a name on the feeling. In brain imaging studi
 
 > **Evidence check (E1, E2):** The process model and the reappraisal findings are strong and widely replicated. Affect labeling is well supported in the lab. Breathing techniques (below) have promising but younger evidence.
 
-## In the packet
-
-At 8.2, a Message picks up its **Affect**: the emotional state around it, and whether that state was checked before the Message went out. It's the last error check before the wire. In header terms, Affect mostly writes the **DSCP** field. A flooded sender marks everything urgent, and a flooded receiver reads everything as urgent, whatever the original marking said.
-
-The most common cross-layer failure that starts here is a storm that doesn't stay in one layer. One person's flooded reply-all becomes a team's panic, the team's panic becomes an all-staff email, and the all-staff email becomes an emergency policy that outlives the incident by years. It started at 8.2, and it ended as a Directive. Chapter 34 follows storms across layers.
-
 ## Failure symptoms
 
 8.2 failures are usually easy to spot in other people and surprisingly hard to spot in yourself. A few common ones:
@@ -128,30 +124,9 @@ The most common cross-layer failure that starts here is a storm that doesn't sta
 
 Before you go after an 8.2 problem, **check 8.1 first.** Climbing CRC errors are usually a Layer 1 problem, and someone who's been up for 20 hours has a sleep problem wearing a Data Link costume.
 
-## Show commands
+Storms rarely stay in one layer. One person's flooded reply-all becomes a team's panic, the team's panic becomes an all-staff email, and the all-staff email becomes an emergency policy that outlives the incident by years. It started at 8.2 and ended as a Directive. Chapter 34 follows storms across layers.
 
-These work on yourself first. You can ask gentler versions of them about another person, but remember: you're observing, not diagnosing.
-
-```
-layer8# show interface status
-! Am I up, down, or err-disabled right now?
-! Could I take in new information if someone handed it to me?
-! Am I reading to understand, or reading to reply?
-```
-
-```
-layer8# show logging
-! What exactly triggered this? The actual words, not my summary.
-! When did my reaction start, and what happened right before?
-! If I had to name the feeling with one specific word, what is it?
-```
-
-```
-layer8# show storm-control
-! What usually pushes me over? (Being interrupted? Being blamed? Being ignored?)
-! How close am I to that threshold right now?
-! What's my plan when I hit it, and how will I come back?
-```
+Three checks, best run before you hit send: `show interface status` (could I take in new information right now?), `show logging` (what exactly triggered this, in the actual words?), and `show storm-control` (how close am I to my threshold, and what's my plan when I hit it?). The full lists are in Appendix C.
 
 ## Fixes
 
@@ -235,8 +210,6 @@ The root cause of the ticket, and why it keeps coming back, isn't an 8.2 problem
 
 ## Key takeaways
 
-- 8.2 is where body state turns into emotional signal. Emotions aren't errors. Forwarding them unchecked is.
-- Under stress, people switch to cut-through forwarding. The fix is store-and-forward: take in the whole message before you respond.
-- Flooding is a broadcast storm. You can't troubleshoot from inside it. Break the loop first, and always set a recovery timer.
-- Regulate early. Choosing the situation and the medium beats managing a reaction that's already running.
-- Suppression is `clear counters`. It hides the errors, costs you CPU, and the other person can tell. Reappraisal and naming the feeling work better.
+- Emotions aren't errors. Forwarding them unchecked is. Under stress, switch back to store-and-forward: take in the whole message before you respond.
+- Flooding is a broadcast storm. Break the loop first, and always set a recovery timer.
+- Regulate early. Reappraisal and naming the feeling work; suppression is `clear counters`, and the other person can tell.

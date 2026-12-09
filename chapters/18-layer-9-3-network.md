@@ -10,11 +10,9 @@ A month after that, you find out by accident that the real decision was made in 
 
 The org chart told you where the decision lived. The org chart was wrong. Or, more precisely, the org chart was one routing table, and the org was running another.
 
-That's 9.3.
-
 ## What lives at this layer
 
-9.3 is about how influence and decisions actually travel through the organization. It answers one question: when something needs deciding, where does it go, and whose answer wins?
+8.3 was one person's routing table. This is the org's: how influence and decisions actually travel. It answers one question: when something needs deciding, where does it go, and whose answer wins?
 
 - **Formal authority:** titles, reporting lines, and approval limits. The documented routes.
 - **Informal influence:** expertise, relationships, reputation, and control of information. The learned routes.
@@ -51,6 +49,14 @@ Some proposals hit null routes. Nobody rejects them, because rejecting would mea
 
 **What this predicts:** a proposal that disappears without a no isn't slow. It's blackholed. Resending it louder doesn't help, any more than retransmitting into a null route does. You have to find the hop where it's being dropped, which means tracing the path (Chapter 37).
 
+### Policy-based routing: whose name is on it
+
+Every Directive carries a **Mandate**: whose weight is behind it. A Mandate doesn't change what the Directive says. It works like a route attribute, deciding how far the Directive can reach. A security policy with the CISO's name on it routes easily through the security team and may stall at the edge of a budget she doesn't control.
+
+The field that shows it is **Via**: who the Directive really came from, and who it passed through. Sponsors work like policy-based routing. A Directive that matches a senior leader's policy skips the normal lookup, the normal queue, and sometimes the normal review. That's not corruption; it's how most significant things get done in most orgs. But when a decision ignores the usual process, the first thing to look for is the policy match: whose name is in the Via field?
+
+The field doesn't always survive. "Leadership decided" and "the business wants this" are what a Directive looks like after many sources have been hidden behind one address, the way PAT hides many hosts behind one IP, and you can't reply to a source you can't see. Chapter 33 covers how that breaks things, and how to restore the field.
+
 > **Where the analogy breaks:** Routing tables don't hold grudges, and they don't decide whether they like you. People do both. And you can view a router's whole table with one command. In an org, the people with the most influence often don't fully know they have it, and the people who think they have it are sometimes wrong. You're always working from a partial, out-of-date copy of the table.
 
 ## The theory behind it
@@ -86,14 +92,6 @@ David Krackhardt and Jeffrey Hanson showed that mapping who people actually turn
 
 Rob Cross and Andrew Parker found that a small number of central connectors carry a large share of an organization's information flow, and they're often not senior: a long-tenured tech, an executive assistant, a lead who's worked in three departments (Cross & Parker, 2004). If a connector doesn't know what you're working on, much of the org won't either.
 
-## In the packet
-
-At 9.3, a Directive picks up its **Mandate**: whose weight is behind it. Strictly, a Mandate doesn't change what the Directive says. It works more like a route attribute, deciding how far the Directive can reach. A security policy with the CISO's name on it routes easily through the security team and may stall at the edge of a budget she doesn't control.
-
-The header field that shows it is **Via**: who the Directive really came from, and who it passed through on the way. Sponsors work like policy-based routing. A Directive that matches a senior leader's policy skips the normal lookup, the normal queue, and sometimes the normal review. That's not corruption. It's how most significant things get done in most orgs. But it means that when a decision ignores the usual process, the first thing to look for is the policy match: whose name is in the Via field?
-
-The most common cross-layer failure that starts here is the Via field getting stripped. "Leadership decided" and "the business wants this" are what a Directive looks like after many sources have been hidden behind one address, the way PAT hides many hosts behind one IP. You can't reply to a source you can't see. Chapter 33 covers how that breaks things, and how to restore the field.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -106,29 +104,7 @@ The most common cross-layer failure that starts here is the Via field getting st
 | The same idea succeeds or fails depending on who suggests it | Different administrative distance by source | Lowest AD wins |
 | A manager controls tiny details and won't delegate | Possible powerlessness | A router with no upstream route, filtering locally |
 
-## Show commands
-
-```
-layer9# show ip route decision <topic>
-! Who actually decides this kind of thing? Not who's supposed to. Who does?
-! When two people disagree about it, whose view wins: title, expertise,
-!   budget, or relationships?
-! How did the last decision like this actually get made?
-```
-
-```
-layer9# diff org-chart actual-paths
-! Who do people go to for advice on this, regardless of title?
-! Who has to be "okay with it" without being on any approval list?
-! Who's in every important conversation but nowhere on the chart?
-```
-
-```
-layer9# show ip route | include Null0
-! Which proposals in the last year disappeared without a no?
-! What did they have in common? Same budget line? No sponsor?
-!   Same team's sign-off?
-```
+To map the real paths: `show ip route decision <topic>` (who actually decides this kind of thing, and whose view wins?), `diff org-chart actual-paths` (who's in every important conversation but nowhere on the chart?), and `show ip route | include Null0` (which proposals disappeared without a no, and what did they share?). Appendix C has every question.
 
 ## Fixes
 
@@ -192,8 +168,6 @@ Dana submits it, noting that the systems team supports it. Linda asks Grace the 
 
 ## Key takeaways
 
-- The org chart is one routing table, and the org runs another. In many orgs, formal authority is a floating static route that only takes over when the dynamic routes fail.
-- Sources of authority have different administrative distances, and the ranking changes by kind of decision. Find out who wins for *this* kind before you pitch.
-- Proposals that vanish without a no are blackholed, not slow. Trace the path instead of resending.
-- A Directive's Mandate decides how far it can reach. When something skips the normal process, look at the Via field for the sponsor.
-- Informal power usually fills a gap in formal decision rights. When it's causing harm, escalate to make it formal, and frame it structurally, never personally.
+- The org chart is one routing table, and the org runs another. Formal authority is often a floating static route that only takes over when the dynamic routes fail.
+- Sources of authority have different administrative distances, and the ranking changes by kind of decision. Find out who wins for *this* kind before you pitch, and when something skips the process, look for the sponsor in the Via field.
+- Proposals that vanish without a no are blackholed, not slow. Trace the path instead of resending, and when informal power is doing harm, escalate to make it formal, structurally, never personally.

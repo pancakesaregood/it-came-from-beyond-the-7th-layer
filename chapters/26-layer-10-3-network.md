@@ -14,7 +14,7 @@ To figure out what the insurer actually wants, Kenji needs to understand how req
 
 ## What lives at this layer
 
-10.3 is about the institutions that can place requirements on your organization, and the paths those requirements take to reach you.
+At 9.3, decisions routed through people inside the org. Here the routers are outside it: the institutions that can place requirements on your organization, and the paths those requirements take to reach you.
 
 Here's a partial list of who's out there:
 
@@ -31,6 +31,8 @@ Here's a partial list of who's out there:
 - **The public and the media**, who don't issue requirements but whose expectations shape what everyone else does.
 
 Most of these institutions will never contact your IT team directly. Their requirements reach you through intermediaries: your compliance team, legal, procurement, a broker, a customer's security team, an auditor's findings. The path matters, because every intermediary is a hop, and as 10.4 (Chapter 27) explains, every hop translates.
+
+Each Rule arrives with a **Claim**: which institution is asserting it, and with what weight. This is where the **Via** field starts, the Rule's AS path. A requirement asserted by a regulator, then restated by a customer, then by a broker, carries three hops of Via before it ever reaches your org.
 
 ## The networking analogy
 
@@ -102,12 +104,6 @@ Cyber insurers have become a noticeable source of security requirements for many
 
 People see this trend differently. Some security practitioners welcome it, because it puts financial weight behind controls they've been asking for. Others worry that questionnaires reward having a control on paper more than operating it well, or that they push organizations toward particular products. Either way, the important point for troubleshooting is the rule source: an insurer's condition is a contract term between your org and the insurer. It isn't a law, and its exact wording matters.
 
-## In the packet
-
-At 10.3, a Rule picks up its **Claim**: which institution is asserting it, and with what weight. In header terms, this is the start of the **Via** field, the Rule's AS path. A requirement asserted by a regulator, then restated by a customer, then by a broker, carries three hops of Via before it ever reaches your org.
-
-Traffic also flows the other way at this layer. Organizations signal upward to institutions through audit evidence, consultation responses, industry groups, and incident reports, and those signals work like BGP route advertisements: you advertise to your upstream, under rules about what you're allowed to advertise. The most common cross-layer failure is forgetting that channel exists, and treating every Rule as something that only ever flows down. Chapter 32 covers how orgs signal Layer 10.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening |
@@ -119,29 +115,9 @@ Traffic also flows the other way at this layer. Organizations signal upward to i
 | A rollout gets stopped by a group nobody consulted | An institution missing from the routing map |
 | IT only hears about regulators through rumor | Poor transit relationship with compliance |
 
-## Show commands
+Traffic flows the other way, too. Organizations signal upward through audit evidence, consultation responses, industry groups, and incident reports, and those signals work like route advertisements to your upstream, under rules about what you're allowed to advertise. The common failure is forgetting that channel exists and treating every Rule as something that only flows down. Chapter 32 covers how orgs signal Layer 10.
 
-```
-layer10# show bgp neighbors
-! Which institutions can place requirements on us?
-! Which ones do we hear from directly, and which only through intermediaries?
-! Who's our transit provider for each one?
-```
-
-```
-layer10# show route-origin <requirement>
-! Which institution originated this requirement?
-! What's the AS path: who did it pass through on the way to us?
-! Did any hop add, remove, or change something?
-! Which tags got stripped: required vs recommended, example vs only option?
-```
-
-```
-layer10# show stakeholder salience
-! Does this institution have power over us here? Legitimacy? Urgency?
-! Is this requirement coercive, mimetic, or normative?
-! If it's important but stalled, what's missing?
-```
+To trace where a requirement came from: `show bgp neighbors` (which institutions can place requirements on us, and through whom?), `show route-origin <requirement>` (who originated it, what's the path, and which tags got stripped?), and `show stakeholder salience` (power, legitimacy, urgency: which is missing?). Appendix C lists them all.
 
 ## Fixes
 
@@ -164,7 +140,7 @@ layer10# show stakeholder salience
 
 ## Scenario
 
-Back to the EDR requirement.
+Kenji still has the broker's email, a named EDR product Halvorsen doesn't run, and two months until renewal.
 
 **The wrong first guess:** Kenji's first instinct is that the insurer is being unreasonable. Linda's is that renewal is two months out and they'd better comply. Both of them are treating the broker's email as the insurer's requirement, and neither has seen the insurer's actual words.
 
@@ -190,8 +166,6 @@ Nobody was wrong, exactly. The broker was trying to help, and the route arrived 
 
 ## Key takeaways
 
-- Most Layer 10 requirements reach you second-hand. Reconstruct the AS path: who originated it, and who it passed through.
+- Most Layer 10 requirements reach you second-hand. Reconstruct the AS path, and ask for the tags that got stripped in transit: required vs recommended, example vs only option.
 - Your compliance and privacy teams are your transit provider. Invest in that relationship before you need it.
-- Requirements carry tags (required vs recommended, example vs only option) that often get stripped in transit. Ask for them back.
-- Salience (power, legitimacy, urgency) explains which requirements get worked on first. Important but stalled usually means missing urgency.
-- Not every shared practice is a requirement. Coercive, mimetic, and normative pressures look alike from inside, but only one of them is mandatory.
+- Salience explains which requirements get worked first. And not every shared practice is a requirement: coercive, mimetic, and normative pressures look alike from inside, but only one is mandatory.

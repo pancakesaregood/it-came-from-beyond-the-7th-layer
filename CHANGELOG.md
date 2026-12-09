@@ -2,6 +2,14 @@
 
 Versions follow a simple rule: **patch** (0.9.1) for fixes and corrections, **minor** (0.10.0) for new or substantially rewritten chapters, **major** (1.0.0) for a finished edition or a restructure. Each release on GitHub carries the PDF, EPUB, audiobook, and a matching web edition.
 
+## 0.13.0 (unreleased)
+
+Less repetition, same book. Chapters 8 to 30 cover the same seven sublayers three times, and every chapter used the same frame. That frame is gone; the content is unchanged.
+
+- **No more stock sections.** "In the packet" is no longer a section; each chapter states its header field and its cross-layer failure in its own words. Show commands are named in a sentence with the question each asks, and printed in full in Appendix C.
+- **Each pass says what's different.** Layer 9 and Layer 10 chapters open by saying how this layer differs from the one before, and call back to ideas already taught instead of teaching them again.
+- **Shorter takeaways:** three per chapter instead of five.
+
 ## 0.12.1 (2026-12-03)
 
 A verification release: no new chapters or features, and every correction checked through the whole publishing stack.

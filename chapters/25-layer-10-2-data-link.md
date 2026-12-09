@@ -10,17 +10,19 @@ Until Thursday, when Kenji Sato reviews the change and goes pale. The payment fo
 
 By the next meeting, nobody's talking about load balancers. They're arguing about whose problem this is. Corvid says they made the change Halvorsen's ticket asked for. Halvorsen says nobody asked Corvid to touch the payment path. The processor says their form was fine, and what customers do in front of it is the customer's responsibility. Everyone's pointing at a line, and nobody can agree where the line is.
 
-That line is what 10.2 is about.
+Where that line sits is what this chapter is about.
 
 ## What lives at this layer
 
-10.2 is about boundaries: where your organization's legal responsibility ends and someone else's begins. Three things live here:
+The boundaries at 9.2 were between teams. These are legal: where your organization's responsibility ends and someone else's begins. Three things live here:
 
 - **Legal roles.** Laws assign different obligations to different roles. The organization that decides why personal data is processed has different duties from the vendor that processes it on its behalf. Your role decides which parts of a law are yours.
 - **Contracts.** Agreements with customers, vendors, and partners: service agreements, SLAs, data sharing agreements, processor agreements, business associate agreements, and security schedules. They allocate responsibility, and they often add obligations on top of the law.
 - **Shared responsibility.** In cloud and managed services, responsibility for security is split between the provider and the customer, and the split moves depending on the service.
 
 Funding conditions live here too. When an organization accepts public funding or a research grant, the agreement often comes with conditions about data handling, reporting, and record keeping. Those are conditions that arrived with the money: some written into the agreement, some set by the funder's policy or, for US federal awards, by regulation.
+
+Here a Rule gets its **Obligation**: which role it lands on, and where the demarc sits. The same privacy law puts different duties on the organization responsible for the data and on the vendor acting for it. Obligation refines **Dst**, and it's the field most often lost when a Rule is passed down.
 
 ## The networking analogy
 
@@ -78,12 +80,6 @@ PCI DSS has its own version of the demarc. Organizations have to manage the thir
 
 Public funding agreements and research grants often come with data obligations. In Canada, for example, the federal research funding agencies have a research data management policy that sets expectations for data management plans (Tri-Agency, 2021). In the US, federal awards are governed by uniform rules that include record retention and reporting requirements (2 C.F.R. part 200). If your org runs on grants, some of your Layer 10 obligations arrived as conditions of funding, and the funder is a party whose requirements route to you, which is a 10.3 topic.
 
-## In the packet
-
-At 10.2, a Rule picks up its **Obligation**: which role it lands on, and where the demarc sits. The same privacy law puts different duties on the organization responsible for the data and on the vendor acting for it. In header terms, Obligation refines **Dst**, and it's the field most often lost when a Rule is passed down.
-
-The most common cross-layer failure that starts here is an obligation that changes owner in transit. A duty that legally belongs to the customer arrives at Halvorsen through a contract, gets restated internally without the contract reference, and reaches the tech as "the law requires us to." The Via field has been stripped, and with it the information about who can actually negotiate. Chapter 33 covers that kind of address translation across layers.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening |
@@ -96,29 +92,9 @@ The most common cross-layer failure that starts here is an obligation that chang
 | Legal roles described loosely ("they're like our processor") | Roles from different laws treated as equivalent |
 | A new vendor is onboarded without privacy or security review | Boundary added without anyone checking where it sits |
 
-## Show commands
+When it's lost, an obligation changes owner in transit. A duty that legally belongs to the customer arrives at Halvorsen through a contract, gets restated internally without the contract reference, and reaches the tech as "the law requires us to." With the Via field stripped goes the information about who can actually negotiate. Chapter 33 covers that kind of address translation across layers.
 
-```
-layer10# show demarc
-! For this system or data, where does our responsibility end?
-! Where does the vendor's begin? Where's that written down?
-! What does the provider's shared responsibility model actually say?
-```
-
-```
-layer10# show legal-role <party>
-! What role does this party play for this data: controller, processor,
-!   custodian, agent, covered entity, business associate, something else?
-! What role do we play? Is it the same for every dataset in the system?
-! Who confirmed this, and when?
-```
-
-```
-layer10# show flow-down
-! What did our customer contracts require of us for this system?
-! Did those requirements make it into our vendor contracts?
-! Which attributes got dropped in the redistribution?
-```
+To find the demarcs: `show demarc` (where does our responsibility end, and where's that written?), `show legal-role <party>` (what role does each party play for this data, and who confirmed it?), and `show flow-down` (did our customer obligations make it into our vendor contracts?). Appendix C has the full questions.
 
 ## Fixes
 
@@ -143,7 +119,7 @@ layer10# show flow-down
 
 ## Scenario
 
-Back to the payment form and the three companies pointing at each other.
+Card data is now flowing through systems that were never supposed to carry it, and three companies are pointing at each other.
 
 **The wrong first guess:** The meeting starts as a fight about fault. Kenji thinks Corvid acted outside its change scope. Ray Dufresne from Corvid points out that Halvorsen's ticket said "fix the portal certificate and resolve related browser errors," and the payment form warning was a browser error. The processor's representative reads a line about merchant responsibility and drops off the call. Everyone's arguing at 10.2, but without a map of where the demarcs are.
 
@@ -165,8 +141,6 @@ Back to the payment form and the three companies pointing at each other.
 
 ## Key takeaways
 
-- Legal roles are demarcs: they decide which side of a boundary an obligation falls on. Agree where they are before something breaks.
-- Controller and processor, custodian and agent, covered entity and business associate are similar, not equivalent. Use each system's own terms.
+- Legal roles are demarcs. Agree where they sit before something breaks, and use each system's own terms: controller and processor, custodian and agent, covered entity and business associate are similar, not equivalent.
 - Shared responsibility models describe a demarc that moves with the service model. Read the one for the service you actually use.
-- Flow-down is route redistribution. Check that the attributes made it across, or you'll be responsible for promises you can't pass along.
-- Put scope and responsibility boundaries into change control, so the people making changes know where the demarcs are.
+- Flow-down is route redistribution. Check that the attributes made it across, and put responsibility boundaries into change control so the people making changes know where they are.

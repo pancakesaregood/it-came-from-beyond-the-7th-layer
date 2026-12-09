@@ -8,7 +8,7 @@ The dispatch floor had its worst quarter in years.
 
 Nobody lied. Every number was real. Each team measured its own piece and hit its own target, and the thing the company actually needed, trucks leaving on time, fell into the gaps between the scorecards.
 
-That's 9.7. It's where the org decides what it's optimizing for, and it's often not what it says.
+Somewhere, the org decided what it was really optimizing for, and it wasn't what it said.
 
 ## What lives at this layer
 
@@ -19,6 +19,8 @@ That's 9.7. It's where the org decides what it's optimizing for, and it's often 
 - **Competing priorities.** What happens when two goals both matter and there isn't room for both.
 
 At 8.7 (Chapter 14), people's interests sat underneath their positions. Teams have interests too. They're usually written in their scorecards.
+
+A Rule arriving from outside becomes an **Objective** here: the org's goal for it, and the metric it'll be judged on. It's the handoff between Layer 10 and Layer 9, and it sets the org's stated **DSCP**, which every trust boundary below gets to re-mark.
 
 ## Who owns this layer
 
@@ -86,12 +88,6 @@ The DORA research program offers a useful pattern for IT. It measures software d
 
 > **Evidence check (E2, E3):** Goodhart's Law and Campbell's Law are well-known observations backed by many real examples, not controlled studies. Kerr's paper is an argument built from cases. Austin's distinction between informational and motivational measurement is well reasoned and consistent with the cases above. The DORA metrics come from large-scale survey research.
 
-## In the packet
-
-At 9.7, a Rule arriving from outside the org becomes an **Objective**: the org's goal for it, and the metric it'll be judged on. This is the handoff point between Layer 10 and Layer 9. In header terms, 9.7 sets the org's stated **DSCP**, and every trust boundary below it gets to re-mark it.
-
-The most common cross-layer failure that starts here is re-marking. A regulator marks a Rule as critical. The org's risk appetite re-marks it at 9.7. Each manager with a queue to protect re-marks it again. By the time it reaches a tech, the stated priority says "critical" and the resourced priority says "whenever you get to it." Goodhart's Law adds a twist: when the Objective is a metric, the org starts optimizing the number instead of the Rule's purpose. Chapter 34 covers re-marking across trust boundaries.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -103,28 +99,9 @@ The most common cross-layer failure that starts here is re-marking. A regulator 
 | People hide problems that would hurt their numbers | Measurement tied to punishment | Suppressed logging |
 | Heroics get praised, prevention doesn't | Rewarding A while hoping for B | Graphing outages fixed, not outages avoided |
 
-## Show commands
+Re-marking is the failure that spreads. A regulator marks a Rule as critical. The org's risk appetite re-marks it. Each manager with a queue to protect re-marks it again. By the time it reaches a tech, the stated priority says "critical" and the resourced one says "whenever you get to it." And when the Objective is a metric, Goodhart's Law adds a twist: the org optimizes the number instead of the Rule's purpose. Chapter 34 covers re-marking across trust boundaries.
 
-```
-layer9# show policy-map
-! What won the last time two priorities competed for the same people or money?
-! What got cut first in the last budget squeeze?
-! Does that match what leadership says matters most?
-```
-
-```
-layer9# diff metrics outcomes
-! What is each team in this conflict measured on?
-! If every team hits its targets, does the thing the business needs actually happen?
-! Who owns the end-to-end result?
-```
-
-```
-layer9# debug incentives <team>
-! What gets this team praised, promoted, or paid?
-! What would someone do to hit this number without doing the work it's meant to measure?
-! Is that already happening?
-```
+To find what the org really wants: `show policy-map` (what won the last time two priorities competed?), `diff metrics outcomes` (if every team hits its targets, does the business get what it needs?), and `debug incentives <team>` (how could someone hit this number without doing the work?). Appendix C has the full questions.
 
 ## Fixes
 
@@ -179,8 +156,6 @@ That's Goodhart, and it's also Greiner (Chapter 15): the fix for last year's pro
 
 ## Key takeaways
 
-- An org's real strategy is its QoS policy-map: what wins under congestion. Watch the last budget cut or crunch to find it.
+- An org's real strategy is its QoS policy-map: what wins under congestion. Watch the last budget cut or crunch to find it, and read the other team's scorecard before you fight.
 - When every team hits its targets and the service still fails, the metrics are per-hop. Add a shared end-to-end measure so the gaps belong to someone.
-- When a measure becomes a target, it stops measuring what it was meant to. Ask the gaming question before adopting any metric, and pair speed with stability.
-- Measurement used for information is fairly safe. Measurement tied to rewards and rankings invites distortion.
-- Teams' interests are written in their scorecards. Read the other team's before you fight.
+- When a measure becomes a target, it stops measuring. Ask the gaming question before adopting any metric, and keep measurement for information apart from rewards where you can.

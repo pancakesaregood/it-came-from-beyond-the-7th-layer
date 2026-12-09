@@ -10,13 +10,15 @@ Nothing about the content of that message was wrong. The fault was underneath it
 
 ## What lives at this layer
 
-Two things live at 8.1, and they map onto the two halves of the real Physical layer: the hardware, and the medium the signal travels over.
+Two things live here, and they map onto the two halves of the real Physical layer: the hardware, and the medium the signal travels over.
 
 **The body.** Sleep, hunger, physical stress, illness, and the long-term wear we call burnout. This is the power and environmentals of the human device. When it's degraded, everything above it gets less reliable.
 
 **The medium.** The channel the conversation actually travels over: face to face, video, phone, chat, email, ticket comments. At the real Physical layer, the cable *is* the medium. Choosing between Slack and a phone call is a Physical layer decision, and it affects everything above it.
 
 These two halves interact. A tired person on a lean medium is the worst combination there is, and it's also the default state of most incident communication.
+
+This is where a Message becomes a **Signal**: the voice, face, screen, or medium that actually carries it. The medium decides which fields survive. Text strips most of the Type field (the tone that tells a receiver whether this is a joke, a complaint, or an order), so the receiver fills it in. That's why a lean medium is so dangerous for anything with a Directive or a Rule inside it.
 
 ## The networking analogy
 
@@ -80,12 +82,6 @@ Later research showed just how lossy text is for tone. In a set of experiments o
 
 Think of it as QoS. You don't send voice over a best-effort, high-loss link and expect it to sound good. Match the traffic class to the link.
 
-## In the packet
-
-At 8.1, a Message becomes a **Signal**: the voice, face, screen, or medium that actually carries it. This is the last step before the wire, and it's where the medium decides which header fields survive. Text strips most of the Type field (tone, the thing that tells the receiver whether this is a joke, a complaint, or an order), so the receiver fills it in. That's why a lean medium is so dangerous for anything with a Directive or a Rule inside it.
-
-The most common cross-layer failure that starts here is a big payload sent over a small link. A Directive with a Rule inside, with all its context, scope, and purpose, gets delivered as a one-line chat at 4:50 on a Friday to someone who's been up since six. It's a large packet hitting the smallest MTU on the path, which is usually one tired person. Chapter 33 covers what happens next: it either gets fragmented into something that loses its meaning, or it silently fails to land.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -98,30 +94,9 @@ The most common cross-layer failure that starts here is a big payload sent over 
 | A message read as hostile when it wasn't meant that way | Missing tone | Lossy link plus aggressive error correction |
 | Hard conversations always happening at the worst times | No attention to timing | Maintenance at peak hours |
 
-## Show commands
+The worst version doesn't stay at 8.1: a big payload over a small link. A Directive with a Rule inside, with all its context, scope, and purpose, gets delivered as a one-line chat at 4:50 on a Friday to someone who's been up since six. That's a large packet meeting the smallest MTU on the path, which is usually one tired person. Chapter 33 covers what happens next: it gets fragmented into something that loses its meaning, or it silently fails to land.
 
-```
-layer8# show environment self
-! How many hours did I sleep last night? The last three nights?
-! When did I last eat something real?
-! How long have I been running hot: today, this week, this quarter?
-! Am I hungry, angry, lonely, or tired right now?
-```
-
-```
-layer8# show environment peer
-! What time is it for them, and how long have they been up?
-! Have they been on this incident as long as I have?
-! Is this person running hot for weeks, not just today?
-```
-
-```
-layer8# show media-type
-! What channel is this conversation on?
-! Is the message simple, or is it loaded?
-! Is the error rate climbing with each reply?
-! Would this go better as a call?
-```
+Before you trust your own read on any of this, check the hardware: `show environment self` (how much sleep, food, and recovery have I had?), `show environment peer` (how long have they been up?), and `show media-type` (is this channel too lean for this message?). Appendix C has the full questions.
 
 ## Fixes
 
@@ -199,8 +174,6 @@ Grace is quiet for a second, then says she'd assumed he was annoyed with her spe
 
 ## Key takeaways
 
-- 8.1 covers two things: the body (sleep, hunger, stress, burnout) and the medium (the channel the conversation travels over).
-- Body state problems look like faults at every layer at once. When symptoms are scattered, check power first.
-- You can't trust your own read on how tired you are. Count the hours.
+- Body state problems look like faults at every layer at once. When symptoms are scattered, check power first, and count the hours instead of trusting your own read.
 - Burnout is thermal throttling. The fix is reducing load, not demanding more speed.
-- Text is a lossy link that strips tone, and receivers fill the gaps with the worst reading. When the error rate climbs, upgrade the link to a call.
+- Text is a lossy link that strips tone, and receivers fill the gaps with the worst reading. When the error rate climbs, upgrade to a call.

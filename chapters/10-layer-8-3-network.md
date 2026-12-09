@@ -10,11 +10,11 @@ Same words. Same request. Same day. Different result.
 
 You'll probably explain it as personality: one's helpful, one's not. Sometimes that's true. But more often the difference is that the first person has a good route to you and the second one doesn't. Somewhere in their head there's an entry for your name, built from every interaction you've ever had and everything they've heard about you, and that entry decided what happened to your request before they'd finished reading it.
 
-That's 8.3. Every person keeps a routing table, and you're in all of them.
+Every person keeps a routing table, and you're in all of them.
 
 ## What lives at this layer
 
-8.3 is about the relationship between two people as it exists over time. It answers the question "when this person sends me something, what do I do with it?"
+This layer holds the relationship between two people as it exists over time, and it answers the question "when this person sends me something, what do I do with it?"
 
 - **Trust.** How willing you are to depend on someone, and what you base that on.
 - **History.** Every past interaction, especially the bad ones.
@@ -23,6 +23,8 @@ That's 8.3. Every person keeps a routing table, and you're in all of them.
 - **Attachment tendencies.** How people tend to handle closeness and distance in relationships, which affects how often they need to hear from you and what they do when things get tense.
 
 8.3 is also where everything from the layers below gets stored. A flooded moment at 8.2 doesn't stay at 8.2. It gets written into the routing table as "that person blows up," and it shapes every interaction after it.
+
+A Message crosses this layer as a **Bid**: an attempt to reach someone, which the receiver can turn toward or away from. Receivers read **Src** and **Via** at this layer, so the same Directive, delivered by someone with a good route to you and by someone with a dampened one, arrives as two different Messages.
 
 ## The networking analogy
 
@@ -112,12 +114,6 @@ This is the source of the hello timer analogy. People with more anxious tendenci
 
 The idea that real work flows through informal relationships isn't new. David Krackhardt and Jeffrey Hanson described how mapping the actual advice and trust networks in a company reveals a very different structure from the org chart, and how those hidden networks explain a lot of what goes right and wrong (Krackhardt & Hanson, 1993).
 
-## In the packet
-
-At 8.3, a Message becomes a **Bid**: an attempt to reach someone that travels through a relationship, and that the receiver can turn toward or away from. The relationship decides whether it routes at all. In header terms, this is where receivers read **Src** and **Via**. The same Directive, delivered by someone with a good route to you and by someone with a dampened one, arrives as two different Messages.
-
-The most common cross-layer failure that starts here is a negative cache entry that outlives the fix. A bad interaction gets cached at 8.3 as a grudge, and the grudge keeps routing traffic long after the original fault is gone. Worse, the same incident often gets cached at Layer 9 too, as a policy written in response, and the two caches keep each other alive. Chapter 34 covers caches, grudges, and how to clear them.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -130,28 +126,9 @@ The most common cross-layer failure that starts here is a negative cache entry t
 | Work only moves when it goes through one specific person | Reliance on informal paths | Backdoor link carrying all traffic |
 | A coworker cools on you and you don't know why | Broken unwritten promise | Silent route withdrawal |
 
-## Show commands
+The failure that spreads furthest from here is a negative cache entry that outlives the fix. A bad interaction gets cached as a grudge and keeps routing traffic long after the original fault is gone. Often the same incident is cached at Layer 9 too, as a policy written in response, and the two caches keep each other alive. Chapter 34 covers how to clear them.
 
-```
-layer8# show ip route <person>
-! What's my entry for this person? Good route, bad route, or none?
-! Where did I learn it? Direct experience, or something I heard?
-! How old is it? Has anything changed since?
-```
-
-```
-layer8# show bgp neighbors
-! What's the state of my key working relationships? Established, idle, or flapping?
-! Have I dropped anything with this person recently?
-! Am I relying on a relationship I haven't maintained?
-```
-
-```
-layer8# traceroute <message>
-! Who did this message, opinion, or complaint pass through before it reached me?
-! Did it change along the way?
-! Who might have a route to me that I don't know about?
-```
+To check your own table: `show ip route <person>` (what's my entry for them, and where did I learn it?), `show bgp neighbors` (which key relationships are established, idle, or flapping?), and `traceroute <message>` (who did this pass through before it reached me?). Appendix C has the rest of the questions.
 
 ## Fixes
 
@@ -220,8 +197,6 @@ Then Priya makes a small, specific commitment: every cutover will have someone f
 
 ## Key takeaways
 
-- Everyone keeps a routing table of the people they work with. It decides what happens to your requests before anyone consciously thinks about them.
-- Check where your routes came from. Direct experience should beat hearsay, but often doesn't.
-- Trust has three components (ability, benevolence, integrity), and they break and repair differently. Competence failures are easier to fix than integrity failures.
-- Inconsistency gets you dampened. The way back is a stretch of boring reliability, not reassurance.
-- Mismatched check-in needs are like mismatched hello timers. Make them explicit.
+- Everyone keeps a routing table of the people they work with. Check where your routes came from: direct experience should beat hearsay, but often doesn't.
+- Trust has three parts (ability, benevolence, integrity) that break and repair differently. Inconsistency gets you dampened, and the way back is a stretch of boring reliability.
+- Mismatched check-in needs are mismatched hello timers. Make them explicit.

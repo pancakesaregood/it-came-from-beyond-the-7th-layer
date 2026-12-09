@@ -1,6 +1,6 @@
 # Pilot: the Session triple (8.5, 9.5, 10.5)
 
-**Status:** for the author's review. **Gate:** nothing else changes until the author approves how these three read.
+**Status:** approved 2026-12-08 as "template removal only"; applied to all chapters (see `CHANGE_REGISTER.md`).
 Branch `editorial/v0.13.0-reduce-repetition`. Compare with `git diff main -- chapters/12-layer-8-5-session.md` (and 20, 28).
 
 ## Words

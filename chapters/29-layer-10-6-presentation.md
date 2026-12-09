@@ -14,7 +14,7 @@ Both of them are being reasonable, and both of them have read the same sentence.
 
 ## What lives at this layer
 
-10.6 is about interpretation: how the same rule gets read differently by different people, organizations, professions, and countries. Chapter 13 covered this at the level of individuals (8.6): people decode messages through their own history and biases, and Chapter 21 covered it for organizations (9.6). Layer 10 has the same problem at the scale of institutions and cultures.
+Chapter 13 covered interpretation for individuals (8.6), and Chapter 21 for organizations (9.6). Layer 10 has the same problem at the scale of institutions and cultures: the same rule, read differently by professions, industries, and countries.
 
 Three sources of different readings live here:
 
@@ -23,6 +23,8 @@ Three sources of different readings live here:
 - **Professional culture.** Clinicians, lawyers, auditors, technologists, and executives each bring their own working definitions of words like "risk," "urgent," and "secure."
 
 None of these makes one reading right and another wrong. They make the differences predictable, which means they can be troubleshot.
+
+The reading family that runs through 8.6 and 9.6 tops out here, with a Rule's **Prevailing reading**. It sets the Rule's **Type**: principle or prescription, floor or ceiling, intent to be met or text to be matched.
 
 ## The networking analogy
 
@@ -89,12 +91,6 @@ None of them is wrong. They're decoding with different character sets. (The clin
 
 > **Not legal advice:** When a law is principles-based, how your organization interprets it is a decision for your compliance and legal teams. This chapter helps you see where interpretations differ. It doesn't tell you which one to adopt.
 
-## In the packet
-
-At 10.6, a Rule picks up its **Prevailing reading**: how a jurisdiction, profession, or industry reads the wording. It's the top member of the reading family. Below it are the org's House reading (9.6, Chapter 21) and each person's Reading (8.6, Chapter 13). In header terms, the Prevailing reading sets the Rule's **Type**: principle or prescription, floor or ceiling, intent to be met or text to be matched.
-
-The most common cross-layer failure that starts here is a parser mismatch at a boundary. A loosely typed reading lands in a strict org, or a strict one lands in a culture that runs on intent, and nobody converts explicitly. The strict side implements the narrowest literal reading and the loose side the broadest intent, and each thinks the other is careless. Chapter 6 covers types and coercion; Chapter 31 shows where each reading gets added on the way down.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening |
@@ -106,28 +102,9 @@ The most common cross-layer failure that starts here is a parser mismatch at a b
 | A principles-based rule is applied with no documented interpretation | Each reader inventing their own |
 | A national culture model is used to explain one person's behavior | A tool for averages used on an individual |
 
-## Show commands
+The failure is a parser mismatch at a boundary. A loosely typed reading lands in a strict org, or a strict one lands in a culture that runs on intent, and nobody converts explicitly. The strict side implements the narrowest literal reading, the loose side the broadest intent, and each thinks the other is careless. Chapter 6 covers types and coercion; Chapter 31 shows where each reading gets added on the way down.
 
-```
-layer10# show parser-mode
-! Is this rule written as a principle or a prescription?
-! Are we reading it strictly or liberally? Is the other party?
-! What gaps have we been filling with "everyone knows"?
-```
-
-```
-layer10# debug decode <rule>
-! What does each party think this rule requires, in specific terms?
-! Which words are carrying the disagreement?
-! Is there a documented interpretation? Who owns it?
-```
-
-```
-layer10# show culture-profile
-! What professional or regional cultures are involved here?
-! What does "risk," "urgent," or "required" mean to each of them?
-! (A conversation tool, not a measurement. Never apply it to one person.)
-```
+Three ways in: `show parser-mode` (principle or prescription, and are we reading it strictly or liberally?), `debug decode <rule>` (which words are carrying the disagreement?), and `show culture-profile` (what do "risk" and "required" mean to each party? It's a conversation tool, never a measure of one person). Appendix C has the full lists.
 
 ## Fixes
 
@@ -150,7 +127,7 @@ layer10# show culture-profile
 
 ## Scenario
 
-Back to Kenji and Joost and the two readings of "remote access."
+Two offices, one sentence, two readings of "remote access."
 
 **The wrong first guess:** Kenji's first draft reply to Joost explains, a little impatiently, that "remote access" has always meant staff VPN, and that Halvorsen Europe has over-applied the policy. Before sending it, he asks Priya Nair for a sanity check. Her reply is one line: "Does the policy actually say that anywhere?"
 
@@ -174,8 +151,6 @@ Joost's reading wasn't rigid, and Canada's wasn't careless. The spec was ambiguo
 
 ## Key takeaways
 
-- The same rule gets decoded differently depending on how it's written and who's reading it. That's predictable, so it's troubleshootable.
-- Strict and liberal readers are like strict and liberal parsers. When they disagree, fix the specification instead of declaring a winner.
-- Principles-based rules invite interpretation by design. Document your org's interpretation. Prescriptive rules leave less room, so different readings usually mean someone hasn't read the text.
-- Tight and loose cultures, and models like Hofstede's and Meyer's, describe tendencies. Use them for conversations, never to predict one person.
-- Professional cultures decode words like "risk" and "urgent" differently. Ask what each word means to each party before you argue about the answer.
+- The same rule decodes differently depending on how it's written and who reads it. That's predictable, so it's troubleshootable: when strict and liberal parsers disagree, fix the specification instead of declaring a winner.
+- Principles-based rules invite interpretation by design, so document your org's. With prescriptive rules, different readings usually mean someone hasn't read the text.
+- Cultural models describe tendencies, never one person. Ask what "risk" and "urgent" mean to each party before you argue about the answer.

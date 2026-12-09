@@ -66,6 +66,19 @@ Escalation paths are standby routers. Most orgs have a documented one: who to ca
 
 **What this predicts:** test the escalation path before you need it. Walk through it with the people on it. Check the numbers. Run it in a tabletop exercise. The first time it gets used shouldn't be the night of the outage.
 
+### Order and flags
+
+A Directive's **Notice** is set at this layer: the channel it travels on, and whether delivery is confirmed. This is where **Seq** gets lost. TCP numbers every byte so the receiver can put segments back in order, whatever order they arrive in. Human PDUs don't come numbered, so a Directive sent on three channels at once arrives in three different orders to three different people.
+
+The worst case is the rumor that arrives first. When the official channel is slow and the informal one is fast, people get the hallway version before the announcement, build their understanding on it, and then read the real announcement through it. People who built state on an early segment don't discard it just because a later one disagrees. Chapter 33 covers loss, jitter, and order across layers.
+
+Notices also carry **Flags**, the header's last control field. This book uses four. Two are real and two are invented, and it's worth being honest about which is which.
+
+- **URG (real).** TCP's urgent flag was implemented so inconsistently that RFC 6093 recommended new applications not use it at all. That's an accurate description of "URGENT" in a subject line, and of an escalation path where everything is marked urgent.
+- **DF (real).** Don't fragment. If a DF packet is too big for a link, the router drops it and sends back an ICMP message so the sender can shrink it (RFC 1191). If something blocks that ICMP message, large packets just vanish (RFC 2923). The human version is a big change marked "must land as a whole, no discussion," sent down a path where nobody feels able to say "this is too much at once" (Chapter 33).
+- **CONF (invented):** confidential, not for forwarding.
+- **POL (invented):** political, meaning that how this one routes depends on who's backing it (9.3, Chapter 18). It never means party politics.
+
 > **Where the analogy breaks:** Networks don't choose which channel to read. People do, and they often pick the one that's most convenient for them rather than the one that's authoritative. Channels also carry tone and relationship (8.1 and 8.6, Chapters 8 and 13, cover that), so moving a conversation from chat to a ticket can feel like a cold shoulder even when it's the right move. Explain why when you redirect people, or the redirect itself becomes the conflict.
 
 ## The theory behind it
@@ -94,19 +107,6 @@ ITIL defines priority using impact and urgency (AXELOS, 2019). Whatever framewor
 
 > **Evidence check (E2, E3):** The interruption findings are consistent but mostly come from small or single-site studies. Media richness is widely used, with mixed support for newer media. Rogelberg's meeting research is mostly survey-based. SRE incident roles and ITIL priority definitions are practitioner frameworks, widely used and sensible, rather than research findings.
 
-## In the packet
-
-At 9.4, a Directive picks up its **Notice**: the channel it travels on, and whether delivery is confirmed. In header terms, this is where **Seq** gets lost. Seq is order: TCP numbers every byte so the receiver can put segments back together correctly, whatever order they arrive in. Human PDUs don't come with sequence numbers. A Directive that goes out on three channels at once arrives in three different orders to three different people, and none of the channels carries one.
-
-Notices also carry **Flags**, the header's last control field. This book uses four. Two are real and two are invented, and it's worth being honest about which is which.
-
-- **URG (real).** TCP's urgent flag was implemented so inconsistently that RFC 6093 recommended new applications not use it at all. That's an accurate description of "URGENT" in a subject line, and of an escalation path where everything is marked urgent.
-- **DF (real).** Don't fragment. If a DF packet is too big for a link, the router drops it and sends back an ICMP message so the sender can shrink it (RFC 1191). If something blocks that ICMP message, large packets just vanish (RFC 2923). The human version is a big change marked "must land as a whole, no discussion," sent down a path where nobody feels able to say "this is too much at once" (Chapter 33).
-- **CONF (invented):** confidential, not for forwarding.
-- **POL (invented):** political, meaning that how this one routes depends on who's backing it (9.3, Chapter 18). It never means party politics.
-
-The most common cross-layer failure that starts here is the rumor that arrives first. When the official channel is slow and the informal one is fast, people receive the hallway version before the announcement, build their understanding on it, and then read the real announcement through it. That's out-of-order delivery, and the people who built state on the early segment don't throw it away just because a later one disagrees. Chapter 33 covers loss, jitter, and order across layers.
-
 ## Failure symptoms
 
 | Symptom | Likely fault | Network equivalent |
@@ -120,34 +120,7 @@ The most common cross-layer failure that starts here is the rumor that arrives f
 | The escalation path fails the first time it's used | Untested escalation | Standby router with stale config |
 | Every decision needs a meeting | No reliable async channel | Using a synchronous protocol for everything |
 
-## Show commands
-
-```
-layer9# show authoritative-source <topic>
-! Where's the single source of truth for this? Ticket, calendar, document?
-! If the channels disagree, which one wins? Does everyone know that?
-! When something changes in chat, who updates the source?
-```
-
-```
-layer9# show qos markings
-! How many of the requests in our queue are marked urgent right now?
-! Who sets priority: the requester, or us?
-! Is there a written definition of each priority level?
-```
-
-```
-layer9# show escalation-path <issue>
-! If the normal process fails for this at 2 a.m., who gets called?
-! Are the names and numbers current?
-! Does the person at each step know they're on the path, and what they're allowed to decide?
-```
-
-```
-layer9# test failover escalation
-! When did we last walk through this path for real?
-! What broke when we did?
-```
+Four checks: `show authoritative-source <topic>` (where's the single source of truth, and does everyone know?), `show qos markings` (how much of the queue is marked urgent, and who sets it?), `show escalation-path <issue>` (who gets called at 2 a.m., and are the numbers current?), and `test failover escalation` (when did we last walk it for real?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -207,8 +180,6 @@ Tomás can't enforce that alone: the first operations director told "P3" will ca
 
 ## Key takeaways
 
-- Most "nobody told us" conflicts are a missing system of record. Declare one for each kind of information and point everyone to it.
-- When everything is marked urgent, nothing is. Priority needs a definition based on impact and urgency, and a trust boundary where the receiving team sets it.
-- A team that "never responds" may be receiving on a dead channel. Every intake needs an owner who's actually listening.
-- Escalation paths are standby routers. Test them before the night you need them.
-- Channel choice has a cost for the receiver. Match the channel to what it's carrying, and protect focus time.
+- Most "nobody told us" conflicts are a missing system of record. Declare one for each kind of information, and expect the rumor to beat the announcement when it isn't.
+- When everything is marked urgent, nothing is. Define priority by impact and urgency, and let the receiving team set it.
+- Every intake needs an owner who's actually listening, and every escalation path is a standby router: test it before the night you need it.

@@ -16,7 +16,7 @@ That's a transport problem. Somewhere upstream, someone sent a requirement, and 
 
 ## What lives at this layer
 
-10.4 is about how rules travel: how they get made, and how they get delivered from the place they're written to the place they're configured.
+Where 9.4 was about the channels inside an org, this layer is about how rules travel to it: how they get made, and how they get delivered from the place they're written to the place they're configured.
 
 Every requirement reached you through a chain of hops. The full chain usually looks like this:
 
@@ -30,6 +30,8 @@ Every requirement reached you through a chain of hops. The full chain usually lo
 8. **Configuration.** Someone types the commands.
 
 Not every requirement passes through every hop, but every hop translates. Two things live at this layer: **translation loss**, what happens to a requirement's meaning from hop to hop, and **latency**, the gap between a rule being written and being configured.
+
+The thing actually traveling is the Rule's **Instrument**: the actual text, with its effective dates. The Instrument sets the Rule's **Cache TTL** (when it takes effect, when it's reviewed, when transition periods end) and its **Checksum**, the one copy every later version can be compared against end to end.
 
 ## The networking analogy
 
@@ -96,12 +98,6 @@ One more detail trips people up constantly: **requirement keywords**. RFC 2119 g
 
 > **Regulatory snapshot (as of 2026):** HHS proposed changes to the HIPAA Security Rule in early 2025, including removing the required and addressable distinction. As of late 2026, it hadn't been published as a final rule. Check the Federal Register for its current status.
 
-## In the packet
-
-At 10.4, a Rule picks up its **Instrument**: the actual text, with its effective dates. In header terms, this sets the Rule's **Cache TTL** (when it takes effect, when it's reviewed, when transition periods end) and its **Checksum**, the one copy every later version can be compared against end to end.
-
-The most common cross-layer failure that starts here is a cached Directive that outlives its Instrument. The Rule changes, but the internal policy written from the old version stays cached at Layer 9, and the people trained on the old policy keep acting on it at Layer 8. Every hop checks itself against the one before, every check passes, and the whole chain enforces a text that no longer exists. Chapter 34 covers stale caches at every layer.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening | Network equivalent |
@@ -111,31 +107,9 @@ The most common cross-layer failure that starts here is a cached Directive that 
 | Two teams enforcing different versions of the same rule | The org hasn't converged | Inconsistent routing tables during convergence |
 | Panic about a rule that isn't in force yet, or calm about one that is | Mixing up the two clocks | Acting on a route that hasn't been installed, or ignoring one that has |
 
-## Show commands
+The failure that outlives everything is a cached Directive whose Instrument has changed. The internal policy written from the old version stays cached at Layer 9, and the people trained on it keep acting on it at Layer 8. Every hop checks itself against the one before, every check passes, and the whole chain enforces a text that no longer exists. Chapter 34 covers stale caches at every layer.
 
-```
-layer10# traceroute <requirement>
-! What's the exact text of the requirement as it reached me?
-! Which document did it come from, and what does that document point to?
-! Keep going: policy, contract, standard, guidance, regulation, statute.
-! At which hop did it change shape? Who owns that hop?
-```
-
-```
-layer10# show rule-clock
-! Has this rule been adopted, or is it in force? When?
-! Is there a transition period or future-dated requirement?
-! If it's an EU directive, has the national law arrived where we operate?
-! What's our org's own deadline, and who set it?
-```
-
-```
-layer10# show translation-loss
-! What did the source say, and what does our version say?
-! What's in scope at the source? What's in scope in our version?
-! Did anything get added (scope, strictness) or dropped (exceptions, purpose)?
-! Is the difference a deliberate choice, and is it written down?
-```
+To follow a requirement back to its text: `traceroute <requirement>` (which document did it come from, and at which hop did it change shape?), `show rule-clock` (is it adopted or in force, and when is our own deadline?), and `show translation-loss` (what was added or dropped between the source and our version?). Appendix C has every question.
 
 ## Fixes
 
@@ -201,8 +175,6 @@ The rule didn't break the freezers. A translation did.
 
 ## Key takeaways
 
-- Rules travel a long path, from statute to regulation, guidance, contract or standard, policy, procedure, and config. Every hop rewrites the payload.
-- Requirements get fragmented, and the scope, definitions, and purpose usually stay with the first fragment. Reassemble before you implement.
-- Every rule has two clocks: when it takes effect, and when your org actually changes. Always ask which one someone means.
-- The last hops are inside your org, and that's where most translation loss happens and where it's easiest to fix. Your team is a hop too.
-- When a requirement seems wrong, traceroute it and take it to the owner of the hop where it changed shape.
+- Rules travel a long path, from statute to config, and every hop rewrites the payload. The scope, definitions, and purpose usually stay with the first fragment, so reassemble before you implement.
+- Every rule has two clocks: when it takes effect, and when your org actually changes. Ask which one someone means.
+- The last hops are inside your org, where translation loss is most common and easiest to fix. When a requirement seems wrong, traceroute it to the hop where it changed shape.

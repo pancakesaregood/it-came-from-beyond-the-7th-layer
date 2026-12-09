@@ -10,11 +10,11 @@ He checks the vendor's support page. Their support team works "around the clock,
 
 The data does stay in Canada. Most of it. The databases, the backups, the application servers are all exactly where the pin said they'd be. But data isn't a server. It moves, it gets copied into logs, and people in other places look at it. Slide six showed where the data was stored. It didn't show where the data went.
 
-That's a 10.1 problem, and it's the most physical problem in this book.
+It's the most physical problem in this book.
 
 ## What lives at this layer
 
-10.1 is about the physical and legal facts that decide which rules apply to you before anything else happens. Before anyone can talk about legal roles, audits, or intent, someone has to answer a basic question: which jurisdictions are we in?
+At Layer 8 the physical layer was a body, and at Layer 9 a budget. Here it's the physical and legal facts that decide which rules apply to you before anything else happens. Before anyone can talk about legal roles, audits, or intent, someone has to answer a basic question: which jurisdictions are we in?
 
 The common assumption is that the answer depends only on where the data is stored. It doesn't. There are three triggers, and any one of them can bring a jurisdiction's rules into play:
 
@@ -29,6 +29,8 @@ Three related terms get mixed up constantly, so let's separate them:
 - **Data sovereignty** is the broader question of whose laws apply to data. It depends on location, but also on whose data it is and who controls it.
 
 "The data's in Canada" is a residency statement. It answers part of the sovereignty question. It doesn't automatically answer all of it.
+
+Before a Rule enters an organization, it passes a gate rather than a transformation: its **Applicability**, whether it applies here at all. If it doesn't apply to this data in this jurisdiction, nothing written above it matters. Applicability decides the Rule's **Dst**: which systems, data, and people it's actually addressed to.
 
 ## The networking analogy
 
@@ -102,12 +104,6 @@ Views on this differ. Some privacy advocates and some regulators outside the US 
 
 > **Evidence check (primary texts, E3):** This section relies on primary legal texts and official guidance, which describe the rules but not how every regulator or court will apply them in every case. Where those sources have been challenged or revised, the snapshot says so.
 
-## In the packet
-
-At 10.1, the last step before a Rule enters an organization, it picks up its **Applicability**: whether it applies here at all. It's less a transformation than a gate, the way Layer 1 gates everything above it. If a Rule doesn't apply to this data in this jurisdiction, nothing written above it matters. In header terms, Applicability decides the Rule's **Dst**: which systems, data, and people it's actually addressed to.
-
-The most common cross-layer failure that starts here is a Rule that skips the gate. Nobody checks Applicability, so the org treats a narrow Rule as a broadcast, applies it everywhere to be safe, and writes the broad version into policy. Three hops later, a tech is enforcing a requirement on systems it was never addressed to, and blaming "compliance" for it. Chapter 31 follows a Rule into the org and shows where the scope changes.
-
 ## Failure symptoms
 
 | Symptom | What's probably happening |
@@ -120,28 +116,9 @@ The most common cross-layer failure that starts here is a Rule that skips the ga
 | "Localization is required" with no source | Contract and statute confused, or the rule is a habit |
 | A transfer mechanism relied on years ago is assumed to still be valid | Stale route |
 
-## Show commands
+Skipping the gate is the failure that spreads. Nobody checks Applicability, so the org treats a narrow Rule as a broadcast, applies it everywhere to be safe, and writes the broad version into policy. Three hops later, a tech is enforcing a requirement on systems it was never addressed to, and blaming "compliance" for it. Chapter 31 follows a Rule into the org and shows where the scope changes.
 
-```
-layer10# show regulatory-domain
-! Which jurisdictions do we operate in? Where are our offices, staff, and customers?
-! Whose data is this? Where are those people?
-! Which organization controls this data, and where is it established?
-```
-
-```
-layer10# show data-location
-! Where is this data stored? Primary, replicas, backups, archives?
-! Where is it processed? Where are the people who can access it?
-! Which vendors and sub-processors touch it, and where are they?
-```
-
-```
-layer10# traceroute <dataset>
-! Follow the underlay: logs, monitoring, support tickets, analytics, exports, sync jobs.
-! Where does a copy of this data go that isn't on the diagram?
-! Who added that path, and does privacy know it exists?
-```
+Three questions to answer before anything else: `show regulatory-domain` (which jurisdictions, whose data, and who controls it?), `show data-location` (where is it stored, processed, and accessed, and by which vendors?), and `traceroute <dataset>` (where does a copy go that isn't on the diagram?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -166,7 +143,7 @@ layer10# traceroute <dataset>
 
 ## Scenario
 
-Back to Marcus and the support logs.
+Marcus is still looking at that trickle of outbound HTTPS, and at a support team that works from three countries.
 
 **The wrong first guess:** Marcus's first instinct is to block the traffic. Data is leaving the country, the vendor promised it wouldn't, so cut it off. His second is to email the vendor and Ray Dufresne at Corvid, who brought the vendor in, and accuse them of breaking the contract.
 
@@ -197,8 +174,6 @@ Slide six wasn't wrong. It just described the overlay.
 
 ## Key takeaways
 
-- Jurisdiction comes first. Like setting an access point's country code before the channel plan, it decides which rules exist for you.
-- Three things can trigger a jurisdiction: where the data is, whose data it is, and who controls it. "The data's in Canada" only checks the first one.
-- Residency, localization, and sovereignty are different. Keep them separate in conversations and documents.
-- Trust the underlay, not the overlay. Logs, support access, backups, and integrations are where data actually goes.
-- When you find data going somewhere unexpected, gather evidence and escalate to privacy. Don't block it quietly, and don't decide on your own whether it matters.
+- Jurisdiction comes first, and three things trigger it: where the data is, whose data it is, and who controls it. "The data's in Canada" only checks the first.
+- Residency, localization, and sovereignty are different things. Keep them separate, and trust the underlay, not the overlay: logs, support access, backups, and integrations are where data actually goes.
+- When data goes somewhere unexpected, gather evidence and escalate to privacy. Don't block it quietly, and don't decide on your own whether it matters.

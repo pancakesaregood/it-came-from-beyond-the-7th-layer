@@ -10,11 +10,11 @@ Then she answers and asks if you can cover a training session next month.
 
 The message didn't change. The bytes were the same the whole time. What changed was the decoder: your history, your mood, the time of day, and the part of your brain that's always running threat detection. You decoded seven neutral words as an incident.
 
-That's 8.6. Same input, different output, depending on who's reading it.
+Same input, different output, depending on who's reading it.
 
 ## What lives at this layer
 
-8.6 is where messages get interpreted. Everything below it is about getting a message to someone intact. This layer is about what they think it means once it arrives.
+This is where messages get interpreted. Everything below it is about getting a message to someone intact. This layer is about what they think it means once it arrives.
 
 - **Encoding:** how the sender packs meaning into words, tone, and timing.
 - **Decoding:** how the receiver unpacks it, using their own experience, assumptions, and mood.
@@ -22,6 +22,8 @@ That's 8.6. Same input, different output, depending on who's reading it.
 - **Perspective:** the deep belief that the way you see a situation is just how it is.
 
 The device profile matters a lot here. People higher in Openness tend to entertain more possible readings. Culture (Layer 10) sets a lot of the default character sets. And 8.1 and 8.2 tilt the decoder hard: tired, hungry, or stressed people decode more things as threats.
+
+On top of everything else, a Message gets a **Reading** at this layer: how the sender encodes it and how the receiver decodes it. That's the **Type** field, and it's where implicit coercion happens: a neutral fact silently cast to "criticism" on the way in (Chapter 6).
 
 ## The networking analogy
 
@@ -102,12 +104,6 @@ A few more biases show up constantly in IT conflict:
 
 Shannon and Weaver's model of communication included a **noise** source between sender and receiver (Shannon & Weaver, 1949). In Shannon's math, noise is physical interference, though Weaver already suggested a second kind, semantic noise. At 8.6, the noise is mostly inside the receiver: assumptions, history, mood. And unlike line noise, it doesn't look like noise from the inside. It looks like what the message obviously meant.
 
-## In the packet
-
-At 8.6, a Message picks up a **Reading**: how the sender encodes it and how the receiver decodes it. In header terms, this is the **Type** field, and it's where implicit coercion happens: a neutral fact silently cast to "criticism" on the way in (Chapter 6).
-
-Reading has two relatives higher up the stack. An organization decodes things through its culture, the **House reading** at 9.6 (Chapter 21). A profession, industry, or country decodes rules through its **Prevailing reading** at 10.6 (Chapter 29). The most common cross-layer failure that starts here is a mismatch between them. A Rule gets a cautious prevailing reading, the org's house reading widens it, and by the time it reaches you, your own reading turns the widened version into an accusation. Chapter 31 follows a PDU down the stack and shows where each reading gets added.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -120,28 +116,9 @@ Reading has two relatives higher up the stack. An organization decodes things th
 | Both sides sure the other is being unreasonable | Two decoders, both "correct" | Charset mismatch on both ends |
 | "Everyone knows that" | False consensus | Assuming the far end shares your config |
 
-## Show commands
+Reading has two relatives higher up: an organization's **House reading** at 9.6 (Chapter 21), and a profession's or country's **Prevailing reading** at 10.6 (Chapter 29). They stack. A Rule gets a cautious prevailing reading, the org's house reading widens it, and by the time it reaches you, your own reading turns the widened version into an accusation. Chapter 31 follows a PDU down the stack and shows where each reading gets added.
 
-```
-layer8# show ip nat translations
-! What were the exact words? Not my summary, the words.
-! What did I translate them into?
-! Did this reach me directly, or through someone else?
-```
-
-```
-layer8# debug decode <message>
-! Which of the four fields did I react to: fact, self-revelation, relationship, or appeal?
-! What are three other things this message could mean?
-! If I'd sent this exact message, what would I have meant?
-```
-
-```
-layer8# show alerts false-positive
-! Does this match a signature from a past bad experience?
-! What situation might the sender be in that would explain this?
-! Am I explaining their behavior with their character and skipping their situation?
-```
+Before you reply to something that stung: `show ip nat translations` (what were the exact words, and what did I translate them into?), `debug decode <message>` (which of the four fields did I react to?), and `show alerts false-positive` (does this match an old signature?). Appendix C lists every question.
 
 ## Fixes
 
@@ -221,8 +198,6 @@ There's a second fix, on Grace's end. When Tomás mentions (with Sam's permissio
 
 ## Key takeaways
 
-- A message can arrive intact and still be decoded wrong. Check the decoder before you blame the encoder.
-- Every message carries four fields: fact, self-revelation, relationship, and appeal. Under stress, the relationship field tends to get decoded loudest, even when the sender left it blank.
-- We explain other people's behavior with their character and underweight their situation. Flip the attribution: what situation would make you do the same thing?
-- Everyone thinks their own decoder is the reference implementation. It isn't, and neither is theirs.
-- When it matters, declare your encoding, and when you're unsure, ask about theirs.
+- A message can arrive intact and still be decoded wrong. Every message carries four fields, and under stress the relationship field gets decoded loudest, even when the sender left it blank.
+- We explain other people's behavior with their character and underweight their situation. Ask what situation would make you do the same thing.
+- Nobody's decoder is the reference implementation, including yours. When it matters, declare your encoding and ask about theirs.

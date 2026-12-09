@@ -168,18 +168,18 @@ Everything must compile cleanly with pandoc to PDF and EPUB.
 
 ### Sublayer chapter template (Parts II to IV)
 
-1. Opening hook (no heading, 150 to 300 words).
-2. `## What lives at this layer`
+The sections below are what readers look things up by. They are a checklist, not a script: the book covers the same seven sublayers three times, and identical framing in all 21 chapters reads as a drone (v0.13.0). Vary the wording, let each chapter's proportions follow its material, and on the second and third passes lead with what's different at this layer.
+
+1. Opening hook (no heading, 150 to 300 words). Don't end it with "That's 9.3." or open the next section with "9.3 is about…".
+2. `## What lives at this layer`. The sublayer's PDU and the header field it writes go here or in the analogy, in a sentence written for this chapter (no stock "picks up its…" or "In header terms" phrasing).
 3. `## Who owns this layer` (Layers 9 and 10 only)
-4. `## The networking analogy` (one primary, at most one secondary, each with "What this predicts")
+4. `## The networking analogy` (one primary, at most one secondary, each with "What this predicts"). Teach a networking idea in full once, on its first appearance; later chapters call back to it in a sentence ("the three-way handshake from 8.5") and spend the words on what's new.
 5. `## The theory behind it` (Layer 10: `## The framework behind it`), with an Evidence check
-6. `## In the packet`: the data type this sublayer produces, the header field it shows up in, and the most common cross-layer failure that starts here, with a pointer to Part V
-7. `## Failure symptoms` (table: symptom, likely fault, network equivalent)
-8. `## Show commands` (two or three)
-9. `## Fixes`. Layer 8: subsections by situation. Layer 9: `### What you can do`, `### What to escalate`. Layer 10: adds `### Who to bring in`.
-10. `## Scenario`, with the wrong first guess, the actual fault, the fix, and verification
-11. Callouts: "Where the analogy breaks" (required), "Swap test" (Layers 9 and 10), "Above your pay grade" (where relevant), "Not legal advice" (where a chapter discusses a specific law)
-12. `## Key takeaways` (3 to 5 bullets)
+6. `## Failure symptoms` (table: symptom, likely fault, network equivalent). After the table, where it fits: the cross-layer failure that starts here, with a pointer to Part V; and one sentence naming the chapter's two or three show commands, each with its key question, pointing to Appendix C. The full command blocks live in `commands/<chapter file>.md`, which `scripts/make_show_commands.py` reads.
+7. `## Fixes`. Layer 8: subsections by situation. Layer 9: `### What you can do`, `### What to escalate`. Layer 10: adds `### Who to bring in`.
+8. `## Scenario`, with the wrong first guess, the actual fault, the fix, and verification. When the scenario picks up the chapter's opening story, reorient the reader in a sentence of story, not "Back to…".
+9. Callouts: "Where the analogy breaks" (required), "Swap test" (Layers 9 and 10), "Above your pay grade" (where relevant), "Not legal advice" (where a chapter discusses a specific law)
+10. `## Key takeaways` (2 to 4 bullets; no fixed count, and no bullet that repeats the chapter's last paragraph)
 
 ### Part V chapters
 
@@ -196,6 +196,7 @@ CLI blocks. The command names what's being checked. Lines starting with `!` are 
 - **Prompts:** `layer8#`, `layer9#`, `layer10#` for commands that belong to one layer. `stack#` for commands that cross layers.
 - **Verbs:** `show`, `debug` (use sparingly), `ping` (a low-stakes check-in), `traceroute` (following something back to its source), `monitor` (an ongoing capture), `copy` (saving an agreement), `clear` (a reset), `test` (a deliberate check, as in `test swap`), `diff` (comparing documented with actual), `decap` (strip one layer's header), `decode-as` (re-read a payload as another type). Real commands readers know (`show ip nat translations`, `show storm-control`, `show qos`) are also fine.
 - Keep each layer's commands stable. Appendix C collects them all.
+- **Where the blocks live:** Parts I and V to VI print their blocks in the chapter. Sublayer chapters (8.1 to 10.7), Chapter 23, and Chapters 31, 32, and 36 name their commands in a sentence and keep the blocks in `commands/`. CI checks that Appendix C matches.
 
 ### Callouts
 
@@ -276,7 +277,8 @@ The master list lives in Chapter 2. Stop and escalate, in writing, when there's 
 - [ ] No source-book references ("Book N," italic source titles, "the series")
 - [ ] Cross-references use the chapter and sublayer format, each with a one-clause reminder
 - [ ] Every analogy states its mapping and predicts something
-- [ ] "Where the analogy breaks" present; "In the packet" present (sublayer chapters)
+- [ ] "Where the analogy breaks" present; the sublayer's PDU and header field stated once, in the chapter's own words (sublayer chapters)
+- [ ] No stock framing repeated from other sublayer chapters; ideas already taught are called back, not re-taught
 - [ ] Show commands use the right prompt and approved verbs
 - [ ] Every citation is in `references.md`; uncertain ones tagged `[VERIFY]`
 - [ ] No diagnostic labels on characters; no "you must" about a specific law

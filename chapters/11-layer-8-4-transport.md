@@ -14,7 +14,7 @@ Most "communication problems" are transport problems. The message left the sende
 
 ## What lives at this layer
 
-8.4 is about getting meaning from one head to another reliably. Not getting the words there: getting the meaning there.
+This layer gets meaning from one head to another reliably. Not getting the words there: getting the meaning there.
 
 - **Listening,** and showing that you heard.
 - **Confirming understanding,** both as the sender and the receiver.
@@ -41,6 +41,8 @@ TCP includes a checksum so the receiver can verify the data wasn't corrupted. In
 "So you need the firewall rule in by Thursday, but only for the test subnet for now?" That's a checksum. If it matches, great. If it doesn't, you just caught a corrupted segment before anyone acted on it.
 
 **What this predicts:** a lot of conflict is two people acting on different versions of the same conversation. A ten-second checksum at the end of a meeting prevents most of it.
+
+The unit being checked is the **Utterance**, the chunk that's actually said or written, and the field doing the checking is the header's **Checksum**. The question that matters is whether the check is hop-by-hop or end-to-end. "Got it" from the person you told is hop-by-hop. It says nothing about whether what you told them matches what the original sender meant.
 
 ### Retransmits aren't volume
 
@@ -108,12 +110,6 @@ For IT people, this is a big deal. We carry a lot of context. When we explain so
 
 > **Evidence check (E1, E2):** Good listening has solid lab support; paraphrasing as a technique has more mixed results. Working memory limits and cognitive load are strong findings. The illusion of transparency and curse of knowledge are well established. The tapping study is real, but it's an unpublished dissertation, so I've left the numbers out. The gap between "about half" and "a handful" is the point.
 
-## In the packet
-
-At 8.4, a Message becomes an **Utterance**: the chunk that's actually said or written, and whether anyone acknowledges it. This is where the **Checksum** field lives. Paraphrasing back is a checksum, and the important question is whether it's hop-by-hop or end-to-end. "Got it" from the person you told is a hop-by-hop check. It says nothing about whether what you told them matches what the original sender meant.
-
-The most common cross-layer failure that starts here is path MTU. A Rule-sized change, with its scope, exceptions, and purpose, gets pushed down a path that ends at one person's receive window. The smallest MTU on that path is almost always at Layer 8, and when the "this is too much at once" signal can't make it back up, large changes just vanish. Chapter 33 covers that black hole.
-
 ## Failure symptoms
 
 | Symptom | Likely cause | Network equivalent |
@@ -126,27 +122,9 @@ The most common cross-layer failure that starts here is path MTU. A Rule-sized c
 | "Got it" followed by the wrong action | Empty acknowledgment | ACK without delivery |
 | Expert's explanation leaves everyone more confused | Curse of knowledge | Sender assumes receiver has state it doesn't |
 
-## Show commands
+The large-change version of this is path MTU. A Rule-sized change, with its scope, exceptions, and purpose, gets pushed down a path that ends at one person's receive window. The smallest MTU on that path is almost always a person, and when the "this is too much at once" signal can't make it back up, large changes just vanish. Chapter 33 covers that black hole.
 
-```
-layer8# ping <person>
-! A quick, low-stakes check: did my last message land?
-! "Hey, did that make sense, or should I explain it differently?"
-```
-
-```
-layer8# show tcp window <person>
-! How much can they take in right now?
-! Are they in the middle of something else?
-! How many points am I about to send? Can I cut it to three?
-```
-
-```
-layer8# show retransmits
-! Have I said this more than twice?
-! Did I change how I said it, or just say it louder?
-! Did I ever confirm what they actually heard?
-```
+Three quick checks: `ping <person>` (did my last message land?), `show tcp window <person>` (how much can they take in right now?), and `show retransmits` (have I said this more than twice, and did I change how?). Appendix C has the full set.
 
 ## Fixes
 
@@ -221,8 +199,6 @@ The result becomes a one-page runbook, and everyone confirms individually that t
 
 ## Key takeaways
 
-- Most communication problems are transport problems: the message was sent, but nobody confirmed it arrived intact.
-- Listening is ACKs. Paraphrasing is the checksum. Use both, especially for anything that matters.
-- When a message isn't landing, send less, more slowly, and in a different form. Repeating louder is congestion, not retransmission.
-- People have small receive windows, and stress makes them smaller. Lead with the point and cap it at three.
-- "I posted it in the channel" is UDP. If it matters, get a real ACK.
+- Most communication problems are transport problems: the message was sent, but nobody confirmed it arrived intact. Listening is ACKs, and paraphrasing is the checksum.
+- When a message isn't landing, send less, more slowly, and in a different form. Repeating it louder is congestion.
+- Receive windows are small and shrink under stress. Lead with the point, cap it at three, and don't mistake "I posted it in the channel" for delivery.

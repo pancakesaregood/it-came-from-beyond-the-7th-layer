@@ -72,27 +72,7 @@ Nadia's rule for the final version was the BGP rule: advertise what you can deli
 
 > **Where the analogy breaks:** A router can't learn that its CoPP policy is wrong unless someone reconfigures it. People can, and so can the people who punt: they notice when they're dropped, and most stop after two or three, which is how organizational silence gets built. And BGP advertisements are machine-checked, while advertisements to Layer 10 involve judgment at every step. An audit report is an informed professional opinion, valuable for exactly that reason, and still an opinion.
 
-## Show commands
-
-```
-layer9# show punt-path <issue>
-! When someone on my team raises this, where does it go?
-! What class does it land in? How many like it were dropped last quarter?
-```
-
-```
-layer9# show telemetry <team>
-! What does leadership actually see about this team?
-! What's lagging? What's missing? Where are the nulls?
-! Which metric would have shown this problem three months earlier?
-```
-
-```
-layer10# show advertisements
-! What has our org told Layer 10 recently: reports, questionnaires, comments?
-! Which are backed by independent evidence?
-! Is there anything we're advertising that we can't actually deliver?
-```
+Three checks follow the signal up: `show punt-path <issue>` (when my team raises this, where does it go, and how many like it were dropped?), `show telemetry <team>` (what does leadership actually see, and where are the nulls?), and `show advertisements` (what have we told Layer 10, and can we back it?). Appendix C has the full lists.
 
 ## Fixes
 
@@ -114,8 +94,6 @@ layer10# show advertisements
 
 ## Key takeaways
 
-- Signals going up the stack don't travel by encapsulation. They travel through something like a control plane: punts, telemetry, and route advertisements.
-- Punts get rate-limited, and the early, quiet ones are dropped first, even though they're often the most valuable.
-- Telemetry is aggregated, sampled, lagging, and limited to what's countable, and silence in it is a null, not a zero.
-- Orgs advertise to Layer 10 through assurance reports, incident reports, and participation. Backed advertisements get accepted, and false ones become black holes.
-- An org's upstream advertisements are only as good as the signals that reached the people writing them.
+- Signals going up the stack don't travel by encapsulation. They travel through punts, telemetry, and route advertisements, and the early, quiet punts are dropped first, even though they're often the most valuable.
+- Telemetry is aggregated, sampled, lagging, and limited to what's countable. Silence in it is a null, not a zero.
+- Orgs advertise to Layer 10 through assurance reports, incident reports, and participation. Those advertisements are only as good as the signals that reached the people writing them, and false ones become black holes.
